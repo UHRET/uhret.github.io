@@ -1,4 +1,11 @@
 {
+  "logo": "/assets/brand/uhret.webp",
+  "sharingImage": {
+    "path": "/assets/brand/uhret-social.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mascot": "/assets/brand/fenix.webp",
   "name": "UHRET",
   "origin": "https://oztimurlarmtaluhret.tech",
   "parentClub": {
@@ -43,6 +50,7 @@
       "notFoundTitle": "Sayfa bulunamadı",
       "notFoundDescription": "Görünüşe göre Fenix bile bu sayfayı bulamadı.",
       "socialLocale": "tr_TR",
+      "sharingImageAlt": "Lacivert zemin üzerinde UHRET amblemi",
       "filters": {
         "search": "Proje veya takım ara",
         "context": "Proje kategorisi",
@@ -113,6 +121,7 @@
       "notFoundTitle": "Page not found",
       "notFoundDescription": "Looks like even Fenix couldn’t find this page.",
       "socialLocale": "en_US",
+      "sharingImageAlt": "UHRET emblem on a navy background",
       "filters": {
         "search": "Search by project or team",
         "context": "Project category",

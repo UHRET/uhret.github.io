@@ -3,7 +3,7 @@
   <div class="wrap foot-inner">
     <div class="foot-identity">
       <a class="foot-brand" href="{{ locale.home }}">
-        {% if site.logo %}<img src="{{ site.logo }}" alt="" width="44" height="44">{% endif %}
+        <img src="{{ site.logo }}" alt="" width="44" height="44">
         {{ site.name }}
       </a>
       {% if footer.summary[lang] and (contentReview or footer.summary.publication == "approved") %}<p>{{ footer.summary[lang] }}</p>{% elif site.school %}<p lang="tr">{{ site.school }}</p>{% endif %}

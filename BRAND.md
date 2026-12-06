@@ -8,12 +8,10 @@
 
 ## Varlık envanteri
 
-Yerel kaynak taslağı yalnız lisansı doğrulanmış fontu ve Octicon’u içerir. Marka tablosundaki görsel yolları ilk yayının hedeflerini belirtir.
-
 | Varlık | Dosya ve kullanım | Hak durumu |
 |---|---|---|
-| UHRET amblemi | `src/assets/brand/uhret.webp`, başlık, alt bilgi ve favicon. `uhret-social.png`, amblemli paylaşım kartı. | Amblem topluluk içinde üretildi. Özgün çizim ve türevler için site ve kamusal kaynak dağıtımı ayrı teyit bekliyor. |
-| Fenix | `src/assets/brand/fenix.webp`, ana sayfa ve 404 maskotu. `fenix-game.webp`, oyundaki Fenix türevi. | Özgün çizim topluluk içinde üretildi. Maskot ile oyun ve paylaşım türevleri için kullanım kapsamı ayrı kaydedilir. |
+| UHRET amblemi | `src/assets/brand/uhret.webp`, başlık, alt bilgi ve favicon. `uhret-social.png`, amblemli paylaşım kartı. | Amblem topluluk içinde üretildi. Hak sahipleri amblem ve paylaşım kartı için UHRET sitesinde gösterime ve kamusal UHRET Git deposunda dağıtıma izin verdi. |
+| Fenix | `src/assets/brand/fenix.webp`, ana sayfa ve 404 maskotu. `fenix-game.webp`, oyundaki Fenix türevi. | Özgün çizim topluluk içinde üretildi. Hak sahipleri maskot ve oyun türevi için UHRET sitesinde gösterime ve kamusal UHRET Git deposunda dağıtıma izin verdi. |
 | Bricolage Grotesque | `src/assets/fonts/bricolage-650.woff2`, yerel web yazı tipi. | SIL OFL 1.1. Mevcut alt küme aynı baytlarla yeniden üretildi. [Üretim tarifi](#yazı-tipi-alt-kümesini-yeniden-üretme) · [Dağıtılan OFL bildirimi](src/assets/fonts/OFL-Bricolage.txt) |
 | GitHub işareti | `src/_includes/social-icon.njk` içindeki Octicons `mark-github-16` yolu, alt bilgideki GitHub bağlantısı. | Kod çizimi MIT bildirimiyle dağıtılır. GitHub marka kullanım koşulları ayrıca geçerlidir. [Octicons](https://github.com/primer/octicons/blob/ea8e6bb79894cc7e85564ee9b53d86b418738d04/icons/mark-github-16.svg) · [MIT](src/assets/brand/LICENSE-Octicons.txt) · [GitHub logosu](https://github.com/logos) |
 | Instagram, LinkedIn, TikTok ve X | Kanal adlarıyla erişilebilir metin bağlantıları. | Marka çizimi dağıtımı için gerekli koşullar doğrulanamadığı için metin kullanılır. Kanalın yayın durumu kendi içerik kaydına bağlıdır. |

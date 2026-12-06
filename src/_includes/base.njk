@@ -14,7 +14,7 @@
   {% else %}
   {% include "seo.njk" %}
   {% endif %}
-  {% if site.logo %}<link rel="icon" type="image/webp" href="{{ site.logo }}">{% endif %}
+  <link rel="icon" type="image/webp" href="{{ site.logo }}">
   <link rel="preload" href="/assets/fonts/bricolage-650.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/js/theme.js"></script>
   {% if projectFilters and catalog.directories[lang].groups.length %}<script src="/assets/js/projects.js"></script>{% endif %}

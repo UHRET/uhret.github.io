@@ -2,7 +2,7 @@
 
 [English](docs/en/README.md)
 
-UHRET Website 2.0, Türkçeyi varsayılan dil olarak kullanır. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Bu yerel kaynak taslağı, iki dilli temel rotaları, temayı ve 404 oyununu içerir. İlk yayının katalog kayıtları, kurumsal metinleri, kanal hedefleri ve marka görselleri yetkili onayıyla eklenir.
+UHRET Website 2.0, Türkçeyi varsayılan dil olarak kullanır. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Kaynak ağacı iki dilli rotaları, temayı, UHRET marka görsellerini ve Fenix Snake’i içerir. İlk yayının katalog kayıtları, kurumsal metinleri ve yeni kanal hedefleri ilgili onaylarla eklenir.
 
 Eleventy 3 ve Nunjucks, `content/` ve `src/_data/` altındaki JSON kayıtlarından statik HTML üretir. CSS, font ve görseller yerelden sunulur. Tema ve 404 oyunu küçük istemci betikleriyle eklenir. Site gezinmesi ve katalog JavaScript kapalıyken de kullanılabilir. Üretim hedefi GitHub Pages’tir. [Mimari ve bütçeler](docs/adr/001-static-site.md) · [Tasarım](DESIGN.md) · [Rotalar ve kapsam](PRODUCT.md)
 

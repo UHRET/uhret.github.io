@@ -1,7 +1,7 @@
 <header class="mast" id="top">
   <div class="wrap mast-inner">
     <a class="brand" href="{{ locale.home }}" aria-label="{{ site.name }} · {{ locale.homeLabel }}"{% if page.url == locale.home %} aria-current="page"{% endif %}>
-      {% if site.logo %}<img src="{{ site.logo }}" alt="" width="44" height="44">{% endif %}
+      <img src="{{ site.logo }}" alt="" width="44" height="44">
       <span>{{ site.name }}</span>
     </a>
     <div class="desktop-nav">{% include "navigation.njk" %}</div>

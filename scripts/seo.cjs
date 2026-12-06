@@ -26,7 +26,7 @@ function structuredData(site, lang, title, url, project) {
     "@graph": [
       {
         "@type": "Organization", "@id": organization, name: site.name, url: canonical,
-        ...(site.logo ? { logo: site.origin + site.logo } : {}), sameAs: site.channels.filter(channel => ["github", "social"].includes(channel.kind)
+        logo: site.origin + site.logo, sameAs: site.channels.filter(channel => ["github", "social"].includes(channel.kind)
           && channel.publication !== "pending").map(channel => channel.url)
       },
       {

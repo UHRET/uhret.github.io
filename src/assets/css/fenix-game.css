@@ -31,7 +31,7 @@
   border-radius: 2px;
 }
 .fenix-board .fenix-player {
-  background: var(--surface);
+  background: var(--surface) url("/assets/brand/fenix-game.webp") center / 92% auto no-repeat;
   border: 1px solid var(--ink);
 }
 .fenix-board .fenix-tail { background: var(--link); }

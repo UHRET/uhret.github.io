@@ -8,12 +8,10 @@
 
 ## Asset inventory
 
-The local source draft includes the verified font and Octicon. The brand image paths below describe the intended release.
-
 | Asset | File and use | Rights status |
 |---|---|---|
-| UHRET emblem | `src/assets/brand/uhret.webp` in the header, footer and favicon. `uhret-social.png` is the social card containing the emblem. | Created within the community. Website use and public source redistribution of the original and derivatives await separate confirmation. |
-| Fenix | `src/assets/brand/fenix.webp` on the homepage and 404, plus the game derivative `fenix-game.webp`. | The original drawing was created within the community. Record usage scope separately for the mascot and game and sharing derivatives. |
+| UHRET emblem | `src/assets/brand/uhret.webp` in the header, footer and favicon. `uhret-social.png` is the social card containing the emblem. | Created within the community. The rightsholders authorized the emblem and social card for display on the UHRET website and distribution through UHRET’s public Git repository. |
+| Fenix | `src/assets/brand/fenix.webp` on the homepage and 404, plus the game derivative `fenix-game.webp`. | The original drawing was created within the community. The rightsholders authorized the mascot and game derivative for display on the UHRET website and distribution through UHRET’s public Git repository. |
 | Bricolage Grotesque | `src/assets/fonts/bricolage-650.woff2`, a locally served webfont. | SIL OFL 1.1. The existing subset was reproduced byte for byte. [Reproduction recipe](../../BRAND.md#yazı-tipi-alt-kümesini-yeniden-üretme) · [Bundled OFL notice](../../src/assets/fonts/OFL-Bricolage.txt) |
 | GitHub mark | The Octicons `mark-github-16` path in `src/_includes/social-icon.njk`, linking to GitHub in the footer. | The icon code ships with its MIT notice. GitHub brand terms also apply. [Octicons](https://github.com/primer/octicons/blob/ea8e6bb79894cc7e85564ee9b53d86b418738d04/icons/mark-github-16.svg) · [MIT](../../src/assets/brand/LICENSE-Octicons.txt) · [GitHub logo](https://github.com/logos) |
 | Instagram, LinkedIn, TikTok and X | Accessible text links showing channel names. | The links use text because the requirements for redistributing the brand artwork could not be verified. Each channel retains its publication status. |

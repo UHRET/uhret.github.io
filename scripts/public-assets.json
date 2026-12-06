@@ -1,5 +1,8 @@
 [
   "assets/brand/LICENSE-Octicons.txt",
+  "assets/brand/fenix.webp",
+  "assets/brand/uhret-social.png",
+  "assets/brand/uhret.webp",
   "assets/css/site.css",
   "assets/fonts/OFL-Bricolage.txt",
   "assets/fonts/bricolage-650.woff2",
@@ -8,5 +11,6 @@
   "assets/js/projects.js",
   "assets/js/fenix-launch.js",
   "assets/js/fenix-game.mjs",
-  "assets/css/fenix-game.css"
+  "assets/css/fenix-game.css",
+  "assets/brand/fenix-game.webp"
 ]
