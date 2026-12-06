@@ -1,0 +1,7 @@
+<figure class="specimen">
+  <img src="{{ entry.media.src }}" alt="{{ entry.media.alt[entry.lang] }}" width="{{ entry.media.width }}" height="{{ entry.media.height }}"{% if entry.media.variants | length %} srcset="{% for variant in entry.media.variants %}{{ variant.src }} {{ variant.width }}w, {% endfor %}{{ entry.media.src }} {{ entry.media.width }}w" sizes="(min-width: 1440px) 855px, (min-width: 901px) 61vw, (min-width: 681px) 89vw, calc(100vw - 40px)"{% endif %}>
+  <figcaption>
+    <a href="{{ entry.media.source }}">{{ entry.media.credit }}</a>
+    <a href="{{ entry.media.src }}">{{ locale.openImage }}</a>
+  </figcaption>
+</figure>

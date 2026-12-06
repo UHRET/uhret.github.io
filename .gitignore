@@ -1,0 +1,10 @@
+/node_modules/
+/_site/
+__pycache__/
+/_preview/
+/_review/
+
+# Local environment overrides
+.env
+.env.*
+!.env.example

@@ -1,0 +1,89 @@
+.fenix-game {
+  max-inline-size: 720px;
+  padding-block: 20px;
+  border-block-start: 2px solid var(--brand-rule);
+}
+.fenix-game h2 { margin-block-end: 8px; }
+.fenix-game p { max-inline-size: 63ch; color: var(--muted); }
+.fenix-game [data-untimed-help] { margin-block-start: 6px; }
+.fenix-playfield {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 14px 24px;
+  align-items: center;
+  margin-block: 18px;
+}
+.fenix-board {
+  display: grid;
+  grid-template: repeat(12, 1fr) / repeat(12, 1fr);
+  aspect-ratio: 1;
+  gap: 1px;
+  padding: 4px;
+  background: var(--rule);
+  border: 1px solid var(--control-rule);
+  border-radius: 6px;
+}
+.fenix-board.fenix-untimed { grid-template: repeat(5, 1fr) / repeat(5, 1fr); }
+.fenix-board > span {
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  border-radius: 2px;
+}
+.fenix-board .fenix-player {
+  background: var(--surface) url("/assets/brand/fenix-game.webp") center / 92% auto no-repeat;
+  border: 1px solid var(--ink);
+}
+.fenix-board .fenix-tail { background: var(--link); }
+.fenix-star::before {
+  content: "";
+  inline-size: 72%;
+  aspect-ratio: 1;
+  background: var(--link);
+  clip-path: polygon(50% 0, 64% 30%, 98% 38%, 75% 62%, 80% 96%, 50% 79%, 20% 96%, 25% 62%, 2% 38%, 36% 30%);
+}
+.fenix-scores { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; }
+.fenix-scores dt { color: var(--muted); font-size: .9rem; }
+.fenix-scores dd { margin: 0; font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.fenix-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.fenix-actions [hidden] { display: none; }
+.fenix-actions [aria-pressed="true"] {
+  background: var(--raised);
+  box-shadow: inset 0 -3px var(--brand-rule);
+}
+.fenix-game [data-progress] { min-block-size: 1.55em; margin-block-end: 10px; }
+.fenix-directions {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  gap: 4px;
+  margin-block-start: 12px;
+}
+.fenix-directions > button { display: grid; place-items: center; width: 100%; padding: 0; }
+.fenix-directions > :first-child { grid-column: 2; }
+.fenix-directions > :nth-child(2) { grid-row: 2; grid-column: 1; }
+.fenix-directions > :nth-child(3) { grid-row: 2; grid-column: 3; }
+.fenix-directions > :nth-child(4) { grid-row: 3; grid-column: 2; }
+.fenix-directions span {
+  inline-size: 9px;
+  block-size: 9px;
+  border-block-start: 2px solid;
+  border-inline-start: 2px solid;
+  transform: rotate(45deg);
+}
+.fenix-directions > :nth-child(2) span { transform: rotate(-45deg); }
+.fenix-directions > :nth-child(3) span { transform: rotate(135deg); }
+.fenix-directions > :nth-child(4) span { transform: rotate(225deg); }
+.fenix-game button { font: inherit; cursor: pointer; }
+.fenix-game button:disabled { opacity: .62; cursor: default; }
+@media (max-width: 560px) {
+  .fenix-playfield { grid-template-columns: minmax(0, 340px); }
+  .fenix-panel { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .fenix-scores { display: grid; }
+  .fenix-directions { margin-block-start: 0; }
+}
+@media (forced-colors: active) {
+  .fenix-star::before, .fenix-board .fenix-tail {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

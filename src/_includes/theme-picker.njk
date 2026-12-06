@@ -1,0 +1,18 @@
+<fieldset class="theme-picker" inert>
+  <legend class="visually-hidden">{{ locale.themeLabel }}</legend>
+  <label title="{{ locale.themeSystem }}">
+    <input class="visually-hidden" type="radio" name="theme" value="system" checked>
+    <span class="visually-hidden">{{ locale.themeSystem }}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+  </label>
+  <label title="{{ locale.themeLight }}">
+    <input class="visually-hidden" type="radio" name="theme" value="light">
+    <span class="visually-hidden">{{ locale.themeLight }}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2m0-15.6-2 2M6.2 17.8l-2 2"/></svg>
+  </label>
+  <label title="{{ locale.themeDark }}">
+    <input class="visually-hidden" type="radio" name="theme" value="dark">
+    <span class="visually-hidden">{{ locale.themeDark }}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+  </label>
+</fieldset>

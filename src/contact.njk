@@ -1,0 +1,68 @@
+---
+layout: base.njk
+pagination:
+  data: institution
+  size: 1
+  addAllPagesToCollections: true
+  alias: language
+permalink: "{{ site.locales[language].contact }}"
+eleventyComputed:
+  lang: "{{ language }}"
+  title: "{{ institution[language].contact.title }}"
+  description: "{{ institution[language].contact.description }}"
+  alternate: "{{ site.locales.en.contact if language == 'tr' else site.locales.tr.contact }}"
+---
+{% set copy = institution[language].contact %}
+{% set communityChannels = site.channels | contactChannels("community", contentReview) %}
+{% set draft = institutionDraft[language] %}
+{% set showDraft = draft and draft.collaboration and (contentReview or institutionDraft.publication == "approved") %}
+{% set schoolChannels = site.channels | contactChannels("school", contentReview) %}
+{% set projectChannels = site.channels | contactChannels("projects", contentReview) %}
+{% set socialChannels = site.channels | contactChannels("social", contentReview) %}
+<div class="wrap simple">
+  <div class="page-intro">
+    <h1>{{ title }}</h1>
+    {% if site.school %}<p lang="tr">{{ site.school }}</p>{% endif %}
+    <p>{{ copy.summary }}</p>
+  </div>
+  <div class="editorial-grid">
+    <div class="editorial-sections">
+      {% if communityChannels.length %}
+      <section class="prose" aria-labelledby="community-contact-title">
+        <h2 id="community-contact-title">{{ communityChannels[0].label[language] }}</h2>
+        {% set channels = communityChannels %}
+        {% include "channel-list.njk" %}
+      </section>
+      {% endif %}
+      {% include "membership.njk" %}
+      {% if showDraft %}
+      <section class="prose" aria-labelledby="collaboration-title">
+        <h2 id="collaboration-title">{{ draft.collaborationTitle }}</h2>
+        <p>{{ draft.collaboration }}</p>
+      </section>
+      {% endif %}
+    </div>
+    <aside class="editorial-aside">
+      <section class="prose" aria-labelledby="project-contact-title">
+        <h2 id="project-contact-title">{{ copy.projectsTitle }}</h2>
+        {% if copy.projectsIntro %}<p>{{ copy.projectsIntro }}</p>{% endif %}
+        {% set channels = projectChannels %}
+        {% include "channel-list.njk" %}
+      </section>
+      <section class="prose" aria-labelledby="school-contact-title">
+        <h2 id="school-contact-title">{{ copy.schoolTitle }}</h2>
+        {% if copy.schoolIntro %}<p>{{ copy.schoolIntro }}</p>{% endif %}
+        {% if showDraft %}<p lang="tr">{{ site.schoolLocation }}</p>{% endif %}
+        {% set channels = schoolChannels %}
+        {% include "channel-list.njk" %}
+      </section>
+      {% if socialChannels.length %}
+      <section class="prose" aria-labelledby="social-contact-title">
+        <h2 id="social-contact-title">{{ site.locales[language].socialTitle }}</h2>
+        {% set channels = socialChannels %}
+        {% include "channel-list.njk" %}
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,130 @@
+{
+  "slug": "blindspot-explorer",
+  "team": "qk-norm",
+  "event": "space-apps-bursa-2026",
+  "status": "documented",
+  "publication": "approved",
+  "category": "research",
+  "tr": {
+    "title": "BlindSpot Explorer",
+    "summary": "Mikro yerçekiminde yanma deneylerini ve yangın algılamaya ilişkin araştırma boşluklarını inceleyen prototip.",
+    "sections": [
+      {
+        "heading": "Mikro yerçekiminde yangın algılama",
+        "paragraphs": [
+          "QK norm, Bursa’daki NASA Space Apps Challenge’da uzay aracı yangınlarının nasıl incelendiği üzerine çalıştı. Mikro yerçekimindeki yanma deneylerini bir katalogda bir araya getirdi. BlindSpot Explorer, belirli bir malzeme ve deney düzeni hakkında nelerin kayda geçtiğini ve hangi araştırma sorularının açık kaldığını görmeye yardımcı oluyor."
+        ]
+      },
+      {
+        "heading": "Deney kayıtları ve öğretici modeller",
+        "paragraphs": [
+          "Özgün depodaki dashboard klasöründe bulunan HTML panelini açın. NASA bulgularının deney koşullarını ve sınırlamalarını okuyun, araştırma sorularının neden önceliklendirildiğini açın veya kaynak tablosunda ilgili yayını bulun. Duman taşınımı, optik algılayıcı ve duman yaşlanması için Blender ile hazırlanmış öğretici modeller de belgeleniyor.",
+          "Python modülü ve yerel FastAPI servisi, malzeme, çalışma ve tarih gibi açık filtrelerle katalog kayıtlarını seçer. Araştırma boşlukları görünümü bu kayıtları sabit metin şablonlarına yerleştirir. Depo ayrıca keşif amaçlı kestirim modelleri içeriyor. Bazı deney kayıtlarının kaynak denetimi açık, bazı model sonuçları zayıf veya negatif ve bilimsel doğrulama ertelenmiş durumda. Araç, araştırma soruları geliştirmeye yarıyor. Algılayıcı ayarları için ölçüme ve operasyonel doğrulamaya ihtiyaç var."
+        ]
+      },
+      {
+        "heading": "Yazılımın yayımlanan durumu",
+        "paragraphs": [
+          "Etkinlik dönemindeki özgün depo, yazılımı, paneli ve sunum materyallerini birlikte içeriyor. Teknik belgeler, kaynak getirip dil modeliyle yanıt üretme yaklaşımının katalogdan çıkarıldığını kaydediyor. Ayrı dil modeli çıktıları bilimsel kanıt değeri taşımıyor. Yazılım Apache-2.0 ile lisanslı. Kaynak veriler, modeller ve yayınlar kendi koşullarına tabi."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "BlindSpot Explorer",
+    "summary": "A prototype for exploring microgravity combustion experiments and gaps in fire detection research.",
+    "sections": [
+      {
+        "heading": "Fire detection in microgravity",
+        "paragraphs": [
+          "For the NASA Space Apps Challenge in Bursa, QK norm investigated how researchers study spacecraft fires. The team brought microgravity combustion experiments together in a catalogue. BlindSpot Explorer helps readers see what has been recorded for a material and experiment setup and which research questions remain open."
+        ]
+      },
+      {
+        "heading": "Experiment records and teaching models",
+        "paragraphs": [
+          "Open the HTML dashboard in the original repository. Expand a NASA finding to read its test conditions and limitations, see the rationale for a research priority, or look up a publication in the source table. The repository also documents Blender teaching models for smoke transport, optical detection and smoke aging.",
+          "A Python module and local FastAPI service select catalogue records using explicit filters such as material, investigation and date. The research-gap view places these records into fixed text templates. The repository also includes exploratory predictive models. Some experiment records still need source audits, some model results are weak or negative, and scientific validation was deferred. The tool helps frame research questions. Operational detector settings would require measurement and validation."
+        ]
+      },
+      {
+        "heading": "The published software",
+        "paragraphs": [
+          "The original repository from the event period contains the software, dashboard and presentation materials. Its technical notes record the removal of retrieval-augmented language-model answers from the catalogue. Output from the separate language model has no standing as scientific evidence. The software is licensed under Apache-2.0. The source data, models and publications have their own terms."
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "repository",
+      "label": {
+        "tr": "Kaynak kodunu incele",
+        "en": "View the source code"
+      },
+      "url": "https://github.com/eeea2222/QK-norm-UHRET",
+      "primary": true
+    },
+    {
+      "type": "fork",
+      "label": {
+        "tr": "UHRET deposu",
+        "en": "UHRET repository"
+      },
+      "url": "https://github.com/UHRET/QK-norm-UHRET"
+    },
+    {
+      "type": "source",
+      "label": {
+        "tr": "Bilimsel doğrulama durumu",
+        "en": "Scientific validation status"
+      },
+      "url": "https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/scientific_limitations.md"
+    },
+    {
+      "type": "source",
+      "label": {
+        "tr": "Kod lisansı metni",
+        "en": "Software license text"
+      },
+      "url": "https://github.com/eeea2222/QK-norm-UHRET/blob/main/LICENSE"
+    },
+    {
+      "type": "documentation",
+      "label": {
+        "tr": "Depodaki proje sunumu",
+        "en": "Project presentation in the repository"
+      },
+      "url": "https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/presentation/motion-film/deliverables/jury_animation.mp4"
+    }
+  ],
+  "technologies": [
+    "Python",
+    "FastAPI",
+    "Blender"
+  ],
+  "codeLicense": "Apache-2.0",
+  "maturity": "prototype",
+  "media": {
+    "publication": "approved",
+    "src": "/assets/projects/blindspot-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "credit": "QK norm · NASA SAME / SAME-R",
+    "source": "https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/dashboard/index.html",
+    "alt": {
+      "tr": "BlindSpot Explorer panelinde NASA SAME ve SAME-R deney bulguları ve açılmış deney koşulları.",
+      "en": "BlindSpot Explorer dashboard with NASA SAME and SAME-R findings and expanded test conditions."
+    },
+    "variants": [
+      {
+        "src": "/assets/projects/blindspot-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/projects/blindspot-640.webp",
+        "width": 640
+      }
+    ]
+  }
+}

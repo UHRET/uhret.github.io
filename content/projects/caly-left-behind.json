@@ -1,0 +1,137 @@
+{
+  "slug": "caly-left-behind",
+  "team": "calys-check-engine-club",
+  "event": "space-apps-bursa-2026",
+  "status": "documented",
+  "publication": "approved",
+  "category": "visualNovel",
+  "tr": {
+    "title": "CALY: LEFT BEHIND",
+    "summary": "Ay ve Mars görevlerinden geriye kalan ekipmanı NASA arşiv fotoğraflarıyla anlatan iki dilli görsel roman.",
+    "sections": [
+      {
+        "heading": "Keşiften geriye kalan makineler",
+        "paragraphs": [
+          "Caly’s Check Engine Club, Bursa’daki NASA Space Apps Challenge’da görevlerden geriye kalan ekipmanın hikâyesini anlatan bir görsel roman hazırladı. Oyuncu, kurgusal rehber Caly ile önce Apollo 17’nin Ay’da bıraktığı araçları, ardından Perseverance’ın Mars’a inişinde kullanılan parçaları inceliyor. Kurgu yolculuğundaki tarihsel bilgiler, NASA ve NASA JPL arşivlerine dayanıyor."
+        ]
+      },
+      {
+        "heading": "Fotoğrafların içine yakından bakın",
+        "paragraphs": [
+          "İşaretli bir nesne seçip Caly’nin anlattıklarını okuyun. Örneğin Ay aracının tel örgü tekerleklerini inceleyin, isteğe bağlı bir soru sorun ve kaynak panelinden Apollo 17 fotoğrafını büyütün. Dört Ay keşfinden sonra açılan Mars bölümünde paraşüt ve ısı kalkanı dâhil dört iniş parçası daha bulunur.",
+          "Ren’Py 8.5.3 ile geliştirilen oyunda Türkçe ve İngilizce diyaloglar, fotoğraf odakları ve kaynak anahtarları senaryo dosyalarında eşleştirilir. Dili ayarlardan değiştirebilirsiniz. Özgün deponun kaynak kaydı tarihsel iddiaları ve arşiv görsellerinin kredilerini tek tek gösteriyor.",
+          "Sayfadaki Apollo 17 arşiv fotoğrafı, oyunda kaynak panelinden açılabilen fotoğraflardan biridir."
+        ]
+      },
+      {
+        "heading": "Apollo 17 demosu ve tam sürüm",
+        "paragraphs": [
+          "Apollo 17 demosu dört Ay keşfini, 1.1 tam sürümü Ay ve Mars’taki sekiz keşfi içeriyor. Oynamak için ilgili kaynak deposunu indirip Ren’Py 8.5.3 SDK başlatıcısından açın. Tam oyun Linux üzerinde de çalıştırıldı ve ayarlardan Türkçe seçildiğinde açılış diyaloğu Türkçe görüntülendi."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "CALY: LEFT BEHIND",
+    "summary": "A bilingual visual novel about equipment left behind by Moon and Mars missions, told through NASA archive photographs.",
+    "sections": [
+      {
+        "heading": "The machines exploration leaves behind",
+        "paragraphs": [
+          "For the NASA Space Apps Challenge in Bursa, Caly’s Check Engine Club made a visual novel about the hardware left behind by space missions. A fictional guide named Caly takes the player from Apollo 17 equipment on the Moon to parts that helped Perseverance land on Mars. Historical details in the fictional journey draw on NASA and NASA JPL archives."
+        ]
+      },
+      {
+        "heading": "Take a closer look at the photographs",
+        "paragraphs": [
+          "Choose a marked object and read Caly’s account. For example, inspect the rover’s wire-mesh wheels, ask a follow-up question, and enlarge the Apollo 17 photograph from its source panel. After four lunar discoveries, the Mars chapter opens with four more pieces of landing hardware, including the parachute and heat shield.",
+          "The game uses Ren’Py 8.5.3. Its scripts pair English and Turkish dialogue with photo cues and source keys. You can switch languages in Settings. The original repository’s source record connects individual historical claims to references and includes credits for the archive photographs.",
+          "The Apollo 17 archive photograph on this page is one of the images available through the game’s source panel."
+        ]
+      },
+      {
+        "heading": "The Apollo 17 demo and the full version",
+        "paragraphs": [
+          "The Apollo 17 demo covers four lunar discoveries. The full 1.1 version covers eight discoveries across the Moon and Mars. To play, download the appropriate source repository and open it in the Ren’Py 8.5.3 SDK launcher. The full game also ran on Linux and displayed Turkish opening dialogue after switching languages in Settings."
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "repository",
+      "label": {
+        "tr": "CALY 1.1 kaynak deposunu aç",
+        "en": "Open the CALY 1.1 source repository"
+      },
+      "url": "https://github.com/Hakanefe25/caly-full",
+      "primary": true
+    },
+    {
+      "type": "fork",
+      "label": {
+        "tr": "UHRET deposu",
+        "en": "UHRET repository"
+      },
+      "url": "https://github.com/UHRET/caly-full"
+    },
+    {
+      "type": "repository",
+      "label": {
+        "tr": "Apollo 17 demo deposu",
+        "en": "Apollo 17 demo repository"
+      },
+      "url": "https://github.com/Hakanefe25/caly-demo"
+    },
+    {
+      "type": "fork",
+      "label": {
+        "tr": "Apollo 17 demosunun UHRET deposu",
+        "en": "UHRET repository for the Apollo 17 demo"
+      },
+      "url": "https://github.com/UHRET/caly-demo"
+    },
+    {
+      "type": "source",
+      "label": {
+        "tr": "Tarihsel kaynaklar ve görsel kredileri",
+        "en": "Historical sources and image credits"
+      },
+      "url": "https://github.com/Hakanefe25/caly-full/blob/c55f3597f0d4dc1f5875e34823b24dacda170f50/SOURCES.md"
+    },
+    {
+      "type": "documentation",
+      "label": {
+        "tr": "Tam sürüm kontrol kaydı",
+        "en": "Full version validation notes"
+      },
+      "url": "https://github.com/Hakanefe25/caly-full/blob/c55f3597f0d4dc1f5875e34823b24dacda170f50/VALIDATION.md"
+    }
+  ],
+  "technologies": [
+    "Ren’Py 8.5.3"
+  ],
+  "maturity": "released",
+  "media": {
+    "publication": "approved",
+    "src": "/assets/projects/caly-apollo-1024.webp",
+    "width": 1024,
+    "height": 548,
+    "credit": "NASA / Harrison Schmitt · Apollo 17",
+    "source": "https://science.nasa.gov/resource/apollo-17-gene-cernan-in-lunar-roving-vehicle/",
+    "alt": {
+      "tr": "Apollo 17 arşiv fotoğrafında Eugene Cernan Ay Keşif Aracı’nı kullanıyor. Ay modülü arka planda.",
+      "en": "Apollo 17 archive photograph of Eugene Cernan driving the Lunar Roving Vehicle, with the lunar module behind him."
+    },
+    "variants": [
+      {
+        "src": "/assets/projects/caly-apollo-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/projects/caly-apollo-640.webp",
+        "width": 640
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "fixture": true,
+  "slug": "w2-fixture-project",
+  "team": "W2 Synthetic Team",
+  "status": "documented",
+  "tr": {
+    "title": "W2 Sentetik Proje",
+    "summary": "Türkçe sınama özeti.",
+    "description": "Türkçe sınama açıklaması ve <örnek> gösterimi."
+  },
+  "en": {
+    "title": "W2 Synthetic Project",
+    "summary": "English test summary.",
+    "description": "English test description and <example> markup."
+  },
+  "links": [
+    {
+      "type": "demo",
+      "label": "Synthetic demo",
+      "url": "https://example.com/fixture/demo"
+    },
+    {
+      "type": "repository",
+      "label": "Synthetic repository",
+      "url": "https://example.com/fixture/repository"
+    }
+  ],
+  "media": {
+    "src": "/assets/fixture/w2-fixture-project-wide.svg",
+    "width": 960,
+    "height": 480,
+    "alt": {
+      "tr": "İç içe üç dikdörtgenden oluşan sınama görseli",
+      "en": "Test image with three nested rectangles"
+    },
+    "credit": "W2 Synthetic Team",
+    "source": "https://example.com/fixture",
+    "variants": [
+      {
+        "src": "/assets/fixture/w2-fixture-project-small.svg",
+        "width": 480
+      }
+    ]
+  }
+}

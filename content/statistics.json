@@ -1,0 +1,12 @@
+[
+  {
+    "source": "manual",
+    "value": 15,
+    "verifiedOn": "2026-12-05",
+    "publication": "approved",
+    "label": { "tr": "Aktif üye", "en": "Active members" }
+  },
+  { "source": "projects", "label": { "tr": "Proje", "en": "Projects" } },
+  { "source": "teams", "label": { "tr": "Takım", "en": "Teams" } },
+  { "source": "events", "label": { "tr": "Etkinlik", "en": "Events" } }
+]

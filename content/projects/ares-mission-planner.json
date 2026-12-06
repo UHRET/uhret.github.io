@@ -1,0 +1,130 @@
+{
+  "slug": "ares-mission-planner",
+  "team": "7page",
+  "event": "space-apps-bursa-2026",
+  "status": "documented",
+  "publication": "approved",
+  "category": "research",
+  "tr": {
+    "title": "ARES Mission Planner",
+    "summary": "Jezero Krateri’nde kısa rotalarla arazi eğimini hesaba katan rotaları karşılaştıran araştırma prototipi.",
+    "sections": [
+      {
+        "heading": "Mars’ta bir rota seçmek",
+        "paragraphs": [
+          "7Page, Bursa’daki NASA Space Apps Challenge’da Mars yüzeyinde bir hedefe ulaşmak için hangi yolu seçeceğimiz sorusunu ele aldı. Jezero Krateri’nden küçük bir çalışma alanı seçti ve aynı iki nokta arasında mesafeyi en aza indiren rota ile dik adımlardan kaçınmaya çalışan rotayı yan yana gösteren bir tarayıcı prototipi geliştirdi."
+        ]
+      },
+      {
+        "heading": "Haritada iki yolu karşılaştırın",
+        "paragraphs": [
+          "Özgün depodaki SC-01 örneğinde araziye göre seçilen rota 166 metre daha uzun. Buna karşılık örneklenen en dik adım 15,1 derece, toplam tırmanış 45,6 metre azalıyor. Haritada optik mozaik ile yükselti katmanını açıp kapatabilir, profilden bir rota kesitini inceleyebilir veya hesaplanan brifingi JSON olarak kaydedebilirsiniz.",
+          "JavaScript planlayıcı, Mars Reconnaissance Orbiter’ın Context Camera (CTX) mozaiğini örneklenmiş bir yükselti modeliyle eşler. Sekiz yönlü A* araması, arazi ağırlıklı rotada daha dik adımlara örnek bir maliyet ekler. Ölçülmüş arazi ile sentetik alıştırmalar ayrı modlarda açılır. Hesap, rota seçeneklerini karşılaştırmaya yarar. Arazide geçilebilirlik ve araç dışı faaliyet güvenliği için saha doğrulaması gerekir.",
+          "Görsel, planlayıcının optik katmanına kaynak olan USGS Jezero mozaiğinden bir kesit gösterir."
+        ]
+      },
+      {
+        "heading": "Hackathon gösteriminden bugünkü depoya",
+        "paragraphs": [
+          "Etkinliğin sunumunda ölçümlü haritada iki rota çiziliyor ve arazi hücreleri değiştiğinde yolun nasıl değiştiği gösteriliyor. Özgün depoda bilim hedefleri, çok duraklı görevler ve yazdırılabilir brifingler de belgeleniyor. Tarayıcıdaki araştırma önizlemesi, kaynak kodunun gerisindeki 15 Kasım derlemesini sunuyor."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "ARES Mission Planner",
+    "summary": "A research prototype that compares shortest routes with routes weighted by terrain slope in Jezero Crater.",
+    "sections": [
+      {
+        "heading": "Choosing a route on Mars",
+        "paragraphs": [
+          "At the NASA Space Apps Challenge in Bursa, 7Page asked how explorers might choose a route across the Martian surface. The team picked a small study area in Jezero Crater and built a browser prototype that compares two routes between the same points. One minimizes distance and the other tries to avoid steeper steps."
+        ]
+      },
+      {
+        "heading": "Compare two paths on the map",
+        "paragraphs": [
+          "In the original repository’s SC-01 example, the terrain-preferred route is 166 metres longer. Its steepest sampled step is 15.1 degrees gentler and its total ascent is 45.6 metres lower. Toggle the optical mosaic and elevation layer, inspect a route segment in the profile, or save the calculated briefing as JSON.",
+          "The JavaScript planner aligns a Mars Reconnaissance Orbiter Context Camera (CTX) mosaic with a sampled elevation model. An eight-direction A* search adds an illustrative cost to steeper steps when computing the terrain-preferred route. Measured terrain and synthetic exercises appear in separate modes. The calculation helps compare route options. Field traversability and extravehicular activity safety would require field validation.",
+          "The image is a crop of the USGS Jezero mosaic that supplies the planner’s optical layer."
+        ]
+      },
+      {
+        "heading": "From the hackathon demonstration to the current repository",
+        "paragraphs": [
+          "The event pitch plots both routes on the measured map and shows how changes to terrain cells affect the path. The original repository also documents science targets, multi-stop missions and printable briefings. The public research preview serves the November 15 build, which predates the source revision reviewed here."
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "repository",
+      "label": {
+        "tr": "Kaynak kodu",
+        "en": "Source code"
+      },
+      "url": "https://github.com/baban9999ytr/ARES-Mission-Control"
+    },
+    {
+      "type": "fork",
+      "label": {
+        "tr": "UHRET deposu",
+        "en": "UHRET repository"
+      },
+      "url": "https://github.com/UHRET/ARES-Mission-Control"
+    },
+    {
+      "type": "demo",
+      "label": {
+        "tr": "Rota planlayıcıyı aç",
+        "en": "Open the route planner"
+      },
+      "url": "https://spcapps.openstacktool.com/",
+      "primary": true
+    },
+    {
+      "type": "source",
+      "label": {
+        "tr": "Arazi verileri ve atıflar",
+        "en": "Terrain data and credits"
+      },
+      "url": "https://github.com/baban9999ytr/ARES-Mission-Control/blob/6125f8f11faee50b778ffd06391bcc1b2f423d38/DATA_SOURCES.md?plain=1"
+    },
+    {
+      "type": "documentation",
+      "label": {
+        "tr": "Hackathon sunum metni (İngilizce)",
+        "en": "Hackathon pitch script"
+      },
+      "url": "https://github.com/baban9999ytr/ARES-Mission-Control/blob/6125f8f11faee50b778ffd06391bcc1b2f423d38/docs/HACKATHON_PITCH_FINAL_EN.md"
+    }
+  ],
+  "technologies": [
+    "JavaScript",
+    "A*"
+  ],
+  "maturity": "prototype",
+  "media": {
+    "publication": "approved",
+    "src": "/assets/projects/ares-jezero-1024.webp",
+    "width": 1024,
+    "height": 640,
+    "credit": "USGS Astrogeology · MRO/CTX · Jezero",
+    "source": "https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-context-camera-orthorectified-image-mosaic",
+    "alt": {
+      "tr": "Jezero Krateri çevresindeki vadileri ve sırtları gösteren gri tonlu MRO CTX mozaiğinden bir kesit.",
+      "en": "Grayscale MRO CTX mosaic crop showing ridges and valleys around Jezero Crater."
+    },
+    "variants": [
+      {
+        "src": "/assets/projects/ares-jezero-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/projects/ares-jezero-640.webp",
+        "width": 640
+      }
+    ]
+  }
+}

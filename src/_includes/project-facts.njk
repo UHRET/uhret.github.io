@@ -1,0 +1,28 @@
+<section class="facts" aria-labelledby="project-info-title">
+  <h2 id="project-info-title">{{ locale.projectInfo }}</h2>
+  {% if hasFacts %}
+  <dl>
+    {% if entry.publishedOn %}
+    <div><dt>{{ locale.publishedLabel }}</dt><dd><time datetime="{{ entry.publishedOn }}">{{ entry.publishedOn }}</time></dd></div>
+    {% endif %}
+    {% if entry.category %}
+    <div><dt>{{ locale.categoryLabel }}</dt><dd>{{ locale.categories[entry.category] }}</dd></div>
+    {% endif %}
+    {% if entry.event %}
+    <div><dt>{{ locale.eventLabel }}</dt><dd><a href="{{ locale.projects }}#{{ entry.event.id }}">{{ entry.event.name }}</a><br><span lang="tr">{{ entry.event.location }}</span></dd></div>
+    {% endif %}
+    {% if entry.technologies %}
+    <div><dt>{{ locale.technologiesLabel }}</dt><dd>{{ entry.technologies | join(", ") }}</dd></div>
+    {% endif %}
+    {% if entry.codeLicense %}
+    <div><dt>{{ locale.codeLicenseLabel }}</dt><dd>{{ entry.codeLicense }}</dd></div>
+    {% endif %}
+  </dl>
+  {% endif %}
+  {% if entry.links | length %}
+  <h3>{{ locale.sources }}</h3>
+  <ul class="project-actions" role="list">
+    {% for link in entry.links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>

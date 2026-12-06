@@ -1,0 +1,8 @@
+{% set membership = institution[language] %}
+{% if membership.membership.length %}
+<section class="prose" aria-labelledby="membership-title">
+  <h2 id="membership-title">{{ membership.membershipTitle }}</h2>
+  {% for paragraph in membership.membership %}<p>{{ paragraph }}</p>{% endfor %}
+  {% if membershipContact %}<p><a href="{{ membershipContact }}">{{ membership.about.contactAction }}</a></p>{% endif %}
+</section>
+{% endif %}

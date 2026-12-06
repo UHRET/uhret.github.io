@@ -1,0 +1,57 @@
+---
+layout: base.njk
+pagination:
+  data: catalog.details
+  size: 1
+  addAllPagesToCollections: true
+  alias: entry
+permalink: "{{ entry.url }}"
+---
+{% set locale = site.locales[entry.lang] %}
+<div class="wrap detail">
+  <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
+    <ol role="list">
+      {% for crumb in locale | projectBreadcrumbs(entry.title, page.url) %}
+      {% if loop.last %}<li aria-current="page">{{ crumb.name }}</li>
+      {% else %}<li><a href="{{ crumb.url }}">{{ crumb.name }}</a></li>{% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+  <article>
+    <div class="project-intro">
+      <h1>{{ entry.title }}</h1>
+      <p>{{ entry.summary }}</p>
+      <dl class="project-essentials">
+        <div><dt>{{ locale.teamLabel }}</dt><dd>{{ entry.team }}</dd></div>
+        {% if entry.event %}
+        <div><dt>{{ locale.periodLabel }}</dt><dd>{{ entry.event | eventDates(entry.lang) }}</dd></div>
+        {% endif %}
+        {% if entry.maturity %}
+        <div><dt>{{ locale.maturityLabel }}</dt><dd>{{ locale.maturities[entry.maturity] }}</dd></div>
+        {% endif %}
+        {% if entry.development %}
+        <div><dt>{{ locale.developmentLabel }}</dt><dd>{{ locale.development[entry.development] }}</dd></div>
+        {% endif %}
+      </dl>
+      {% if entry.primary %}<a class="primary project-primary" href="{{ entry.primary.url }}">{{ entry.primary.label }}</a>{% endif %}
+    </div>
+    <div class="detail-grid">
+      <div class="detail-content">
+        {% if entry.media %}{% include "project-media.njk" %}{% endif %}
+        <div class="prose project-body">
+          {% for section in entry.sections %}
+          <section>
+            <h2>{{ section.heading }}</h2>
+            {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+          </section>
+          {% else %}
+          <p>{{ entry.description }}</p>
+          {% if entry.limitations %}<p>{{ entry.limitations }}</p>{% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% set hasFacts = entry.publishedOn or entry.category or entry.event or entry.technologies or entry.codeLicense %}
+      {% if hasFacts or entry.links.length %}{% include "project-facts.njk" %}{% endif %}
+    </div>
+  </article>
+</div>

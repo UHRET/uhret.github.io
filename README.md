@@ -1,22 +1,36 @@
-# UHRET official website
+# UHRET Website 2.0
 
-The bilingual, single-page website of the Hackathon, Robotics and Electronics Community at Öztimurlar Vocational and Technical Anatolian High School.
+[English](docs/en/README.md)
 
-The site is built with semantic HTML, CSS and a small amount of vanilla JavaScript. It has no build step or external dependencies and is served directly by GitHub Pages.
+UHRET Website 2.0, öğrencilerin yürüttüğü UHRET topluluğunun web sitesidir. Türkçe varsayılan dildir. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Kaynak ağacı beş proje kaydını, tema seçeneklerini, UHRET marka görsellerini ve Fenix Snake’i içerir. Kurumsal beyanlar, iletişim kanalları ve proje görselleri için [yayın koşulları](docs/publication.md) geçerlidir.
 
-## Local preview
+[Canlı site](https://oztimurlarmtaluhret.tech/) · [English site](https://oztimurlarmtaluhret.tech/en/)
 
-Run a static server from the repository root:
+Eleventy bir statik site üreticisidir. Nunjucks şablonları ile `content/` ve `src/_data/` altındaki JSON kayıtlarını birleştirip GitHub Pages için HTML dosyaları oluşturur. Projeler takım, kategori ve aşamaya göre süzülebilir. Gezinme ve katalog JavaScript kapalıyken de kullanılabilir. [Mimari ve bütçeler](docs/adr/001-static-site.md) · [Tasarım](DESIGN.md) · [Rotalar ve kapsam](PRODUCT.md)
+
+## Yerel çalışma
+
+Git, Python 3 ve [`.nvmrc`](.nvmrc) ile [`package.json`](package.json) dosyalarında belirtilen Node.js/npm sürümleri gerekir. Tam denetim `python3` komutunu arar. Windows’ta bu komut için WSL kullanabilirsiniz. nvm kullanıyorsanız depo kökünde `nvm install` ve `nvm use` çalıştırın.
 
 ```sh
-python3 -m http.server 4173
+git clone https://github.com/UHRET/uhret.github.io.git uhret-website
+cd uhret-website
+npm ci --ignore-scripts
+npm run dev
 ```
 
-Then open `http://localhost:4173/`.
+Geliştirme sunucusu `http://127.0.0.1:8080/` adresinde `_preview/` çıktısını gösterir. Sunucuyu Ctrl+C ile durdurabilirsiniz. Üretim eşdeğerini ayrı terminalde derleyip sınayın.
 
-## Structure
+```sh
+npm run build
+npm run check
+python3 -m http.server 4173 --bind 127.0.0.1 --directory _site
+```
 
-- `index.html`: content and page structure
-- `css/style.css`: visual system and responsive layouts
-- `js/main.js`: TR/EN switching and mobile navigation
-- `CNAME`: custom-domain configuration for GitHub Pages
+Üretim önizlemesi `http://127.0.0.1:4173/` adresindedir. Onay bekleyen içeriğin yerel incelemesi ve yayımlama adımları için [bakım kılavuzuna](MAINTENANCE.md) bakın.
+
+## Katkı ve kullanım
+
+[Katkı rehberi](CONTRIBUTING.md) · [Davranış kuralları](CODE_OF_CONDUCT.md) · [Güvenlik](SECURITY.md) · [Yol haritası](ROADMAP.md) · [Sürüm notları](CHANGELOG.md)
+
+Yetkisi doğrulanmış özgün site kaynak kodu [GPL-3.0-only](LICENSE) kapsamındadır. Görsel kimlik, içerik ve üçüncü taraf varlıkları için ayrı haklar geçerlidir. [Lisans kapsamı ve varlık envanteri](BRAND.md)

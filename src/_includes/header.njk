@@ -1,0 +1,17 @@
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <a class="brand" href="{{ locale.home }}" aria-label="{{ site.name }} · {{ locale.homeLabel }}"{% if page.url == locale.home %} aria-current="page"{% endif %}>
+      <img src="{{ site.logo }}" alt="" width="44" height="44">
+      <span>{{ site.name }}</span>
+    </a>
+    <div class="desktop-nav">{% include "navigation.njk" %}</div>
+    <div class="mast-tools">
+      <a class="language" href="{{ alternate or otherLocale.home }}" lang="{{ otherLang }}" hreflang="{{ otherLang }}" aria-label="{{ otherLang | upper }} · {{ otherLocale.name }}{% if not alternate %} · {{ otherLocale.homeLabel }}{% endif %}"{% if alternate %} rel="alternate"{% endif %}>{{ otherLang | upper }}</a>
+      {% include "theme-picker.njk" %}
+    </div>
+    <details class="mobile-nav">
+      <summary><span class="menu-label">{{ locale.menuLabel }}</span><span class="menu-icon" aria-hidden="true"></span><span class="chevron" aria-hidden="true"></span></summary>
+      {% include "navigation.njk" %}
+    </details>
+  </div>
+</header>

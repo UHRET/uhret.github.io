@@ -1,0 +1,86 @@
+---
+layout: base.njk
+pagination:
+  data: institution
+  size: 1
+  addAllPagesToCollections: true
+  alias: language
+permalink: "{{ site.locales[language].about }}"
+eleventyComputed:
+  lang: "{{ language }}"
+  title: "{{ institution[language].about.title }}"
+  description: "{{ institution[language].about.description }}"
+  alternate: "{{ site.locales.en.about if language == 'tr' else site.locales.tr.about }}"
+---
+{% set locale = site.locales[language] %}
+{% set membershipContact = locale.contact %}
+{% set copy = institution[language] %}
+{% set event = catalog.events["space-apps-bursa-2026"] %}
+{% set draft = institutionDraft[language] %}
+{% set showDraft = draft and (contentReview or institutionDraft.publication == "approved") %}
+<div class="wrap simple">
+  <div class="page-intro">
+    <h1>{{ title }}</h1>
+    <p><strong>{{ locale.description }}</strong><br>{% include "identity.njk" %}</p>
+    {% if showDraft %}<p>{{ draft.aboutIntro }}</p>{% endif %}
+    {% if not showDraft and site.parentClub.name and (site.parentClub.publication == "approved" or contentReview) %}
+    <p class="parent-club" lang="tr">{{ site.parentClub.name }}</p>
+    {% endif %}
+  </div>
+
+  {% if showDraft %}
+  <div class="editorial-grid">
+    <div class="editorial-sections">
+      {% for section in draft.about %}
+      <section class="prose" aria-labelledby="{{ section.id }}">
+        <h2 id="{{ section.id }}">{{ section.title }}</h2>
+        {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      </section>
+      {% endfor %}
+      <section class="prose" aria-labelledby="journey-title">
+        <h2 id="journey-title">{{ draft.journey.title }}</h2>
+        {% if event %}
+        <p>{{ draft.journey.event }}</p>
+        <a href="{{ locale.projects }}#{{ event.id }}">{{ event.name }} · {{ event | eventDates(language) }}</a>
+        {% endif %}
+        <p>{{ draft.journey.next }}</p>
+      </section>
+    </div>
+    <aside class="editorial-aside">
+      <section class="prose" aria-labelledby="organization-title">
+        <h2 id="organization-title">{{ draft.organization.title }}</h2>
+        <p lang="tr">{{ site.school }}</p>
+        {% if site.parentClub.name and (contentReview or site.parentClub.publication == "approved") %}
+        <p class="parent-club" lang="tr">{{ site.parentClub.name }}</p>
+        {% endif %}
+        <p>{{ draft.organization.detail }}</p>
+      </section>
+      {% include "membership.njk" %}
+    </aside>
+  </div>
+  {% else %}
+  {% if copy.about.approach %}
+  <section class="prose" aria-labelledby="approach-title">
+    <h2 id="approach-title">{{ copy.about.approachTitle }}</h2>
+    <p>{{ copy.about.approach }}</p>
+  </section>
+
+  {% endif %}
+  {% if event %}
+  <section class="prose" aria-labelledby="experience-title">
+    <h2 id="experience-title">{{ copy.about.portfolioTitle }}</h2>
+    <p>{{ copy.about.portfolio }}</p>
+    <a href="{{ locale.projects }}#{{ event.id }}">{{ event.name }} · {{ event | eventDates(language) }}</a>
+  </section>
+  {% endif %}
+
+  {% if copy.about.development %}
+  <section class="prose" aria-labelledby="preparation-title">
+    <h2 id="preparation-title">{{ copy.about.developmentTitle }}</h2>
+    <p>{{ copy.about.development }}</p>
+  </section>
+
+  {% endif %}
+  {% include "membership.njk" %}
+  {% endif %}
+</div>

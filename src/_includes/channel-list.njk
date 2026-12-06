@@ -1,0 +1,7 @@
+{% if channels.length %}
+<ul class="channel-list" role="list">
+  {% for channel in channels %}
+  <li><a href="{{ channel.url }}"{% if channel.language %} hreflang="{{ channel.language }}"{% endif %}>{{ channel.url | replace("mailto:", "") if channel.kind == "email" else channel.label[language] }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}

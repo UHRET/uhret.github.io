@@ -1,0 +1,43 @@
+{% set footer = site.footer %}
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-identity">
+      <a class="foot-brand" href="{{ locale.home }}">
+        <img src="{{ site.logo }}" alt="" width="44" height="44">
+        {{ site.name }}
+      </a>
+      {% if footer.summary[lang] and (contentReview or footer.summary.publication == "approved") %}<p>{{ footer.summary[lang] }}</p>{% elif site.school %}<p lang="tr">{{ site.school }}</p>{% endif %}
+    </div>
+    <nav aria-label="{{ locale.footerNavigation }}" class="foot-nav">
+      {% for group in site.navigation.footerGroups %}
+      <div>
+        <h2>{{ group.label[lang] }}</h2>
+        <ul role="list">
+          {% for item in site.navigation.pages %}
+          {% if item.footer == group.id %}
+          {% set url = locale[item.route] %}
+          <li><a href="{{ url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ item.label[lang] }}</a></li>
+          {% endif %}
+          {% endfor %}
+          {% for item in site.channels | footerChannels(group.id, contentReview, false) %}
+          <li><a href="{{ item.url }}"{% if item.language %} hreflang="{{ item.language }}"{% endif %}>{{ item.label[lang] }}</a></li>
+          {% endfor %}
+        </ul>
+        {% set socials = site.channels | footerChannels(group.id, contentReview, true) %}
+        {% if socials.length %}
+        <ul class="social-icons" role="list">
+          {% for item in socials %}
+          <li><a href="{{ item.url }}"{% if item.kind == "social" %} class="social-text"{% endif %} aria-label="{{ item.label[lang] }}" title="{{ item.label[lang] }}"{% if item.language %} hreflang="{{ item.language }}"{% endif %}>
+            {% include "social-icon.njk" %}
+          </a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </nav>
+    {% if footer.copyright[lang] and (contentReview or footer.copyright.publication == "approved") %}
+    <p class="foot-legal">© {{ footer.copyright.year }} {{ locale.description }} ({{ site.name }}). {{ footer.copyright[lang] }}</p>
+    {% endif %}
+  </div>
+</footer>

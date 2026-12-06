@@ -1,0 +1,80 @@
+---
+layout: base.njk
+projectFilters: true
+pagination:
+  data: site.locales
+  size: 1
+  addAllPagesToCollections: true
+  alias: language
+permalink: "{{ site.locales[language].projects }}"
+eleventyComputed:
+  lang: "{{ language }}"
+  title: "{{ site.locales[language].projectsLabel }}"
+  description: "{{ site.locales[language].projectListDescription }}"
+  alternate: "{{ site.locales.en.projects if language == 'tr' else site.locales.tr.projects }}"
+---
+{% set locale = site.locales[language] %}
+{% set directory = catalog.directories[language] %}
+{% set entryHeading = "h3" %}
+<div class="wrap listing" data-directory>
+  <div class="page-intro">
+    <h1>{{ locale.projectsLabel }}</h1>
+    <p>{{ locale.projectListDescription }}</p>
+  </div>
+  {% if directory.groups.length %}
+  <div class="project-filter" data-project-filter hidden>
+    <div class="project-filter-controls">
+      <label>{{ locale.filters.search }}<input type="search" data-search></label>
+      <button type="button" data-clear aria-label="{{ locale.filters.clear }}">{{ locale.filters.clearShort }}</button>
+      <details class="project-filter-options">
+        <summary>{{ locale.filters.options }}</summary>
+        <div class="project-filter-selects">
+          <label>{{ locale.filters.context }}
+            <select data-context>
+              <option value="">{{ locale.filters.allContexts }}</option>
+              {% for group in directory.groups %}<option value="{{ group.id }}">{{ group.event.name if group.event else locale.filters.independent }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{{ locale.teamLabel }}
+            <select data-team-filter>
+              <option value="">{{ locale.filters.allTeams }}</option>
+              {% for team in directory.teams %}<option value="{{ team[0] }}">{{ team[1] }}</option>{% endfor %}
+            </select>
+          </label>
+          {% if directory.maturities.length %}
+          <label>{{ locale.maturityLabel }}
+            <select data-maturity-filter>
+              <option value="">{{ locale.filters.allMaturities }}</option>
+              {% for maturity in directory.maturities %}<option value="{{ maturity }}">{{ locale.maturities[maturity] }}</option>{% endfor %}
+            </select>
+          </label>
+          {% endif %}
+        </div>
+      </details>
+    </div>
+    <p data-count role="status" data-one="{{ locale.filters.one }}" data-many="{{ locale.filters.many }}" data-none="{{ locale.filters.zero }}"></p>
+  </div>
+  <p class="project-no-results" data-no-results hidden>{{ locale.filters.empty }}</p>
+  {% for group in directory.groups %}
+  {% set event = group.event %}
+  {% set entries = group.entries %}
+  <section class="project-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title" data-context-group>
+    <div class="project-group-heading">
+      <div>
+        <h2 id="{{ group.id }}-title">{{ event.name if event else locale.filters.independent }}</h2>
+        {% if event %}<p><span lang="tr">{{ event.location }}</span> · {{ event | eventDates(language) }}</p>{% endif %}
+      </div>
+      {% if event %}<a class="event-link" href="{{ event.source }}">{{ locale.eventSource }}</a>{% endif %}
+    </div>
+    {% include "project-list.njk" %}
+  </section>
+  {% endfor %}
+  {% else %}
+  <p class="empty-state">{{ locale.emptyProjects }}</p>
+  {% endif %}
+</div>
+{% set event = catalog.events["space-apps-bursa-2026"] %}
+{% if event and event.id not in directory.ids %}
+  {% set eventAnchor = event.id %}
+  {% include "portfolio-event.njk" %}
+{% endif %}

@@ -1,0 +1,50 @@
+# Maintenance guide
+
+[Türkçe](../../MAINTENANCE.md)
+
+## Setup and local review
+
+Use the [README](README.md#local-development) Node.js and npm pins, Python 3 and `npm ci --ignore-scripts`. Run `git status --short --branch` before edits. To review pending content, run these from the repository root.
+
+```sh
+npm run build:review
+python3 scripts/check.py _review --review
+python3 -m http.server 4174 --bind 127.0.0.1 --directory _review
+```
+
+Open `http://127.0.0.1:4174/` locally. Keep review output local and away from tunnels or proxies. Indexing directives provide no access control. Eleventy’s development server can listen on network interfaces, so keep pending content off that server. Python’s standard server returns HTTP 404 for missing paths. To test the Fenix page in the same response, use a local server that serves `_site/404.html` with status 404 on missing paths.
+
+## Update content
+
+The [content schema](../content.md) explains fields and records. Edit Turkish and English together.
+
+| Task | Source to edit |
+|---|---|
+| Add or update a project | `content/projects/<slug>.json`. Start a new record as `pending`. Verify the slug, original source, team, and title, summary and sections in both languages. |
+| Teams and events | Keep the shared team name in `content/teams.json`. Update dates, location, source, status and approval in `content/events/<id>.json`. Link a project to the event ID. |
+| Membership and statistics | About and Contact share membership copy from `src/_data/institution.json`. Update the manual membership count, verification date and approval in `content/statistics.json`. Project, team and event counts derive from visible records. |
+| Maturity and development | Update `maturity` and `development` using evidence from the original project. `status` controls catalog counts and `publication` records website approval. Leave unsupported stages or versions unspecified. |
+| Channels and navigation | Use `src/_data/site.json` for each channel’s URL, two labels, placement and approval. Confirm the responsible person and permitted public use. Keep applications, test messages and access details outside Git. |
+| Other bilingual text | Shared labels live in `src/_data/site.json`, home copy in `src/_data/home.json` and institutional copy in `src/_data/institution.json`. Pass pending institutional fields through publication review. |
+
+## Media
+
+Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies.
+
+### School photograph
+
+For a school photograph, get permission for the specific image from the photographer and an authorized school representative. Keep faces, license plates and other identifiers out of the frame. Store the original offline. Apply the image orientation and export WebP variants without EXIF, including GPS, XMP or IPTC. Verify the result with a metadata inspector.
+
+In a future approved change, add a conditional image to the About template (`src/about.njk`). Follow the project media record’s model for `src`, intrinsic dimensions, `variants`, `credit`, `source` and `alt.tr`/`alt.en`. Choose widths for the actual layout and use the [project media template](../../src/_includes/project-media.njk) as a reference for `srcset` and `sizes`. That change also needs an About-specific data record, copy gate and output check. Keep the school image independent of project records. Add only approved variants to the [local asset copy flow](../../eleventy.config.cjs). Verify bilingual alternative text, visible photographer credit, dimensions, lazy loading if below the fold, source selection on narrow and wide screens and transfer budgets. [Photo rights](BRAND.md#asset-inventory)
+
+## Quality and updates
+
+- Run `npm run build`, `npm run check` and the review check above when applicable. Check Turkish and English routes, navigation without JavaScript, keyboard focus, 200% zoom, narrow-screen overflow, light/dark/system themes and reduced motion. Record human screen reader tests separately from automated checks. [Human checks](../publication.md#english)
+- Run `npm ls --all`, `npm audit` and `npm audit --omit=dev`. Match affected versions and consuming packages to upstream advisories. Check [official announcements](https://nodejs.org/en/blog/vulnerability) and the LTS line for Node security updates. Update `.nvmrc`, `package.json` and `package-lock.json` together when changing the pins. Repeat clean installation, both builds and regressions.
+- Meet the [architecture budgets](../adr/001-static-site.md#performans-bütçesi). For changes to templates, CSS, fonts or media, record cold Lighthouse results for affected routes. Review output and shareable source independently for personal information, secrets and permissions.
+
+## Release, rollback and handover
+
+Resolve [publication approvals](../publication.md) with the authorized parties. The [Pages guide](../pages-release.md) covers a clean candidate, `npm run check -- --first-release`, deployment SHA, live checks and rollback. Update both changelogs with the release scope. Link the deployment SHA and checks from the GitHub release. Record authorization for tagging, releasing and deploying.
+
+Hand over repository access roles, both language editors, adviser and publishing contacts, the preserved prior production SHA, test results, pending permissions and the security reporting owner. Show private records in the approved storage location. Keep keys and passwords out of handover notes. The incoming maintainer should rehearse clean installation, local verification and rollback in a safe environment.
