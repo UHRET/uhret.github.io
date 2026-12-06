@@ -45,6 +45,6 @@ Onaylanan gelecekteki değişiklikte Hakkımızda şablonuna (`src/about.njk`) �
 
 ## Yayın, geri alma ve devir
 
-[Yayın onaylarını](docs/publication.md) yetkiliyle kapat. [Pages kılavuzu](docs/pages-release.md) temiz aday, `npm run check -- --first-release`, dağıtım SHA’sı, canlı doğrulama ve geri alma sırasını belirler. `CHANGELOG.md` ve İngilizce eşinde sürümün kapsamını güncelle. Dağıtım SHA’sını ve denetimleri GitHub sürüm kaydına bağla. Etiket, release ve dağıtım için yayın yetkisini kaydedin.
+Rutin değişikliklerde kapsamı ve kontrolleri PR’da özetleyin. Hak sahibinin kapsamı açık gayriresmî izni yeterlidir. [Yayın onaylarını](docs/publication.md) yetkiliyle kapat. [Pages kılavuzu](docs/pages-release.md) temiz aday, `npm run check -- --first-release`, dağıtım SHA’sı, canlı doğrulama ve geri alma sırasını belirler. `CHANGELOG.md` ve İngilizce eşinde sürümün kapsamını güncelle. Dağıtım SHA’sını ve denetimleri GitHub sürüm kaydına bağla. Etiket, release ve dağıtım için yayın yetkisini kaydedin.
 
 Bir sonraki bakım ekibine depo erişim rollerini, iki dilin editörünü, danışman/yayın irtibatını, korunmuş önceki üretim SHA’sını, son test sonuçlarını, bekleyen izinleri ve güvenlik kanalının sorumlusunu devret. Özel belgeleri yetkili saklama alanında göster. Anahtarları veya parolaları devir metnine koyma. Yeni bakımcı temiz kurulum, yerel doğrulama ve geri alma adımlarını güvenli bir ortamda prova eder.

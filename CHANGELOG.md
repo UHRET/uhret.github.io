@@ -2,6 +2,10 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.0.1
+
+- Alt bilgide resmî LinkedIn ve X simgeleri, sadeleştirilmiş bakım ve yayın kuralları.
+
 ## 2.0.0
 
 - Eleventy ve ortak Nunjucks şablonlarıyla Türkçe ve İngilizce ana sayfa, Hakkımızda, İletişim, proje dizini ve proje ayrıntıları.
@@ -11,4 +15,4 @@
 - Üretim ve yerel inceleme derlemelerinin ayrılması, içerik ve medya yayın kapıları, otomatik rota ve bütçe denetimleri.
 - İki dilli bakım ve katkı belgeleri, özgün kaynak kodu için GPL-3.0-only kapsamı ve ayrı varlık hakları envanteri.
 
-[Görsel kaynakları ve kullanım koşulları](BRAND.md#proje-görselleri) · [2.0.1 yol haritası](ROADMAP.md#201-bakım-sürümü)
+[Görsel kaynakları ve kullanım koşulları](BRAND.md#proje-görselleri) · [2.0.2 yol haritası](ROADMAP.md#202-bakım-sürümü)

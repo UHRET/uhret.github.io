@@ -683,6 +683,9 @@ img { display: block; max-inline-size: 100%; height: auto; }
   min-inline-size: 44px;
   padding-inline: 5px;
 }
+.social-icons .platform-icon { object-fit: contain; }
+.social-icons .platform-icon-light { background: #fff; }
+.social-icons .platform-icon-dark { background: #000; }
 .social-icons a:hover { background: var(--raised); }
 
 [data-fenix] { margin-block-start: 30px; }
