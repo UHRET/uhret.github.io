@@ -1,0 +1,97 @@
+{% set locale = site.locales[lang] %}
+{% set copy = institution[lang] %}
+{% set text = home[lang] %}
+{% set statistics = catalog.statistics %}
+{% set refinedCopy = text.intro and (contentReview or home.publication == "approved") %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1 id="home-title">{{ locale.description }}</h1>
+      <p>{% if refinedCopy %}{{ text.intro | replace("{school}", site.school) }}{% else %}{% include "identity.njk" %}{% endif %}</p>
+      <div class="hero-actions">
+        <a class="primary" href="{{ locale.projects }}">{{ text.projectsAction }}</a>
+        <a class="text-action" href="{{ locale.about }}">{{ text.aboutAction }}</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-frame">
+        {% include "hero-orbits.njk" %}
+        {% if site.mascot %}
+        <details class="fenix">
+          <summary>
+            <img src="{{ site.mascot }}" alt="{{ text.mascotAlt }}" width="240" height="240">
+            <span class="fenix-hint fenix-caption" aria-hidden="true">{{ text.mascot }}</span>
+          </summary>
+          <span class="fenix-caption">{{ text.mascot }}</span>
+        </details>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if statistics.length %}
+<section class="statistics" aria-labelledby="statistics-title">
+  <div class="wrap statistics-inner">
+    <h2 id="statistics-title">{{ text.statisticsHeading }}</h2>
+    <dl>
+      {% for metric in statistics %}
+      <div>
+        <dt>{{ metric.label[lang] }}</dt>
+        <dd>{{ metric.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}
+
+<div id="{{ 'alanlar' if lang == 'tr' else 'activities' }}">
+{% if refinedCopy or copy.activitySummary %}
+<section class="wrap section activities" id="{{ 'hakkimizda' if lang == 'tr' else 'about' }}" aria-labelledby="activities-title">
+  <div class="activities-intro">
+    <h2 id="activities-title">{{ text.activitiesHeading }}</h2>
+    <a class="text-action" href="{{ locale.about }}">{{ copy.about.title }}</a>
+  </div>
+  {% if refinedCopy %}
+  <ul class="activity-list" role="list">
+    {% for activity in text.activities %}
+    <li>
+      <div><h3>{{ activity.title }}</h3><span class="activity-state">{{ activity.state }}</span></div>
+      <p>{{ activity.summary }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>{{ copy.activitySummary }}</p>
+  {% endif %}
+</section>
+{% else %}<div id="{{ 'hakkimizda' if lang == 'tr' else 'about' }}"></div>{% endif %}
+</div>
+
+{% set event = catalog.events["space-apps-bursa-2026"] %}
+{% set eventAnchor = "hedef-takvimi" if lang == "tr" else "space-apps-bursa-2026" %}
+{% if event %}{% include "portfolio-event.njk" %}{% elif lang == "tr" %}<div id="{{ eventAnchor }}"></div>{% endif %}
+
+<section class="wrap section" id="{{ 'projeler' if lang == 'tr' else 'projects' }}" aria-labelledby="portfolio-title">
+  <div class="section-heading"{% if lang == 'tr' %} id="ekip"{% endif %}>
+    <h2 id="portfolio-title">{{ text.portfolioHeading }}</h2>
+    <a href="{{ locale.projects }}">{{ text.portfolioLink }}</a>
+  </div>
+  {% set entries = catalog.lists[lang] %}
+  {% set entryHeading = "h3" %}
+  {% include "project-list.njk" %}
+</section>
+
+<section class="contact-panel" id="{{ 'iletisim' if lang == 'tr' else 'contact' }}" aria-labelledby="contact-title">
+  <div class="wrap contact-band">
+    <div>
+      <h2 id="contact-title">{{ copy.contact.title }}</h2>
+      <p>{{ copy.contact.summary }}</p>
+      {% for channel in site.channels | contactChannels("community", contentReview) %}
+      <p><a href="{{ channel.url }}">{{ channel.label[lang] }}</a></p>
+      {% endfor %}
+    </div>
+    <a class="outlined" href="{{ locale.contact }}">{{ text.contactAction }}</a>
+  </div>
+</section>

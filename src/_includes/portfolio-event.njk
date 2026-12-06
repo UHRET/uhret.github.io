@@ -1,0 +1,9 @@
+<section class="event" id="{{ eventAnchor }}" aria-labelledby="{{ event.id }}-title">
+  <div class="wrap event-inner">
+    <div>
+      <h2 id="{{ event.id }}-title">{{ event.name }}</h2>
+      <p><span lang="tr">{{ event.location }}</span> · {{ event | eventDates(lang) }}<br>{{ locale.eventParticipation }}</p>
+    </div>
+    <a class="event-link" href="{{ event.source }}">{{ locale.eventSource }}</a>
+  </div>
+</section>

@@ -1,0 +1,246 @@
+{
+  "name": "UHRET",
+  "origin": "https://oztimurlarmtaluhret.tech",
+  "parentClub": {
+    "publication": "pending"
+  },
+  "locales": {
+    "tr": {
+      "themeLabel": "Tema",
+      "themeSystem": "Sistem",
+      "themeLight": "Açık",
+      "themeDark": "Koyu",
+      "footerNavigation": "Alt gezinme",
+      "name": "Türkçe",
+      "home": "/",
+      "about": "/hakkimizda/",
+      "contact": "/iletisim/",
+      "projects": "/projeler/",
+      "skip": "Ana içeriğe geç",
+      "navigation": "Ana gezinme",
+      "menuLabel": "Menü",
+      "projectInfo": "Proje bilgileri",
+      "teamLabel": "Takım",
+      "eventLabel": "Etkinlik",
+      "eventSource": "Etkinlik detayları",
+      "categoryLabel": "Tür",
+      "technologiesLabel": "Teknolojiler",
+      "codeLicenseLabel": "Yazılım lisansı",
+      "categories": {
+        "research": "Araştırma prototipi",
+        "educational": "Eğitim ve keşif",
+        "visualNovel": "Görsel roman"
+      },
+      "reviewNotice": "Yerel inceleme. Yayın onayı bekleyen içerikler bulunabilir.",
+      "breadcrumb": "Sayfa yolu",
+      "language": "Dil",
+      "homeLabel": "Ana sayfa",
+      "projectsLabel": "Projelerimiz",
+      "description": "Hackathon, Robotik ve Elektronik Topluluğu",
+      "projectListDescription": "Takımlarımızın geliştirdiği projeleri, kullandıkları araçları ve çalışmaların kaynaklarını keşfedin.",
+      "emptyProjects": "Henüz yayımlanmış proje kaydı yok.",
+      "sources": "Kaynaklar ve belgeler",
+      "notFoundTitle": "Sayfa bulunamadı",
+      "notFoundDescription": "Görünüşe göre Fenix bile bu sayfayı bulamadı.",
+      "socialLocale": "tr_TR",
+      "filters": {
+        "search": "Proje veya takım ara",
+        "context": "Proje kategorisi",
+        "allContexts": "Tüm kategoriler",
+        "allTeams": "Tüm takımlar",
+        "allMaturities": "Tüm aşamalar",
+        "independent": "Bağımsız projeler",
+        "clear": "Filtreleri temizle",
+        "clearShort": "Temizle",
+        "one": "1 proje",
+        "many": "{count} proje",
+        "zero": "0 proje",
+        "options": "Kategori, takım ve aşama filtreleri",
+        "empty": "Başka bir arama yapın veya filtreleri temizleyin."
+      },
+      "periodLabel": "İlk çalışma dönemi",
+      "maturityLabel": "Aşama",
+      "publishedLabel": "Yayın tarihi",
+      "developmentLabel": "Geliştirme durumu",
+      "maturities": {
+        "prototype": "Prototip",
+        "released": "Yayımlandı"
+      },
+      "development": {
+        "active": "Aktif geliştirme",
+        "maintenance": "Bakım aşamasında",
+        "paused": "Geliştirme duraklatıldı",
+        "archived": "Arşivlendi"
+      },
+      "openImage": "Ekran görüntüsünü aç",
+      "socialTitle": "Sosyal medya"
+    },
+    "en": {
+      "themeLabel": "Theme",
+      "themeSystem": "System",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "footerNavigation": "Footer navigation",
+      "name": "English",
+      "home": "/en/",
+      "about": "/en/about/",
+      "contact": "/en/contact/",
+      "projects": "/en/projects/",
+      "skip": "Skip to main content",
+      "navigation": "Main navigation",
+      "menuLabel": "Menu",
+      "projectInfo": "Project information",
+      "teamLabel": "Team",
+      "eventLabel": "Event",
+      "eventSource": "Event details",
+      "categoryLabel": "Type",
+      "technologiesLabel": "Technologies",
+      "codeLicenseLabel": "Software license",
+      "categories": {
+        "research": "Research prototype",
+        "educational": "Education and exploration",
+        "visualNovel": "Visual novel"
+      },
+      "reviewNotice": "Local review. Some content is awaiting publication approval.",
+      "breadcrumb": "Breadcrumb",
+      "language": "Language",
+      "homeLabel": "Home",
+      "projectsLabel": "Our projects",
+      "description": "Hackathon, Robotics and Electronics Community",
+      "projectListDescription": "Explore what our teams have built, the tools they used and the materials behind each project.",
+      "emptyProjects": "No projects have been published yet.",
+      "sources": "Sources and documentation",
+      "notFoundTitle": "Page not found",
+      "notFoundDescription": "Looks like even Fenix couldn’t find this page.",
+      "socialLocale": "en_US",
+      "filters": {
+        "search": "Search by project or team",
+        "context": "Project category",
+        "allContexts": "All categories",
+        "allTeams": "All teams",
+        "allMaturities": "All stages",
+        "independent": "Independent projects",
+        "clear": "Clear filters",
+        "clearShort": "Clear",
+        "one": "1 project",
+        "many": "{count} projects",
+        "zero": "0 projects",
+        "options": "Category, team and maturity filters",
+        "empty": "Try a different search or clear the filters."
+      },
+      "periodLabel": "Initial development",
+      "maturityLabel": "Maturity",
+      "publishedLabel": "Published",
+      "developmentLabel": "Development status",
+      "maturities": {
+        "prototype": "Prototype",
+        "released": "Released"
+      },
+      "development": {
+        "active": "In active development",
+        "maintenance": "Maintenance",
+        "paused": "Development paused",
+        "archived": "Archived"
+      },
+      "openImage": "Open screenshot",
+      "socialTitle": "Social media"
+    }
+  },
+  "navigation": {
+    "pages": [
+      {
+        "route": "about",
+        "footer": "community",
+        "label": {
+          "tr": "Hakkımızda",
+          "en": "About"
+        }
+      },
+      {
+        "route": "projects",
+        "footer": "explore",
+        "label": {
+          "tr": "Projeler",
+          "en": "Projects"
+        }
+      },
+      {
+        "route": "contact",
+        "footer": "contact",
+        "label": {
+          "tr": "İletişim",
+          "en": "Contact"
+        }
+      }
+    ],
+    "footerGroups": [
+      {
+        "id": "community",
+        "label": {
+          "tr": "Topluluk",
+          "en": "Community"
+        }
+      },
+      {
+        "id": "explore",
+        "label": {
+          "tr": "Keşfet",
+          "en": "Explore"
+        }
+      },
+      {
+        "id": "contact",
+        "label": {
+          "tr": "Bize ulaşın",
+          "en": "Get in touch"
+        }
+      }
+    ]
+  },
+  "footer": {
+    "summary": {
+      "publication": "pending"
+    },
+    "copyright": {
+      "publication": "pending"
+    }
+  },
+  "channels": [
+    {
+      "id": "school",
+      "kind": "school",
+      "url": "https://oztimurlarteml.meb.k12.tr/tema/iletisim.php",
+      "label": {
+        "tr": "Okulun resmî iletişim sayfası",
+        "en": "Official school contact page (Turkish)"
+      },
+      "contact": "school",
+      "publication": "baseline",
+      "footer": "contact",
+      "language": "tr"
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "url": "https://github.com/UHRET",
+      "label": {
+        "tr": "UHRET GitHub organizasyonu",
+        "en": "UHRET on GitHub"
+      },
+      "contact": "projects",
+      "publication": "baseline",
+      "footerIcon": "contact"
+    },
+    {
+      "id": "website-source",
+      "kind": "repository",
+      "url": "https://github.com/UHRET/uhret.github.io",
+      "label": {
+        "tr": "Web sitesinin kaynak deposu",
+        "en": "Website source repository"
+      },
+      "contact": "projects",
+      "publication": "baseline"
+    }
+  ]
+}

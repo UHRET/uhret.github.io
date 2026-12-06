@@ -1,0 +1,40 @@
+---
+layout: base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+noindex: true
+lang: tr
+eleventyComputed:
+  title: "{{ site.locales.tr.notFoundTitle }}"
+  description: "{{ site.locales.tr.notFoundDescription }}"
+---
+<div class="wrap simple">
+  <div class="page-intro">
+    <h1>404 <span>{{ title }}</span></h1>
+    <p>{{ description }}</p>
+    <div class="not-found-links">
+      <a class="primary" href="{{ site.locales.tr.home }}">{{ site.locales.tr.homeLabel }}</a>
+      <a class="outlined" href="{{ site.locales.tr.projects }}">{{ site.locales.tr.projectsLabel }}</a>
+    </div>
+  </div>
+  <section class="prose" lang="en" aria-labelledby="not-found-en">
+    <h2 id="not-found-en">{{ site.locales.en.notFoundTitle }}</h2>
+    <p>{{ site.locales.en.notFoundDescription }}</p>
+    <div class="not-found-links">
+      <a href="{{ site.locales.en.home }}">{{ site.locales.en.homeLabel }}</a>
+      <a href="{{ site.locales.en.projects }}">{{ site.locales.en.projectsLabel }}</a>
+    </div>
+  </section>
+
+  <div id="fenix-oyunu" data-fenix>
+    <div data-game-launch hidden>
+      <div class="not-found-links">
+        <button class="outlined" type="button" data-play="tr">Fenix Snake oyna</button>
+        <button class="outlined" type="button" data-play="en" lang="en">Play Fenix Snake</button>
+      </div>
+      <p data-game-error role="status"></p>
+    </div>
+    <div data-game-mount></div>
+  </div>
+</div>
+<script defer src="/assets/js/fenix-launch.js"></script>

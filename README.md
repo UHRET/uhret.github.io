@@ -1,22 +1,32 @@
-# UHRET official website
+# UHRET Website 2.0
 
-The bilingual, single-page website of the Hackathon, Robotics and Electronics Community at Öztimurlar Vocational and Technical Anatolian High School.
+[English](docs/en/README.md)
 
-The site is built with semantic HTML, CSS and a small amount of vanilla JavaScript. It has no build step or external dependencies and is served directly by GitHub Pages.
+UHRET Website 2.0, Türkçeyi varsayılan dil olarak kullanır. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Bu yerel kaynak taslağı, iki dilli temel rotaları, temayı ve 404 oyununu içerir. İlk yayının katalog kayıtları, kurumsal metinleri, kanal hedefleri ve marka görselleri yetkili onayıyla eklenir.
 
-## Local preview
+Eleventy 3 ve Nunjucks, `content/` ve `src/_data/` altındaki JSON kayıtlarından statik HTML üretir. CSS, font ve görseller yerelden sunulur. Tema ve 404 oyunu küçük istemci betikleriyle eklenir. Site gezinmesi ve katalog JavaScript kapalıyken de kullanılabilir. Üretim hedefi GitHub Pages’tir. [Mimari ve bütçeler](docs/adr/001-static-site.md) · [Tasarım](DESIGN.md) · [Rotalar ve kapsam](PRODUCT.md)
 
-Run a static server from the repository root:
+## Yerel çalışma
+
+Python 3 ile [`.nvmrc`](.nvmrc) ve [`package.json`](package.json) dosyalarındaki Node.js ve npm sürümlerini kullanın. nvm kullanıyorsanız depo kökünde `nvm install` ve `nvm use` çalıştırın.
 
 ```sh
-python3 -m http.server 4173
+npm ci --ignore-scripts
+npm run dev
 ```
 
-Then open `http://localhost:4173/`.
+Geliştirme sunucusu `http://127.0.0.1:8080/` adresinde `_preview/` çıktısını gösterir. Üretim eşdeğerini ayrı terminalde derleyip sınayın.
 
-## Structure
+```sh
+npm run build
+npm run check
+python3 -m http.server 4173 --bind 127.0.0.1 --directory _site
+```
 
-- `index.html`: content and page structure
-- `css/style.css`: visual system and responsive layouts
-- `js/main.js`: TR/EN switching and mobile navigation
-- `CNAME`: custom-domain configuration for GitHub Pages
+Üretim önizlemesi `http://127.0.0.1:4173/` adresindedir. Onay bekleyen içeriğin yerel incelemesi ve yayımlama adımları için [bakım kılavuzuna](MAINTENANCE.md) bakın.
+
+## Katkı ve kullanım
+
+[Katkı rehberi](CONTRIBUTING.md) · [Davranış kuralları](CODE_OF_CONDUCT.md) · [Güvenlik](SECURITY.md) · [Yol haritası](ROADMAP.md) · [Sürüm notları](CHANGELOG.md)
+
+Yetkisi doğrulanmış özgün site kaynak kodu [GPL-3.0-only](LICENSE) kapsamındadır. Görsel kimlik, içerik ve üçüncü taraf varlıkları için ayrı haklar geçerlidir. [Lisans kapsamı ve varlık envanteri](BRAND.md)

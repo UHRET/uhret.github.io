@@ -1,0 +1,21 @@
+<li class="record{% if directory %} directory-record{% endif %}"{% if directory %} data-project data-team="{{ entry.teamId }}"{% if entry.maturity %} data-maturity="{{ entry.maturity }}"{% endif %}{% endif %}>
+  {% if directory %}
+  {% if entry.media.thumbnail %}
+  {% set thumb = entry.media.thumbnail %}
+  <img class="record-thumb" src="{{ thumb.src }}" width="{{ thumb.width }}" height="{{ thumb.height }}"
+       loading="lazy" decoding="async" alt="">
+  {% else %}
+  <span class="record-thumb record-placeholder" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/>
+    </svg>
+  </span>
+  {% endif %}
+  {% endif %}
+  <div class="record-identity">
+    <{{ entryHeading }}><a href="{{ entry.url }}"{% if entry.detailLang != entry.lang %} hreflang="{{ entry.detailLang }}"{% endif %}>{{ entry.title }}{% if entry.detailLang != entry.lang %} <span class="record-language" lang="{{ entry.detailLang }}">({{ site.locales[entry.detailLang].name }})</span>{% endif %}{% if directory %}<span class="record-arrow" aria-hidden="true"></span>{% endif %}</a></{{ entryHeading }}>
+    <p>{{ entry.team }}</p>
+  </div>
+  <p>{{ entry.summary }}</p>
+  {% if directory and entry.technologies %}<span hidden data-project-terms>{{ entry.technologies | join(" ") }}</span>{% endif %}
+</li>

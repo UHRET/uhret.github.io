@@ -1,0 +1,33 @@
+<!doctype html>
+{% set locale = site.locales[lang] %}
+{% set otherLang = "en" if lang == "tr" else "tr" %}
+{% set otherLocale = site.locales[otherLang] %}
+{% set pageTitle = title + " | " + site.name + (" · " + locale.projectsLabel if entry else "") %}
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if contentReview or noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {% else %}
+  {% include "seo.njk" %}
+  {% endif %}
+  {% if site.logo %}<link rel="icon" type="image/webp" href="{{ site.logo }}">{% endif %}
+  <link rel="preload" href="/assets/fonts/bricolage-650.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/js/theme.js"></script>
+  {% if projectFilters and catalog.directories[lang].groups.length %}<script src="/assets/js/projects.js"></script>{% endif %}
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">{{ locale.skip }}</a>
+  {% include "header.njk" %}
+  <main id="main-content" tabindex="-1">
+    {% if contentReview %}<p class="wrap review-notice">{{ locale.reviewNotice }}</p>{% endif %}
+    {{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+  {% if heroBackground %}<script async src="/assets/js/hero.js"></script>{% endif %}
+</body>
+</html>

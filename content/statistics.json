@@ -1,0 +1,23 @@
+[
+  {
+    "source": "projects",
+    "label": {
+      "tr": "Proje",
+      "en": "Projects"
+    }
+  },
+  {
+    "source": "teams",
+    "label": {
+      "tr": "Takım",
+      "en": "Teams"
+    }
+  },
+  {
+    "source": "events",
+    "label": {
+      "tr": "Etkinlik",
+      "en": "Events"
+    }
+  }
+]

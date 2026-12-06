@@ -1,0 +1,30 @@
+{
+  "tr": {
+    "identity": "UHRET web sitesinin iki dilli kaynak taslağı.",
+    "about": {
+      "title": "Hakkımızda",
+      "description": "UHRET web sitesinin hakkında sayfası."
+    },
+    "contact": {
+      "title": "İletişim",
+      "schoolTitle": "Okul üzerinden iletişim",
+      "projectsTitle": "Projeler ve kaynaklar",
+      "description": "UHRET sitesi için kullanılabilir bağlantılar.",
+      "summary": "UHRET sitesi için kullanılabilir bağlantılar."
+    }
+  },
+  "en": {
+    "identity": "Bilingual source draft for the UHRET website.",
+    "about": {
+      "title": "About UHRET",
+      "description": "About the UHRET website."
+    },
+    "contact": {
+      "title": "Contact",
+      "schoolTitle": "Contact through the school",
+      "projectsTitle": "Projects and repositories",
+      "description": "Available links for the UHRET website.",
+      "summary": "Available links for the UHRET website."
+    }
+  }
+}

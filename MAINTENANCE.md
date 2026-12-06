@@ -1,0 +1,50 @@
+# Bakım kılavuzu
+
+[English](docs/en/MAINTENANCE.md)
+
+## Başlangıç ve yerel inceleme
+
+[README’deki](README.md#yerel-çalışma) Node.js/npm pinlerini, Python 3’ü ve `npm ci --ignore-scripts` kurulumunu kullan. Bir şey değiştirmeden önce `git status --short --branch` ile çalışma ağacını kontrol et. Aday içerik için aşağıdaki komutları depo kökünde çalıştır.
+
+```sh
+npm run build:review
+python3 scripts/check.py _review --review
+python3 -m http.server 4174 --bind 127.0.0.1 --directory _review
+```
+
+Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnceleme çıktısı paylaşılmaz, tünel veya proxy arkasında sunulmaz. `noindex` erişim denetimi sağlamaz. Eleventy geliştirme sunucusu ağ arayüzlerini dinleyebildiği için bu sunucuda aday içerik açma. Python’un standart sunucusu eksik bir yola HTTP 404 verir. Fenix içeren özel 404 ekranını aynı yanıtta sınamak için bulunamayan yollarda `_site/404.html` dosyasını 404 durumuyla döndüren yerel sunucu kullan.
+
+## İçeriği güncelle
+
+[İçerik sözleşmesi](docs/content.md) alanları ve örnek kayıtları açıklar. Türkçe ve İngilizceyi aynı değişiklikte düzenle.
+
+| İş | Değiştirilecek kaynak |
+|---|---|
+| Proje ekleme ve güncelleme | `content/projects/<slug>.json`. Yeni kayıt `pending` başlar. Slug’ı, özgün kaynağı, ilgili takımı ve iki dilde başlık, özet ve bölümleri doğrula. |
+| Takım ve etkinlik | Ortak takım adını `content/teams.json` içinde tut. `content/events/<id>.json` dosyasında tarih, konum, kaynak, durum ve onay kaydını güncelle. Projeyi etkinlik kimliğine bağla. |
+| Üyelik ve sayılar | Hakkımızda ve İletişim, `src/_data/institution.json` içindeki üyelik metnini paylaşır. `content/statistics.json` içindeki manuel üye sayısına yeni teyit tarihi ve onay durumu ekle. Proje, takım ve etkinlik toplamları görünür kayıtlardan hesaplanır. |
+| Aşama ve geliştirme | Projenin `maturity` ve `development` alanlarını özgün proje kanıtından güncelle. `status` katalog sayımına, `publication` web onayına aittir. Kanıtsız aşama ya da sürüm yazma. |
+| İletişim ve gezinme | `src/_data/site.json` içinde her kanal için URL, iki etiket, yerleşim ve onay durumu kullan. Sorumlu ve kamusal kullanım kapsamını teyit et. Üyelik başvuru verisini, test mesajlarını ve kanal erişim bilgilerini depo dışında tut. |
+| Diğer iki dilli metinler | Ortak etiketler `src/_data/site.json`, ana sayfa `src/_data/home.json`, kurum sayfaları `src/_data/institution.json` içindedir. Aday kurum alanlarını yayın kapısından geçir. |
+
+## Medya
+
+Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle. Korumalı CALY karesi bu süreç tamamlanana kadar özel incelemede kalır.
+
+### Okul fotoğrafı
+
+Site sahibi boş avluyu fotoğrafladığında fotoğrafçıdan ve okulca gösterilen yetkiliden dosya bazında izin al. Yüz, plaka ve başka tanımlayıcıları kadraj dışında tut. Özgün dosyayı çevrimdışı sakla. Görsel yönünü uygula, GPS dahil EXIF, XMP ve IPTC içermeyen WebP varyantları dışa aktar ve çıktıyı metadata denetleyicisiyle kontrol et.
+
+Onaylanan gelecekteki değişiklikte Hakkımızda şablonuna (`src/about.njk`) şartlı bir görsel ekle. Proje medya kaydındaki `src`, gerçek boyutlar, `variants`, `credit`, `source` ve `alt.tr`/`alt.en` modelini kullan. Görsel genişliklerini gerçek yerleşime göre seç. [Mevcut şablondaki](src/_includes/project-media.njk) `srcset` ve `sizes` uygulamasını örnek al. Okul görselinin Hakkımızda’ya özgü veri kaydı, kopyalama kapısı ve çıktı kontrolü gelecekteki değişikliğe dahildir. Okul görselini bir proje kaydına bağlama. Yalnız onaylı varyantları [yerel varlık kopyalama akışına](eleventy.config.cjs) dahil et. İki dilde alternatif metin, görünür fotoğrafçı kredisi, sabit boyutlar, gerekliyse ekran altı tembel yükleme, dar ve geniş ekranda kaynak seçimi ile performans bütçesini doğrula. [Fotoğrafın lisans durumu](BRAND.md#varlık-envanteri)
+
+## Kalite ve güncellemeler
+
+- `npm run build`, `npm run check` ve gerekiyorsa yukarıdaki inceleme kontrolünü çalıştır. Türkçe/İngilizce eş rotaları, JavaScript kapalıyken gezinmeyi, klavye odağını, %200 yakınlaştırmayı, dar ekranda taşmayı, açık/koyu/sistem temasını ve azaltılmış hareketi kontrol et. İnsan ekran okuyucu testi ile otomatik denetimi ayrı kaydet. [İnsan kabulü](docs/publication.md#onaylı-adayda-insan-kabulü)
+- `npm ls --all`, `npm audit` ve `npm audit --omit=dev` çalıştır. Etkilenen sürümü ve çağıran bağımlılığı upstream bildirimiyle eşleştir. Node güvenlik yamalarında [resmî duyuruları](https://nodejs.org/en/blog/vulnerability) ve LTS hattını kontrol et. Pin değişirse `.nvmrc`, `package.json` ve `package-lock.json` birlikte güncellenir. Temiz kurulum, iki çıktı ve regresyonları yenile. 9 Aralık 2026 veya sonrasında duyurulan Node güvenlik sürümünü yayın öncesinde tekrar kontrol et.
+- [Mimari bütçeleri](docs/adr/001-static-site.md#performans-bütçesi) koru. Şablon, CSS, font veya medya değişikliklerinde etkilenen rotanın soğuk Lighthouse ölçümlerini kaydet. Onaylı çıktı ile kaynak ağacını ayrı ayrı kişisel bilgi, sır ve izin açısından denetle.
+
+## Yayın, geri alma ve devir
+
+[Yayın onaylarını](docs/publication.md) yetkiliyle kapat. [Pages kılavuzu](docs/pages-release.md) temiz aday, `npm run check -- --first-release`, dağıtım SHA’sı, canlı doğrulama ve geri alma sırasını belirler. `CHANGELOG.md` ile İngilizce eşini tam SHA ve doğrulama kayıtlarıyla hazırlayın. Etiket, release ve dağıtım için yayın yetkisini kaydedin.
+
+Bir sonraki bakım ekibine depo erişim rollerini, iki dilin editörünü, danışman/yayın irtibatını, korunmuş önceki üretim SHA’sını, son test sonuçlarını, bekleyen izinleri ve güvenlik kanalının sorumlusunu devret. Özel belgeleri yetkili saklama alanında göster. Anahtarları veya parolaları devir metnine koyma. Yeni bakımcı temiz kurulum, yerel doğrulama ve geri alma adımlarını güvenli bir ortamda prova eder.

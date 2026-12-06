@@ -1,0 +1,9 @@
+{% if entries | length %}
+<ul class="records" role="list">
+  {% for entry in entries %}
+    {% include "project-summary.njk" %}
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">{{ locale.emptyProjects }}</p>
+{% endif %}

@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /
+lang: tr
+eleventyComputed:
+  title: "{{ site.locales.tr.description }}"
+  description: "{{ institution.tr.identity | replace('{school}', site.school or '') }}"
+  alternate: "{{ site.locales.en.home }}"
+heroBackground: true
+---
+{% include "home.njk" %}

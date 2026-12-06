@@ -1,0 +1,25 @@
+{
+  "publication": "pending",
+  "tr": {
+    "projectsAction": "Projeleri keşfet",
+    "portfolioHeading": "Projelerimiz",
+    "portfolioLink": "Tüm projeler",
+    "mascot": "UHRET maskotu Fenix",
+    "mascotAlt": "Fenix, UHRET’in piksel çizimli tilki maskotu",
+    "activitiesHeading": "Çalışma alanlarımız",
+    "aboutAction": "Topluluğu tanı",
+    "contactAction": "Bize ulaşın",
+    "statisticsHeading": "Sayılarla UHRET"
+  },
+  "en": {
+    "projectsAction": "Explore projects",
+    "portfolioHeading": "Our projects",
+    "portfolioLink": "All projects",
+    "mascot": "Fenix, the UHRET mascot",
+    "mascotAlt": "Fenix, UHRET’s pixel-art fox mascot",
+    "activitiesHeading": "What we do",
+    "aboutAction": "Meet UHRET",
+    "contactAction": "Get in touch",
+    "statisticsHeading": "UHRET in numbers"
+  }
+}
