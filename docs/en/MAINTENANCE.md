@@ -29,22 +29,22 @@ The [content schema](../content.md) explains fields and records. Edit Turkish an
 
 ## Media
 
-Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies. The protected CALY image stays in private review until that process is complete.
+Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies.
 
 ### School photograph
 
-When the site owner photographs the empty courtyard, get permission for the specific image from the photographer and the authority identified by the school. Keep faces, license plates and other identifiers out of the frame. Store the original offline. Apply the image orientation and export WebP variants without EXIF, including GPS, XMP or IPTC. Verify the result with a metadata inspector.
+For a school photograph, get permission for the specific image from the photographer and an authorized school representative. Keep faces, license plates and other identifiers out of the frame. Store the original offline. Apply the image orientation and export WebP variants without EXIF, including GPS, XMP or IPTC. Verify the result with a metadata inspector.
 
 In a future approved change, add a conditional image to the About template (`src/about.njk`). Follow the project media record’s model for `src`, intrinsic dimensions, `variants`, `credit`, `source` and `alt.tr`/`alt.en`. Choose widths for the actual layout and use the [project media template](../../src/_includes/project-media.njk) as a reference for `srcset` and `sizes`. That change also needs an About-specific data record, copy gate and output check. Keep the school image independent of project records. Add only approved variants to the [local asset copy flow](../../eleventy.config.cjs). Verify bilingual alternative text, visible photographer credit, dimensions, lazy loading if below the fold, source selection on narrow and wide screens and transfer budgets. [Photo rights](BRAND.md#asset-inventory)
 
 ## Quality and updates
 
-- Run `npm run build`, `npm run check` and the review check above when applicable. Check Turkish and English routes, navigation without JavaScript, keyboard focus, 200% zoom, narrow-screen overflow, light/dark/system themes and reduced motion. Record human screen reader tests separately from automated checks. [Human acceptance](../publication.md#onaylı-adayda-insan-kabulü)
-- Run `npm ls --all`, `npm audit` and `npm audit --omit=dev`. Match affected versions and consuming packages to upstream advisories. Check [official announcements](https://nodejs.org/en/blog/vulnerability) and the LTS line for Node security updates. Update `.nvmrc`, `package.json` and `package-lock.json` together when changing the pins. Repeat clean installation, both builds and regressions. Recheck the announced Node security release on or after December 9, 2026 before publication.
+- Run `npm run build`, `npm run check` and the review check above when applicable. Check Turkish and English routes, navigation without JavaScript, keyboard focus, 200% zoom, narrow-screen overflow, light/dark/system themes and reduced motion. Record human screen reader tests separately from automated checks. [Human checks](../publication.md#english)
+- Run `npm ls --all`, `npm audit` and `npm audit --omit=dev`. Match affected versions and consuming packages to upstream advisories. Check [official announcements](https://nodejs.org/en/blog/vulnerability) and the LTS line for Node security updates. Update `.nvmrc`, `package.json` and `package-lock.json` together when changing the pins. Repeat clean installation, both builds and regressions.
 - Meet the [architecture budgets](../adr/001-static-site.md#performans-bütçesi). For changes to templates, CSS, fonts or media, record cold Lighthouse results for affected routes. Review output and shareable source independently for personal information, secrets and permissions.
 
 ## Release, rollback and handover
 
-Resolve [publication approvals](../publication.md) with the authorized parties. The [Pages guide](../pages-release.md) covers a clean candidate, `npm run check -- --first-release`, deployment SHA, live checks and rollback. Prepare both changelogs with the exact SHA and verification records. Record authorization for tagging, releasing and deploying.
+Resolve [publication approvals](../publication.md) with the authorized parties. The [Pages guide](../pages-release.md) covers a clean candidate, `npm run check -- --first-release`, deployment SHA, live checks and rollback. Update both changelogs with the release scope. Link the deployment SHA and checks from the GitHub release. Record authorization for tagging, releasing and deploying.
 
 Hand over repository access roles, both language editors, adviser and publishing contacts, the preserved prior production SHA, test results, pending permissions and the security reporting owner. Show private records in the approved storage location. Keep keys and passwords out of handover notes. The incoming maintainer should rehearse clean installation, local verification and rollback in a safe environment.

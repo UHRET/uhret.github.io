@@ -4,18 +4,22 @@
 
 UHRET Website 2.0, öğrencilerin yürüttüğü UHRET topluluğunun web sitesidir. Türkçe varsayılan dildir. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Kaynak ağacı beş proje kaydını, tema seçeneklerini, UHRET marka görsellerini ve Fenix Snake’i içerir. Kurumsal beyanlar, iletişim kanalları ve proje görselleri için [yayın koşulları](docs/publication.md) geçerlidir.
 
-Eleventy 3 ve Nunjucks, `content/` ve `src/_data/` altındaki JSON kayıtlarından statik HTML üretir. CSS, font ve görseller yerelden sunulur. Tema ve 404 oyunu küçük istemci betikleriyle eklenir. Site gezinmesi ve katalog JavaScript kapalıyken de kullanılabilir. Üretim hedefi GitHub Pages’tir. [Mimari ve bütçeler](docs/adr/001-static-site.md) · [Tasarım](DESIGN.md) · [Rotalar ve kapsam](PRODUCT.md)
+[Canlı site](https://oztimurlarmtaluhret.tech/) · [English site](https://oztimurlarmtaluhret.tech/en/)
+
+Eleventy bir statik site üreticisidir. Nunjucks şablonları ile `content/` ve `src/_data/` altındaki JSON kayıtlarını birleştirip GitHub Pages için HTML dosyaları oluşturur. Projeler takım, kategori ve aşamaya göre süzülebilir. Gezinme ve katalog JavaScript kapalıyken de kullanılabilir. [Mimari ve bütçeler](docs/adr/001-static-site.md) · [Tasarım](DESIGN.md) · [Rotalar ve kapsam](PRODUCT.md)
 
 ## Yerel çalışma
 
-Python 3 ile [`.nvmrc`](.nvmrc) ve [`package.json`](package.json) dosyalarındaki Node.js ve npm sürümlerini kullanın. nvm kullanıyorsanız depo kökünde `nvm install` ve `nvm use` çalıştırın.
+Git, Python 3 ve [`.nvmrc`](.nvmrc) ile [`package.json`](package.json) dosyalarında belirtilen Node.js/npm sürümleri gerekir. Tam denetim `python3` komutunu arar. Windows’ta bu komut için WSL kullanabilirsiniz. nvm kullanıyorsanız depo kökünde `nvm install` ve `nvm use` çalıştırın.
 
 ```sh
+git clone https://github.com/UHRET/uhret.github.io.git uhret-website
+cd uhret-website
 npm ci --ignore-scripts
 npm run dev
 ```
 
-Geliştirme sunucusu `http://127.0.0.1:8080/` adresinde `_preview/` çıktısını gösterir. Üretim eşdeğerini ayrı terminalde derleyip sınayın.
+Geliştirme sunucusu `http://127.0.0.1:8080/` adresinde `_preview/` çıktısını gösterir. Sunucuyu Ctrl+C ile durdurabilirsiniz. Üretim eşdeğerini ayrı terminalde derleyip sınayın.
 
 ```sh
 npm run build

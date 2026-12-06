@@ -143,7 +143,7 @@ test("publication approval controls project sitemap, social metadata and JSON-LD
   }
 
   const image = "assets/projects/link.webp";
-  fs.mkdirSync(path.join(root, "src/assets/projects"));
+  fs.mkdirSync(path.join(root, "src/assets/projects"), { recursive: true });
   fs.symlinkSync("../brand/synthetic-card.png", path.join(root, "src", image));
   writeProject(content, { ...record, media: {
     ...fixture.media, variants: [], publication: "approved", src: `/${image}`

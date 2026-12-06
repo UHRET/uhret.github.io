@@ -1,10 +1,12 @@
 # ADR-001 — Eleventy ile statik üretim
 
-**Durum:** W2’de kabul edildi. Üretim tabanı `main@9a9bd3a683c648961a208679810035f71cb0c810`.
+[English](#english)
 
-Eleventy 3.1.8, Nunjucks, JSON içerik ve GitHub Pages uyumlu statik HTML kullanılır. W1’de bir kayıt değişikliğinin iki liste ve iki ayrıntıya tek derlemede yansıdığı gösterildi. Bu yaklaşım, derlemesiz HTML’deki ortak düzen ve metadata kopyalarını azaltır. Eleventy’nin derleme bağımlılığı ve lockfile bakımının karşılığında site çalışma zamanı bağımlılıksız kalır. İstemci JavaScript’i gerektiğinde bağımsız özelliklere eklenir. W8R1’de tema tercihi her sayfada, açılış çiziminin işaretçi tepkisi yalnız ana sayfalarda yüklenir. Çalıştırılabilir betikler çıktı doğrulamasında rota ve tam öznitelik eşleşmesiyle ayrı ayrı denetlenir. JSON-LD için mevcut içerik ve indeksleme denetimi uygulanır.
+**Durum** · Uygulanıyor.
 
-Tema tercihi tarayıcının `localStorage` alanında `uhret-theme` anahtarıyla saklanır. Değer `light` veya `dark` olur. Sistem seçimi anahtarı siler. Değer aynı origin içinde kalır, otomatik son kullanma süresi yoktur ve sunucuya gönderilmez. Depolama engelliyse açık sayfada seçim kullanılabilir. Bu kayıt gizlilik envanterine aktarılır.
+Eleventy, JSON kayıtlarını Nunjucks şablonlarıyla birleştirip statik HTML üretir. Örneğin bir proje kaydından iki katalog satırı ve iki ayrıntı sayfası oluşur. Ortak düzenler başlıkları, dil bağlantılarını ve arama motorlarına sunulan sayfa verilerini üretir. Tarayıcı, HTML ve yerel varlıkları doğrudan GitHub Pages’ten alır. Tema betiği tüm rotalarda, işaretçi tepkisi ana sayfalarda, filtreler katalogda ve oyun yükleyicisi 404 sayfasında çalışır.
+
+Tema tercihi tarayıcının `localStorage` alanında `uhret-theme` anahtarıyla saklanır. Değer `light` veya `dark` olur. Sistem seçimi anahtarı siler. Değer aynı origin içinde kalır, otomatik son kullanma süresi yoktur ve sunucuya gönderilmez. Depolama engelliyse açık sayfada seçim kullanılabilir.
 
 | Yol | Sorumluluk |
 |---|---|
@@ -17,7 +19,7 @@ Tema tercihi tarayıcının `localStorage` alanında `uhret-theme` anahtarıyla 
 | `scripts/` · `tests/` | Temiz derleme, içerik sözleşmesi, çıktı ve izole sınama |
 | `_site/` · `_preview/` | Sürümlenmeyen üretim ve geliştirme çıktıları |
 
-Yalnız `src/` şablonları işlenir. Ortak web varlıkları `scripts/public-assets.json` listesinde tanımlanır. Eleventy ayrıca gösterilen kayıtların onaylı proje görsellerini ve üretimde `CNAME` ile `src/.nojekyll` dosyalarını kopyalar. Dosya bağları çıktı denetiminden geçmez. Özel alan adı ve [Pages geçişi](../pages-release.md) W8 işletim işlemleridir. Kök fragment’ları ve eski İngilizce içeriğin geçişi [ürün tanımında](../../PRODUCT.md#eski-bağlantıların-geçişi) kayıtlıdır.
+Yalnız `src/` şablonları işlenir. Ortak web varlıkları `scripts/public-assets.json` listesinde tanımlanır. Eleventy ayrıca gösterilen kayıtların onaylı proje görsellerini ve üretimde `CNAME` ile `src/.nojekyll` dosyalarını kopyalar. Dosya bağları çıktı denetiminden geçmez. `.github/workflows/validate.yml` dal ve PR denetimlerini çalıştırır. `.github/workflows/pages-release.yml`, doğrulanmış `main` commit’inden yalnız `_site/` dizinini GitHub Pages’e gönderir. [Yayın kılavuzu](../pages-release.md) Kök fragment’ları ve eski İngilizce içeriğin geçişi [ürün tanımında](../../PRODUCT.md#eski-bağlantıların-geçişi) kayıtlıdır.
 
 ## Performans bütçesi
 
@@ -32,6 +34,16 @@ Soğuk ilk yük, üstbilgiler hariç. JS sınırı rotadaki ilk çalıştırıla
 | Toplam soğuk ilk yük | 180 KiB |
 | Fenix Snake, oyun açıldıktan sonra | 10 KiB |
 
-`scripts/check.py`, belgedeki ilk yük kaynaklarını ve CSS dosya referanslarını yerel çıktıdan ölçer. Açıkça tembel yüklenen görseller transfer toplamı dışında kalır. Araç, responsive kaynak adaylarının her birini muhafazakâr biçimde sayar. Ekran boyutuna veya tarayıcı seçimine göre nihai transfer W7’de ölçülür. Haricî gezinme bağlantıları yerel doğrulamanın kapsamı dışındadır. 404’teki oyun başlatıcısı ilk yükte sayılır. Başlatma sonrasında gelen oyun modülü, stil dosyası ve maskot görseli birlikte ölçülür. Ses efektleri oyun modülünde sentezlenir.
+`scripts/check.py`, belgedeki ilk yük kaynaklarını ve CSS dosya referanslarını yerel çıktıdan ölçer. Açıkça tembel yüklenen görseller transfer toplamı dışında kalır. Araç, responsive kaynak adaylarının her birini muhafazakâr biçimde sayar. Tarayıcının gerçek kaynak seçimi dar ve geniş ekranlarda ayrıca ölçülür. Haricî gezinme bağlantıları yerel doğrulamanın kapsamı dışındadır. 404’teki oyun başlatıcısı ilk yükte sayılır. Başlatma sonrasında gelen oyun modülü, stil dosyası ve maskot görseli birlikte ölçülür. Ses efektleri oyun modülünde sentezlenir.
 
-W7’de sabit mobil ağ ve CPU profiliyle üç soğuk çalıştırmanın medyanı değerlendirilir. LCP ≤2,5 sn, CLS ≤0,10, Lighthouse performans ≥90. İlk portföyde üç sıcak derlemenin medyan hedefi ≤5 sn, CI kurulum/derleme/doğrulama başlangıç hedefi ≤90 sn. Erişilebilirlikte klavye, ekran okuyucu ve reflow ayrıca doğrulanır.
+Sabit mobil ağ ve CPU profiliyle önbelleksiz üç çalıştırmanın medyanını değerlendirin. LCP ≤2,5 sn, CLS ≤0,10, Lighthouse performans ≥90. İlk portföyde üç sıcak derlemenin medyan hedefi ≤5 sn, CI kurulum/derleme/doğrulama başlangıç hedefi ≤90 sn. Erişilebilirlikte klavye, ekran okuyucu ve reflow ayrıca doğrulanır.
+
+## English
+
+Eleventy builds static HTML from Nunjucks templates and JSON records. See the directory table above for file locations. In particular, `content/` holds projects, teams, events and statistics, `src/_data/` holds navigation and localized copy, and `src/_includes/` holds shared layouts and components. `scripts/public-assets.json` lists shared files copied into the output. Approved project images are copied from their records.
+
+The generated pages work with JavaScript disabled. Theme, homepage orbit, catalog filters and Snake load at their respective entry points. Light and dark choices are stored under `uhret-theme` in the browser. System mode clears the preference.
+
+GitHub Actions validates branch and PR changes. A maintainer dispatches the Pages workflow for a verified `main` commit. Only `_site/` is deployed. See [the Pages guide](../pages-release.md#english).
+
+Use the transfer limits in the table above. Test three cold mobile runs and report the median. The targets are Lighthouse performance ≥90, LCP ≤2.5 s and CLS ≤0.10. Test keyboard navigation, reflow and screen-reader behavior separately where applicable.

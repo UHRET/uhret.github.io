@@ -1,5 +1,7 @@
 # İçerik bakımı
 
+[English](#english)
+
 Varlıkların kökeni, lisansları ve izinleri [marka ve hak envanterinde](../BRAND.md) tutulur.
 
 ## Bir proje ekle
@@ -22,7 +24,7 @@ Varlıkların kökeni, lisansları ve izinleri [marka ve hak envanterinde](../BR
 | `event` | Varsa `content/events/<id>.json` kaydına referans. Kayıtta dosya adıyla eşleşen `id` (`independent` katalog için ayrılmıştır), `name`, `location`, `startOn`, `endOn`, HTTPS `source`, `status`, `statusOn` ve `publication` bulunur. Tarihler `YYYY-MM-DD` biçimindedir. İsteğe bağlı `kind`, etkinliğin türünü belirtir. Tamamlanmış katılımı `status: "documented"` ile ve etkinlik bitiminden önce olmayan teyit tarihiyle kaydet. Teyit kanıtını yayın sorumlusuyla doğrula. Yayıma uygun bir projenin bağlı etkinliği de onaylı olmalıdır. |
 | `media` | Varsa `publication: "approved"`, `src/assets/projects/` altında izinli AVIF, GIF, JPEG, PNG veya WebP dosyası, `src` alanında `/assets/projects/…` URL’si, `width`, `height`, `credit`, HTTPS `source`, `alt.tr` ve İngilizce ayrıntıda `alt.en`. Dekoratif görselde bilinçli olarak boş alt metin kullanılır. İsteğe bağlı `variants`, aynı görselin daha dar kopyaları için benzersiz `{src, width}` değerleri alır. Varyantların en-boy oranı ana görselle aynı olmalı. En geniş, 360 px veya daha dar varyant dizinde gecikmeli yüklenen küçük resim olarak kullanılır. Ana sayfa küçük resim yüklemez. Onaysız görseli web ağacının dışında incele. Derlemeye yalnızca gösterilen kayıtlara bağlı, izinli proje varlıkları kopyalanır. |
 
-Alanların çalışan örneği [iki dilli sınama kaydında](../tests/fixtures/w2-fixture-project.json) görülebilir. Bu kayıt yalnız test konfigürasyonu tarafından okunur. Yeni bir gerçek kayda `fixture` alanı eklemeyin.
+Çalışan bir örnek için [EarthSona proje kaydına](../content/projects/earthsona.json) bakın. Testlere ayrılan `fixture` alanı gerçek proje kayıtlarında kullanılmaz.
 
 Bir slug değişimi gerekiyorsa eski bağlantının geçişini aynı değişiklikte ele al.
 
@@ -37,7 +39,7 @@ Ana sayfa ve proje dizini aynı kataloğu kullanır. Dizinde etkinlik alanı bo�
 ### Gezinme, iletişim ve topluluk istatistikleri
 
 - `site.navigation.pages` her rota için iki dilde etiket ve alt bilgi grubunu tanımlar. Yeni bir rota iki dilde gerçek bir hedefe bağlandığında eklenir. `footerGroups` alt bilgi başlıklarını içerir.
-- `site.channels` ortak iletişim listesidir. Dizi sırası gösterim sırasıdır. Her kayıtta benzersiz `id`, `kind`, `url`, iki dilde `label`, `contact` yerleşimi (`school`, `projects`, `social`) ve `publication` bulunur. Gerektiğinde `footer` grubunu ve hedefin `language` değerini ekle. E-posta için `mailto:`, diğer harici kanallar için HTTPS kullan.
+- `site.channels` ortak iletişim listesidir. Dizi sırası gösterim sırasıdır. Her kayıtta benzersiz `id`, `kind`, `url`, iki dilde `label`, `contact` yerleşimi (`school`, `community`, `projects`, `social`) ve `publication` bulunur. Gerektiğinde `footer` grubunu ve hedefin `language` değerini ekle. E-posta için `mailto:`, diğer harici kanallar için HTTPS kullan.
 - Mevcut okul ve GitHub kaynakları `baseline` durumunda sürer. Yeni kanal `pending` olduğunda yalnız yerel incelemede, yetkili `approved` yaptığında üretim çıktısında görünür. Kanal sahipliği, kamusal adres ve web kullanımı onayını ayrı doğrula.
 - `content/statistics.json` satır sırasını, iki dilli etiketleri ve kaynak türünü tanımlar. `manual` için sayı, teyit tarihi (`verifiedOn`) ve yayın durumu gerekir. Üye bilgileri ve izin belgeleri depo dışında tutulur.
 - `projects` görünür belgelenmiş proje kayıtlarını, `teams` görünür projelerden benzersiz takım kimliklerini sayar. `events` etkinlik türünden bağımsız olarak tamamlanmış katılımı gösteren görünür, benzersiz `documented` kayıtları sayar. Planlanan ve devam eden etkinlikler sayılmaz. Çeviriler ve test kayıtları sayıyı artırmaz. Sonucu sıfır olan türetilmiş metrikler gösterilmez.
@@ -56,3 +58,13 @@ Başlık, açıklama ve dil eşleri ortak düzende üretilir. Proje ayrıntısı
 `_site/sitemap.xml`, üretimdeki dizine uygun sayfaları listeler. Yeni sayfalar ortak düzeni kullandığında, sayfalı şablonlarda `addAllPagesToCollections: true` ayarıyla koleksiyona girer. Gerektiğinde sayfa verisindeki `noindex: true`, rotayı sitemap ve paylaşım metadata’sından çıkarır. `robots.txt` üretim sitemap’ini bildirir.
 
 Paylaşım kartı tanımlandığında görsel dosyası, boyutları ve iki dilde alternatif metin birlikte doğrulanır. Kart görseli normal sayfa yükünde istenmez. Yeni adres ve dil eşleri için `scripts/check.py` hem üretilen bağlantıları hem metadata’yı doğrular.
+
+## English
+
+Use [the EarthSona record](../content/projects/earthsona.json) as a working example. The project's filename and `slug` match and remain the same across languages. Put short summaries and sections under `tr` and `en`. The schema table above lists valid status values, link types, event fields and optional media properties.
+
+Update the shared team name in `content/teams.json` and event details under `content/events/`. A completed event must be documented and have an eligible verification date. The active-member count and verification date live in `content/statistics.json`. Project, team and event totals are derived from published records.
+
+Keep contact destinations, localized labels and navigation in `src/_data/site.json`. Edit memberships and institutional copy in `src/_data/institution.json` and `src/_data/institutionDraft.json`. Edit homepage content in `src/_data/home.json`. Review both languages before changing a publication status.
+
+Use the production build and regression checks in the [README](en/README.md#local-development). For pending text, use the loopback-only review steps in [Maintenance](en/MAINTENANCE.md). Confirm website and public Git permissions for each image and document credits and alt text. Avoid changing generated HTML, canonical URLs, sitemap entries or language links by hand.

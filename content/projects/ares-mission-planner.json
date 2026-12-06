@@ -19,7 +19,8 @@
         "heading": "Haritada iki yolu karşılaştırın",
         "paragraphs": [
           "Özgün depodaki SC-01 örneğinde araziye göre seçilen rota 166 metre daha uzun. Buna karşılık örneklenen en dik adım 15,1 derece, toplam tırmanış 45,6 metre azalıyor. Haritada optik mozaik ile yükselti katmanını açıp kapatabilir, profilden bir rota kesitini inceleyebilir veya hesaplanan brifingi JSON olarak kaydedebilirsiniz.",
-          "JavaScript planlayıcı, Mars Reconnaissance Orbiter’ın Context Camera (CTX) mozaiğini örneklenmiş bir yükselti modeliyle eşler. Sekiz yönlü A* araması, arazi ağırlıklı rotada daha dik adımlara örnek bir maliyet ekler. Ölçülmüş arazi ile sentetik alıştırmalar ayrı modlarda açılır. Hesap, rota seçeneklerini karşılaştırmaya yarar. Arazide geçilebilirlik ve araç dışı faaliyet güvenliği için saha doğrulaması gerekir."
+          "JavaScript planlayıcı, Mars Reconnaissance Orbiter’ın Context Camera (CTX) mozaiğini örneklenmiş bir yükselti modeliyle eşler. Sekiz yönlü A* araması, arazi ağırlıklı rotada daha dik adımlara örnek bir maliyet ekler. Ölçülmüş arazi ile sentetik alıştırmalar ayrı modlarda açılır. Hesap, rota seçeneklerini karşılaştırmaya yarar. Arazide geçilebilirlik ve araç dışı faaliyet güvenliği için saha doğrulaması gerekir.",
+          "Görsel, planlayıcının optik katmanına kaynak olan USGS Jezero mozaiğinden bir kesit gösterir."
         ]
       },
       {
@@ -44,7 +45,8 @@
         "heading": "Compare two paths on the map",
         "paragraphs": [
           "In the original repository’s SC-01 example, the terrain-preferred route is 166 metres longer. Its steepest sampled step is 15.1 degrees gentler and its total ascent is 45.6 metres lower. Toggle the optical mosaic and elevation layer, inspect a route segment in the profile, or save the calculated briefing as JSON.",
-          "The JavaScript planner aligns a Mars Reconnaissance Orbiter Context Camera (CTX) mosaic with a sampled elevation model. An eight-direction A* search adds an illustrative cost to steeper steps when computing the terrain-preferred route. Measured terrain and synthetic exercises appear in separate modes. The calculation helps compare route options. Field traversability and extravehicular activity safety would require field validation."
+          "The JavaScript planner aligns a Mars Reconnaissance Orbiter Context Camera (CTX) mosaic with a sampled elevation model. An eight-direction A* search adds an illustrative cost to steeper steps when computing the terrain-preferred route. Measured terrain and synthetic exercises appear in separate modes. The calculation helps compare route options. Field traversability and extravehicular activity safety would require field validation.",
+          "The image is a crop of the USGS Jezero mosaic that supplies the planner’s optical layer."
         ]
       },
       {
@@ -102,5 +104,27 @@
     "JavaScript",
     "A*"
   ],
-  "maturity": "prototype"
+  "maturity": "prototype",
+  "media": {
+    "publication": "approved",
+    "src": "/assets/projects/ares-jezero-1024.webp",
+    "width": 1024,
+    "height": 640,
+    "credit": "USGS Astrogeology · MRO/CTX · Jezero",
+    "source": "https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-context-camera-orthorectified-image-mosaic",
+    "alt": {
+      "tr": "Jezero Krateri çevresindeki vadileri ve sırtları gösteren gri tonlu MRO CTX mozaiğinden bir kesit.",
+      "en": "Grayscale MRO CTX mosaic crop showing ridges and valleys around Jezero Crater."
+    },
+    "variants": [
+      {
+        "src": "/assets/projects/ares-jezero-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/projects/ares-jezero-640.webp",
+        "width": 640
+      }
+    ]
+  }
 }

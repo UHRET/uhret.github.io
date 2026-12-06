@@ -113,5 +113,27 @@
   ],
   "codeLicense": "GNU GPL v3",
   "maturity": "released",
-  "development": "active"
+  "development": "active",
+  "media": {
+    "publication": "approved",
+    "src": "/assets/projects/earthsona-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "credit": "EarthSona 0.1.1 RC · Asteronix · NASA Scientific Visualization Studio",
+    "source": "https://github.com/grassified/EarthSona/blob/f2b2a98ef39dcff86a256d19261f629317225225/docs/DATASETS.md",
+    "alt": {
+      "tr": "EarthSona 0.1.1 sürüm adayında Gece Işıkları haritası, bölge seçenekleri ve ses oynatıcı denetimleri.",
+      "en": "Night Lights map, region options and audio player controls in the EarthSona 0.1.1 release candidate."
+    },
+    "variants": [
+      {
+        "src": "/assets/projects/earthsona-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/projects/earthsona-640.webp",
+        "width": 640
+      }
+    ]
+  }
 }

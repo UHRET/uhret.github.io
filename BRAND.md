@@ -15,7 +15,7 @@
 | Bricolage Grotesque | `src/assets/fonts/bricolage-650.woff2`, yerel web yazı tipi. | SIL OFL 1.1. Mevcut alt küme aynı baytlarla yeniden üretildi. [Üretim tarifi](#yazı-tipi-alt-kümesini-yeniden-üretme) · [Dağıtılan OFL bildirimi](src/assets/fonts/OFL-Bricolage.txt) |
 | GitHub işareti | `src/_includes/social-icon.njk` içindeki Octicons `mark-github-16` yolu, alt bilgideki GitHub bağlantısı. | Kod çizimi MIT bildirimiyle dağıtılır. GitHub marka kullanım koşulları ayrıca geçerlidir. [Octicons](https://github.com/primer/octicons/blob/ea8e6bb79894cc7e85564ee9b53d86b418738d04/icons/mark-github-16.svg) · [MIT](src/assets/brand/LICENSE-Octicons.txt) · [GitHub logosu](https://github.com/logos) |
 | Instagram, LinkedIn, TikTok ve X | Kanal adlarıyla erişilebilir metin bağlantıları. | Marka çizimi dağıtımı için gerekli koşullar doğrulanamadığı için metin kullanılır. Kanalın yayın durumu kendi içerik kaydına bağlıdır. |
-| Takım kimlikleri ve proje görselleri | Takım logoları, proje ekran görüntüleri, CALY karakteri ve üçüncü taraf medya. | Dosya, sürüm, hak sahibi, kredi, site gösterimi ve kaynak dağıtımı ayrı teyit gerektirir. Korumalı inceleme kopyaları ayrı tutulur. |
+| Proje görselleri | Beş projede küçük resim ve ayrıntı görseli. | Dosya ve kullanım koşulları [aşağıda](#proje-görselleri). |
 | Okul fotoğrafı | Gelecekteki Hakkımızda görseli. | Fotoğrafçı, okul ve varsa ayrıca gerekli izinler belgelenir. Yazılım lisansı dışında kalır. [Fotoğraf iş akışı](MAINTENANCE.md#okul-fotoğrafı) |
 | Diğer malzeme | Editoryal metinler, dış veri setleri, dış depolardaki varlıklar ve diğer üçüncü taraf malzeme. | Her malzeme kendi izin ve lisansına tabidir. Editoryal içeriğe genel bir yeniden kullanım lisansı verilmedi. |
 
@@ -24,6 +24,18 @@
 Bu belge UHRET veya Fenix görsellerini çoğaltma, değiştirme ya da yeniden dağıtma izni vermez. Kamusal sitenin kendisi, Git deposu, türevler ve başka bir projede kullanım için kapsamı dosya bazında yetkili hak sahipleriyle doğrulayın. UHRET adına konuştuğunuz, resmî bir bağlantınız veya onayınız olduğu izlenimini yaratacak kullanımlardan kaçının.
 
 Ek izin için [UHRET’in GitHub organizasyonu](https://github.com/UHRET) üzerinden teyit edilmiş iletişim yolunu kullanarak yetkili temsilciye başvurun. Dosyayı, kullanım amacını, dağıtım yerini ve planlanan değişiklikleri açıklayın. Belirli bir gelen kutusunun atanması ve izin verme yetkisi [yayın onaylarında](docs/publication.md) değerlendirilir.
+
+## Proje görselleri
+
+320, 640 ve 1024 piksel WebP türevleri `src/assets/projects/` altında yer alır. Kaynak arşiv görselleri proje konusuna bağlam sağlar. Site kodunun GPL-3.0-only lisansı bu dosyalara yeni bir lisans vermez.
+
+| Dosya öneki | Kaynak ve kapsam |
+|---|---|
+| `ares-jezero-` | Fergason ve diğerleri, USGS Astrogeology, MRO Context Camera Jezero mozaiğinden kırpım. USGS kaydı CC0 1.0 işaretlidir. [Kaynak](https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-context-camera-orthorectified-image-mosaic) |
+| `blindspot-` | QK norm paneli ve deney koşulları. Özgün panel Apache-2.0, NASA SAME/SAME-R verileri CC0-1.0. Karede üçüncü taraf makale görselleri ve 3B modeller yoktur. [Panel](https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/dashboard/index.html) · [Apache-2.0](src/assets/legal/BlindSpot-Apache-2.0.txt) · [Model C bildirimi](src/assets/legal/BlindSpot-Model-C-NOTICE.txt) |
+| `caly-apollo-` | Oyunda da kaynak olarak kullanılan Apollo 17 fotoğrafı, NASA/Harrison Schmitt. [Fotoğraf](https://science.nasa.gov/resource/apollo-17-gene-cernan-in-lunar-roving-vehicle/) · [NASA kullanım koşulları](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
+| `earthsona-` | EarthSona 0.1.1 sürüm adayı, Asteronix. Gece Işıkları, Okyanus Akıntıları, GEDI ve ISS Yıldırım görselleri NASA Scientific Visualization Studio’ya aittir. [Tam krediler](https://github.com/grassified/EarthSona/blob/f2b2a98ef39dcff86a256d19261f629317225225/docs/DATASETS.md) · [SVS dağıtım koşulları](https://svs.gsfc.nasa.gov/help/) |
+| `solar-iss-` | NASA/Johnson Space Center, Kjell Lindgren’in ARED kullanımı, ISS044-E-24392 numaralı arşiv fotoğrafından kırpım. [Fotoğraf](https://images.nasa.gov/details/iss044e024392) · [NASA kullanım koşulları](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
 
 ## Yazı tipi alt kümesini yeniden üretme
 

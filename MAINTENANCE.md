@@ -29,22 +29,22 @@ Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnc
 
 ## Medya
 
-Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle. Korumalı CALY karesi bu süreç tamamlanana kadar özel incelemede kalır.
+Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle.
 
 ### Okul fotoğrafı
 
-Site sahibi boş avluyu fotoğrafladığında fotoğrafçıdan ve okulca gösterilen yetkiliden dosya bazında izin al. Yüz, plaka ve başka tanımlayıcıları kadraj dışında tut. Özgün dosyayı çevrimdışı sakla. Görsel yönünü uygula, GPS dahil EXIF, XMP ve IPTC içermeyen WebP varyantları dışa aktar ve çıktıyı metadata denetleyicisiyle kontrol et.
+Okul fotoğrafı için fotoğrafçıdan ve okulun yetkili temsilcisinden dosya bazında izin al. Yüz, plaka ve başka tanımlayıcıları kadraj dışında tut. Özgün dosyayı çevrimdışı sakla. Görsel yönünü uygula, GPS dahil EXIF, XMP ve IPTC içermeyen WebP varyantları dışa aktar ve çıktıyı metadata denetleyicisiyle kontrol et.
 
 Onaylanan gelecekteki değişiklikte Hakkımızda şablonuna (`src/about.njk`) şartlı bir görsel ekle. Proje medya kaydındaki `src`, gerçek boyutlar, `variants`, `credit`, `source` ve `alt.tr`/`alt.en` modelini kullan. Görsel genişliklerini gerçek yerleşime göre seç. [Mevcut şablondaki](src/_includes/project-media.njk) `srcset` ve `sizes` uygulamasını örnek al. Okul görselinin Hakkımızda’ya özgü veri kaydı, kopyalama kapısı ve çıktı kontrolü gelecekteki değişikliğe dahildir. Okul görselini bir proje kaydına bağlama. Yalnız onaylı varyantları [yerel varlık kopyalama akışına](eleventy.config.cjs) dahil et. İki dilde alternatif metin, görünür fotoğrafçı kredisi, sabit boyutlar, gerekliyse ekran altı tembel yükleme, dar ve geniş ekranda kaynak seçimi ile performans bütçesini doğrula. [Fotoğrafın lisans durumu](BRAND.md#varlık-envanteri)
 
 ## Kalite ve güncellemeler
 
-- `npm run build`, `npm run check` ve gerekiyorsa yukarıdaki inceleme kontrolünü çalıştır. Türkçe/İngilizce eş rotaları, JavaScript kapalıyken gezinmeyi, klavye odağını, %200 yakınlaştırmayı, dar ekranda taşmayı, açık/koyu/sistem temasını ve azaltılmış hareketi kontrol et. İnsan ekran okuyucu testi ile otomatik denetimi ayrı kaydet. [İnsan kabulü](docs/publication.md#onaylı-adayda-insan-kabulü)
-- `npm ls --all`, `npm audit` ve `npm audit --omit=dev` çalıştır. Etkilenen sürümü ve çağıran bağımlılığı upstream bildirimiyle eşleştir. Node güvenlik yamalarında [resmî duyuruları](https://nodejs.org/en/blog/vulnerability) ve LTS hattını kontrol et. Pin değişirse `.nvmrc`, `package.json` ve `package-lock.json` birlikte güncellenir. Temiz kurulum, iki çıktı ve regresyonları yenile. 9 Aralık 2026 veya sonrasında duyurulan Node güvenlik sürümünü yayın öncesinde tekrar kontrol et.
+- `npm run build`, `npm run check` ve gerekiyorsa yukarıdaki inceleme kontrolünü çalıştır. Türkçe/İngilizce eş rotaları, JavaScript kapalıyken gezinmeyi, klavye odağını, %200 yakınlaştırmayı, dar ekranda taşmayı, açık/koyu/sistem temasını ve azaltılmış hareketi kontrol et. İnsan ekran okuyucu testi ile otomatik denetimi ayrı kaydet. [İnsan kontrolleri](docs/publication.md#insan-kontrolleri)
+- `npm ls --all`, `npm audit` ve `npm audit --omit=dev` çalıştır. Etkilenen sürümü ve çağıran bağımlılığı upstream bildirimiyle eşleştir. Node güvenlik yamalarında [resmî duyuruları](https://nodejs.org/en/blog/vulnerability) ve LTS hattını kontrol et. Pin değişirse `.nvmrc`, `package.json` ve `package-lock.json` birlikte güncellenir. Temiz kurulum, iki çıktı ve regresyonları yenile.
 - [Mimari bütçeleri](docs/adr/001-static-site.md#performans-bütçesi) koru. Şablon, CSS, font veya medya değişikliklerinde etkilenen rotanın soğuk Lighthouse ölçümlerini kaydet. Onaylı çıktı ile kaynak ağacını ayrı ayrı kişisel bilgi, sır ve izin açısından denetle.
 
 ## Yayın, geri alma ve devir
 
-[Yayın onaylarını](docs/publication.md) yetkiliyle kapat. [Pages kılavuzu](docs/pages-release.md) temiz aday, `npm run check -- --first-release`, dağıtım SHA’sı, canlı doğrulama ve geri alma sırasını belirler. `CHANGELOG.md` ile İngilizce eşini tam SHA ve doğrulama kayıtlarıyla hazırlayın. Etiket, release ve dağıtım için yayın yetkisini kaydedin.
+[Yayın onaylarını](docs/publication.md) yetkiliyle kapat. [Pages kılavuzu](docs/pages-release.md) temiz aday, `npm run check -- --first-release`, dağıtım SHA’sı, canlı doğrulama ve geri alma sırasını belirler. `CHANGELOG.md` ve İngilizce eşinde sürümün kapsamını güncelle. Dağıtım SHA’sını ve denetimleri GitHub sürüm kaydına bağla. Etiket, release ve dağıtım için yayın yetkisini kaydedin.
 
 Bir sonraki bakım ekibine depo erişim rollerini, iki dilin editörünü, danışman/yayın irtibatını, korunmuş önceki üretim SHA’sını, son test sonuçlarını, bekleyen izinleri ve güvenlik kanalının sorumlusunu devret. Özel belgeleri yetkili saklama alanında göster. Anahtarları veya parolaları devir metnine koyma. Yeni bakımcı temiz kurulum, yerel doğrulama ve geri alma adımlarını güvenli bir ortamda prova eder.

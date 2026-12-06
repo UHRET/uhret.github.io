@@ -104,5 +104,27 @@
     "Blender"
   ],
   "codeLicense": "Apache-2.0",
-  "maturity": "prototype"
+  "maturity": "prototype",
+  "media": {
+    "publication": "approved",
+    "src": "/assets/projects/blindspot-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "credit": "QK norm · NASA SAME / SAME-R",
+    "source": "https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/dashboard/index.html",
+    "alt": {
+      "tr": "BlindSpot Explorer panelinde NASA SAME ve SAME-R deney bulguları ve açılmış deney koşulları.",
+      "en": "BlindSpot Explorer dashboard with NASA SAME and SAME-R findings and expanded test conditions."
+    },
+    "variants": [
+      {
+        "src": "/assets/projects/blindspot-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/projects/blindspot-640.webp",
+        "width": 640
+      }
+    ]
+  }
 }

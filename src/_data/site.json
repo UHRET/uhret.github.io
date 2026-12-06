@@ -80,7 +80,7 @@
         "paused": "Geliştirme duraklatıldı",
         "archived": "Arşivlendi"
       },
-      "openImage": "Ekran görüntüsünü aç",
+      "openImage": "Görseli aç",
       "socialTitle": "Sosyal medya",
       "eventParticipation": "Bursa’daki NASA Space Apps Challenge’a takımlarımızla katıldık ve etkinliğin problemleri için yazılım prototipleri geliştirdik."
     },
@@ -152,7 +152,7 @@
         "paused": "Development paused",
         "archived": "Archived"
       },
-      "openImage": "Open screenshot",
+      "openImage": "Open image",
       "socialTitle": "Social media",
       "eventParticipation": "Our teams took part in the NASA Space Apps Challenge in Bursa and built software prototypes for its challenges."
     }
@@ -233,6 +233,18 @@
       "language": "tr"
     },
     {
+      "id": "uhret-email",
+      "kind": "email",
+      "url": "mailto:oztimurlarmtaluhret@gmail.com",
+      "label": {
+        "tr": "UHRET e-postası",
+        "en": "Email UHRET"
+      },
+      "contact": "community",
+      "publication": "approved",
+      "footer": "contact"
+    },
+    {
       "id": "github",
       "kind": "github",
       "url": "https://github.com/UHRET",
@@ -254,6 +266,54 @@
       },
       "contact": "projects",
       "publication": "baseline"
+    },
+    {
+      "id": "instagram",
+      "kind": "social",
+      "url": "https://www.instagram.com/oztimurlaruhret/",
+      "label": {
+        "tr": "Instagram",
+        "en": "Instagram"
+      },
+      "contact": "social",
+      "publication": "approved",
+      "footer": "contact"
+    },
+    {
+      "id": "linkedin",
+      "kind": "social",
+      "url": "https://www.linkedin.com/in/uhret-hackathon-robotik-ve-elektronik-toplulu%C4%9Fu-59982b452/",
+      "label": {
+        "tr": "LinkedIn",
+        "en": "LinkedIn"
+      },
+      "contact": "social",
+      "publication": "approved",
+      "footer": "contact"
+    },
+    {
+      "id": "tiktok",
+      "kind": "social",
+      "url": "https://www.tiktok.com/@oztimurlaruhret",
+      "label": {
+        "tr": "TikTok",
+        "en": "TikTok"
+      },
+      "contact": "social",
+      "publication": "approved",
+      "footer": "contact"
+    },
+    {
+      "id": "x",
+      "kind": "social",
+      "url": "https://x.com/oztimurlaruhret",
+      "label": {
+        "tr": "X",
+        "en": "X"
+      },
+      "contact": "social",
+      "publication": "approved",
+      "footer": "contact"
     }
   ],
   "school": "Öztimurlar Mesleki ve Teknik Anadolu Lisesi",

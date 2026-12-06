@@ -1,4 +1,6 @@
-# İlk yayın öncesi onaylar
+# Yayın kapsamı ve içerik izinleri
+
+[English](#english)
 
 Yayın yetkilisi kararları ve kullanım kapsamını depo dışında kaydeder. Okul ve danışman kurumsal temsil, üst kulüp ifadesi ve veri sorumluluğunu doğrular. Bakımcı, kamuya açık birincil kaynaklara dayanan özgün proje açıklamalarını ve belgelenen takım ve etkinlik ilişkilerini yayıma kabul edebilir. Danışman ve ekiplerin olağan editoryal geri bildirimleri bakım sürümünde değerlendirilir. Kurum adına yapılan beyanlar, yayımlanmamış bilgiler ve üçüncü taraf materyalleri için ilgili yetki ve haklar ayrıca doğrulanır. Yeni iletişim kanalları için hesap sahibi ve bakım sorumlusu doğrulanır.
 
@@ -12,7 +14,9 @@ Amblem, Fenix, türevleri ve seçilen proje medyası için web gösterimi ve kam
 
 Site kodu form, üyelik veritabanı, analitik, reklam, izleme çerezi veya harici gömme kullanmaz. Tema depolama davranışı [mimari kararda](adr/001-static-site.md) kayıtlıdır. Fenix Snake sesi varsayılan olarak kapalıdır. Oyun sesi ve puan, açık tarayıcı oturumundaki bellekte kalır. Ziyaretçi okul, proje veya platform bağlantısını izlerse hedef hizmet kendi veri akışını yönetir. E-posta gönderildiğinde gönderen adresi, mesaj ve ekler posta hizmetlerince ve gelen kutusu sorumlusunca işlenebilir. Öğrenciye ait belge talep edilmeden önce yetkili kanal ve süreç belirlenir. Depo katkıları ve bildirimleri GitHub üzerinden yürüyen ayrı süreçlerdir. Danışmanlar ilk uygunluk incelemesini yapabilir ve okul yönetiminden hangi onayların gerektiğini belirleyebilir.
 
-## Onaylı adayda insan kabulü
+## İnsan kontrolleri
+
+İlk sürümün ekran okuyucu testi v2.0.1 yol haritasındadır. Önceki fiziksel cihaz kabulünü ilgili sürümle kaydedin. Tarayıcı otomasyonu sonuçlarını ayrı raporlayın.
 
 - Fiziksel telefonda dikey ve yatay yönde menüyü, dil geçişini, proje kaynaklarını ve alt bant bağlantılarını dokunarak dene.
 - Orca/Firefox ve varsa VoiceOver/Safari veya NVDA ile skip hedefini, landmark sırasını, Menü açma ve kapama anonsunu, proje sayfa yolunu ve liste öğelerini dinle. Türkçe okul adını, İngilizce geçişi ve görsel alternatiflerinin bağlamını kontrol et.
@@ -22,3 +26,11 @@ Site kodu form, üyelik veritabanı, analitik, reklam, izleme çerezi veya haric
 ## Güvenlik bildirim yolu
 
 Doğrulanmış özel bildirim yolu ve sorumlusu için [depo güvenlik politikasına](../SECURITY.md) bakın. `security.txt` isteğe bağlıdır. Eklenirse yalnız izlenen ve yetkilendirilmiş özel kanalı belirtin.
+
+## English
+
+The site describes UHRET as a student-led community. An authorized maintainer confirms the publication scope. School representation and statements on the school's behalf require applicable authorization. Use factual, sourced project descriptions, include approved community contact destinations and record media rights for both site display and public Git distribution. Keep student information, credentials, permission records and review artifacts out of public output.
+
+The website uses no forms, analytics or tracking cookies. Theme preference stays in the browser. External links and email are handled by the destination services. Keep any new data collection within an authorized scope.
+
+Record automated checks, physical device tests and human screen-reader tests separately. For release and rollback, follow the [Pages guide](pages-release.md#english). See the [security policy](en/SECURITY.md) for sensitive reports.
