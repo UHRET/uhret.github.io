@@ -27,7 +27,7 @@
         {% if socials.length %}
         <ul class="social-icons" role="list">
           {% for item in socials %}
-          <li><a href="{{ item.url }}"{% if item.kind == "social" %} class="social-text"{% endif %} aria-label="{{ item.label[lang] }}" title="{{ item.label[lang] }}"{% if item.language %} hreflang="{{ item.language }}"{% endif %}>
+          <li><a href="{{ item.url }}"{% if item.kind == "social" and item.id not in ["linkedin", "x"] %} class="social-text"{% endif %} aria-label="{{ item.label[lang] }}" title="{{ item.label[lang] }}"{% if item.language %} hreflang="{{ item.language }}"{% endif %}>
             {% include "social-icon.njk" %}
           </a></li>
           {% endfor %}

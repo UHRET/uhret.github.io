@@ -2,6 +2,10 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.0.1
+
+- Official LinkedIn and X footer icons and simpler maintenance and publication guidance.
+
 ## 2.0.0
 
 - Turkish and English home, About, Contact, project index and detail pages generated with Eleventy and shared Nunjucks templates.
@@ -11,4 +15,4 @@
 - Separate production and local review builds, publication gates for content and media, and automated route and budget checks.
 - Bilingual contribution and maintenance guides, GPL-3.0-only scope for original source code and a separate asset rights inventory.
 
-[Image sources and terms](BRAND.md#project-images) · [2.0.1 roadmap](ROADMAP.md#201-maintenance-release)
+[Image sources and terms](BRAND.md#project-images) · [2.0.2 roadmap](ROADMAP.md#202-maintenance-release)

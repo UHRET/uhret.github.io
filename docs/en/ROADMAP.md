@@ -10,7 +10,7 @@ Website 2.0 includes Eleventy-based Turkish and English pages, a shared project 
 
 The publication scope, build checks and live verification steps for the first release are documented. [Publication scope](../publication.md) · [Pages migration](../pages-release.md)
 
-## 2.0.1 maintenance release
+## 2.0.2 maintenance release
 
 - Editorial and factual corrections in both languages based on feedback from advising teachers and project teams.
 - A school photograph, social media icons and updated project images where usage rights permit. Update project descriptions where needed.

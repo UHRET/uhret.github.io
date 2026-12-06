@@ -2,11 +2,9 @@
 
 [English](#english)
 
-Yayın yetkilisi kararları ve kullanım kapsamını depo dışında kaydeder. Okul ve danışman kurumsal temsil, üst kulüp ifadesi ve veri sorumluluğunu doğrular. Bakımcı, kamuya açık birincil kaynaklara dayanan özgün proje açıklamalarını ve belgelenen takım ve etkinlik ilişkilerini yayıma kabul edebilir. Danışman ve ekiplerin olağan editoryal geri bildirimleri bakım sürümünde değerlendirilir. Kurum adına yapılan beyanlar, yayımlanmamış bilgiler ve üçüncü taraf materyalleri için ilgili yetki ve haklar ayrıca doğrulanır. Yeni iletişim kanalları için hesap sahibi ve bakım sorumlusu doğrulanır.
+Yetkili bakımcılar rutin içerik değişikliklerini ve sürümleri onaylayabilir. Kaynaklı proje açıklamaları ve rutin bakım için okul onayı gerekmez. Okul adına beyanlarda ve kurumsal temsil söz konusu olduğunda ilgili yetkiyi doğrulayın.
 
-İlk yayında UHRET, öğrencilerin yürüttüğü bir topluluk olarak tanıtılır. Bakımcının kapsam kararıyla üst kulüp adı kaynakta ve sitede yer almaz. Bu ilişki ileride kullanılacaksa yetkili okul temsilcisi iki dilli ifadeyi ve web ile açık kaynak kapsamını onaylar.
-
-Amblem, Fenix, türevleri ve seçilen proje medyası için web gösterimi ve kamusal Git dağıtımı ayrı onaylanır. Kodun ve diğer varlıkların hak kapsamı [marka ve lisans envanterinde](../BRAND.md) açıklanır. Kamusal kaynak ağacına alınacak bir dosyaya her iki kullanım için de izin gerekir. Öğrenci bilgilerini ve onay belgelerini ortak kaynak ve artefaktların dışında tutun.
+Bir görseli sitede ve açık Git deposunda yayımlamadan önce telif, marka koşulları ve kişisel veri açısından kontrol edin. Hak sahibinin kapsamı belli sözlü veya yazılı izni yeterlidir. Küçük değişikliklerde ayrı onay paketi gerekmez. Gerekli kaynak ve krediyi [varlık envanterinde](../BRAND.md) belirtin. Özel izin yazışmalarını ve öğrenci bilgilerini depoya eklemeyin.
 
 İlk yayın adımları için [Pages geçiş kılavuzunu](pages-release.md) izleyin. Yerel inceleme `noindex, nofollow` taşır ve loopback üzerinde açılır. İndeksleme yönergeleri erişim denetimi sağlamaz. Üretim dağıtım girdisi `_site/` dizinidir.
 
@@ -16,7 +14,7 @@ Site kodu form, üyelik veritabanı, analitik, reklam, izleme çerezi veya haric
 
 ## İnsan kontrolleri
 
-İlk sürümün ekran okuyucu testi v2.0.1 yol haritasındadır. Önceki fiziksel cihaz kabulünü ilgili sürümle kaydedin. Tarayıcı otomasyonu sonuçlarını ayrı raporlayın.
+İlk sürümün ekran okuyucu testi v2.0.2 yol haritasındadır. Önceki fiziksel cihaz kabulünü ilgili sürümle kaydedin. Tarayıcı otomasyonu sonuçlarını ayrı raporlayın.
 
 - Fiziksel telefonda dikey ve yatay yönde menüyü, dil geçişini, proje kaynaklarını ve alt bant bağlantılarını dokunarak dene.
 - Orca/Firefox ve varsa VoiceOver/Safari veya NVDA ile skip hedefini, landmark sırasını, Menü açma ve kapama anonsunu, proje sayfa yolunu ve liste öğelerini dinle. Türkçe okul adını, İngilizce geçişi ve görsel alternatiflerinin bağlamını kontrol et.
@@ -29,7 +27,7 @@ Doğrulanmış özel bildirim yolu ve sorumlusu için [depo güvenlik politikas�
 
 ## English
 
-The site describes UHRET as a student-led community. An authorized maintainer confirms the publication scope. School representation and statements on the school's behalf require applicable authorization. Use factual, sourced project descriptions, include approved community contact destinations and record media rights for both site display and public Git distribution. Keep student information, credentials, permission records and review artifacts out of public output.
+Authorized maintainers can approve routine updates and releases. Factual project descriptions and routine maintenance need no school approval. Verify authority for statements made on the school's behalf. For assets, check copyright, brand terms, privacy, and permission for website use and public Git distribution. Informal permission from the rightsholder is sufficient when its scope is clear. Minor updates need no separate approval package. Keep private records and credentials out of the repository.
 
 The website uses no forms, analytics or tracking cookies. Theme preference stays in the browser. External links and email are handled by the destination services. Keep any new data collection within an authorized scope.
 

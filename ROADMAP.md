@@ -10,7 +10,7 @@ Website 2.0, Eleventy tabanlı Türkçe ve İngilizce sayfaları, paylaşılan p
 
 İlk sürümün yayın kapsamı, derleme ve canlı doğrulama adımları belgelenmiştir. [Yayın kapsamı](docs/publication.md) · [Pages geçişi](docs/pages-release.md)
 
-## 2.0.1 bakım sürümü
+## 2.0.2 bakım sürümü
 
 - Danışman öğretmenler ve proje ekiplerinden gelen geri bildirimlere göre iki dilde editoryal ve olgusal düzeltmeler.
 - Kullanım izni bulunan okul fotoğrafı, sosyal medya simgeleri ve güncellenmiş proje görselleri. Gerektiğinde proje açıklamalarının güncellenmesi.

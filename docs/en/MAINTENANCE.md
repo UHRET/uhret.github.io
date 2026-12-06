@@ -45,6 +45,6 @@ In a future approved change, add a conditional image to the About template (`src
 
 ## Release, rollback and handover
 
-Resolve [publication approvals](../publication.md) with the authorized parties. The [Pages guide](../pages-release.md) covers a clean candidate, `npm run check -- --first-release`, deployment SHA, live checks and rollback. Update both changelogs with the release scope. Link the deployment SHA and checks from the GitHub release. Record authorization for tagging, releasing and deploying.
+For routine updates, summarize the scope and checks in the PR. Informal permission from the rightsholder is sufficient when its scope is clear. Resolve [publication approvals](../publication.md) with the authorized parties. The [Pages guide](../pages-release.md) covers a clean candidate, `npm run check -- --first-release`, deployment SHA, live checks and rollback. Update both changelogs with the release scope. Link the deployment SHA and checks from the GitHub release. Record authorization for tagging, releasing and deploying.
 
 Hand over repository access roles, both language editors, adviser and publishing contacts, the preserved prior production SHA, test results, pending permissions and the security reporting owner. Show private records in the approved storage location. Keep keys and passwords out of handover notes. The incoming maintainer should rehearse clean installation, local verification and rollback in a safe environment.
