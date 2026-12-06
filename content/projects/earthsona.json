@@ -1,0 +1,117 @@
+{
+  "slug": "earthsona",
+  "team": "asteronix",
+  "event": "space-apps-bursa-2026",
+  "status": "documented",
+  "publication": "approved",
+  "category": "educational",
+  "tr": {
+    "title": "EarthSona",
+    "summary": "NASA’nın yayımladığı Dünya görsellerini tarayıcıda sese dönüştüren keşif ve müzik uygulaması.",
+    "sections": [
+      {
+        "heading": "Dünya görüntülerini dinlemek",
+        "paragraphs": [
+          "Asteronix, Bursa’daki NASA Space Apps Challenge’da Dünya görsellerini sesle keşfetmenin yollarını aradı. EarthSona, NASA’nın yayımladığı gece ışıkları, okyanus akıntıları, orman örtüsü yüksekliği ve yıldırım görselleştirmelerini müzikal keşif için kullanıyor."
+        ]
+      },
+      {
+        "heading": "Haritadan stüdyoya",
+        "paragraphs": [
+          "Oynatıcıda bir görsel seçip haritada bir noktaya dokunun veya otomatik taramayı başlatın. Uygun görselleri küre üzerinde de inceleyebilirsiniz. Örneğin Gece Işıkları’nda Batı Hindistan’ı seçin. Sonification Lab bu örnekte yükselen notalara karşılık gelen renkleri ve kaplama oranını gösterir. Motifi Studio’nun 16 adımlı dizisine alıp notaları ve tempoyu düzenleyebilir, WAV olarak dışa aktarabilirsiniz.",
+          "TypeScript ve Vite ile geliştirilen uygulama, ekranda görünen pikselleri örnekler ve Web Audio API ile tarayıcıda çalar. Gece ışıklarında belirli mor tonları yükselen, turuncu tonları alçalan bir ezgiye karşılık gelebilir. Laboratuvardaki oranlar görüntüdeki renklerin kapladığı alanı gösterir. Fiziksel raster değerlerini ölçü birimleriyle seslendirmek gelecekteki çalışma olarak belgeleniyor."
+        ]
+      },
+      {
+        "heading": "Etkinlik sonrası geliştirme",
+        "paragraphs": [
+          "Takım, etkinliğin ardından oynatıcıyı ve üretim araçlarını geliştirmeye devam etti. Aralık başında özgün deponun ana dalına alınan 0.1.1 sürüm adayı, büyük veri görsellerini gerektiğinde yükleme, yükleme hatalarında yeniden deneme ve Studio dışa aktarımında klavye odağını koruma gibi iyileştirmeler içeriyor. 0.1.1 sürüm adayı henüz genel kullanıma açılmadı. Bağlantı EarthSona’nın şu an yayımdaki sürümünü açar. Adayın ayrıntıları sürüm notlarında, görsellerin kaynakları ve koşulları veri kümesi kılavuzunda."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "EarthSona",
+    "summary": "A browser-based exploration and music app that turns NASA-published Earth visualizations into sound.",
+    "sections": [
+      {
+        "heading": "Listening to images of Earth",
+        "paragraphs": [
+          "At the NASA Space Apps Challenge in Bursa, Asteronix explored how sound could help people discover Earth imagery. EarthSona uses NASA visualizations of night lights, ocean currents, forest canopy height and lightning as material for musical exploration."
+        ]
+      },
+      {
+        "heading": "From the map to the studio",
+        "paragraphs": [
+          "Choose a visualization in the Player, then tap a point on the map or start an automatic scan. Some images are also available on the globe. Try Western India in Night Lights. Sonification Lab shows the colors and coverage behind the rising notes in that sample. Send the motif to Studio’s 16-step sequencer to edit notes and tempo and export a WAV file.",
+          "Built with TypeScript and Vite, EarthSona samples visible pixels and plays the result in the browser through the Web Audio API. In Night Lights, some shades of purple produce a rising phrase and orange can produce a falling one. Percentages in the Lab describe how much of the image sample those colors cover. Sonifying physical raster values in measured units is documented as future work."
+        ]
+      },
+      {
+        "heading": "Development after the event",
+        "paragraphs": [
+          "The team continued work on the player and creative tools after the event. The 0.1.1 release candidate merged into the original repository in early December. It loads large dataset images on demand, lets visitors retry failed loads and preserves keyboard focus during Studio export. The 0.1.1 candidate is still under review. The link opens the version currently available to the public. The changelog describes the candidate, and the dataset guide records imagery sources and terms."
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "repository",
+      "label": {
+        "tr": "Kaynak kodu",
+        "en": "Source code"
+      },
+      "url": "https://github.com/grassified/EarthSona"
+    },
+    {
+      "type": "fork",
+      "label": {
+        "tr": "UHRET deposu",
+        "en": "UHRET repository"
+      },
+      "url": "https://github.com/UHRET/EarthSona"
+    },
+    {
+      "type": "demo",
+      "label": {
+        "tr": "EarthSona’yı tarayıcıda aç",
+        "en": "Open EarthSona in your browser"
+      },
+      "url": "https://earthsona.netlify.app/",
+      "primary": true
+    },
+    {
+      "type": "source",
+      "label": {
+        "tr": "Veri ve görsel kaynakları",
+        "en": "Data and image sources"
+      },
+      "url": "https://github.com/grassified/EarthSona/blob/354219f7ff18db735c6bde40163a79906446f3be/docs/DATASETS.md"
+    },
+    {
+      "type": "source",
+      "label": {
+        "tr": "Kod lisansı metni",
+        "en": "Software license text"
+      },
+      "url": "https://github.com/grassified/EarthSona/blob/main/LICENSE"
+    },
+    {
+      "type": "documentation",
+      "label": {
+        "tr": "Sürüm notları",
+        "en": "Release notes"
+      },
+      "url": "https://github.com/grassified/EarthSona/blob/main/CHANGELOG.md"
+    }
+  ],
+  "technologies": [
+    "TypeScript",
+    "Vite",
+    "Web Audio API"
+  ],
+  "codeLicense": "GNU GPL v3",
+  "maturity": "released",
+  "development": "active"
+}

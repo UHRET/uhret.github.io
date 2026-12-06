@@ -1,30 +1,62 @@
 {
   "tr": {
-    "identity": "UHRET web sitesinin iki dilli kaynak taslağı.",
+    "identity": "Bursa’daki {school} öğrencilerinin yürüttüğü teknoloji topluluğu.",
+    "membershipTitle": "Üyelik",
+    "membership": [
+      "Yeni üyeleri okul dönemlerinin başında alıyoruz. Başvuru hakkı şimdilik Öztimurlar MTAL’de Anadolu Teknik Programı (ATP) öğrencileriyle sınırlı.",
+      "İleride Anadolu Meslek Programı (AMP) öğrencilerine, daha sonra da okul dışından öğrencilere açılmayı hedefliyoruz.",
+      "Katılmayı düşünüyorsanız UHRET ekibine danışabilirsiniz."
+    ],
+    "activitySummary": "Hackathonlarda geliştirdiğimiz yazılım prototiplerini ve kaynaklarını paylaşıyoruz. Robotik ve elektronik çalışmaları için hazırlık yapıyoruz.",
     "about": {
       "title": "Hakkımızda",
-      "description": "UHRET web sitesinin hakkında sayfası."
+      "description": "UHRET’in öğrenci ekipleri, hackathon deneyimi ve robotik hazırlıkları.",
+      "approachTitle": "Birlikte nasıl çalışıyoruz?",
+      "approach": "Öğrencilerin bir fikri ekipçe araştırmasını, prototipe dönüştürmesini ve sunmasını amaçlıyoruz. Hackathonlarda problemi inceliyor, işi paylaşıyor ve sınırlı sürede bir prototip ortaya çıkarıyoruz. Proje kaynaklarını erişilebilir tutmak, sonraki ekiplerin çalışmayı anlamasına ve sürdürebilmesine yardımcı oluyor.",
+      "portfolioTitle": "Hackathon deneyimi",
+      "portfolio": "Bursa’daki NASA Space Apps Challenge’da takımlarımız yazılım prototipleri geliştirdi. Projeler sayfasında neler yaptığımızı anlatıyor ve kaynakları paylaşıyoruz.",
+      "developmentTitle": "Robotik ve elektronik hazırlıkları",
+      "development": "Yazılım ve hackathon deneyimimizi donanım projelerine de taşımayı hedefliyoruz. Robotik ve elektronik için sensörler, kontrol sistemleri ve devrelerle yapılabilecek küçük prototipler üzerine hazırlık yapıyoruz. Uzun vadede tasarım, deneme ve test adımlarını öğrencilerin birbirinden öğrenebileceği düzenli bir çalışma biçimine dönüştürmek istiyoruz.",
+      "contactAction": "İletişim yolları"
     },
     "contact": {
       "title": "İletişim",
+      "description": "UHRET’e üyelik, proje, etkinlik ve iş birliği hakkında ulaşabileceğiniz kanallar.",
+      "summary": "Üyelik, etkinlik veya iş birliği hakkında UHRET’e ulaşın.",
       "schoolTitle": "Okul üzerinden iletişim",
+      "schoolIntro": "Okul izni veya resmî yazışma gerektiren konularda okulun resmî iletişim kanalını kullanın.",
       "projectsTitle": "Projeler ve kaynaklar",
-      "description": "UHRET sitesi için kullanılabilir bağlantılar.",
-      "summary": "UHRET sitesi için kullanılabilir bağlantılar."
+      "projectsIntro": "UHRET’in GitHub profilinden yayımlanan çalışmalara ulaşabilirsiniz. Bir projeye katkıda bulunmak için ilgili deponun katkı yönergelerine bakın."
     }
   },
   "en": {
-    "identity": "Bilingual source draft for the UHRET website.",
+    "identity": "A technology community run by students from {school} in Bursa, Türkiye.",
+    "membershipTitle": "Membership",
+    "membership": [
+      "We welcome new members at the start of school terms. For now, only students in the Anadolu Teknik Programı (ATP), the technical education track at Öztimurlar MTAL, are eligible to apply.",
+      "In the future, we hope to open membership to students in the Anadolu Meslek Programı (AMP), the vocational education track, and eventually to students from other schools.",
+      "If you’re interested in joining, ask the UHRET team."
+    ],
+    "activitySummary": "We share the software prototypes we build at hackathons and link to their source repositories. Our robotics and electronics work is in preparation.",
     "about": {
       "title": "About UHRET",
-      "description": "About the UHRET website."
+      "description": "UHRET’s student teams, hackathon experience and plans for robotics.",
+      "approachTitle": "How we work",
+      "approach": "We want students to work together to research an idea, turn it into a prototype and present it. At hackathons, we study the problem, divide up the work and build a prototype within a deadline. We share project resources so future teams can understand the work and build on it.",
+      "portfolioTitle": "Hackathon experience",
+      "portfolio": "Our teams built software prototypes at the NASA Space Apps Challenge in Bursa. See what we made and find the source repositories on our projects page.",
+      "developmentTitle": "Robotics and electronics",
+      "development": "We aim to build on our software and hackathon experience by working with hardware. We are preparing small prototype projects that could use sensors, control systems and circuits. Over time, we want students to learn from one another as they design, build and test.",
+      "contactAction": "Ways to get in touch"
     },
     "contact": {
       "title": "Contact",
+      "description": "How to contact UHRET about membership, projects, events or collaboration.",
+      "summary": "Get in touch with UHRET about membership, events or working together.",
       "schoolTitle": "Contact through the school",
+      "schoolIntro": "Use the school’s official contact page for matters that require school permission or official correspondence.",
       "projectsTitle": "Projects and repositories",
-      "description": "Available links for the UHRET website.",
-      "summary": "Available links for the UHRET website."
+      "projectsIntro": "UHRET’s GitHub profile links to published work. To contribute to a project, check the contribution guidelines in its repository."
     }
   }
 }

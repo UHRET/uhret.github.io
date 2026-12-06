@@ -1,0 +1,78 @@
+{
+  "slug": "solar-pulse",
+  "team": "solar-pulse",
+  "event": "space-apps-bursa-2026",
+  "status": "documented",
+  "publication": "approved",
+  "category": "educational",
+  "tr": {
+    "title": "Solar Pulse",
+    "summary": "Astronot sağlığı farkındalığı, egzersiz ve görev planlamasını bir araya getirmek için tasarlanmış eğitim prototipi.",
+    "sections": [
+      {
+        "heading": "Görevde günlük rutini planlamak",
+        "paragraphs": [
+          "Solar Pulse takımı, Bursa’daki NASA Space Apps Challenge’da astronotların yoğun görev takvimi, egzersiz ve dinlenme ihtiyaçlarını aynı çalışma alanında görmesini ele aldı. Proje belgesinde, bağlantının sınırlı olduğu bir görev senaryosunda sağlık farkındalığı ve planlama için tasarlanmış bir eğitim prototipi anlatılıyor."
+        ]
+      },
+      {
+        "heading": "Proje belgesinden bir kullanım örneği",
+        "paragraphs": [
+          "Belgedeki örnekte kullanıcı, koşu bandı, bisiklet ve direnç egzersizlerinin kayıtlı sürelerini bir günlük hedefle karşılaştırıyor. Görev planlayıcısında dinlenme aralıklarını ve takvim çakışmalarını inceleyebiliyor. Sağlık görünümü örnek kayıtları kullanıyor. Prototipin tıbbi veya operasyonel etkisi için saha doğrulaması bulunmuyor.",
+          "Tarif edilen tasarımda React, TypeScript ve Vite ile hazırlanan arayüz, aynı bilgisayardaki Python ve FastAPI servisine bağlanıyor. Servisin LM Studio üzerinden yerel Qwen çalıştırdığı belirtiliyor. Araştırma modu, önceden derlenmiş NASA metinlerinden ilgili pasajları seçip kaynakları kullanıcıya gösteriyor. Belgeye göre çevrimdışı kullanım için uygulama bağımlılıklarının ve modelin önceden kurulması gerekiyor."
+        ]
+      },
+      {
+        "heading": "Proje tanıtımına erişim",
+        "paragraphs": [
+          "Takım, etkinlik döneminde tanıtım belgesini özgün depoda yayımladı. Son depo değişikliği kod aktarımının tamamlanmadığını belirtiyor ve erişilemeyen önizleme bağlantısını kaldırıyor. Özgün depo ve UHRET kopyası üzerinden iş akışını okuyabilirsiniz. Uygulama kodu, çalıştırılabilir demo ve yazılım lisansı kamuya açık kaynaklardan doğrulanamadı."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Solar Pulse",
+    "summary": "An educational prototype designed around astronaut wellness, exercise and mission scheduling.",
+    "sections": [
+      {
+        "heading": "Planning a daily routine on a mission",
+        "paragraphs": [
+          "At the NASA Space Apps Challenge in Bursa, the Solar Pulse team explored how astronauts might see their exercise and rest needs alongside a busy mission schedule. Its project document describes an educational prototype for wellness awareness and planning in a scenario with limited connectivity."
+        ]
+      },
+      {
+        "heading": "A walkthrough from the project document",
+        "paragraphs": [
+          "In the documented example, a user compares recorded minutes of treadmill, cycling and resistance exercise with a daily goal. The mission planner shows rest periods and scheduling conflicts. The health view uses example records. The prototype’s medical or operational impact has yet to be validated in the field.",
+          "The documented design connects an interface built with React, TypeScript and Vite to a Python and FastAPI service on the same computer. The team describes running Qwen locally through LM Studio. Research mode selects relevant passages from a prepared collection of NASA texts and shows their sources to the user. According to the document, offline use requires installing the dependencies and model beforehand."
+        ]
+      },
+      {
+        "heading": "Accessing the project description",
+        "paragraphs": [
+          "The team published its project description in the original repository during the event. The latest repository change says that the source upload is incomplete and removes the unavailable preview link. You can read about the workflow in the original repository or the UHRET fork. Public materials did not verify application code, a runnable demo or a software license."
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "repository",
+      "label": {
+        "tr": "Proje belgesini oku",
+        "en": "Read the project documentation"
+      },
+      "url": "https://github.com/ilyascinar593-ops/solar-pulse",
+      "primary": true
+    },
+    {
+      "type": "fork",
+      "label": {
+        "tr": "UHRET deposu",
+        "en": "UHRET repository"
+      },
+      "url": "https://github.com/UHRET/solar-pulse"
+    }
+  ],
+  "maturity": "prototype"
+}

@@ -382,6 +382,7 @@ test("first release checks full details in both languages separately from approv
     record.en = { title: record.en.title, summary: record.en.summary, summaryOnly: true };
   });
   change("content/projects/earthsona.json", record => { delete record.tr.sections; });
+  change("src/_data/site.json", data => { data.parentClub = { publication: "pending" }; });
   const result = spawnSync("python3", ["scripts/check.py", "_site", "--first-release"],
     { cwd: root, encoding: "utf8" });
   assert.ifError(result.error);
@@ -389,7 +390,19 @@ test("first release checks full details in both languages separately from approv
   assert.match(result.stderr, /ares-mission-planner: full EN detail required/);
   assert.match(result.stderr, /earthsona: full TR detail required/);
   assert.match(result.stderr, /earthsona: project approval required/);
-  assert.match(result.stderr, /parentClub: approved institutional wording required/);
+  assert.match(result.stderr, /parentClub: approved institutional wording or explicit omission required/);
+  change("src/_data/site.json", data => { data.parentClub = { publication: "omitted", name: "Example" }; });
+  const omittedWithName = spawnSync("python3", ["scripts/check.py", "_site", "--first-release"],
+    { cwd: root, encoding: "utf8" });
+  assert.ifError(omittedWithName.error);
+  assert.equal(omittedWithName.status, 1);
+  assert.match(omittedWithName.stderr, /parentClub: approved institutional wording or explicit omission required/);
+  change("src/_data/site.json", data => { delete data.parentClub.name; });
+  const omittedWithoutName = spawnSync("python3", ["scripts/check.py", "_site", "--first-release"],
+    { cwd: root, encoding: "utf8" });
+  assert.ifError(omittedWithoutName.error);
+  assert.equal(omittedWithoutName.status, 1);
+  assert.doesNotMatch(omittedWithoutName.stderr, /parentClub:/);
 });
 
 test("primary links and independent lifecycle facts are shared by both languages", t => {

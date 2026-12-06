@@ -1,6 +1,7 @@
 {
-  "publication": "pending",
+  "publication": "approved",
   "tr": {
+    "intro": "UHRET, Bursa’daki {school}nde öğrencilerin yürüttüğü bir teknoloji topluluğudur. Hackathonlara katılıyor, yazılım geliştiriyor, robotik ve elektronik çalışmalarına hazırlanıyoruz.",
     "projectsAction": "Projeleri keşfet",
     "portfolioHeading": "Projelerimiz",
     "portfolioLink": "Tüm projeler",
@@ -9,9 +10,27 @@
     "activitiesHeading": "Çalışma alanlarımız",
     "aboutAction": "Topluluğu tanı",
     "contactAction": "Bize ulaşın",
-    "statisticsHeading": "Sayılarla UHRET"
+    "statisticsHeading": "Sayılarla UHRET",
+    "activities": [
+      {
+        "title": "Hackathon ve yazılım",
+        "summary": "Hackathonlara katılıyor, ekipler hâlinde yazılım prototipleri geliştiriyor ve proje kaynaklarını paylaşıyoruz.",
+        "state": "Geliştiriyoruz"
+      },
+      {
+        "title": "Robotik",
+        "summary": "Sensör ve kontrol sistemlerini kullanabileceğimiz robotik projelerine hazırlanıyoruz.",
+        "state": "Hazırlanıyoruz"
+      },
+      {
+        "title": "Elektronik",
+        "summary": "Basit devreler ve küçük elektronik prototipler üzerinde çalışmak için hazırlık yapıyoruz.",
+        "state": "Hazırlanıyoruz"
+      }
+    ]
   },
   "en": {
+    "intro": "UHRET is a technology community run by students from {school} in Bursa. We take part in hackathons, develop software and are preparing to work in robotics and electronics.",
     "projectsAction": "Explore projects",
     "portfolioHeading": "Our projects",
     "portfolioLink": "All projects",
@@ -20,6 +39,23 @@
     "activitiesHeading": "What we do",
     "aboutAction": "Meet UHRET",
     "contactAction": "Get in touch",
-    "statisticsHeading": "UHRET in numbers"
+    "statisticsHeading": "UHRET in numbers",
+    "activities": [
+      {
+        "title": "Hackathons and software",
+        "summary": "We take part in hackathons, build software prototypes in teams and share our project resources.",
+        "state": "Building prototypes"
+      },
+      {
+        "title": "Robotics",
+        "summary": "We’re preparing robotics projects that could use sensors and control systems.",
+        "state": "In preparation"
+      },
+      {
+        "title": "Electronics",
+        "summary": "We’re preparing to work with simple circuits and small electronics prototypes.",
+        "state": "In preparation"
+      }
+    ]
   }
 }

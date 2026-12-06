@@ -2,7 +2,7 @@
 
 [Türkçe](../../README.md)
 
-UHRET Website 2.0 uses Turkish by default. English pages under `/en/` use shared records. The source tree includes the bilingual routes, theme, UHRET brand assets and Fenix Snake. First-release catalog records, institutional copy and new channel destinations require the corresponding approvals.
+UHRET Website 2.0 is the website of the student-led UHRET community. It uses Turkish by default, with English pages under `/en/` generated from shared records. The source tree includes five project records, theme controls, UHRET brand assets and Fenix Snake. [Publication requirements](../publication.md) apply to institutional statements, contact channels and project images.
 
 Eleventy 3 and Nunjucks generate static HTML from JSON in `content/` and `src/_data/`. CSS, fonts and images are served locally. Small client-side scripts add theme controls and the 404 game. Navigation and the catalog work with JavaScript disabled. GitHub Pages is the production target. [Architecture and budgets](../adr/001-static-site.md) · [Design](../../DESIGN.md) · [Routes and scope](../../PRODUCT.md)
 

@@ -10,10 +10,8 @@ Website 2.0, Eleventy tabanlı Türkçe ve İngilizce sayfaları, paylaşılan p
 
 Yerel özellik kapsamı donduruldu. Sonraki yetkili aşamada kurum, çeviri, kanal, içerik ve medya kararları ile lisans ve kamusal kaynak dağıtım kapsamı teyit edilir. Yetkili, onaylı kaynakları doğrulanmış kamusal tabandan temiz bir aday olarak hazırlar. İnsan kabulü ve ilk yayın kalite kapısı geçildiğinde Pages geçişi ve sürüm işlemleri ayrı onayla yapılır. [Yayın kararları](docs/publication.md) · [Pages geçişi](docs/pages-release.md)
 
-## Yayın sonrası bakım
+## 2.0.1 bakım sürümü
 
-Proje, etkinlik ve iletişim kayıtları güncellendikçe iki dil ve onaylar birlikte gözden geçirilir. Bağımlılıklar ve güvenlik bildirim yolu bakıma dahil edilir. [Bakım](MAINTENANCE.md)
-
-## Öneriler
-
-Yetkili okul fotoğrafı ve izinli ek proje medyası sonraki içerik güncellemeleri için değerlendirilebilir. Kapsam ve takvim izinler ile bakım kapasitesine bağlıdır.
+- Danışman öğretmenler ve proje ekiplerinden gelen geri bildirimlere göre iki dilde editoryal ve olgusal düzeltmeler.
+- Kullanım izni bulunan okul fotoğrafı, sosyal medya simgeleri ve güncellenmiş proje görselleri. Gerektiğinde proje açıklamalarının güncellenmesi.
+- Açık erişilebilirlik ve güvenlik işleri, bağımlılık güncellemeleri ve izlenen bir güvenlik bildirim yolu. [Bakım](MAINTENANCE.md)

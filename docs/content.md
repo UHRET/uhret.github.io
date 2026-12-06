@@ -31,7 +31,7 @@ Ana sayfa ve proje dizini aynı kataloğu kullanır. Dizinde etkinlik alanı bo�
 ## Kurumsal içerik ve kanallar
 
 - Ad, okul, üst kulüp, gezinme ve web’de kullanılabilen bağlantılar [site verisinde](../src/_data/site.json) tutulur. [Kurum metinleri](../src/_data/institution.json) okul adını aynı veriden alır. Ana sayfaların üretim varsayılanı ve Hakkımızda ortak tanımı kullanır. `src/_data/home.json` içindeki yeni tanıtım ve faaliyet metinleri ile ortak `footer.summary` ve `footer.copyright` alanları ayrı yayın durumlarına sahiptir. Telif yılı, doğrulanabilir ve tekrarlanabilir çıktı için içerikle birlikte güncellenir. Bursa katılımı mevcut etkinlik ve proje kayıtlarına dayanır.
-- Genişletilmiş Hakkımızda ve İletişim metinlerini [kurum metni adayında](../src/_data/institutionDraft.json) iki dilde birlikte düzenle. Aday ve üst kulüp ifadesi, ilgili `publication` değeri `pending` olduğu sürece yalnız yerel incelemede görünür.
+- Genişletilmiş Hakkımızda ve İletişim metinlerini [kurum metni adayında](../src/_data/institutionDraft.json) iki dilde birlikte düzenle. Aday ve üst kulüp ifadesi, ilgili `publication` değeri `pending` olduğu sürece yalnız yerel incelemede görünür. Üst kulüp ifadesi yayın kapsamından çıkarıldığında `parentClub.publication` değeri `omitted` kullanılır ve `name` alanı kaynak ağacına girmez.
 - Öğrenci kadrosunu, özel başvuruları, onay kanıtını ve kişisel iletişim bilgilerini deponun dışında tut. [Yayın kontrol listesi](publication.md)
 
 ### Gezinme, iletişim ve topluluk istatistikleri

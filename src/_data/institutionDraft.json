@@ -1,3 +1,99 @@
 {
-  "publication": "pending"
+  "publication": "approved",
+  "tr": {
+    "aboutIntro": "Okul arkadaşlarımızla yazılım projeleri geliştiriyor, hackathonlara katılıyor ve robotik ile elektronik çalışmalarına hazırlanıyoruz.",
+    "about": [
+      {
+        "id": "amacimiz",
+        "title": "Misyonumuz",
+        "paragraphs": [
+          "Öğrencilerin bir fikri ekipçe araştırmasını, prototipe dönüştürmesini ve sunmasını amaçlıyoruz. Bir hackathon problemi üzerinde çalışırken önce neyi çözmek istediğimizi belirliyoruz. Ardından işi paylaşıyor, süre içinde denenebilecek bir prototip kuruyor ve yaptığımız seçimleri sunumda anlatıyoruz."
+        ]
+      },
+      {
+        "id": "vizyonumuz",
+        "title": "Vizyonumuz",
+        "paragraphs": [
+          "Okulda, bir takımın öğrendiklerinin sonraki takıma geçtiği düzenli bir proje ortamı kurmak istiyoruz. Araştırma notlarını, prototipleri ve deneme sonuçlarını saklamak, yeni katılanların önceki çalışmaları inceleyip küçük bir görevle başlamasına yardımcı olabilir.",
+          "Yazılım çalışmalarımızın yanında robotik ve elektronik denemelerine de yer açmayı hedefliyoruz. Öğrencilerin bir fikri kendi başlarına başlatabilecek, ekip arkadaşlarıyla sınayabilecek ve öğrendiklerini anlatabilecek deneyime ulaşmasını istiyoruz."
+        ]
+      },
+      {
+        "id": "calisma-alanlari",
+        "title": "Çalışma alanlarımız",
+        "paragraphs": [
+          "Yazılım, bugün proje takımlarımızın çalıştığı alan. Hackathonlarda bir problemi araştırıyor, fikrimizi küçük bir uygulama veya başka bir yazılım prototipiyle deniyoruz.",
+          "Robotik ve elektronik için sensörler, kontrol sistemleri ve basit devrelerle başlayabileceğimiz küçük denemeler üzerine hazırlanıyoruz. İlk hedefimiz, ölçebildiğimiz bir prototip kurmak ve denemelerden öğrendiklerimizi sonraki tasarıma aktarmak."
+        ]
+      },
+      {
+        "id": "birlikte-calisma",
+        "title": "Temel ilkelerimiz",
+        "paragraphs": [
+          "Araştırma, tasarım, kodlama ve sunum gibi işleri projenin ihtiyacına göre paylaşıyoruz. Proje kaynaklarını paylaşırken hangi verileri ve araçları kullandığımızı belirtmeyi, başkalarının emeğini kaynak göstermeyi ve etkinlik kurallarıyla lisanslara uymayı önemsiyoruz.",
+          "Öğrencilerin soru sorabildiği, birbirinin çalışmasına katkı verebildiği ve hataları ekipçe ele alabildiği bir çalışma ortamı istiyoruz. Önümüzdeki dönemde bu alışkanlıkları okulda düzenli proje çalışmalarıyla güçlendirmeyi hedefliyoruz."
+        ]
+      }
+    ],
+    "journey": {
+      "title": "Gelişim yolculuğumuz",
+      "event": "Bursa’daki NASA Space Apps Challenge’da takımlarımız etkinlik problemlerine yazılım prototipleriyle yanıt verdi. Araştırma prototipleri, eğitim ve keşif çalışmaları ve bir görsel roman geliştirdik. Ayrıntıları ve kaynakları Projelerimiz sayfasında paylaşıyoruz.",
+      "next": "Hackathonda kısa sürede bir fikri araştırmayı, prototiple sınamayı ve başkalarına anlatmayı öğrendik. Bu deneyimi okulda yeni proje ekipleriyle sürdürmek istiyoruz."
+    },
+    "organization": {
+      "title": "Öğrenci topluluğu",
+      "detail": "UHRET’i öğrenciler yürütür. Okul izni veya resmî yazışma gerektiren konularda okulun resmî iletişim kanalını kullanın."
+    },
+    "collaborationTitle": "Mentorlar, organizatörler ve iş birliği",
+    "collaboration": "Önerinizin konusunu ve nasıl birlikte çalışabileceğimizi kısaca yazın. Bir etkinlik davetinde tarih, yer ve öğrencilerden beklenen katkıyı belirtmeniz değerlendirmeye yardımcı olur. İlk mesajda öğrencilere ait kişisel belgeleri göndermeyin.",
+    "socialTitle": "Sosyal medya"
+  },
+  "en": {
+    "aboutIntro": "We build software with fellow students at our school, take part in hackathons, and are preparing to work in robotics and electronics.",
+    "about": [
+      {
+        "id": "our-purpose",
+        "title": "Our mission",
+        "paragraphs": [
+          "We want students to work together to research an idea, turn it into a prototype and present it. When we take on a hackathon challenge, we decide what problem we can solve, divide up the work and build something we can try within the time available. Then we explain the choices we made."
+        ]
+      },
+      {
+        "id": "our-vision",
+        "title": "Our vision",
+        "paragraphs": [
+          "We want project work to become a regular part of school life, with each team passing on what it learns. Keeping research notes, prototypes and test results can help new members explore earlier work and start with a small task.",
+          "Alongside our software projects, we aim to make room for robotics and electronics experiments. We want students to gain the confidence to start an idea of their own, try it with teammates and explain what they learned."
+        ]
+      },
+      {
+        "id": "our-work",
+        "title": "What we work on",
+        "paragraphs": [
+          "Our project teams currently work in software. At hackathons, we research a problem and test ideas with a small application or another software prototype.",
+          "We’re preparing for small robotics and electronics experiments with sensors, control systems and simple circuits. Our first goal is to build a prototype we can measure and use what we learn to improve the next design."
+        ]
+      },
+      {
+        "id": "working-together",
+        "title": "Our core principles",
+        "paragraphs": [
+          "We split research, design, coding and presentation work according to what each project needs. When we share project materials, we aim to say which data and tools we used, credit other people’s work and follow the event rules and licenses that apply.",
+          "We want students to feel comfortable asking questions, contributing to one another’s work and dealing with mistakes together. We aim to build those habits through regular project work at school."
+        ]
+      }
+    ],
+    "journey": {
+      "title": "Our journey",
+      "event": "Our teams built software prototypes for the NASA Space Apps Challenge in Bursa. They include research prototypes, educational work and a visual novel. Our projects page explains what we made and links to the project materials.",
+      "next": "At the hackathon we learned how to research an idea, test it with a prototype and explain it to others in a short time. We want to build on that experience with new project teams at school."
+    },
+    "organization": {
+      "title": "Student-led community",
+      "detail": "Students run UHRET. Use the school’s official contact page for matters that require school permission or official correspondence."
+    },
+    "collaborationTitle": "Mentoring, events and collaboration",
+    "collaboration": "Tell us briefly what you have in mind and where we could work together. For event invitations, include the date, location and what students would be expected to do. Please keep personal student documents out of your first message.",
+    "socialTitle": "Social media"
+  }
 }

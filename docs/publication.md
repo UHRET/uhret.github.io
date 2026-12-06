@@ -1,8 +1,10 @@
 # İlk yayın öncesi onaylar
 
-Yayın yetkilisi kararları ve kullanım kapsamını depo dışında kaydeder. Okul ve danışman kurumsal temsil, üst kulüp ifadesi ve veri sorumluluğunu doğrular. Takımlar ve yayın sorumlusu beş projenin Türkçe ve İngilizce ayrıntılarını, takım adlarını ve Bursa etkinliğiyle ilişkiyi onaylar. Yeni iletişim kanalları için hesap sahibi ve bakım sorumlusu doğrulanır.
+Yayın yetkilisi kararları ve kullanım kapsamını depo dışında kaydeder. Okul ve danışman kurumsal temsil, üst kulüp ifadesi ve veri sorumluluğunu doğrular. Bakımcı, kamuya açık birincil kaynaklara dayanan özgün proje açıklamalarını ve belgelenen takım ve etkinlik ilişkilerini yayıma kabul edebilir. Danışman ve ekiplerin olağan editoryal geri bildirimleri bakım sürümünde değerlendirilir. Kurum adına yapılan beyanlar, yayımlanmamış bilgiler ve üçüncü taraf materyalleri için ilgili yetki ve haklar ayrıca doğrulanır. Yeni iletişim kanalları için hesap sahibi ve bakım sorumlusu doğrulanır.
 
-Amblem, Fenix, türevleri ve seçilen proje medyası için web gösterimi ve kamusal Git dağıtımı ayrı onaylanır. Kodun ve diğer varlıkların hak kapsamı [marka ve lisans envanterinde](../BRAND.md) açıklanır. Belirli bir dosyanın web kullanım onayı, kamusal Git dağıtımını ayrıca kapsamalıdır. Öğrenci bilgilerini ve onay belgelerini ortak kaynak ve artefaktların dışında tutun.
+İlk yayında UHRET, öğrencilerin yürüttüğü bir topluluk olarak tanıtılır. Bakımcının kapsam kararıyla üst kulüp adı kaynakta ve sitede yer almaz. Bu ilişki ileride kullanılacaksa yetkili okul temsilcisi iki dilli ifadeyi ve web ile açık kaynak kapsamını onaylar.
+
+Amblem, Fenix, türevleri ve seçilen proje medyası için web gösterimi ve kamusal Git dağıtımı ayrı onaylanır. Kodun ve diğer varlıkların hak kapsamı [marka ve lisans envanterinde](../BRAND.md) açıklanır. Kamusal kaynak ağacına alınacak bir dosyaya her iki kullanım için de izin gerekir. Öğrenci bilgilerini ve onay belgelerini ortak kaynak ve artefaktların dışında tutun.
 
 İlk yayın adımları için [Pages geçiş kılavuzunu](pages-release.md) izleyin. Yerel inceleme `noindex, nofollow` taşır ve loopback üzerinde açılır. İndeksleme yönergeleri erişim denetimi sağlamaz. Üretim dağıtım girdisi `_site/` dizinidir.
 

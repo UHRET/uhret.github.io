@@ -9,7 +9,7 @@
   "name": "UHRET",
   "origin": "https://oztimurlarmtaluhret.tech",
   "parentClub": {
-    "publication": "pending"
+    "publication": "omitted"
   },
   "locales": {
     "tr": {
@@ -81,7 +81,8 @@
         "archived": "Arşivlendi"
       },
       "openImage": "Ekran görüntüsünü aç",
-      "socialTitle": "Sosyal medya"
+      "socialTitle": "Sosyal medya",
+      "eventParticipation": "Bursa’daki NASA Space Apps Challenge’a takımlarımızla katıldık ve etkinliğin problemleri için yazılım prototipleri geliştirdik."
     },
     "en": {
       "themeLabel": "Theme",
@@ -152,7 +153,8 @@
         "archived": "Archived"
       },
       "openImage": "Open screenshot",
-      "socialTitle": "Social media"
+      "socialTitle": "Social media",
+      "eventParticipation": "Our teams took part in the NASA Space Apps Challenge in Bursa and built software prototypes for its challenges."
     }
   },
   "navigation": {
@@ -208,7 +210,9 @@
   },
   "footer": {
     "summary": {
-      "publication": "pending"
+      "publication": "approved",
+      "tr": "Öztimurlar MTAL öğrencilerinin yürüttüğü, yazılım projeleri geliştiren ve robotik ile elektronik çalışmalarına hazırlanan topluluk.",
+      "en": "A community run by Öztimurlar MTAL students that builds software projects and is preparing to work in robotics and electronics."
     },
     "copyright": {
       "publication": "pending"
@@ -251,5 +255,7 @@
       "contact": "projects",
       "publication": "baseline"
     }
-  ]
+  ],
+  "school": "Öztimurlar Mesleki ve Teknik Anadolu Lisesi",
+  "schoolLocation": "Osmangazi, Bursa"
 }

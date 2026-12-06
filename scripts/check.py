@@ -127,8 +127,10 @@ def check_first_release():
             translation = record.get(lang, {})
             if translation.get("summaryOnly") or not translation.get("sections"):
                 missing.append(f"{slug}: full {lang.upper()} detail required")
-    if SITE["parentClub"]["publication"] != "approved" or not SITE["parentClub"].get("name"):
-        missing.append("parentClub: approved institutional wording required")
+    club = SITE["parentClub"]
+    if not (club["publication"] == "approved" and club.get("name")
+            or club["publication"] == "omitted" and "name" not in club):
+        missing.append("parentClub: approved institutional wording or explicit omission required")
     event_file = Path("content/events/space-apps-bursa-2026.json")
     if not event_file.is_file() or json.loads(event_file.read_text(encoding="utf-8")).get("publication") != "approved":
         missing.append("space-apps-bursa-2026: approved event required")
@@ -181,7 +183,8 @@ def check_site(root, include_fixture, review):
     expect(pages.get(en_home) and {"about", "contact"} <= pages[en_home].ids.keys(),
            en_home, "missing overview fragment")
     club = SITE["parentClub"]
-    expect(club["publication"] in {"pending", "approved"}, root, "invalid parent club publication status")
+    expect(club["publication"] in {"pending", "approved", "omitted"}, root, "invalid parent club publication status")
+    expect(club["publication"] != "omitted" or "name" not in club, root, "omitted parent club name in source")
     expect(INSTITUTION_DRAFT["publication"] in {"pending", "approved"}, root, "invalid institutional publication status")
     for lang, locale in LOCALES.items():
         about = pages.get(locale["about"])
