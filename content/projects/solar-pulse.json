@@ -79,22 +79,22 @@
   "maturity": "prototype",
   "media": {
     "publication": "approved",
-    "src": "/assets/projects/solar-iss-1024.webp",
+    "src": "/assets/projects/solar-pulse-1024.webp",
     "width": 1024,
-    "height": 1061,
-    "credit": "NASA / Johnson Space Center · ISS044-E-24392",
-    "source": "https://images.nasa.gov/details/iss044e024392",
+    "height": 579,
+    "credit": "Solar Pulse · Health Monitoring",
+    "source": "https://github.com/ilyascinar593-ops/solar-pulse",
     "alt": {
-      "tr": "NASA arşiv fotoğrafında Kjell Lindgren, Uluslararası Uzay İstasyonu’nda ARED direnç egzersizi cihazını kullanıyor.",
-      "en": "NASA archive photograph of Kjell Lindgren using the ARED resistance exercise device aboard the International Space Station."
+      "tr": "Solar Pulse sağlık panelinde simüle edilmiş nabız, oksijen satürasyonu, uyku, egzersiz ve bilek sıcaklığı. EKG entegrasyonu beklemede.",
+      "en": "Solar Pulse health dashboard with simulated heart rate, oxygen saturation, sleep, exercise and wrist temperature. ECG integration is pending."
     },
     "variants": [
       {
-        "src": "/assets/projects/solar-iss-320.webp",
+        "src": "/assets/projects/solar-pulse-320.webp",
         "width": 320
       },
       {
-        "src": "/assets/projects/solar-iss-640.webp",
+        "src": "/assets/projects/solar-pulse-640.webp",
         "width": 640
       }
     ]

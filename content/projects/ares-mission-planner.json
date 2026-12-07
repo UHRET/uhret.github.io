@@ -107,22 +107,22 @@
   "maturity": "prototype",
   "media": {
     "publication": "approved",
-    "src": "/assets/projects/ares-jezero-1024.webp",
+    "src": "/assets/projects/ares-1024.webp",
     "width": 1024,
-    "height": 640,
-    "credit": "USGS Astrogeology · MRO/CTX · Jezero",
-    "source": "https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-context-camera-orthorectified-image-mosaic",
+    "height": 683,
+    "credit": "ARES Mission Planner · 7Page · USGS Astrogeology / MRO CTX",
+    "source": "https://github.com/baban9999ytr/ARES-Mission-Control/blob/322c226cc6a22571000f1381ec6b55f4dc697740/DATA_SOURCES.md",
     "alt": {
-      "tr": "Jezero Krateri çevresindeki vadileri ve sırtları gösteren gri tonlu MRO CTX mozaiğinden bir kesit.",
-      "en": "Grayscale MRO CTX mosaic crop showing ridges and valleys around Jezero Crater."
+      "tr": "ARES Mission Planner’da Jezero haritasında iki SC-01 rotası ve sağda mesafe, eğim ve tırmanış karşılaştırması.",
+      "en": "ARES Mission Planner shows two SC-01 routes on the Jezero map, with distance, slope and ascent compared at right."
     },
     "variants": [
       {
-        "src": "/assets/projects/ares-jezero-320.webp",
+        "src": "/assets/projects/ares-320.webp",
         "width": 320
       },
       {
-        "src": "/assets/projects/ares-jezero-640.webp",
+        "src": "/assets/projects/ares-640.webp",
         "width": 640
       }
     ]
