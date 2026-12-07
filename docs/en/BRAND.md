@@ -27,12 +27,12 @@ For additional permission, use a confirmed contact path from the [UHRET GitHub o
 
 ## Project images
 
-The 320, 640 and 1024 pixel WebP variants are in `src/assets/projects/`. Source archive images provide context for the projects. The site's GPL-3.0-only software license does not grant a new license for these files.
+The 320, 640 and 1024 pixel WebP variants are in `src/assets/projects/`. The site code’s GPL-3.0-only license grants no new license for these files.
 
 | File prefix | Source and terms |
 |---|---|
-| `ares-jezero-` | Fergason et al., USGS Astrogeology, cropped from the MRO Context Camera Jezero mosaic. USGS marks the source CC0 1.0. [Source](https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-context-camera-orthorectified-image-mosaic) |
+| `ares-` | 7Page’s ARES Mission Planner screenshot shows the Jezero routes and USGS Astrogeology/MRO CTX terrain data. The site owner informally reported on 7 December 2026 that the team captain approved website display and distribution in the public Git repository. [Source](https://github.com/baban9999ytr/ARES-Mission-Control/blob/322c226cc6a22571000f1381ec6b55f4dc697740/DATA_SOURCES.md) |
 | `blindspot-` | QK norm dashboard and experiment conditions. The original dashboard is Apache-2.0 and the NASA SAME/SAME-R data is CC0-1.0. The frame contains no third-party figures or 3D models. [Dashboard](https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/dashboard/index.html) · [Apache-2.0](../../src/assets/legal/BlindSpot-Apache-2.0.txt) · [Model C notice](../../src/assets/legal/BlindSpot-Model-C-NOTICE.txt) |
-| `caly-apollo-` | Apollo 17 archive photograph used as a source in the game, credited to NASA/Harrison Schmitt. [Photograph](https://science.nasa.gov/resource/apollo-17-gene-cernan-in-lunar-roving-vehicle/) · [NASA media terms](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
+| `caly-` | CALY 1.1 gameplay screenshot. The fictional lunar scene was created with OpenAI ImageGen. The site owner informally reported on 7 December 2026 that the team captain approved website display and distribution in the public Git repository. [Source](https://github.com/Hakanefe25/caly-full/blob/c55f3597f0d4dc1f5875e34823b24dacda170f50/SOURCES.md) |
 | `earthsona-` | EarthSona 0.1.1 release candidate, Asteronix. The Night Lights, Ocean Currents, GEDI and ISS Lightning visualizations are from NASA's Scientific Visualization Studio. [Full credits](https://github.com/grassified/EarthSona/blob/f2b2a98ef39dcff86a256d19261f629317225225/docs/DATASETS.md) · [SVS redistribution terms](https://svs.gsfc.nasa.gov/help/) |
-| `solar-iss-` | NASA/Johnson Space Center, Kjell Lindgren using ARED, cropped from the ISS044-E-24392 archive photograph. [Photograph](https://images.nasa.gov/details/iss044e024392) · [NASA media terms](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
+| `solar-pulse-` | Owner-supplied screenshot of the Solar Pulse demo dashboard with profile details masked. The site owner informally reported on 7 December 2026 that the team captain approved website display and distribution in the public Git repository. [Project documentation](https://github.com/ilyascinar593-ops/solar-pulse) |

@@ -27,15 +27,15 @@ Ek izin için [UHRET’in GitHub organizasyonu](https://github.com/UHRET) üzeri
 
 ## Proje görselleri
 
-320, 640 ve 1024 piksel WebP türevleri `src/assets/projects/` altında yer alır. Kaynak arşiv görselleri proje konusuna bağlam sağlar. Site kodunun GPL-3.0-only lisansı bu dosyalara yeni bir lisans vermez.
+320, 640 ve 1024 piksel WebP türevleri `src/assets/projects/` altında yer alır. Site kodunun GPL-3.0-only lisansı bu dosyalara yeni bir lisans vermez.
 
 | Dosya öneki | Kaynak ve kapsam |
 |---|---|
-| `ares-jezero-` | Fergason ve diğerleri, USGS Astrogeology, MRO Context Camera Jezero mozaiğinden kırpım. USGS kaydı CC0 1.0 işaretlidir. [Kaynak](https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-context-camera-orthorectified-image-mosaic) |
+| `ares-` | 7Page’in ARES Mission Planner ekran görüntüsü, Jezero rotalarını ve USGS Astrogeology/MRO CTX arazi verisini gösterir. Site sahibinin 7 Aralık 2026 tarihli gayriresmî beyanına göre takım kaptanı, web sitesinde gösterime ve kamusal Git deposunda dağıtıma onay verdi. [Kaynak](https://github.com/baban9999ytr/ARES-Mission-Control/blob/322c226cc6a22571000f1381ec6b55f4dc697740/DATA_SOURCES.md) |
 | `blindspot-` | QK norm paneli ve deney koşulları. Özgün panel Apache-2.0, NASA SAME/SAME-R verileri CC0-1.0. Karede üçüncü taraf makale görselleri ve 3B modeller yoktur. [Panel](https://github.com/eeea2222/QK-norm-UHRET/blob/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec/dashboard/index.html) · [Apache-2.0](src/assets/legal/BlindSpot-Apache-2.0.txt) · [Model C bildirimi](src/assets/legal/BlindSpot-Model-C-NOTICE.txt) |
-| `caly-apollo-` | Oyunda da kaynak olarak kullanılan Apollo 17 fotoğrafı, NASA/Harrison Schmitt. [Fotoğraf](https://science.nasa.gov/resource/apollo-17-gene-cernan-in-lunar-roving-vehicle/) · [NASA kullanım koşulları](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
+| `caly-` | CALY 1.1 oyun ekranı. Kurgusal Ay sahnesi OpenAI ImageGen ile oluşturuldu. Site sahibinin 7 Aralık 2026 tarihli gayriresmî beyanına göre takım kaptanı, web sitesinde gösterime ve kamusal Git deposunda dağıtıma onay verdi. [Kaynak](https://github.com/Hakanefe25/caly-full/blob/c55f3597f0d4dc1f5875e34823b24dacda170f50/SOURCES.md) |
 | `earthsona-` | EarthSona 0.1.1 sürüm adayı, Asteronix. Gece Işıkları, Okyanus Akıntıları, GEDI ve ISS Yıldırım görselleri NASA Scientific Visualization Studio’ya aittir. [Tam krediler](https://github.com/grassified/EarthSona/blob/f2b2a98ef39dcff86a256d19261f629317225225/docs/DATASETS.md) · [SVS dağıtım koşulları](https://svs.gsfc.nasa.gov/help/) |
-| `solar-iss-` | NASA/Johnson Space Center, Kjell Lindgren’in ARED kullanımı, ISS044-E-24392 numaralı arşiv fotoğrafından kırpım. [Fotoğraf](https://images.nasa.gov/details/iss044e024392) · [NASA kullanım koşulları](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
+| `solar-pulse-` | Site sahibinin sağladığı Solar Pulse demo paneli görüntüsü. Profil alanları maskelenmiştir. Site sahibinin 7 Aralık 2026 tarihli gayriresmî beyanına göre takım kaptanı, web sitesinde gösterime ve kamusal Git deposunda dağıtıma onay verdi. [Proje belgesi](https://github.com/ilyascinar593-ops/solar-pulse) |
 
 ## Yazı tipi alt kümesini yeniden üretme
 
