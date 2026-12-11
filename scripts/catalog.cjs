@@ -61,9 +61,11 @@ function validateMedia(media, hasEnglishDetail) {
 function groupProjects(entries) {
   const groups = new Map();
   for (const entry of entries) {
-    const id = entry.event?.id ?? "independent";
-    if (!groups.has(id)) groups.set(id, { id, event: entry.event, entries: [] });
-    groups.get(id).entries.push(entry);
+    for (const event of entry.events.length ? entry.events : [undefined]) {
+      const id = event?.id ?? "independent";
+      if (!groups.has(id)) groups.set(id, { id, event, entries: [] });
+      groups.get(id).entries.push(entry);
+    }
   }
   return [...groups.values()].sort((a, b) => {
     if (!a.event || !b.event) return Number(Boolean(a.event)) - Number(Boolean(b.event));
@@ -168,6 +170,10 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
       }
 
       const event = events.get(record.event);
+      const projectEvents = eventIds.map(id => events.get(id));
+      const eventVersions = record.eventVersions === undefined ? {} : record.eventVersions;
+      requireField(isObject(eventVersions) && Object.entries(eventVersions).every(([id, version]) =>
+        eventIds.includes(id) && isText(version)), "project event versions");
       if (!review && record.publication !== "approved") return;
 
       if (!isFixture) {
@@ -189,7 +195,7 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
           ...translation, slug: record.slug, lang, url, detailLang, maturity: record.maturity, development: record.development,
           teamId: record.team,
           team: isFixture ? record.team : teams[record.team].name,
-          event, publishedOn: record.publishedOn,
+          event, events: projectEvents, eventVersions, teamIds, publishedOn: record.publishedOn,
           category: record.category, technologies: record.technologies, codeLicense: record.codeLicense,
           primary: primary && { url: primary.url, label: primary.label[lang] ?? primary.label },
           links: record.links.filter(link => link !== primary)

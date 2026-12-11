@@ -1,7 +1,7 @@
 {
   "id": "space-apps-bursa-2026",
   "kind": "hackathon",
-  "name": "NASA Space Apps Challenge",
+  "name": "NASA Space Apps Challenge 2026",
   "location": "Arena Okulları, Nilüfer, Bursa",
   "startOn": "2026-11-14",
   "endOn": "2026-11-15",
@@ -44,6 +44,9 @@
           "source": "https://github.com/baban9999ytr/ARES-Mission-Control/pull/16",
           "branch": "main"
         }
+      ],
+      "projectIds": [
+        "ares-mission-planner"
       ]
     },
     {
@@ -57,13 +60,19 @@
           "source": "https://github.com/baban9999ytr/ARES-Mission-Control/pull/14",
           "branch": "main"
         }
+      ],
+      "projectIds": [
+        "ares-mission-planner"
       ]
     },
     {
       "id": "sa26-03",
       "memberId": "sa26-03",
       "teamId": "7page",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "ares-mission-planner"
+      ]
     },
     {
       "id": "sa26-04",
@@ -77,19 +86,28 @@
           "source": "https://github.com/grassified/EarthSona/pull/10",
           "branch": "main"
         }
+      ],
+      "projectIds": [
+        "earthsona"
       ]
     },
     {
       "id": "sa26-05",
       "memberId": "sa26-05",
       "teamId": "asteronix",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "earthsona"
+      ]
     },
     {
       "id": "sa26-06",
       "memberId": "sa26-06",
       "teamId": "asteronix",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "earthsona"
+      ]
     },
     {
       "id": "sa26-07",
@@ -103,26 +121,38 @@
           "source": "https://github.com/Hakanefe25/caly-full/commit/c55f3597f",
           "branch": "main"
         }
+      ],
+      "projectIds": [
+        "caly-left-behind"
       ]
     },
     {
       "id": "sa26-08",
       "memberId": "sa26-08",
       "teamId": "calys-check-engine-club",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "caly-left-behind"
+      ]
     },
     {
       "id": "sa26-09",
       "memberId": "sa26-09",
       "teamId": "calys-check-engine-club",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "caly-left-behind"
+      ]
     },
     {
       "id": "sa26-10",
       "memberId": "sa26-10",
       "teamId": "qk-norm",
       "publication": "approved",
-      "designation": "owner"
+      "designation": "owner",
+      "projectIds": [
+        "blindspot-explorer"
+      ]
     },
     {
       "id": "sa26-11",
@@ -135,32 +165,47 @@
           "source": "https://github.com/eeea2222/QK-norm-UHRET/commit/42687192c02c9e8e6e1c8d0a18df40dcc1aec7ec",
           "branch": "main"
         }
+      ],
+      "projectIds": [
+        "blindspot-explorer"
       ]
     },
     {
       "id": "sa26-12",
       "memberId": "sa26-12",
       "teamId": "qk-norm",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "blindspot-explorer"
+      ]
     },
     {
       "id": "sa26-13",
       "memberId": "sa26-13",
       "teamId": "solar-pulse",
       "publication": "approved",
-      "designation": "owner"
+      "designation": "owner",
+      "projectIds": [
+        "solar-pulse"
+      ]
     },
     {
       "id": "sa26-14",
       "memberId": "sa26-14",
       "teamId": "solar-pulse",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "solar-pulse"
+      ]
     },
     {
       "id": "sa26-15",
       "memberId": "sa26-15",
       "teamId": "solar-pulse",
-      "publication": "approved"
+      "publication": "approved",
+      "projectIds": [
+        "solar-pulse"
+      ]
     }
   ]
 }

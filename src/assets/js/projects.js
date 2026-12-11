@@ -32,7 +32,7 @@
 
       function filter() {
         const terms = searchable(search.value).trim().split(/\s+/).filter(Boolean);
-        let matches = 0;
+        const matchedIds = new Set();
         for (const { element, projects } of groups) {
           const contextMatches = !context.value || context.value === element.id;
           let visible = 0;
@@ -43,10 +43,11 @@
               && terms.every(term => project.text.includes(term));
             project.element.hidden = !show;
             visible += Number(show);
+            if (show) matchedIds.add(project.element.dataset.project);
           }
           element.hidden = visible === 0;
-          matches += visible;
         }
+        const matches = matchedIds.size;
         const message = matches === 0 ? count.dataset.none : matches === 1 ? count.dataset.one : count.dataset.many;
         const announcement = message.replace("{count}", numbers.format(matches));
         if (count.textContent !== announcement) count.textContent = announcement;

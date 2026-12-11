@@ -29,6 +29,7 @@
       "projectInfo": "Proje bilgileri",
       "teamLabel": "Takım",
       "eventLabel": "Etkinlik",
+      "eventsLabel": "Etkinlikler",
       "eventSource": "Etkinlik detayları",
       "categoryLabel": "Tür",
       "technologiesLabel": "Teknolojiler",
@@ -82,7 +83,7 @@
       },
       "openImage": "Görseli aç",
       "socialTitle": "Sosyal medya",
-      "eventParticipation": "Bursa’daki NASA Space Apps Challenge’a takımlarımızla katıldık ve etkinliğin problemleri için yazılım prototipleri geliştirdik.",
+      "eventParticipation": "Bursa’daki NASA Space Apps Challenge 2026’ya takımlarımızla katıldık ve etkinliğin problemleri için yazılım prototipleri geliştirdik.",
       "members": "/ekip/",
       "teams": "/takimlar/"
     },
@@ -103,6 +104,7 @@
       "projectInfo": "Project information",
       "teamLabel": "Team",
       "eventLabel": "Event",
+      "eventsLabel": "Events",
       "eventSource": "Event details",
       "categoryLabel": "Type",
       "technologiesLabel": "Technologies",
@@ -156,7 +158,7 @@
       },
       "openImage": "Open image",
       "socialTitle": "Social media",
-      "eventParticipation": "Our teams took part in the NASA Space Apps Challenge in Bursa and built software prototypes for its challenges.",
+      "eventParticipation": "Our teams took part in the NASA Space Apps Challenge 2026 in Bursa and built software prototypes for its challenges.",
       "members": "/en/team/",
       "teams": "/en/teams/"
     }

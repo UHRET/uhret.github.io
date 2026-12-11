@@ -150,3 +150,9 @@ Collect these fields in a private working note. Transfer approved fields to the 
 `id` ilişki anahtarıdır. Benzersiz ASCII `slug` profil adresini, `name` görünen adı belirler.
 
 Use `id` for relationships, a unique ASCII `slug` for the profile URL and `name` for the display name.
+
+### Çoklu etkinlik / Multiple events
+
+Örneğin `"event": "first-event", "additionalEventIds": ["second-event"]` ilk dönem bilgisini korur ve projeyi iki katalog grubunda gösterir. İsteğe bağlı `eventVersions` haritası etkinlik kimliğini doğrulanmış sürüm metnine bağlar. Etkinlik kaydında `projectIds` yalnızca kişinin o etkinlikte doğrulanmış projelerini içerir.
+
+For example, `"event": "first-event", "additionalEventIds": ["second-event"]` preserves the initial period and lists the project in both catalogue groups. Optional `eventVersions` maps event IDs to documented version labels. A registration’s `projectIds` lists only projects verified for that participant at that event.

@@ -79,7 +79,7 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
           memberships: [{ ...team, teamId: team.id, label: labels[person.teamRole] ?? text.eventParticipants }],
           filterRoleIds: [person.organizationRole, person.teamRole === "captain" ? "team-captain" : undefined]
             .filter(Boolean),
-          associatedProjects: team.projects.filter(project => event.projectIds.some(id => projectLinks[id] === project)),
+          associatedProjects: projectItems([...new Set([...(person.projectIds ?? []), ...(person.contributions ?? []).map(item => item.projectId)])]),
           credits: (person.contributions ?? []).map(item => ({ ...projectLinks[item.projectId], ...historyLinks(item, person.github) })),
           events: eventItems([event.id])
         });
@@ -146,7 +146,8 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
         members: [...new Map([
           ...project.memberIds.map(memberId => members[memberId]),
           ...Object.values(organization.events).filter(event => event.projectIds.includes(id)).flatMap(event =>
-            event.registrations.filter(person => project.teamIds.includes(person.teamId)).map(person => participant(person, event)))
+            event.registrations.filter(person => person.projectIds?.includes(id)
+              || person.contributions?.some(item => item.projectId === id)).map(person => participant(person, event)))
         ].map(person => [person.memberId ?? person.id, person])).values()].map(person => ({
           person, credit: recordedContributions.find(credit => credit.projectId === id
             && (credit.person.memberId ?? credit.person.id) === (person.memberId ?? person.id))
