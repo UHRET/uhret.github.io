@@ -72,8 +72,10 @@ function groupProjects(entries) {
   });
 }
 
-function loadCatalog(content, locales, { review = false, fixture, organizationFixture } = {}) {
+function loadCatalog(content, locales, { review = false, fixture, organizationFixture, privateRoster } = {}) {
   requireField(!organizationFixture || review, "organization fixtures require review mode");
+  requireField(!privateRoster || (review && !organizationFixture && !fixture),
+    "private roster requires separate review mode");
   const teams = readRecord(join(content, "teams.json"), value => {
     requireField(isObject(value), "team map");
     for (const [id, team] of Object.entries(value)) {
@@ -97,6 +99,7 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     }
     requireField(event.kind === undefined || slugPattern.test(event.kind) && isText(event.kind), "event kind");
     requireField(publicationStates.includes(event.publication), "event publication");
+    requireField(event.registrations === undefined || event.publication === "approved", "event registrations require approved event");
     referenceIds(event.teamIds === undefined ? [] : event.teamIds, teamId => Object.hasOwn(teams, teamId), "event.teamIds");
     return [id, event];
   })));
@@ -220,7 +223,7 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     return [lang, { groups, ids: groups.map(group => group.id), teams,
       maturities: maturities.filter(maturity => visibleMaturities.has(maturity)) }];
   }));
-  const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture);
+  const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture, privateRoster);
   return { lists, details, directories, events: visibleEvents, counts, organization };
 }
 
@@ -229,11 +232,12 @@ function loadStatistics(path, counts, { review = false } = {}) {
     requireField(Array.isArray(records), "statistics list");
     return records.flatMap(record => {
       requireField(isObject(record) && isText(record.label?.tr) && isText(record.label?.en), "statistic labels");
-      const { source, publication, verifiedOn, value, label } = record;
+      const { source, id, publication, verifiedOn, value, label } = record;
       if (source === "manual") {
         requireField(Number.isSafeInteger(value) && value >= 0 && isDate(verifiedOn)
+          && (id === undefined || (isText(id) && slugPattern.test(id)))
           && publicationStates.includes(publication), "manual statistic value, verification and publication");
-        return review || publication === "approved" ? [{ value, label }] : [];
+        return review || publication === "approved" ? [{ value, label, id }] : [];
       }
       requireField(Object.hasOwn(counts, source) && value === undefined
         && publication === undefined && verifiedOn === undefined, "derived statistic source");

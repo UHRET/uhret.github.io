@@ -1,17 +1,107 @@
 {
   "7page": {
-    "name": "7Page"
+    "name": "7Page",
+    "description": {
+      "tr": "7Page, yazılım ve uzay keşfi ilgisini Mars’ın Jezero Krateri’ne taşıdı. Ekip, ARES Mission Planner araştırma prototipinde arazi görüntüleri ve yükseklik verileriyle farklı rota seçeneklerini karşılaştırdı.",
+      "en": "7Page brought its interest in software and space exploration to Mars’s Jezero Crater. With the ARES Mission Planner research prototype, the team compared route options using terrain imagery and elevation data."
+    },
+    "logo": {
+      "src": "/assets/teams/7page.webp",
+      "width": 336,
+      "height": 336,
+      "alt": {
+        "tr": "",
+        "en": ""
+      },
+      "thumbnail": {
+        "src": "/assets/teams/7page-small.webp",
+        "width": 144,
+        "height": 144
+      }
+    }
   },
   "asteronix": {
-    "name": "Asteronix"
+    "name": "Asteronix",
+    "description": {
+      "tr": "Asteronix, bilimsel veriyi farklı yollarla keşfetmeye odaklanıyor. EarthSona, NASA’nın Dünya görselleştirmelerini tarayıcıda sese dönüştürüyor ve dinleyicilerin bunlardan müzikal motifler oluşturmasına olanak tanıyor.",
+      "en": "Asteronix explores different ways to experience scientific data. EarthSona turns NASA’s visualizations of Earth into sound in the browser and lets listeners use them to create musical motifs."
+    },
+    "logo": {
+      "src": "/assets/teams/asteronix.webp",
+      "width": 336,
+      "height": 336,
+      "alt": {
+        "tr": "",
+        "en": ""
+      },
+      "thumbnail": {
+        "src": "/assets/teams/asteronix-small.webp",
+        "width": 144,
+        "height": 144
+      }
+    }
   },
   "calys-check-engine-club": {
-    "name": "Caly's Check Engine Club"
+    "name": "Caly's Check Engine Club",
+    "description": {
+      "tr": "Caly’s Check Engine Club, programlama ve etkileşimli hikâye anlatımını CALY: LEFT BEHIND’de bir araya getirdi. Ren’Py ile geliştirilen görsel roman, Ay ve Mars’ta geride kalan ekipmanın öykülerini NASA arşiv fotoğraflarıyla anlatıyor.",
+      "en": "Caly’s Check Engine Club brought programming and interactive storytelling together in CALY: LEFT BEHIND. Built with Ren’Py, the visual novel uses NASA archive photos to tell the stories of equipment left on the Moon and Mars."
+    },
+    "logo": {
+      "src": "/assets/teams/calys-check-engine-club.webp",
+      "width": 336,
+      "height": 336,
+      "alt": {
+        "tr": "",
+        "en": ""
+      },
+      "thumbnail": {
+        "src": "/assets/teams/calys-check-engine-club-small.webp",
+        "width": 144,
+        "height": 144
+      }
+    }
   },
   "qk-norm": {
-    "name": "QK norm"
+    "name": "QK norm",
+    "description": {
+      "tr": "QK norm, bilimsel problemleri yazılımla araştırıyor. BlindSpot Explorer; mikro yerçekiminde yanma deneylerini, deney koşullarını ve araştırma boşluklarını incelemek için bir Python prototipi ve gösterge paneli sunuyor.",
+      "en": "QK norm uses software to explore scientific questions. BlindSpot Explorer offers a Python prototype and dashboard for examining combustion experiments in microgravity, their conditions and gaps in the research."
+    },
+    "logo": {
+      "src": "/assets/teams/qk-norm.webp",
+      "width": 336,
+      "height": 336,
+      "alt": {
+        "tr": "",
+        "en": ""
+      },
+      "thumbnail": {
+        "src": "/assets/teams/qk-norm-small.webp",
+        "width": 144,
+        "height": 144
+      }
+    }
   },
   "solar-pulse": {
-    "name": "Solar Pulse"
+    "name": "Solar Pulse",
+    "description": {
+      "tr": "Solar Pulse ekibi, astronot sağlığına ve görev planlamasına odaklandı. Ekibin proje belgesinde sağlık farkındalığına, egzersiz rutinlerine ve görev planına ayrılmış bir çalışma alanı tarif ediliyor.",
+      "en": "The Solar Pulse team focused on astronaut wellness and mission planning. Its project documentation describes a workspace for health awareness, exercise routines and mission planning."
+    },
+    "logo": {
+      "src": "/assets/teams/solar-pulse.webp",
+      "width": 336,
+      "height": 336,
+      "alt": {
+        "tr": "",
+        "en": ""
+      },
+      "thumbnail": {
+        "src": "/assets/teams/solar-pulse-small.webp",
+        "width": 144,
+        "height": 144
+      }
+    }
   }
 }

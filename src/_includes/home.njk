@@ -37,7 +37,7 @@
     <dl>
       {% for metric in statistics %}
       <div>
-        <dt>{% if metric.source == "teams" %}<a href="{{ locale.teams }}">{{ metric.label[lang] }}</a>{% else %}{{ metric.label[lang] }}{% endif %}</dt>
+        <dt>{% if metric.source == "teams" %}<a href="{{ locale.teams }}">{{ metric.label[lang] }}</a>{% elif metric.id == "active-members" %}<a href="{{ locale.members }}">{{ metric.label[lang] }}</a>{% else %}{{ metric.label[lang] }}{% endif %}</dt>
         <dd>{{ metric.value }}</dd>
       </div>
       {% endfor %}

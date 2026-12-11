@@ -28,7 +28,14 @@
     "allRoles": "Tüm görevler",
     "allTeams": "Tüm takımlar",
     "noResults": "Aramanıza uygun üye bulunamadı.",
-    "syntheticNotice": "Sentetik önizleme. Üye adları, portreler ve görevler test verisidir."
+    "syntheticNotice": "Sentetik önizleme. Üye adları, portreler ve görevler test verisidir.",
+    "eventParticipants": "Etkinlik katılımcıları",
+    "eventRoster": "Etkinlik kadrosu",
+    "eventOwner": "Kayıtlı takım sahibi",
+    "eventTeamPage": "Space Apps takım sayfası",
+    "challenge": "Yarışma konusu",
+    "evidence": "Katkı kaydı",
+    "privateNotice": "Özel yerel inceleme. Etkinlik kadroları ve kişisel bağlantılar yayın onayı bekliyor."
   },
   "en": {
     "members": "Members",
@@ -59,6 +66,13 @@
     "allRoles": "All roles",
     "allTeams": "All teams",
     "noResults": "No members match your search.",
-    "syntheticNotice": "Synthetic preview. Member names, portraits and roles are test data."
+    "syntheticNotice": "Synthetic preview. Member names, portraits and roles are test data.",
+    "eventParticipants": "Event participants",
+    "eventRoster": "Registered participants",
+    "eventOwner": "Registered Team Owner",
+    "eventTeamPage": "Space Apps team page",
+    "challenge": "Challenge",
+    "evidence": "Contribution record",
+    "privateNotice": "Private local review. Event rosters and personal links are pending publication approval."
   }
 }

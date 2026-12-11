@@ -50,6 +50,12 @@ Eleventy’nin `catalog.organization` verisi, üye, takım, proje ve etkinlikler
 
 Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üyeyi `former` yap. Yalnız profil sayfasını kapatmak için `profile: false` kullan. Üyeyi kamusal içerikten tamamen çıkarmak için kaydı ve varsa yalnız o üyeye ait görselleri kaldır. Daha önce açık Git’e eklenen verinin geçmişte kalabileceğini yayın sorumlusuyla ele al. Aday kayıtlar, kişisel iletişim bilgileri, özel öğrenci kayıtları, özgün fotoğraflar ve izin belgeleri kamusal çalışma ağacının dışında kalır. Üye yükleyicisi incelemede de yalnız onaylı kayıtları kabul eder. Test kayıtları sadece izole test ağacına yazılır. `fixture-` öneki kamusal üye kimliği ve slug için ayrılmıştır. [Yayın kapsamı](publication.md#gizlilik-ve-iletişim)
 
+### Etkinlik kadroları
+
+Etkinlik kaydındaki `teamContext`, takım kimliğiyle eşlenen `{source, challenge}` nesnelerinden oluşur. Bu nesneler takımın etkinliğe kendi kaydıyla katıldığını belirtir. Katılımcı kaydı `id`, `name`, `teamId` ve `publication` alanlarını kullanır. İsteğe bağlı `designation: "owner"` etkinliğin Team Owner kaydını gösterir. Etkinlik kaydı tek başına güncel üyeliğe, kaptanlığa veya bireysel katkıya dayanak oluşturmaz. Kaynakla doğrulanan katkılar için `github` ile `contributions: [{projectId, source}]` girilebilir.
+
+Kamusal etkinlik kaydına yalnızca yayın kapsamı teyitli `registrations` öğeleri `publication: "approved"` ile eklenir. Özel inceleme dosyası ise etkinlik kimliklerini `publication: "pending"` öğeleri dizileriyle eşleyen bir JSON nesnesidir. Dosya depo dışında tutulur. [Yerel inceleme komutu](../MAINTENANCE.md#başlangıç-ve-yerel-inceleme)
+
 ### Yayın sorumlusu için örnek giriş
 
 Önce aşağıdaki alanları özel bir çalışma notunda hazırla. Kamuya açık site ve Git kapsamı teyit edilince onaylı alanları üye kaydına aktar. Kullanılmayan isteğe bağlı alanları atla.
@@ -120,6 +126,12 @@ A project's existing `team` and optional `event` remain the primary catalog rela
 Eleventy exposes records keyed by ID under `catalog.organization` for members, teams, projects and events. Use its derived membership, contributor and related-record lists. The existing catalog continues to use primary fields for ordering, filters and counts. Institutional copy and the verified manual member count remain in their existing sources.
 
 Edit the same record to update a member. If public permission is still in effect, mark a departing member `former`. Set `profile: false` to disable only the individual page. Remove the record and any media exclusive to it to withdraw the member from public content. Work with the publication maintainer if the data was already in public Git history. Keep candidates, personal contact details, private student records, original portraits and permission documents outside the public working tree. The member loader accepts only approved records in both production and review. Keep synthetic records in isolated tests. The `fixture-` prefix is reserved for test IDs and slugs. [Publication policy](publication.md#english)
+
+#### Event rosters
+
+The event record may include `teamContext`, with a `{source, challenge}` object for each directly registered team ID. A registration has `id`, `name`, `teamId` and `publication`. Optional `designation: "owner"` identifies the registered Team Owner for that event. Record current membership, captaincy and individual contributions only with separate evidence. Source-backed contributions may use `github` and `contributions: [{projectId, source}]`.
+
+Add `registrations` to the public event record only for entries with confirmed publication scope and `publication: "approved"`. For private review, use an external JSON object mapping event IDs to arrays of entries with `publication: "pending"`. [Local review command](en/MAINTENANCE.md)
 
 #### Input example for the publication maintainer
 

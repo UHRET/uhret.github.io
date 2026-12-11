@@ -25,7 +25,7 @@
   <a class="skip" href="#main-content">{{ locale.skip }}</a>
   {% include "header.njk" %}
   <main id="main-content" tabindex="-1">
-    {% if contentReview %}<p class="wrap review-notice">{{ organizationCopy[lang].syntheticNotice if syntheticReview else locale.reviewNotice }}</p>{% endif %}
+    {% if contentReview %}<p class="wrap review-notice">{{ organizationCopy[lang].privateNotice if privateReview else (organizationCopy[lang].syntheticNotice if syntheticReview else locale.reviewNotice) }}</p>{% endif %}
     {{ content | safe }}
   </main>
   {% include "footer.njk" %}

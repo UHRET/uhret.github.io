@@ -8,5 +8,27 @@
   "source": "https://gdg.community.dev/events/details/google-gdg-on-campus-bursa-technical-university-bursa-turkiye-presents-nasa-space-apps-challenge-bursa/",
   "status": "documented",
   "statusOn": "2026-12-01",
-  "publication": "approved"
+  "publication": "approved",
+  "teamContext": {
+    "7page": {
+      "source": "https://www.spaceappschallenge.org/2026/find-a-team/7page-uhret/",
+      "challenge": "Interplanetary Survival Guide: Martian Map"
+    },
+    "asteronix": {
+      "source": "https://www.spaceappschallenge.org/2026/find-a-team/asteronix-uhret/",
+      "challenge": "The Earth Information Jukebox"
+    },
+    "calys-check-engine-club": {
+      "source": "https://www.spaceappschallenge.org/2026/find-a-team/calys-check-engine-club/",
+      "challenge": "Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars"
+    },
+    "qk-norm": {
+      "source": "https://www.spaceappschallenge.org/2026/find-a-team/qk-norm-uhret/",
+      "challenge": "Flame in Freefall: SI-Powered Fire Safety Insights from Microgravity Combustion Data"
+    },
+    "solar-pulse": {
+      "source": "https://www.spaceappschallenge.org/2026/find-a-team/solar-pulse-uhret/",
+      "challenge": "Create Health Monitoring Software for Astronauts on Space Missions"
+    }
+  }
 }

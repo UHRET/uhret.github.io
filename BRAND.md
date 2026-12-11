@@ -58,3 +58,7 @@ sha256sum -c <<'HASHES'
 52fd274de3749a4bb5f22ccc29752fd9a3362a187833191f974c77ce5defb62d  bricolage-650.woff2
 HASHES
 ```
+
+## Takım logoları
+
+Özgün kaynaklar UHRET yerel marka klasörünün `Marka/Logo/` bölümünde bulunan `7Page-UHRET.png`, `Asteronix-UHRET.png`, `CCEC-UHRET.png`, `Qknorm-UHRET.png` ve `Solar Pulse-UHRET.png` dosyalarıdır. Site sahibi v2.1.0 adayı için ilgili takım kaptanlarının özgün logoların site ve kamusal kaynak ağacında kullanımına izin verdiğini teyit etti. `src/assets/teams/` altındaki 144 ve 336 px WebP kopyalar renk, en-boy oranı ve saydamlığı korur. Marka hakları ilgili takımlara aittir.

@@ -727,3 +727,19 @@ img { display: block; max-inline-size: 100%; height: auto; }
 @media (max-width: 620px) {
   .org-team-grid { grid-template-columns: 1fr; gap: 10px; }
 }
+
+body { min-block-size: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1; }
+.org-team-grid .org-logo { inline-size: clamp(62px, 8vw, 78px); }
+.org-logo-image { background: #fff; }
+.org-event { display: grid; gap: 8px; }
+.org-event + .org-event { margin-block-start: 18px; }
+.org-event h4 { margin-block-start: 4px; }
+.org-event-team { padding-block: 10px; }
+.org-event-team h4 { font-size: 1.12rem; }
+.org-participant { display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
+.org-person-mark { display: grid; place-items: center; inline-size: 24px; block-size: 24px; flex: none; border-radius: 50%; background: var(--raised); color: var(--muted); border: 1px solid var(--rule); }
+.org-list li .org-participant { margin-inline-start: 0; color: var(--ink); font-size: inherit; }
+.org-list li .org-participant span { margin-inline-start: 0; color: inherit; font-size: inherit; }
+.org-qualifier { color: var(--muted); font-size: .88rem; font-weight: normal; }
+.org-list li > a:last-child:not(:first-child) { margin-inline-start: .35em; }

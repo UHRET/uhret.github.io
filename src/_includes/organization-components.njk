@@ -1,5 +1,5 @@
 {% macro picture(image, lang, logo, lead) %}
-  <span class="org-picture{% if logo %} org-logo{% endif %}{% if lead %} org-picture-lead{% endif %}"{% if not image %} aria-hidden="true"{% endif %}>
+  <span class="org-picture{% if logo %} org-logo{% endif %}{% if logo and image %} org-logo-image{% endif %}{% if lead %} org-picture-lead{% endif %}"{% if not image %} aria-hidden="true"{% endif %}>
     {% if image %}
       {% set asset = image.thumbnail if image.thumbnail and not lead else image %}
       <img src="{{ asset.src }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="{{ image.alt[lang] }}"{% if not lead %} loading="lazy"{% endif %} decoding="async">
@@ -68,13 +68,30 @@
   {% endif %}
 {% endmacro %}
 
+{% macro participant(person) %}
+  <span class="org-participant">
+    <span class="org-person-mark" aria-hidden="true"><span class="org-silhouette"></span></span>
+    <span>{{ personName(person) }}</span>
+  </span>
+{% endmacro %}
+
+{% macro eventParticipants(items, labels) %}
+  <ul class="org-list" role="list">
+    {% for person in items %}
+    <li>{{ participant(person) }}{% if person.designation == "owner" %}<span class="org-qualifier">{{ labels.eventOwner }}</span>{% endif %}
+      {% if person.github %}<a href="{{ person.github }}" aria-label="{{ person.name }} · GitHub">GitHub</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
 {% macro roster(heading, items) %}
   {% if items.length %}
   <section class="org-section">
     <h2>{{ heading }}</h2>
     <ul class="org-list" role="list">
       {% for item in items %}
-      <li>{{ personName(item.person) }}{% if item.label %} <span>{{ item.label }}</span>{% endif %}</li>
+      <li>{{ participant(item.person) }}{% if item.label %} <span>{{ item.label }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
   </section>

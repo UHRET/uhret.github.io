@@ -42,7 +42,7 @@ test("the existing portfolio derives team, project and event relationships witho
 
 test("canonical relationships support multiple roles, teams, projects and events", t => {
   const { write, load } = setup(t);
-  const event = { ...spaceApps, id: "local-test-event", teamIds: ["asteronix", "7page"] };
+  const event = { ...spaceApps, teamContext: undefined, id: "local-test-event", teamIds: ["asteronix", "7page"] };
   write(`events/${event.id}.json`, event);
   write("projects/earthsona.json", { ...earthsona, additionalTeamIds: ["qk-norm"], additionalEventIds: [event.id] });
   const teamMemberships = [
@@ -146,7 +146,7 @@ test("validate bilingual team and role data and additional references", t => {
 
 test("the organization projection excludes pending projects, events and the existing review fixture", t => {
   const { write, load } = setup(t);
-  const pendingEvent = { ...spaceApps, id: "test-pending-event", publication: "pending" };
+  const pendingEvent = { ...spaceApps, teamContext: undefined, id: "test-pending-event", publication: "pending" };
   write(`events/${pendingEvent.id}.json`, pendingEvent);
   write("projects/earthsona.json", { ...earthsona, additionalEventIds: [pendingEvent.id] });
   assert.throws(() => load(), /approved project event publication/);

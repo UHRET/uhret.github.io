@@ -43,3 +43,9 @@ Portre ve logolar için boyutlu, yerel görseller ve görsel olmadığında meti
 ## v2.3.0
 
 - Topluluk tarihçesinin genişletilmesi ve geçmiş kayıtların eklenmesi.
+
+## Keşif · UHRET Academy veya UHRET Arena
+
+Olası bir öğrenme platformu için rekabetçi programlama siteleri ve Ulusiber CTF Arena örnek alınabilir. Hesaplar ve özel ilerleme panoları, algoritma ve programlama soruları, Linux, Git, web, robotik ve elektronik alıştırmaları ile izole ve yetkili eğitim amaçlı CTF çalışmaları değerlendirilebilir. Sunucunun doğruladığı XP ve öğrenme seviyeleri, isteğe bağlı sıralamalar, başarı rozetleri ve topluluk ödülleri de değerlendirilebilir.
+
+Öğrenme seviyeleri topluluk görevlerinden, üyelik uygunluğundan, kaptanlıktan ve yönetim yetkilerinden bağımsız olur. Mevcut statik site korunur. Çalışma ilerlerse bağımsız bir arka uç ve veri deposu değerlendirilebilir. Ön inceleme öğrenci gizliliğini, kimlik doğrulama ve yetkilendirmeyi, sunucu tarafı puanlamayı, yinelenen ödülleri ve kötüye kullanımı önlemeyi, alıştırma izolasyonunu, işletme maliyetini ve bakımı kapsar. Ad ve uygulama kararı keşif aşamasındadır.

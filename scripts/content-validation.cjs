@@ -20,6 +20,13 @@ function isHttps(value) {
   return url?.hostname && !url.username && !url.password;
 }
 
+function isGithubProfile(value) {
+  if (!isHttps(value)) return false;
+  const profile = new URL(value);
+  return profile.origin === "https://github.com" && /^\/[\w-]+\/?$/.test(profile.pathname)
+    && !profile.search && !profile.hash;
+}
+
 function readRecord(path, validate) {
   try {
     const record = JSON.parse(readFileSync(path, "utf8"));
@@ -43,4 +50,4 @@ function referenceIds(ids, exists, field) {
 }
 
 module.exports = { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject, isDate,
-  isHttps, readRecord, validateIdentity, referenceIds };
+  isHttps, isGithubProfile, readRecord, validateIdentity, referenceIds };

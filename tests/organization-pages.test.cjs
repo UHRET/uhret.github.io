@@ -84,7 +84,7 @@ test("production renders eligible public routes and rejects invalid image files"
   writeFileSync(join(root, "content/projects/earthsona.json"), JSON.stringify({ ...project, additionalTeamIds: ["7page"] }));
 
   const assetDir = join(root, "src/assets/teams");
-  mkdirSync(assetDir);
+  mkdirSync(assetDir, { recursive: true });
   const logo = join(assetDir, "isolated-logo.png");
   let result = build(root, output);
   assert.notEqual(result.status, 0);

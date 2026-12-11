@@ -43,3 +43,9 @@ Use local portraits and logos with dimensions. Keep cards readable when an image
 ## v2.3.0
 
 - An expanded community history and historical records.
+
+## Exploration · UHRET Academy or UHRET Arena
+
+Competitive programming sites and Ulusiber CTF Arena could inform a future learning platform. Possibilities include accounts and private progress dashboards, programming and algorithm problems, Linux, Git, web, robotics and electronics exercises, and isolated, authorized educational CTF challenges. Server-validated XP and learning ranks, optional leaderboards, badges and community rewards are also worth exploring.
+
+Learning ranks stay separate from organizational roles, membership eligibility, captaincy and administrative privileges. The existing website remains static. A future platform could use its own backend and data store. Planning would cover student privacy, authentication and authorization, server-side scoring, duplicate-award and abuse prevention, challenge isolation, operating costs and maintenance. The name and implementation remain exploratory.

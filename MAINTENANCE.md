@@ -14,6 +14,8 @@ python3 -m http.server 4174 --bind 127.0.0.1 --directory _review
 
 Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnceleme çıktısı paylaşılmaz, tünel veya proxy arkasında sunulmaz. `noindex` erişim denetimi sağlamaz. Eleventy geliştirme sunucusu ağ arayüzlerini dinleyebildiği için bu sunucuda aday içerik açma. Python’un standart sunucusu eksik bir yola HTTP 404 verir. Fenix içeren özel 404 ekranını aynı yanıtta sınamak için bulunamayan yollarda `_site/404.html` dosyasını 404 durumuyla döndüren yerel sunucu kullan.
 
+Özel etkinlik kadrosunu dışarıda tutulan bir JSON dosyasından incelemek için `npm run build:private -- /mutlak/yol/kadro.json` çalıştır. Komut dosyanın yanına ayrı bir inceleme dizini oluşturur. Çıktıyı `python3 scripts/check.py <çıktı-yolu> --review` ile kontrol et. Yalnızca loopback üzerinde aç. Ardından kamusal adayı `npm run build` ile ayrı üret.
+
 ## İçeriği güncelle
 
 [İçerik sözleşmesi](docs/content.md) alanları ve örnek kayıtları açıklar. Türkçe ve İngilizceyi aynı değişiklikte düzenle.

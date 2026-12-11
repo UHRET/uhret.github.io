@@ -39,8 +39,20 @@ function organizationPages(catalog, locales, copy) {
         projects: projectItems(member.projectIds), events: eventItems(member.eventIds)
       }];
     }));
+    const eventRosters = Object.values(organization.events).filter(event => event.registrations.length).map(event => ({
+      ...event, rosters: event.teamIds.map(id => ({
+        team: teams[id], people: event.registrations.filter(item => item.teamId === id)
+      })).filter(roster => roster.people.length)
+    }));
+    const recordedContributions = Object.values(organization.events).flatMap(event => event.registrations
+      .flatMap(person => (person.contributions ?? []).map(evidence => ({ ...evidence, person }))));
     const teamList = Object.values(teams);
     for (const team of teamList) {
+      team.events = team.events.map((entry, index) => {
+        const event = organization.events[team.eventIds[index]];
+        return { ...entry, context: event.teamContext?.[team.id],
+          participants: event.registrations.filter(item => item.teamId === team.id) };
+      });
       const roster = team.memberships.map(item => ({ ...item, person: members[item.memberId] }));
       team.captains = roster.filter(item => item.role === "captain" && item.status === "current");
       team.people = roster.filter(item => item.role === "member" && item.status === "current");
@@ -56,12 +68,13 @@ function organizationPages(catalog, locales, copy) {
     if (Object.values(members).some(member => member.filterRoleIds.includes("team-captain"))) {
       filterRoles.push({ id: "team-captain", label: labels.captain });
     }
-    return [lang, { sections, filterRoles, filterTeams: teamList.filter(team => team.memberships.length),
+    return [lang, { sections, eventRosters, filterRoles, filterTeams: teamList.filter(team => team.memberships.length),
       filters: Object.keys(members).length >= 4,
       teams: teamList, profiles: Object.values(members).filter(member => member.profile),
       projects: Object.fromEntries(Object.entries(organization.projects).map(([id, project]) => [id, {
         teams: project.teamIds.map(teamId => teams[teamId]),
-        members: project.memberIds.map(memberId => members[memberId])
+        members: project.memberIds.map(memberId => members[memberId]),
+        recordedContributions: recordedContributions.filter(item => item.projectId === id)
       }]))
     }];
   });

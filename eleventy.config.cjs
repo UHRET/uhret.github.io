@@ -33,6 +33,7 @@ function configure(config, options = {}) {
     return { ...data, organizationPages: Object.fromEntries(organizationPages(data, readSite().locales, directoryCopy)), statistics: loadStatistics("content/statistics.json", data.counts, options) };
   });
   config.addGlobalData("contentReview", Boolean(options.review));
+  config.addGlobalData("privateReview", Boolean(options.privateRoster));
   config.addGlobalData("syntheticReview", Boolean(options.organizationFixture));
   config.addFilter("projectBreadcrumbs", projectBreadcrumbs);
   config.addFilter("structuredData", structuredData);
@@ -91,7 +92,7 @@ function configure(config, options = {}) {
     }
   });
 
-  return { dir: { input: "src", output: options.organizationFixture ? "_synthetic" : options.review ? "_review" : "_site" } };
+  return { dir: { input: "src", output: options.privateOutput ?? (options.organizationFixture ? "_synthetic" : options.review ? "_review" : "_site") } };
 }
 
 module.exports = config => configure(config);

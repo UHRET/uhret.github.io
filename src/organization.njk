@@ -5,7 +5,7 @@ permalink: "{{ destination.url }}"
 {% set locale = site.locales[destination.lang] %}
 {% set labels = organizationCopy[destination.lang] %}
 {% set view = catalog.organizationPages[destination.lang] %}
-{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships %}
+{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants %}
 <div class="wrap org-page">
   {% if destination.kind == "profile" or destination.kind == "team" %}
     <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
@@ -55,7 +55,23 @@ permalink: "{{ destination.url }}"
         {% endfor %}
       </ul>
     </section>
-    {% else %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endfor %}
+    {% else %}{% if not view.eventRosters.length %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endif %}{% endfor %}
+    {% if view.eventRosters.length %}
+    <section class="org-section" aria-labelledby="registered-participants">
+      <h2 id="registered-participants">{{ labels.eventParticipants }}</h2>
+      {% for event in view.eventRosters %}
+      <h3><a href="{{ event.source }}">{{ event.name }}</a> <span class="org-qualifier">{{ event | eventDates(destination.lang) }}</span></h3>
+      <ul class="org-grid org-team-grid" role="list">
+        {% for roster in event.rosters %}
+        <li class="org-event-team">
+          <h4><a href="{{ roster.team.url }}">{{ roster.team.name }}</a></h4>
+          {{ eventParticipants(roster.people, labels) }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </section>
+    {% endif %}
   {% elif destination.kind == "teams" %}
     <ul class="org-grid org-team-grid" role="list">
       {% for team in view.teams %}<li>{{ teamCard(team, destination.lang, labels) }}</li>{% endfor %}
@@ -85,7 +101,25 @@ permalink: "{{ destination.url }}"
       {{ roster(labels.teamMembers, destination.people) }}
       {{ roster(labels.formerMembers, destination.former) }}
       {{ related(labels.projects, destination.projects, destination.lang) }}
-      {{ related(labels.events, destination.events, destination.lang) }}
+      {% if destination.events.length %}
+      <section class="org-section">
+        <h2>{{ labels.events }}</h2>
+        {% for event in destination.events %}
+        <div class="org-event">
+          <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
+          <p class="org-qualifier">{{ event | eventDates(destination.lang) }}</p>
+          {% if event.context %}
+          <p>{{ labels.challenge }} <span lang="en">{{ event.context.challenge }}</span></p>
+          <p><a href="{{ event.context.source }}">{{ labels.eventTeamPage }}</a></p>
+          {% endif %}
+          {% if event.participants.length %}
+          <h4>{{ labels.eventRoster }}</h4>
+          {{ eventParticipants(event.participants, labels) }}
+          {% endif %}
+        </div>
+        {% endfor %}
+      </section>
+      {% endif %}
       {% if destination.links.length %}
       <section class="org-section"><h2>{{ labels.links }}</h2><ul class="org-list" role="list">
         {% for link in destination.links %}<li><a href="{{ link.url }}">{{ link.label[destination.lang] }}</a></li>{% endfor %}

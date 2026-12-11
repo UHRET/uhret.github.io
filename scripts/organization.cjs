@@ -1,6 +1,8 @@
 const { join } = require("node:path");
 const { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject,
-  isHttps, readRecord, referenceIds } = require("./content-validation.cjs");
+  isHttps, isGithubProfile, readRecord, referenceIds } = require("./content-validation.cjs");
+
+const { loadEventRosters } = require("./event-rosters.cjs");
 
 function checkFields(record, fields, context) {
   requireField(isObject(record) && Object.keys(record).every(key => fields.includes(key)), `${context} fields`);
@@ -89,9 +91,7 @@ function validateMember(member, roles, teams, projects, events, synthetic) {
     for (const [kind, url] of Object.entries(member.links)) {
       requireField(isHttps(url), `member.links.${kind} HTTPS URL`);
       if (kind === "github") {
-        const profile = new URL(url);
-        requireField(profile.origin === "https://github.com" && /^\/[\w-]+\/?$/.test(profile.pathname)
-          && !profile.search && !profile.hash, "member.links.github profile URL");
+        requireField(isGithubProfile(url), "member.links.github profile URL");
       }
     }
   }
@@ -112,7 +112,7 @@ function validateMember(member, roles, teams, projects, events, synthetic) {
   if (member.eventIds !== undefined) referenceIds(member.eventIds, id => Object.hasOwn(events, id), "member.eventIds");
 }
 
-function loadOrganization(content, teams, projects, events, fixturePath) {
+function loadOrganization(content, teams, projects, events, fixturePath, privateRoster) {
   const roles = loadRoles(content);
   const publicTeams = Object.fromEntries(Object.entries(teams).map(([id, team]) =>
     [id, { ...team, id, memberships: [], projectIds: [], eventIds: [] }]));
@@ -142,6 +142,7 @@ function loadOrganization(content, teams, projects, events, fixturePath) {
       event.teamIds = [...new Set([...event.teamIds, ...project.teamIds])];
     }
   }
+  loadEventRosters(publicEvents, publicTeams, publicProjects, privateRoster);
   for (const event of Object.values(publicEvents)) {
     for (const teamId of event.teamIds) publicTeams[teamId].eventIds.push(event.id);
   }

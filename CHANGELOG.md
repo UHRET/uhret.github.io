@@ -2,10 +2,16 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.1.0
+
+- Türkçe ve İngilizce ekip ve takım dizinleri, beş takımın ayrıntı sayfaları ve onaya bağlı üye profilleri için statik sayfa desteği.
+- Beş özgün takım logosu, iki dilli tanıtımlar, NASA Space Apps 2026 takım sayfaları ve yarışma konuları. Proje ayrıntılarından ilgili takımlara geçiş.
+- Ekip ve takım dizinlerine ana sayfa sayaçları ile ortak gezinmeden erişim. Kısa sayfalarda düzenli alt bilgi yerleşimi.
+
 ## 2.0.4
 
-- Danışman öğretmenler Nesibe Hoca ve Yusuf Özçelik yayımlanan siteyi olumlu değerlendirdi. Yusuf Özçelik’in önerisiyle ATP ve AMP öğrencilerinin başvuru koşulları Hakkımızda ve İletişim sayfalarında güncellendi.
-- Nesibe Hoca’nın üye fotoğrafı, kısa biyografi ve proje katılım kaydı önerileri ile UHRET başkanının desteklediği galeri önerisi yol haritasına işlendi.
+- Danışman öğretmenlerimiz yayımlanan siteyi olumlu değerlendirdi. Geri bildirimleriyle ATP ve AMP öğrencilerinin başvuru koşulları Hakkımızda ve İletişim sayfalarında güncellendi.
+- Üye fotoğrafı, kısa biyografi ve proje katılım kaydına ilişkin danışman önerileri ile UHRET başkanının desteklediği galeri önerisi yol haritasına işlendi.
 - Derleme ortamı Node.js 24.24.0 LTS güvenlik sürümüne güncellendi.
 
 ## 2.0.1

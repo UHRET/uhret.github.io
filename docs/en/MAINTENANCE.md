@@ -14,6 +14,8 @@ python3 -m http.server 4174 --bind 127.0.0.1 --directory _review
 
 Open `http://127.0.0.1:4174/` locally. Keep review output local and away from tunnels or proxies. Indexing directives provide no access control. Eleventy’s development server can listen on network interfaces, so keep pending content off that server. Python’s standard server returns HTTP 404 for missing paths. To test the Fenix page in the same response, use a local server that serves `_site/404.html` with status 404 on missing paths.
 
+Run `npm run build:private -- /absolute/path/roster.json` to review a roster stored outside the repository. This creates a separate review directory beside the input. Validate it with `python3 scripts/check.py <output-path> --review` and serve it on loopback only. Use `npm run build` for the separate public candidate.
+
 ## Update content
 
 The [content schema](../content.md) explains fields and records. Edit Turkish and English together.
