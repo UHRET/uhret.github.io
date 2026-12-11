@@ -52,7 +52,7 @@ permalink: "{{ entry.url }}"
           {% endfor %}
         </div>
       </div>
-      {% set hasFacts = entry.publishedOn or entry.category or entry.event or entry.technologies or entry.codeLicense %}
+      {% set hasFacts = entry.publishedOn or entry.category or entry.events.length or entry.technologies or entry.codeLicense %}
       {% if hasFacts or entry.links.length %}{% include "project-facts.njk" %}{% endif %}
     </div>
     {% if relationships.members.length %}

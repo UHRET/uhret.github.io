@@ -1,4 +1,4 @@
-<li class="record{% if directory %} directory-record{% endif %}"{% if directory %} data-project data-team="{{ entry.teamId }}"{% if entry.maturity %} data-maturity="{{ entry.maturity }}"{% endif %}{% endif %}>
+<li class="record{% if directory %} directory-record{% endif %}"{% if directory %} data-project="{{ entry.slug }}" data-team="{{ entry.teamId }}"{% if entry.maturity %} data-maturity="{{ entry.maturity }}"{% endif %}{% endif %}>
   {% if directory %}
   {% if entry.media.thumbnail %}
   {% set thumb = entry.media.thumbnail %}

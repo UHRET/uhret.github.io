@@ -8,8 +8,21 @@
     {% if entry.category %}
     <div><dt>{{ locale.categoryLabel }}</dt><dd>{{ locale.categories[entry.category] }}</dd></div>
     {% endif %}
-    {% if entry.event %}
-    <div><dt>{{ locale.eventLabel }}</dt><dd><a href="{{ locale.projects }}#{{ entry.event.id }}">{{ entry.event.name }}</a><br><span lang="tr">{{ entry.event.location }}</span></dd></div>
+    {% if entry.events.length %}
+    <div>
+      <dt>{{ locale.eventLabel if entry.events.length == 1 else locale.eventsLabel }}</dt>
+      {% for event in entry.events %}
+      <dd>
+        <a href="{{ locale.projects }}#{{ event.id }}">{{ event.name }}</a><br>
+        <span lang="tr">{{ event.location }}</span> · {{ event | eventDates(entry.lang) }}
+        {% for teamId in entry.teamIds %}
+        {% set context = event.teamContext[teamId] if event.teamContext %}
+        {% if context %}<br><a href="{{ context.source }}" lang="en">{{ context.challenge }}</a>{% endif %}
+        {% endfor %}
+        {% if entry.eventVersions[event.id] %}<br>{{ organizationCopy[entry.lang].projectVersion }} · {{ entry.eventVersions[event.id] }}{% endif %}
+      </dd>
+      {% endfor %}
+    </div>
     {% endif %}
     {% if entry.technologies %}
     <div><dt>{{ locale.technologiesLabel }}</dt><dd>{{ entry.technologies | join(", ") }}</dd></div>

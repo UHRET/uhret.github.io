@@ -106,7 +106,11 @@ def expected_content(include_fixture, review, synthetic, private_roster):
         tr = f"{LOCALES['tr']['projects']}{record['slug']}/"
         en = f"{LOCALES['en']['projects']}{record['slug']}/"
         has_en = bool(record.get("en") and not record["en"].get("summaryOnly"))
-        group_keys[tr] = group_keys[en] = (bool(event_id), event.get("startOn", ""), event_id)
+        contexts = [(bool(event_id), event.get("startOn", ""), event_id)] if event_id else []
+        for other in record.get("additionalEventIds", []):
+            details = json.loads((Path("content/events") / f"{other}.json").read_text(encoding="utf-8"))
+            contexts.append((True, details["startOn"], other))
+        group_keys[tr] = group_keys[en] = contexts or [(False, "", "")]
         routes[tr] = ("tr", en if has_en else None)
         lists["tr"].append(tr)
         if record.get("en"):
@@ -269,7 +273,9 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                             if a.get("href") in routes and a["href"] not in {"/", "/en/"}
                             and any(a["href"].startswith(locale["projects"]) and a["href"] != locale["projects"]
                                     for locale in LOCALES.values())]
-            expected = listings[lang] if path == "/" else sorted(listings[lang], key=group_keys.__getitem__)
+            expected = listings[lang] if path == "/" else [entry for _, entry in sorted(
+                ((context, entry) for entry in listings[lang] for context in group_keys[entry]), key=lambda pair: pair[0]
+            )]
             expect(detail_links == expected, path, "portfolio entries differ from expected order or routes")
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     markers = [fixture[key].encode() for key in ("slug", "team")]

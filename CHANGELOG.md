@@ -2,6 +2,11 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.1.2
+
+- Proje ayrıntılarında ve katalogda çoklu etkinlik desteği, etkinliğe özgü proje üyesi kayıtları ve sade katkı bağlantıları.
+- NASA Space Apps Challenge 2026 adı ve okul dışından davetle üyelik politikası.
+
 ## 2.1.1
 
 - Ana sayfa proje bağlantısı, Hakkımızda amblemi ve saydam takım logoları.

@@ -108,3 +108,71 @@ test("production renders eligible public routes and rejects invalid image files"
   assert.throws(() => html(output, "/en/team/fixture-deniz/"), { code: "ENOENT" });
   assert.throws(() => readFileSync(join(output, "assets/fixture-members/portrait-full.png")), { code: "ENOENT" });
 });
+
+test("multiple events share a canonical project and registrations name the exact project", t => {
+  const root = temporaryOutput(t);
+  for (const item of ["content", "src", "scripts", "eleventy.config.cjs", "CNAME"]) {
+    cpSync(item, join(root, item), { recursive: true });
+  }
+  const eventPath = join(root, "content/events/space-apps-bursa-2026.json");
+  const primary = JSON.parse(readFileSync(eventPath, "utf8"));
+  const second = { ...primary, id: "isolated-second-event", name: "Isolated second event",
+    teamContext: undefined, registrations: [{ id: "isolated-entrant", name: "Isolated entrant",
+      teamId: "asteronix", publication: "approved", projectIds: ["isolated-other-project"] }] };
+  const secondPath = join(root, "content/events", second.id + ".json");
+  writeFileSync(secondPath, JSON.stringify(second));
+  const project = require("../content/projects/earthsona.json");
+  const dir = join(root, "content/projects");
+  writeFileSync(join(dir, "earthsona.json"), JSON.stringify({ ...project,
+    additionalEventIds: [second.id], eventVersions: { [second.id]: "Isolated candidate" } }));
+  writeFileSync(join(dir, "isolated-other-project.json"), JSON.stringify({ ...project, media: undefined,
+    slug: "isolated-other-project", event: second.id,
+    tr: { ...project.tr, title: "İzole proje" }, en: { ...project.en, title: "Isolated other project" } }));
+  const out = join(root, "build");
+  let result = build(root, out);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const data = loadCatalog(join(root, "content"), locales);
+  assert.equal(data.counts.projects, 6);
+  assert.equal(data.counts.events, 2);
+  for (const locale of Object.values(locales)) {
+    const route = locale.projects + "earthsona/";
+    const catalogue = html(out, locale.projects);
+    const detail = html(out, route);
+    assert.equal(catalogue.split(`href="${route}"`).length - 1, 2);
+    assert.match(catalogue, /value="isolated-second-event"/);
+    assert.ok(detail.includes(`href="${locale.projects}#${second.id}"`));
+    assert.match(detail, /Isolated candidate/);
+    assert.doesNotMatch(detail, /Isolated entrant/);
+    assert.match(html(out, locale.projects + "isolated-other-project/"), /Isolated entrant/);
+  }
+  const vm = require("node:vm");
+  const controls = Object.fromEntries(["search", "context", "team-filter", "maturity-filter", "count", "clear"]
+    .map(key => [`[data-${key}]`, { value: "", addEventListener(_, callback) { this.change = callback; } }]));
+  const count = controls["[data-count]"];
+  count.dataset = { none: "0", one: "1", many: "{count}" };
+  const groups = [primary.id, second.id].map(id => {
+    const card = { dataset: { project: "earthsona" }, textContent: "EarthSona" };
+    return { id, card, querySelector: () => ({ textContent: id }), querySelectorAll: () => [card] };
+  });
+  const directory = {
+    querySelector: selector => selector === "[data-project-filter]" ? {
+      querySelector: key => controls[key]
+    } : {},
+    querySelectorAll: () => groups
+  };
+  vm.runInNewContext(readFileSync(join(out, "assets/js/projects.js"), "utf8"), { document: {
+    documentElement: { lang: "en", classList: { add() {}, remove() {} } },
+    querySelector: () => directory, addEventListener: (_, callback) => callback()
+  } });
+  assert.equal(count.textContent, "1");
+  controls["[data-context]"].value = second.id;
+  controls["[data-context]"].change();
+  assert.equal(groups[0].card.hidden, true);
+  assert.equal(groups[1].card.hidden, false);
+  assert.equal(count.textContent, "1");
+
+  writeFileSync(secondPath, JSON.stringify({ ...second, registrations: undefined, publication: "pending" }));
+  result = build(root, out);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /approved project event publication/);
+});

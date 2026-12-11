@@ -5,7 +5,7 @@
     "membership": [
       "Öztimurlar MTAL’de Anadolu Teknik Programı (ATP) veya Anadolu Meslek Programı (AMP) öğrencisiyseniz okul dönemlerinin başında başvurabilirsiniz.",
       "Başvuruları UHRET değerlendirir. Başvurmak üyeliği garanti etmez. Katılmayı düşünüyorsanız danışman öğretmenlerimize veya yetkili UHRET temsilcilerine ulaşabilirsiniz.",
-      "İleride üyeliği okul dışından öğrencilere de açmayı hedefliyoruz."
+      "Öztimurlar MTAL dışındaki öğrenciler, UHRET tarafından davet edilmeleri ve topluluk yönetimi tarafından kabul edilmeleri durumunda üye olabilirler."
     ],
     "activitySummary": "Hackathonlarda geliştirdiğimiz yazılım prototiplerini ve kaynaklarını paylaşıyoruz. Robotik ve elektronik çalışmaları için hazırlık yapıyoruz.",
     "about": {
@@ -14,7 +14,7 @@
       "approachTitle": "Birlikte nasıl çalışıyoruz?",
       "approach": "Öğrencilerin bir fikri ekipçe araştırmasını, prototipe dönüştürmesini ve sunmasını amaçlıyoruz. Hackathonlarda problemi inceliyor, işi paylaşıyor ve sınırlı sürede bir prototip ortaya çıkarıyoruz. Proje kaynaklarını erişilebilir tutmak, sonraki ekiplerin çalışmayı anlamasına ve sürdürebilmesine yardımcı oluyor.",
       "portfolioTitle": "Hackathon deneyimi",
-      "portfolio": "Bursa’daki NASA Space Apps Challenge’da takımlarımız yazılım prototipleri geliştirdi. Projeler sayfasında neler yaptığımızı anlatıyor ve kaynakları paylaşıyoruz.",
+      "portfolio": "Bursa’daki NASA Space Apps Challenge 2026’da takımlarımız yazılım prototipleri geliştirdi. Projeler sayfasında neler yaptığımızı anlatıyor ve kaynakları paylaşıyoruz.",
       "developmentTitle": "Robotik ve elektronik hazırlıkları",
       "development": "Yazılım ve hackathon deneyimimizi donanım projelerine de taşımayı hedefliyoruz. Robotik ve elektronik için sensörler, kontrol sistemleri ve devrelerle yapılabilecek küçük prototipler üzerine hazırlık yapıyoruz. Uzun vadede tasarım, deneme ve test adımlarını öğrencilerin birbirinden öğrenebileceği düzenli bir çalışma biçimine dönüştürmek istiyoruz.",
       "contactAction": "İletişim yolları"
@@ -35,7 +35,7 @@
     "membership": [
       "Students at Öztimurlar MTAL can apply at the start of each school term, whether they are in the Anadolu Teknik Programı (ATP) or the Anadolu Meslek Programı (AMP).",
       "UHRET reviews applications. Applying does not guarantee membership. If you’re interested in joining, contact our advising teachers or an authorized UHRET representative.",
-      "We hope to open membership to students from other schools in the future."
+      "Students from other schools may join UHRET by invitation, subject to approval by the community leadership."
     ],
     "activitySummary": "We share the software prototypes we build at hackathons and link to their source repositories. Our robotics and electronics work is in preparation.",
     "about": {
@@ -44,7 +44,7 @@
       "approachTitle": "How we work",
       "approach": "We want students to work together to research an idea, turn it into a prototype and present it. At hackathons, we study the problem, divide up the work and build a prototype within a deadline. We share project resources so future teams can understand the work and build on it.",
       "portfolioTitle": "Hackathon experience",
-      "portfolio": "Our teams built software prototypes at the NASA Space Apps Challenge in Bursa. See what we made and find the source repositories on our projects page.",
+      "portfolio": "Our teams built software prototypes at the NASA Space Apps Challenge 2026 in Bursa. See what we made and find the source repositories on our projects page.",
       "developmentTitle": "Robotics and electronics",
       "development": "We aim to build on our software and hackathon experience by working with hardware. We are preparing small prototype projects that could use sensors, control systems and circuits. Over time, we want students to learn from one another as they design, build and test.",
       "contactAction": "Ways to get in touch"

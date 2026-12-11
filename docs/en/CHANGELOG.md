@@ -2,6 +2,11 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.1.2
+
+- Multiple event contexts on project pages and in the catalogue, explicit event project rosters and simpler contribution links.
+- Year-qualified NASA Space Apps Challenge 2026 name and invitation-based membership for students from other schools.
+
 ## 2.1.1
 
 - Homepage project link, About emblem and transparent team logos.

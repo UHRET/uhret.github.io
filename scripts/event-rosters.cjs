@@ -19,7 +19,7 @@ function fieldsOnly(item, keys) {
 function registrations(items, event, projects, publication, members) {
   requireField(Array.isArray(items), "event registrations list");
   for (const item of items) {
-    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions", "organizationRole", "teamRole", "memberId"]),
+    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions", "organizationRole", "teamRole", "memberId", "projectIds"]),
       "event registration fields");
     requireField(item.publication === publication, "event registration publication");
     const member = item.memberId === undefined ? undefined : members.get(item.memberId);
@@ -34,6 +34,8 @@ function registrations(items, event, projects, publication, members) {
       && positions.some(group => group.roles.some(role => role.id === item.organizationRole))), "private organization role");
     requireField(item.teamRole === undefined || (publication === "pending" && ["captain", "member"].includes(item.teamRole)
       && item.organizationRole !== undefined), "private current team role");
+    const validProject = id => event.projectIds.includes(id) && projects[id].teamIds.includes(item.teamId);
+    if (item.projectIds !== undefined) referenceIds(item.projectIds, validProject, "event registration project");
     if (item.contributions !== undefined) {
       requireField(isGithubProfile(member?.links?.github ?? item.github) && Array.isArray(item.contributions), "event contribution account");
       for (const evidence of item.contributions) {
@@ -42,8 +44,7 @@ function registrations(items, event, projects, publication, members) {
           && /^\/[\w.-]+\/[\w.-]+\/(commit|pull)\/[^/]+\/?$/.test(new URL(evidence.source).pathname)
           && (evidence.branch === undefined || isText(evidence.branch)), "event contribution evidence");
       }
-      referenceIds(item.contributions.map(entry => entry.projectId), id => event.projectIds.includes(id)
-        && projects[id].teamIds.includes(item.teamId), "event contribution project");
+      referenceIds(item.contributions.map(entry => entry.projectId), validProject, "event contribution project");
     }
   }
   referenceIds(items.map(item => item.id), () => true, "event registration ids");
