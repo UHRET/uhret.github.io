@@ -78,7 +78,7 @@
 {% macro eventParticipants(items, labels) %}
   <ul class="org-list" role="list">
     {% for person in items %}
-    <li>{{ participant(person) }}{% if person.designation == "owner" %}<span class="org-qualifier">{{ labels.eventOwner }}</span>{% endif %}
+    <li>{{ participant(person) }}{% if person.teamRole == "captain" %}<span class="org-qualifier">{{ labels.captain }}</span>{% endif %}
       {% if person.github %}{{ githubLink(person.github, person.name) }}{% endif %}
     </li>
     {% endfor %}
@@ -102,4 +102,12 @@
   <a class="org-github" href="{{ url }}" aria-label="{{ name }} · GitHub">
     {% set item = { id: "github" } %}{% include "social-icon.njk" %}
   </a>
+{% endmacro %}
+
+{% macro contributionLinks(credit, labels) %}
+  <span class="org-credit-links">
+    <a href="{{ credit.commits }}">{{ labels.commits }}</a>
+    <a href="{{ credit.pulls }}">{{ labels.pulls }}</a>
+    <a href="{{ credit.repository }}">{{ labels.repository }}</a>
+  </span>
 {% endmacro %}

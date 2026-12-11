@@ -31,13 +31,18 @@
     "syntheticNotice": "Sentetik önizleme. Üye adları, portreler ve görevler test verisidir.",
     "eventParticipants": "Etkinlik katılımcıları",
     "eventRoster": "Etkinlik kadrosu",
-    "eventOwner": "Kayıtlı takım sahibi",
     "eventTeamPage": "Space Apps takım sayfası",
     "challenge": "Yarışma konusu",
-    "evidence": "Katkı kaydı",
+    "evidence": "Proje katkıları",
     "privateNotice": "Özel yerel inceleme. Etkinlik kadroları ve kişisel bağlantılar yayın onayı bekliyor.",
     "historical": "Geçmiş etkinlik katılımcıları",
-    "associatedProjects": "Etkinlikte takım projeleri"
+    "associatedProjects": "Etkinlikte takım projeleri",
+    "commits": "Commit’ler",
+    "pulls": "Pull Request’ler",
+    "repository": "Depo",
+    "vacant": "Atama Bekleyen Pozisyonlar",
+    "cho": "Donanım Başkanı",
+    "captain": "Takım Kaptanı"
   },
   "en": {
     "members": "Members",
@@ -71,12 +76,17 @@
     "syntheticNotice": "Synthetic preview. Member names, portraits and roles are test data.",
     "eventParticipants": "Event participants",
     "eventRoster": "Registered participants",
-    "eventOwner": "Registered Team Owner",
     "eventTeamPage": "Space Apps team page",
     "challenge": "Challenge",
-    "evidence": "Contribution record",
+    "evidence": "Project contributions",
     "privateNotice": "Private local review. Event rosters and personal links are pending publication approval.",
     "historical": "Past event participants",
-    "associatedProjects": "Team projects at the event"
+    "associatedProjects": "Team projects at the event",
+    "commits": "Commits",
+    "pulls": "Pull requests",
+    "repository": "Repository",
+    "vacant": "Vacant Positions",
+    "cho": "Chief Hardware Officer (CHO)",
+    "captain": "Team Captain"
   }
 }

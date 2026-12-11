@@ -1,3 +1,14 @@
+const positions = require("../content/positions.json");
+
+function historyLinks(evidence, profile) {
+  const [owner, repo] = new URL(evidence.source).pathname.split("/").filter(Boolean);
+  const author = new URL(profile).pathname.split("/").filter(Boolean)[0];
+  const repository = `https://github.com/${owner}/${repo}`;
+  const branch = evidence.branch ? "/" + encodeURIComponent(evidence.branch) : "";
+  return { repository, commits: `${repository}/commits${branch}?author=${encodeURIComponent(author)}`,
+    pulls: `${repository}/pulls?q=${encodeURIComponent(`is:pr author:${author}`)}` };
+}
+
 function organizationPages(catalog, locales, copy, privateReview = false) {
   return Object.entries(locales).map(([lang, locale]) => {
     const other = locales[lang === "tr" ? "en" : "tr"];
@@ -45,15 +56,18 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       const slug = event.id + "-" + person.id;
       if (!previewProfiles.has(slug)) {
         const team = teams[person.teamId];
+        const group = positions.find(item => item.roles.some(role => role.id === person.organizationRole));
+        const position = group?.roles.find(role => role.id === person.organizationRole)?.label[lang];
         previewProfiles.set(slug, {
           ...person, slug, title: person.name,
           description: text.memberDescription.replace("{name}", () => person.name),
           url: locale.members + slug + "/", alternate: other.members + slug + "/",
-          historical: true, links: { github: person.github },
-          memberships: [{ ...team, teamId: team.id, label: person.designation ? text.eventOwner : text.eventParticipants }],
-          filterRoleIds: person.designation ? ["event-owner"] : [],
+          historical: !position, status: position ? "current" : undefined, position, roles: position ? [position] : [], links: { github: person.github },
+          memberships: [{ ...team, teamId: team.id, label: labels[person.teamRole] ?? text.eventParticipants }],
+          filterRoleIds: [person.organizationRole, person.teamRole === "captain" ? "team-captain" : undefined]
+            .filter(Boolean),
           associatedProjects: team.projects.filter(project => event.projectIds.some(id => projectLinks[id] === project)),
-          credits: (person.contributions ?? []).map(item => ({ ...projectLinks[item.projectId], evidence: item.source })),
+          credits: (person.contributions ?? []).map(item => ({ ...projectLinks[item.projectId], ...historyLinks(item, person.github) })),
           events: eventItems([event.id])
         });
       }
@@ -65,7 +79,7 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       })).filter(roster => roster.people.length)
     }));
     const recordedContributions = Object.values(organization.events).flatMap(event => event.registrations
-      .flatMap(person => (person.contributions ?? []).map(evidence => ({ ...evidence, person: participant(person, event) }))));
+      .flatMap(person => (person.contributions ?? []).map(evidence => ({ ...evidence, ...historyLinks(evidence, person.github), person: participant(person, event) }))));
     const teamList = Object.values(teams);
     for (const team of teamList) {
       team.events = team.events.map((entry, index) => {
@@ -76,6 +90,11 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       const roster = team.memberships.map(item => ({ ...item, person: members[item.memberId] }));
       team.captains = roster.filter(item => item.role === "captain" && item.status === "current");
       team.people = roster.filter(item => item.role === "member" && item.status === "current");
+      for (const person of previewProfiles.values()) {
+        if (person.teamId === team.id && person.teamRole) {
+          (person.teamRole === "captain" ? team.captains : team.people).push({ person });
+        }
+      }
       team.former = roster.filter(item => item.status === "former").map(item => ({ ...item, label: labels[item.role] }));
     }
     const sections = ["leadership", "advisors", "general", "formerMembers"].map(id => ({
@@ -89,10 +108,19 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       filterRoles.push({ id: "team-captain", label: labels.captain });
     }
     const historical = [...previewProfiles.values()].sort((a, b) => a.name.localeCompare(b.name, lang));
-    if (historical.length) sections.push({ id: "historical", title: text.historical, members: historical });
-    if (historical.some(person => person.designation)) filterRoles.push({ id: "event-owner", label: text.eventOwner });
+    for (const group of positions) {
+      const people = group.roles.flatMap(role => historical.filter(person => person.organizationRole === role.id));
+      if (people.length) sections.push({ id: "current-" + group.id, title: group.label[lang], members: people });
+      for (const role of group.roles.filter(role => people.some(person => person.organizationRole === role.id))) {
+        filterRoles.push({ id: role.id, label: role.label[lang] });
+      }
+    }
+    const eventOnly = historical.filter(person => !person.position);
+    if (eventOnly.length) sections.push({ id: "historical", title: text.historical, members: eventOnly });
+    if (historical.some(person => person.teamRole === "captain")
+      && !filterRoles.some(role => role.id === "team-captain")) filterRoles.push({ id: "team-captain", label: labels.captain });
     const eventTeams = new Set(historical.map(person => person.teamId));
-    return [lang, { sections, eventRosters, filterRoles,
+    return [lang, { sections, eventRosters, filterRoles, showVacancy: historical.some(person => person.position),
       filterTeams: teamList.filter(team => team.memberships.length || eventTeams.has(team.id)),
       filters: Object.keys(members).length + historical.length >= 4,
       teams: teamList, profiles: [...Object.values(members).filter(member => member.profile), ...historical],

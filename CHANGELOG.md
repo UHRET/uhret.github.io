@@ -8,6 +8,8 @@
 - Beş özgün takım logosu, iki dilli tanıtımlar, NASA Space Apps 2026 takım sayfaları ve yarışma konuları. Proje ayrıntılarından ilgili takımlara geçiş.
 - Ekip ve takım dizinlerine ana sayfa sayaçları ile ortak gezinmeden erişim. Kısa sayfalarda düzenli alt bilgi yerleşimi.
 
+- Üye profillerinde takım görevleri ve kaynak depodaki yazara göre süzülen proje katkısı bağlantıları için destek.
+
 ## 2.0.4
 
 - Danışman öğretmenlerimiz yayımlanan siteyi olumlu değerlendirdi. Geri bildirimleriyle ATP ve AMP öğrencilerinin başvuru koşulları Hakkımızda ve İletişim sayfalarında güncellendi.

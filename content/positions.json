@@ -1,0 +1,117 @@
+[
+  {
+    "id": "executive",
+    "label": {
+      "tr": "Üst Yönetim",
+      "en": "Executive Leadership"
+    },
+    "roles": [
+      {
+        "id": "ceo",
+        "label": {
+          "tr": "Kurucu, Topluluk Başkanı",
+          "en": "Founder & Chief Executive Officer (CEO)"
+        }
+      },
+      {
+        "id": "evp",
+        "label": {
+          "tr": "Kurucu Ortak, Topluluk Başkan Yardımcısı",
+          "en": "Co-Founder & Executive Vice President (EVP)"
+        }
+      },
+      {
+        "id": "cso",
+        "label": {
+          "tr": "Yazılım Başkanı",
+          "en": "Chief Software Officer (CSO)"
+        }
+      },
+      {
+        "id": "ceao",
+        "label": {
+          "tr": "Dış İlişkiler Başkanı",
+          "en": "Chief External Affairs Officer (CEAO)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "label": {
+      "tr": "Halkla İlişkiler ve Medya",
+      "en": "Public Relations and Media"
+    },
+    "roles": [
+      {
+        "id": "social",
+        "label": {
+          "tr": "Sosyal Medya Sorumlusu",
+          "en": "Social Media Specialist"
+        }
+      }
+    ]
+  },
+  {
+    "id": "engineering",
+    "label": {
+      "tr": "Yazılım, Elektronik ve Robotik",
+      "en": "Software, Electronics and Robotics"
+    },
+    "roles": [
+      {
+        "id": "ai",
+        "label": {
+          "tr": "Yapay Zeka ve Prototipleme Sorumlusu",
+          "en": "AI & Prototyping Lead"
+        }
+      },
+      {
+        "id": "electrical",
+        "label": {
+          "tr": "Elektrik Sistemleri Sorumlusu",
+          "en": "Electrical Systems Lead"
+        }
+      },
+      {
+        "id": "embedded",
+        "label": {
+          "tr": "Elektronik ve Gömülü Sistemler Sorumlusu",
+          "en": "Electronics & Embedded Systems Lead"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mentors",
+    "label": {
+      "tr": "Mentorlar",
+      "en": "Mentors"
+    },
+    "roles": [
+      {
+        "id": "senior-mentor",
+        "label": {
+          "tr": "Kıdemli Yazılım ve Robotik Tasarım Mentoru",
+          "en": "Senior Software & Robotics Design Mentor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "label": {
+      "tr": "Genel Üyeler",
+      "en": "General Members"
+    },
+    "roles": [
+      {
+        "id": "member",
+        "label": {
+          "tr": "Üye",
+          "en": "Member"
+        }
+      }
+    ]
+  }
+]

@@ -8,6 +8,8 @@
 - Five original team logos, bilingual introductions, NASA Space Apps 2026 team pages and challenges, and links from project details to the teams.
 - Member and team directory links in the homepage statistics and shared navigation, plus improved footer placement on short pages.
 
+- Member profile support for team responsibilities and author-filtered contribution links in upstream repositories.
+
 ## 2.0.4
 
 - Our advising teachers gave positive feedback on the published site. Their feedback informed updates to the About and Contact pages explaining how ATP and AMP students can apply.

@@ -62,19 +62,22 @@ test("registered participation stays separate from membership and is gated by pu
 test("the private preview renders event attribution with private bilingual profiles and isolated public output", t => {
   const root = isolatedDirectory(t);
   const file = join(root, "roster.json");
-  writeFileSync(file, JSON.stringify({ [eventId]: [sample] }));
+  writeFileSync(file, JSON.stringify({ [eventId]: [{ ...sample, organizationRole: "cso", teamRole: "captain" }] }));
   const build = spawnSync(process.execPath, ["scripts/build.mjs", "--private-review", file], { encoding: "utf8" });
   assert.ifError(build.error);
   assert.equal(build.status, 0, build.stdout + build.stderr);
   const output = build.stdout.match(/^Private review output: (.+)$/m)[1];
   const read = path => readFileSync(join(output, path, "index.html"), "utf8");
   assert.match(read("ekip"), /Etkinlik katılımcıları[\s\S]*Isolated event registrant/);
-  assert.match(read("en/teams/7page"), /Registered Team Owner/);
-  assert.match(read("en/projects/ares-mission-planner"), /Isolated event registrant[\s\S]*Contribution record/);
+  assert.match(read("en/teams/7page"), /Team Captain/);
+  assert.match(read("en/team"), /Executive Leadership[\s\S]*Chief Software Officer[\s\S]*Vacant Positions/);
+  assert.match(read("en/projects/ares-mission-planner"), /Project contributions[\s\S]*Isolated event registrant/);
   assert.match(read("en/team"), /noindex, nofollow/);
   const slug = eventId + "-" + sample.id;
-  assert.match(read("en/team/" + slug), /Team projects at the event[\s\S]*Contribution record/);
+  assert.match(read("en/team/" + slug), /Team projects at the event[\s\S]*Project contributions/);
   assert.ok(read("ekip/" + slug).includes(`href="/en/team/${slug}/"`));
+  assert.ok(read("en/team/" + slug).includes('href="https://github.com/example/example/commits?author=example"'));
+  assert.ok(read("en/team/" + slug).includes('href="https://github.com/example/example/pulls?q=is%3Apr%20author%3Aexample"'));
   assert.ok(read("en/teams/7page").includes(`href="/en/team/${slug}/"`));
   assert.throws(() => readFileSync(join(output, "sitemap.xml")), { code: "ENOENT" });
 

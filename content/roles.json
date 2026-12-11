@@ -4,7 +4,7 @@
     { "id": "advisor", "section": "advisors", "label": { "tr": "Danışman", "en": "Advisor" } }
   ],
   "team": [
-    { "id": "captain", "label": { "tr": "Takım kaptanı", "en": "Team captain" } },
+    { "id": "captain", "label": { "tr": "Takım Kaptanı", "en": "Team Captain" } },
     { "id": "member", "label": { "tr": "Takım üyesi", "en": "Team member" } }
   ]
 }

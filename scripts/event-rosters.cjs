@@ -1,3 +1,4 @@
+const positions = require("../content/positions.json");
 const { realpathSync } = require("node:fs");
 const { isAbsolute, relative, sep } = require("node:path");
 const { isGithubProfile, isHttps, isObject, isText, readRecord, referenceIds, requireField, slugPattern } =
@@ -18,18 +19,24 @@ function fieldsOnly(item, keys) {
 function registrations(items, event, projects, publication) {
   requireField(Array.isArray(items), "event registrations list");
   for (const item of items) {
-    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions"]),
+    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions", "organizationRole", "teamRole"]),
       "event registration fields");
     requireField(item.publication === publication, "event registration publication");
     requireField(isText(item.name) && isText(item.id) && slugPattern.test(item.id), "event registration name and id");
     requireField(event.teamIds.includes(item.teamId), "event registration team reference");
     requireField(item.designation === undefined || item.designation === "owner", "event registration designation");
     requireField(item.github === undefined || isGithubProfile(item.github), "event registration GitHub profile");
+    requireField(item.organizationRole === undefined || (publication === "pending"
+      && positions.some(group => group.roles.some(role => role.id === item.organizationRole))), "private organization role");
+    requireField(item.teamRole === undefined || (publication === "pending" && ["captain", "member"].includes(item.teamRole)
+      && item.organizationRole !== undefined), "private current team role");
     if (item.contributions !== undefined) {
       requireField(isGithubProfile(item.github) && Array.isArray(item.contributions), "event contribution account");
       for (const evidence of item.contributions) {
-        requireField(fieldsOnly(evidence, ["projectId", "source"]) && isHttps(evidence.source)
-          && new URL(evidence.source).hostname === "github.com", "event contribution evidence");
+        requireField(fieldsOnly(evidence, ["projectId", "source", "branch"]) && isHttps(evidence.source)
+          && new URL(evidence.source).origin === "https://github.com"
+          && /^\/[\w.-]+\/[\w.-]+\/(commit|pull)\/[^/]+\/?$/.test(new URL(evidence.source).pathname)
+          && (evidence.branch === undefined || isText(evidence.branch)), "event contribution evidence");
       }
       referenceIds(item.contributions.map(entry => entry.projectId), id => event.projectIds.includes(id)
         && projects[id].teamIds.includes(item.teamId), "event contribution project");

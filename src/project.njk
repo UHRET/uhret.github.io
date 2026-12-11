@@ -9,7 +9,7 @@ permalink: "{{ entry.url }}"
 ---
 {% set locale = site.locales[entry.lang] %}
 {% set relationships = catalog.organizationPages[entry.lang].projects[entry.slug] %}
-{% from "organization-components.njk" import participant %}
+{% from "organization-components.njk" import participant, contributionLinks %}
 <div class="wrap detail">
   <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
     <ol role="list">
@@ -57,11 +57,11 @@ permalink: "{{ entry.url }}"
     </div>
     {% if relationships.members.length or relationships.recordedContributions.length %}
     <section class="org-section project-contributors">
-      <h2>{{ organizationCopy[entry.lang].contributors }}</h2>
+      <h2>{{ organizationCopy[entry.lang].evidence }}</h2>
       <ul class="org-list" role="list">
         {% for member in relationships.members %}<li>{{ participant(member) }}</li>{% endfor %}
         {% for credit in relationships.recordedContributions %}
-        <li>{{ participant(credit.person) }} <a href="{{ credit.source }}">{{ organizationCopy[entry.lang].evidence }}</a></li>
+        <li>{{ participant(credit.person) }} {{ contributionLinks(credit, organizationCopy[entry.lang]) }}</li>
         {% endfor %}
       </ul>
     </section>

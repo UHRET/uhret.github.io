@@ -5,7 +5,7 @@ permalink: "{{ destination.url }}"
 {% set locale = site.locales[destination.lang] %}
 {% set labels = organizationCopy[destination.lang] %}
 {% set view = catalog.organizationPages[destination.lang] %}
-{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants, githubLink %}
+{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants, githubLink, contributionLinks %}
 <div class="wrap org-page">
   {% if destination.kind == "profile" or destination.kind == "team" %}
     <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
@@ -24,6 +24,7 @@ permalink: "{{ destination.url }}"
       {% if destination.kind == "members" or destination.kind == "teams" %}
         <p>{{ destination.description }}</p>
       {% endif %}
+      {% if destination.position %}<p class="org-state">{{ destination.position }}</p>{% endif %}
       {% if destination.historical %}<p class="org-state">{{ labels.historical }}</p>{% endif %}
       {% if destination.status == "former" or destination.status == "active" or destination.status == "inactive" %}<p class="org-state">{{ labels[destination.status] }}</p>{% endif %}
     </div>
@@ -58,6 +59,9 @@ permalink: "{{ destination.url }}"
       </ul>
     </section>
     {% else %}{% if not view.eventRosters.length %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endif %}{% endfor %}
+    {% if view.showVacancy %}
+    <section class="org-section"><h2>{{ labels.vacant }}</h2><p>{{ labels.cho }}</p></section>
+    {% endif %}
     {% if view.eventRosters.length %}
     <section class="org-section" aria-labelledby="registered-participants">
       <h2 id="registered-participants">{{ labels.eventParticipants }}</h2>
@@ -80,7 +84,7 @@ permalink: "{{ destination.url }}"
     </ul>
   {% elif destination.kind == "profile" %}
     <div class="org-sections">
-      {% if destination.roles.length %}
+      {% if destination.roles.length and not destination.position %}
       <section class="org-section"><h2>{{ labels.roles }}</h2><p>{{ destination.roles | join(" · ") }}</p></section>
       {% endif %}
       {% if destination.memberships.length %}
@@ -90,7 +94,7 @@ permalink: "{{ destination.url }}"
       {{ related(labels.associatedProjects, destination.associatedProjects, destination.lang) }}
       {% if destination.credits.length %}
       <section class="org-section"><h2>{{ labels.evidence }}</h2><ul class="org-list" role="list">
-        {% for credit in destination.credits %}<li><a href="{{ credit.url }}">{{ credit.name }}</a> <a href="{{ credit.evidence }}" aria-label="{{ credit.name }} · {{ labels.evidence }}">{{ labels.evidence }}</a></li>{% endfor %}
+        {% for credit in destination.credits %}<li><a href="{{ credit.url }}">{{ credit.name }}</a> {{ contributionLinks(credit, labels) }}</li>{% endfor %}
       </ul></section>
       {% endif %}
       {{ related(labels.events, destination.events, destination.lang) }}
