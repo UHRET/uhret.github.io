@@ -2,6 +2,12 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.0.4
+
+- Danışman öğretmenler Nesibe Hoca ve Yusuf Özçelik yayımlanan siteyi olumlu değerlendirdi. Yusuf Özçelik’in önerisiyle ATP ve AMP öğrencilerinin başvuru koşulları Hakkımızda ve İletişim sayfalarında güncellendi.
+- Nesibe Hoca’nın üye fotoğrafı, kısa biyografi ve proje katılım kaydı önerileri ile UHRET başkanının desteklediği galeri önerisi yol haritasına işlendi.
+- Derleme ortamı Node.js 24.24.0 LTS güvenlik sürümüne güncellendi.
+
 ## 2.0.1
 
 - Alt bilgide resmî LinkedIn ve X simgeleri, sadeleştirilmiş bakım ve yayın kuralları.
@@ -15,4 +21,4 @@
 - Üretim ve yerel inceleme derlemelerinin ayrılması, içerik ve medya yayın kapıları, otomatik rota ve bütçe denetimleri.
 - İki dilli bakım ve katkı belgeleri, özgün kaynak kodu için GPL-3.0-only kapsamı ve ayrı varlık hakları envanteri.
 
-[Görsel kaynakları ve kullanım koşulları](BRAND.md#proje-görselleri) · [2.0.2 yol haritası](ROADMAP.md#202-bakım-sürümü)
+[Görsel kaynakları ve kullanım koşulları](BRAND.md#proje-görselleri) · [Yol haritası](ROADMAP.md)

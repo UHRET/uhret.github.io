@@ -10,9 +10,24 @@ Website 2.0, Eleventy tabanlı Türkçe ve İngilizce sayfaları, paylaşılan p
 
 İlk sürümün yayın kapsamı, derleme ve canlı doğrulama adımları belgelenmiştir. [Yayın kapsamı](docs/publication.md) · [Pages geçişi](docs/pages-release.md)
 
-## 2.0.2 bakım sürümü
+## v2.0.4
 
-- Danışman öğretmenler ve proje ekiplerinden gelen geri bildirimlere göre iki dilde editoryal ve olgusal düzeltmeler.
-- Kullanım izni bulunan okul fotoğrafı, sosyal medya simgeleri ve güncellenmiş proje görselleri. Gerektiğinde proje açıklamalarının güncellenmesi.
-- İnsan ekran okuyucu testi ve kalan erişilebilirlik düzeltmeleri.
-- Depo korumaları, bağımlılık ve çalışma zamanı güncellemeleri, izlenen güvenlik bildirim yolu ve Pages alan adı sahipliği doğrulaması. [Bakım](MAINTENANCE.md)
+- Danışman öğretmenlerin geri bildirimi ve ATP ile AMP öğrencilerine başvuru olanağı.
+- Küçük metin ve işlev düzeltmeleri, bakım ve güvenlik kontrolleri.
+- Yeni okul fotoğrafı, sağlandığında değerlendirilecek.
+
+## v2.1.0
+
+- Takımlar sayfası ve her takım için ayrı sayfa.
+- Topluluk üye dizini ve isteğe bağlı üye profilleri. Profillerde üye fotoğrafları, kısa biyografiler ve proje katılım kayıtları yer alabilir. Yönetim, danışmanlar, takım kaptanları ve katılımcı üyeler.
+- Üyeler, takımlar, projeler ve etkinlikler arasında bağlantılar.
+- Yeniden kullanılabilir yapılandırılmış içerik ve statik sayfa üretimi. Üye bilgilerinin mahremiyeti gözetilerek yayımlanması.
+
+## v2.2.0
+
+- Galeri, etkinlik arşivi, fotoğraf albümleri ve etkinlik ayrıntı sayfaları.
+- Etkinlikler, projeler, takımlar ve galeri kayıtları arasında bağlantılar.
+
+## v2.3.0
+
+- Topluluk tarihçesinin genişletilmesi ve geçmiş kayıtların eklenmesi.
