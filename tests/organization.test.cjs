@@ -1,0 +1,166 @@
+const assert = require("node:assert/strict");
+const { cpSync, mkdtempSync, rmSync, writeFileSync } = require("node:fs");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
+const { test } = require("node:test");
+const { loadCatalog } = require("../scripts/catalog.cjs");
+const { locales } = require("../src/_data/site.json");
+const roles = require("../content/roles.json");
+const earthsona = require("../content/projects/earthsona.json");
+const { registrations: _published, ...spaceApps } = require("../content/events/space-apps-bursa-2026.json");
+
+const synthetic = {
+  id: "test-person-id",
+  slug: "test-person",
+  name: "UHRET W1 synthetic person",
+  publication: "approved",
+  status: "current"
+};
+
+function setup(t) {
+  const root = mkdtempSync(join(tmpdir(), "uhret-organization-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  cpSync("content", root, { recursive: true });
+  writeFileSync(join(root, "events", spaceApps.id + ".json"), JSON.stringify(spaceApps));
+  writeFileSync(join(root, "members.json"), "[]");
+  return {
+    write: (file, value) => writeFileSync(join(root, file), JSON.stringify(value)),
+    load: options => loadCatalog(root, locales, options)
+  };
+}
+
+test("the existing portfolio derives team, project and event relationships without member records", () => {
+  const { organization, counts, details } = loadCatalog("content", locales);
+  assert.deepEqual(counts, { projects: 5, teams: 5, events: 1 });
+  assert.equal(details.length, 10);
+  assert.deepEqual(Object.keys(organization.teams),
+    ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);
+  assert.deepEqual(organization.teams.asteronix.projectIds, ["earthsona"]);
+  assert.deepEqual(organization.projects.earthsona.eventIds, [spaceApps.id]);
+  assert.equal(organization.events[spaceApps.id].projectIds.length, 5);
+  // The tracked roster may grow, but the isolated test record must never come from it.
+  assert.equal(Object.values(organization.members).some(member => member.name === synthetic.name), false);
+});
+
+test("canonical relationships support multiple roles, teams, projects and events", t => {
+  const { write, load } = setup(t);
+  const event = { ...spaceApps, teamContext: undefined, id: "local-test-event", teamIds: ["asteronix", "7page"] };
+  write(`events/${event.id}.json`, event);
+  write("projects/earthsona.json", { ...earthsona, additionalTeamIds: ["qk-norm"], additionalEventIds: [event.id] });
+  const teamMemberships = [
+    { teamId: "asteronix", role: "captain", status: "current" },
+    { teamId: "7page", role: "member", status: "former" }
+  ];
+  const member = { ...synthetic, profile: true, roleIds: ["leadership", "advisor"], teamMemberships,
+    projectIds: ["earthsona", "solar-pulse"], eventIds: [event.id, spaceApps.id],
+    bio: { tr: "Sentetik test", en: "Synthetic test" },
+    portrait: { src: "/assets/members/synthetic.webp", width: 120, height: 120, alt: { tr: "", en: "" } },
+    links: { github: "https://github.com/example", portfolio: "https://example.invalid/work" } };
+  const former = { ...synthetic, id: "other-test-id", slug: "other-test", status: "former",
+    teamMemberships: [{ teamId: "7page", role: "captain", status: "former" }] };
+  write("members.json", [member, former]);
+
+  const { organization, details } = load();
+  assert.deepEqual(organization.roles.organization.slice(0, roles.organization.length), roles.organization);
+  assert.deepEqual(organization.roles.team, roles.team);
+  assert.deepEqual(organization.members[member.id], member);
+  assert.equal(organization.members[former.id].profile, false);
+  assert.deepEqual(organization.members[former.id].roleIds, []);
+  assert.equal(organization.members[former.id].portrait, undefined);
+  assert.equal(organization.members[former.id].links, undefined);
+  assert.deepEqual(organization.projects.earthsona.teamIds, ["asteronix", "qk-norm"]);
+  assert.deepEqual(organization.projects.earthsona.eventIds, [spaceApps.id, event.id]);
+  assert.deepEqual(organization.teams.asteronix.eventIds, [event.id, spaceApps.id]);
+  assert.deepEqual(organization.teams["7page"].memberships.map(item => item.role), ["member", "captain"]);
+  assert.deepEqual(organization.teams.asteronix.memberships, [
+    { memberId: member.id, role: "captain", status: "current" }
+  ]);
+  assert.deepEqual(organization.projects["solar-pulse"].memberIds, [member.id]);
+  assert.deepEqual(organization.events[event.id].memberIds, [member.id]);
+  assert.deepEqual(organization.events[event.id].projectIds, ["earthsona"]);
+  assert.deepEqual(organization.events[event.id].teamIds, ["asteronix", "7page", "qk-norm"]);
+  assert.equal(details.find(page => page.url === "/projeler/earthsona/").event.id, spaceApps.id);
+});
+
+test("invalid member data and unpublished or misplaced fixture records fail in either build mode", t => {
+  const { write, load } = setup(t);
+  for (const [changes, error] of [
+    [{ slug: "../name" }, /member slug/],
+    [{ id: "fixture-test" }, /fixture- is reserved/],
+    [{ slug: "fixture-test" }, /fixture- is reserved/],
+    [{ fixture: true }, /member fields/],
+    [{ email: "synthetic@example.invalid" }, /member fields/],
+    [{ publication: undefined }, /member publication/],
+    [{ publication: "pending", profile: false }, /member publication/],
+    [{ profile: "yes" }, /member profile/],
+    [{ bio: { tr: "Test" } }, /member.bio.tr and member.bio.en/],
+    [{ roleIds: ["captain"] }, /member.roleIds reference/],
+    [{ roleIds: ["advisor", "advisor"] }, /duplicate member.roleIds/],
+    [{ links: { github: "https://github.com.example.invalid/test" } }, /github profile URL/],
+    [{ links: { portfolio: "https://user@example.invalid/" } }, /portfolio HTTPS URL/],
+    [{ portrait: { src: "/assets/members/test.svg", width: 10, height: 10 } }, /member.portrait.src/],
+    [{ projectIds: ["earthsona", "earthsona"] }, /duplicate member.projectIds/],
+    [{ projectIds: ["missing"] }, /member.projectIds reference/],
+    [{ eventIds: ["missing"] }, /member.eventIds reference/],
+    [{ teamMemberships: [{ teamId: "missing", role: "member", status: "current" }] }, /member team ids reference/],
+    [{ teamMemberships: ["member", "captain"].map(role => ({ teamId: "7page", role, status: "current" })) },
+      /duplicate member team ids/]
+  ]) {
+    write("members.json", [{ ...synthetic, ...changes }]);
+    assert.throws(() => load(), error);
+    assert.throws(() => load({ review: true }), error);
+  }
+  write("members.json", [synthetic, { ...synthetic, slug: "unique-slug" }]);
+  assert.throws(() => load(), /duplicate member ids/);
+  write("members.json", [synthetic, { ...synthetic, id: "unique-id" }]);
+  assert.throws(() => load(), /duplicate member slugs/);
+});
+
+test("validate bilingual team and role data and additional references", t => {
+  const { write, load } = setup(t);
+  write("roles.json", { ...roles, organization: [roles.organization[0], roles.organization[0]] });
+  assert.throws(() => load(), /duplicate organization role ids/);
+  write("roles.json", { ...roles, organization: [{ ...roles.organization[0], label: { en: "Test" } }] });
+  assert.throws(() => load(), /role label.tr and role label.en/);
+  write("roles.json", roles);
+
+  for (const [changes, error] of [
+    [{ additionalTeamIds: ["missing"] }, /additionalTeamIds reference/],
+    [{ additionalTeamIds: ["asteronix"] }, /duplicate project team/],
+    [{ additionalEventIds: ["missing"] }, /additionalEventIds reference/],
+    [{ additionalEventIds: [spaceApps.id] }, /duplicate project event/]
+  ]) {
+    write("projects/earthsona.json", { ...earthsona, ...changes });
+    assert.throws(() => load(), error);
+  }
+  write("projects/earthsona.json", earthsona);
+  write(`events/${spaceApps.id}.json`, { ...spaceApps, teamIds: ["7page", "7page"] });
+  assert.throws(() => load(), /duplicate event.teamIds/);
+  write(`events/${spaceApps.id}.json`, spaceApps);
+
+  const teams = require("../content/teams.json");
+  write("teams.json", { ...teams, asteronix: { ...teams.asteronix, description: { tr: "Test" } } });
+  assert.throws(() => load(), /team.description.tr and team.description.en/);
+  const logo = { src: "/assets/teams/test.webp", width: 10, height: 10, alt: { tr: "Simge", en: "Mark" } };
+  const team = { ...teams.asteronix, logo, status: "inactive", description: { tr: "Örnek", en: "Example" } };
+  write("teams.json", { ...teams, asteronix: team });
+  assert.deepEqual(load().organization.teams.asteronix.logo, logo);
+});
+
+test("the organization projection excludes pending projects, events and the existing review fixture", t => {
+  const { write, load } = setup(t);
+  const pendingEvent = { ...spaceApps, teamContext: undefined, id: "test-pending-event", publication: "pending" };
+  write(`events/${pendingEvent.id}.json`, pendingEvent);
+  write("projects/earthsona.json", { ...earthsona, additionalEventIds: [pendingEvent.id] });
+  assert.throws(() => load(), /approved project event publication/);
+  const review = { review: true, fixture: "tests/fixtures/w2-fixture-project.json" };
+  const { organization, details } = load(review);
+  assert.ok(details.some(page => page.url.includes("w2-fixture-project")));
+  assert.equal(organization.projects.earthsona, undefined);
+  assert.equal(organization.projects["w2-fixture-project"], undefined);
+  assert.equal(organization.events[pendingEvent.id], undefined);
+  write("members.json", [{ ...synthetic, projectIds: ["earthsona"] }]);
+  assert.throws(() => load(review), /member.projectIds reference/);
+  write("members.json", [{ ...synthetic, eventIds: [pendingEvent.id] }]);
+  assert.throws(() => load(review), /member.eventIds reference/);
+});

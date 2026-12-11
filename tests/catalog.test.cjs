@@ -19,6 +19,8 @@ function temporaryCatalog(t) {
   const root = tempDir(t);
   fs.mkdirSync(path.join(root, "projects"));
   fs.mkdirSync(path.join(root, "events"));
+  fs.copyFileSync("content/roles.json", path.join(root, "roles.json"));
+  fs.writeFileSync(path.join(root, "members.json"), "[]");
   fs.writeFileSync(path.join(root, "teams.json"), JSON.stringify({ team: { name: "Team" } }));
   return root;
 }

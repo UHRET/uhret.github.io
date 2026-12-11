@@ -14,6 +14,8 @@ python3 -m http.server 4174 --bind 127.0.0.1 --directory _review
 
 Open `http://127.0.0.1:4174/` locally. Keep review output local and away from tunnels or proxies. Indexing directives provide no access control. Eleventy’s development server can listen on network interfaces, so keep pending content off that server. Python’s standard server returns HTTP 404 for missing paths. To test the Fenix page in the same response, use a local server that serves `_site/404.html` with status 404 on missing paths.
 
+Run `npm run build:private -- /absolute/path/roster.json` to review a roster stored outside the repository. This creates a separate review directory beside the input. Validate it with `python3 scripts/check.py <output-path> --review --private-roster /absolute/path/roster.json` and serve it on loopback only. Use `npm run build` for the separate public candidate.
+
 ## Update content
 
 The [content schema](../content.md) explains fields and records. Edit Turkish and English together.
@@ -26,6 +28,10 @@ The [content schema](../content.md) explains fields and records. Edit Turkish an
 | Maturity and development | Update `maturity` and `development` using evidence from the original project. `status` controls catalog counts and `publication` records website approval. Leave unsupported stages or versions unspecified. |
 | Channels and navigation | Use `src/_data/site.json` for each channel’s URL, two labels, placement and approval. Confirm the responsible person and permitted public use. Keep applications, test messages and access details outside Git. |
 | Other bilingual text | Shared labels live in `src/_data/site.json`, home copy in `src/_data/home.json` and institutional copy in `src/_data/institution.json`. Pass pending institutional fields through publication review. |
+
+Use the [member content contract](../content.md#members-teams-and-relationships) for member records, roles and profile eligibility. Run `npm run dev` for local preview and `npm run build` and `npm run check` to verify public output and records.
+
+Run `npm run build:synthetic` and `python3 scripts/check.py _synthetic --synthetic` to check the isolated synthetic pages. Preview them on your own computer with `python3 -m http.server 4175 --bind 127.0.0.1 --directory _synthetic`. Use the synthetic output for local testing and `_site/` for public deployment.
 
 ## Media
 

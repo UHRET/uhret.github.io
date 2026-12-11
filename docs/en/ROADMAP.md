@@ -18,10 +18,24 @@ The publication scope, build checks and live verification steps for the first re
 
 ## v2.1.0
 
-- A teams page and a page for each team.
-- A community member directory and optional member profiles that can include photos, short biographies and project participation records. Community leadership, advisors, team captains and participating members.
-- Links between members, teams, projects and events.
-- Reusable structured content and static page generation. Publication of member information with privacy in mind.
+v2.1.0 completes the bilingual member and team directories, individual profiles, roles and contribution links.
+
+### W0 + W1
+
+Eleventy has the [public member records, roles and relationships](../content.md#members-teams-and-relationships) needed by the page phase. The roster starts empty. The five teams, project catalog and event records carry forward.
+
+### V21-W2 + W3
+
+| Destination | Turkish | English |
+|---|---|---|
+| Community directory | `/ekip/` | `/en/team/` |
+| Optional profile | `/ekip/<slug>/` | `/en/team/<slug>/` |
+| Team directory | `/takimlar/` | `/en/teams/` |
+| Team detail | `/takimlar/<id>/` | `/en/teams/<id>/` |
+
+Build shared Nunjucks member summaries and cards, leadership and advisor sections, team summaries and rosters. Add contributor lists to projects and related project and event lists to teams. Use role array order and the relationships in `catalog.organization`. Link events to an existing destination or show the name as text until event detail routes exist.
+
+Use local portraits and logos with dimensions. Keep cards readable when an image is absent. Copy approved assets through the existing static asset checks. Preserve the navy, cream and orange tokens, both themes, typography, Fenix and the portfolio layout. Add language alternates and navigation once both destinations exist. Check publication and profile eligibility, keyboard navigation and mobile budgets.
 
 ## v2.2.0
 
@@ -31,3 +45,9 @@ The publication scope, build checks and live verification steps for the first re
 ## v2.3.0
 
 - An expanded community history and historical records.
+
+## Exploration · UHRET Academy or UHRET Arena
+
+Competitive programming sites and Ulusiber CTF Arena could inform a future learning platform. Possibilities include accounts and private progress dashboards, programming and algorithm problems, Linux, Git, web, robotics and electronics exercises, and isolated, authorized educational CTF challenges. Server-validated XP and learning ranks, optional leaderboards, badges and community rewards are also worth exploring.
+
+Learning ranks stay separate from organizational roles, membership eligibility, captaincy and administrative privileges. The existing website remains static. A future platform could use its own backend and data store. Planning would cover student privacy, authentication and authorization, server-side scoring, duplicate-award and abuse prevention, challenge isolation, operating costs and maintenance. The name and implementation remain exploratory.

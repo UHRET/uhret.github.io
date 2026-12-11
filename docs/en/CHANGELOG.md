@@ -2,10 +2,18 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.1.0
+
+- Turkish and English member and team directories, five team detail pages, and static profile support for individually approved member profiles.
+- Five original team logos, bilingual introductions, NASA Space Apps 2026 team pages and challenges, and links from project details to the teams.
+- Member and team directory links in the homepage statistics and shared navigation, plus improved footer placement on short pages.
+
+- 30 Turkish and English profiles for 15 members, including community and team roles, event rosters and author-filtered contribution links in upstream repositories.
+
 ## 2.0.4
 
-- Advising teachers Nesibe Hoca and Yusuf Özçelik gave positive feedback on the published site. At Yusuf Özçelik’s suggestion, the About and Contact pages now explain how ATP and AMP students can apply.
-- The roadmap records Nesibe Hoca’s suggestions for member photos, short biographies and project participation records, along with the gallery proposal supported by the UHRET president.
+- Our advising teachers gave positive feedback on the published site. Their feedback informed updates to the About and Contact pages explaining how ATP and AMP students can apply.
+- The roadmap records advisor suggestions for member portraits, short biographies and project participation, along with the gallery proposal supported by the UHRET president.
 - The build now uses the Node.js 24.24.0 LTS security release.
 
 ## 2.0.1

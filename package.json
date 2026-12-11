@@ -1,14 +1,16 @@
 {
   "name": "uhret-website",
-  "version": "2.0.4",
+  "version": "2.1.0",
   "private": true,
   "license": "GPL-3.0-only",
   "engines": { "node": "24.24.0", "npm": "11.21.3" },
   "scripts": {
     "dev": "eleventy --serve --output=_preview",
     "build": "node scripts/build.mjs",
+    "build:synthetic": "node scripts/build.mjs --synthetic",
+    "build:private": "node scripts/build.mjs --private-review",
     "build:review": "node scripts/build.mjs --review",
-    "check": "node --test tests/catalog.test.cjs && python3 scripts/check.py"
+    "check": "node --test tests/*.test.cjs && python3 scripts/check.py"
   },
   "devDependencies": { "@11ty/eleventy": "3.1.8" }
 }

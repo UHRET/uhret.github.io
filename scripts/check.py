@@ -18,6 +18,8 @@ FIXTURE = Path("tests/fixtures/w2-fixture-project.json")
 THEME_SCRIPT = {"src": "/assets/js/theme.js"}
 HERO_SCRIPT = {"async": None, "src": "/assets/js/hero.js"}
 FENIX_LAUNCH = {"defer": None, "src": "/assets/js/fenix-launch.js"}
+ORGANIZATION_FIXTURE = Path("tests/fixtures/organization/members.json")
+MEMBER_SCRIPT = {"defer": None, "src": "/assets/js/members.js"}
 PROJECT_SCRIPT = {"src": "/assets/js/projects.js"}
 STRUCTURED_DATA = {"type": "application/ld+json"}
 INSTITUTION_DRAFT = json.loads(Path("src/_data/institutionDraft.json").read_text())
@@ -82,13 +84,13 @@ def valid_anchor(reference):
     return not url.scheme and not url.netloc and not reference.lstrip().startswith("//")
 
 
-def expected_content(include_fixture, review):
+def expected_content(include_fixture, review, synthetic, private_roster):
     routes = {
         NOT_FOUND: ("tr", None),
         "/": ("tr", "/en/"), "/en/": ("en", "/"),
         "/projeler/": ("tr", "/en/projects/"), "/en/projects/": ("en", "/projeler/"),
     }
-    for section in ("about", "contact"):
+    for section in ("about", "contact", "members", "teams"):
         tr, en = (LOCALES[lang][section] for lang in ("tr", "en"))
         routes.update({tr: ("tr", en), en: ("en", tr)})
     lists = {lang: [] for lang in LOCALES}
@@ -113,7 +115,29 @@ def expected_content(include_fixture, review):
             routes[en] = ("en", tr)
         if media := record.get("media"):
             assets.update(item["src"].lstrip("/") for item in [media, *media.get("variants", [])])
-    return routes, lists, assets, group_keys
+    teams = json.loads(Path("content/teams.json").read_text(encoding="utf-8"))
+    members = json.loads((ORGANIZATION_FIXTURE if synthetic else Path("content/members.json")).read_text(encoding="utf-8"))
+    members = [member for member in members if member.get("publication") == "approved"]
+    if private_roster:
+        roster = json.loads(private_roster.read_text(encoding="utf-8"))
+        members += [dict(slug=f"{event}-{item['id']}", profile=True)
+                    for event, items in roster.items() for item in items]
+    organization_assets = set()
+    for section, items, image_key in (
+        ("teams", [(key, value, True) for key, value in teams.items()], "logo"),
+        ("members", [(member["slug"], member, member.get("profile") is True) for member in members], "portrait"),
+    ):
+        for slug, item, has_page in items:
+            if has_page:
+                tr, en = (f"{LOCALES[lang][section]}{slug}/" for lang in ("tr", "en"))
+                if tr in routes or en in routes:
+                    raise SystemExit(f"Duplicate organization route for {slug}")
+                routes.update({tr: ("tr", en), en: ("en", tr)})
+            if image := item.get(image_key):
+                organization_assets.add(image["src"].lstrip("/"))
+                if thumbnail := image.get("thumbnail"):
+                    organization_assets.add(thumbnail["src"].lstrip("/"))
+    return routes, lists, assets, group_keys, organization_assets, len(members) >= 4
 
 
 def check_first_release():
@@ -143,7 +167,7 @@ def check_first_release():
         raise SystemExit("First release is blocked:\n" + "\n".join(missing))
 
 
-def check_site(root, include_fixture, review):
+def check_site(root, include_fixture, review, synthetic=False, private_roster=None):
     errors = []
 
     def expect(condition, context, message):
@@ -173,7 +197,7 @@ def check_site(root, include_fixture, review):
         raise SystemExit("\n".join(errors))
     files = [file for file in entries if file.is_file()]
     html = [file for file in files if file.suffix == ".html"]
-    routes, listings, project_assets, group_keys = expected_content(include_fixture, review)
+    routes, listings, project_assets, group_keys, organization_assets, member_filters = expected_content(include_fixture, review, synthetic, private_roster)
     def route(file):
         return "/" + file.relative_to(root).as_posix().removesuffix("index.html")
     pages = {route(file): Page(file) for file in html}
@@ -260,7 +284,11 @@ def check_site(root, include_fixture, review):
             if record["publication"] == "pending":
                 pending_markers += [f"/{record['slug']}/", *(
                     record[lang]["summary"] for lang in LOCALES if lang in record)]
-    approved_assets = project_assets | PUBLIC_ASSETS
+    if not synthetic and ORGANIZATION_FIXTURE.is_file():
+        for member in json.loads(ORGANIZATION_FIXTURE.read_text(encoding="utf-8")):
+            pending_markers += [member["name"], member["slug"], member["id"]]
+        pending_markers.append("/assets/fixture-members/")
+    approved_assets = project_assets | organization_assets | PUBLIC_ASSETS
     expect(all((root / asset).is_file() for asset in approved_assets), root, "missing public asset")
     for file in files:
         relative = file.relative_to(root).as_posix()
@@ -287,10 +315,12 @@ def check_site(root, include_fixture, review):
         for tag in ("title", "h1", "header", "main", "footer"):
             expect(len(page.elements(tag)) == 1, path, f"expected one {tag}")
         expect(all(count == 1 for count in page.ids.values()), path, "duplicate HTML ID")
+        member_profile = path.startswith(LOCALES[lang]["members"]) and path != LOCALES[lang]["members"]
         title = "".join(page.text.get("title", [])).strip()
         heading = "".join(page.text.get("h1", [])).strip()
-        expect(title and title not in titles, path, "blank or duplicated title")
-        titles.add(title)
+        expect(title and (member_profile or title not in titles), path, "blank or duplicated title")
+        if not member_profile:
+            titles.add(title)
         expect(heading, path, "empty main heading")
         levels = [int(tag[1]) for tag, _ in page.tags if re.fullmatch(r"h[1-6]", tag)]
         expect(levels and levels[0] == 1 and all(right <= left + 1 for left, right in zip(levels, levels[1:])),
@@ -311,8 +341,9 @@ def check_site(root, include_fixture, review):
             entries = [m.get("content") for m in meta if m.get("name") == name]
             expect(len(entries) == 1 and entries[0] and entries[0].strip(), path, f"invalid {name}")
         description = next((m.get("content", "").strip() for m in meta if m.get("name") == "description"), "")
-        expect(description not in descriptions, path, "duplicated description")
-        descriptions.add(description)
+        expect(member_profile or description not in descriptions, path, "duplicated description")
+        if not member_profile:
+            descriptions.add(description)
         links = page.elements("link")
         canonical = [link.get("href") for link in links if link.get("rel") == "canonical"]
         expect(canonical == ([ORIGIN + path] if indexable else []), path, "invalid canonical")
@@ -326,6 +357,8 @@ def check_site(root, include_fixture, review):
         executable = [THEME_SCRIPT] + ([HERO_SCRIPT] if path == LOCALES[lang]["home"] else [])
         if path == LOCALES[lang]["projects"] and listings[lang]:
             executable.append(PROJECT_SCRIPT)
+        if path == LOCALES[lang]["members"] and member_filters:
+            executable.append(MEMBER_SCRIPT)
         if path == NOT_FOUND:
             executable.append(FENIX_LAUNCH)
         expected_schema = {}
@@ -503,10 +536,14 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, nargs="?", default=Path("_site"))
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--review", action="store_true")
+    parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--first-release", action="store_true")
+    parser.add_argument("--private-roster", type=Path)
     args = parser.parse_args()
+    if args.private_roster and (not args.review or args.fixture or args.synthetic):
+        parser.error("--private-roster requires separate --review output")
     if args.first_release:
-        if args.review or args.fixture:
+        if args.review or args.fixture or args.synthetic:
             parser.error("--first-release requires production output")
         check_first_release()
-    check_site(args.output.resolve(), args.fixture, args.review or args.fixture)
+    check_site(args.output.resolve(), args.fixture, args.review or args.fixture or args.synthetic, args.synthetic, args.private_roster)

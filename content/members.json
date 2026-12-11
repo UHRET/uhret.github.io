@@ -1,0 +1,338 @@
+[
+  {
+    "id": "sa26-01",
+    "slug": "space-apps-bursa-2026-sa26-01",
+    "name": "Mustafa GÖKSAL",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "cso"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "7page",
+        "role": "captain",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/baban9999ytr"
+    }
+  },
+  {
+    "id": "sa26-02",
+    "slug": "space-apps-bursa-2026-sa26-02",
+    "name": "Burak YILMAZTÜRK",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "member"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "7page",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/Burak0816"
+    }
+  },
+  {
+    "id": "sa26-03",
+    "slug": "space-apps-bursa-2026-sa26-03",
+    "name": "Tuna BARUT",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "member"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "7page",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-04",
+    "slug": "space-apps-bursa-2026-sa26-04",
+    "name": "Halil İbrahim YÜZÜGÜLEÇ",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "evp"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "asteronix",
+        "role": "captain",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/grassified"
+    }
+  },
+  {
+    "id": "sa26-05",
+    "slug": "space-apps-bursa-2026-sa26-05",
+    "name": "Ömer KULA",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "electrical"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "asteronix",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-06",
+    "slug": "space-apps-bursa-2026-sa26-06",
+    "name": "Yasin OĞUZ",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "ceao"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "asteronix",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-07",
+    "slug": "space-apps-bursa-2026-sa26-07",
+    "name": "Hakan Efe AYDIN",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "social"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "calys-check-engine-club",
+        "role": "captain",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/Hakanefe25"
+    }
+  },
+  {
+    "id": "sa26-08",
+    "slug": "space-apps-bursa-2026-sa26-08",
+    "name": "Yusuf Ali DÖNER",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "member"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "calys-check-engine-club",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-09",
+    "slug": "space-apps-bursa-2026-sa26-09",
+    "name": "Osman Abay GENÇ",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "member"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "calys-check-engine-club",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-10",
+    "slug": "space-apps-bursa-2026-sa26-10",
+    "name": "Efe Ata GÜL",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "ceo"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "qk-norm",
+        "role": "captain",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/Efeatagul"
+    }
+  },
+  {
+    "id": "sa26-11",
+    "slug": "space-apps-bursa-2026-sa26-11",
+    "name": "Efe AYDIN",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "ai"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "qk-norm",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/eeea2222"
+    }
+  },
+  {
+    "id": "sa26-12",
+    "slug": "space-apps-bursa-2026-sa26-12",
+    "name": "Bora ARCA",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "embedded"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "qk-norm",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-13",
+    "slug": "space-apps-bursa-2026-sa26-13",
+    "name": "İlyas Çınar ÇALIOVA",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "senior-mentor"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "solar-pulse",
+        "role": "captain",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ],
+    "links": {
+      "github": "https://github.com/ilyascinar593-ops"
+    }
+  },
+  {
+    "id": "sa26-14",
+    "slug": "space-apps-bursa-2026-sa26-14",
+    "name": "Abdulkadir ÇİÇEK",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "member"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "solar-pulse",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "sa26-15",
+    "slug": "space-apps-bursa-2026-sa26-15",
+    "name": "Eren YILMAZ",
+    "publication": "approved",
+    "status": "current",
+    "profile": true,
+    "roleIds": [
+      "member"
+    ],
+    "teamMemberships": [
+      {
+        "teamId": "solar-pulse",
+        "role": "member",
+        "status": "current"
+      }
+    ],
+    "eventIds": [
+      "space-apps-bursa-2026"
+    ]
+  }
+]

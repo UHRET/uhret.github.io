@@ -15,11 +15,13 @@ Tema tercihi tarayıcının `localStorage` alanında `uhret-theme` anahtarıyla 
 | `src/_includes/` | Ortak düzen, masthead, footer ve proje özeti |
 | `src/*.njk` | Temel sayfalar, iki dilin dizinleri ve proje ayrıntıları |
 | `src/assets/` | CSS ve kullanıma alındıkça `brand/`, `projects/`, `fonts/` veya özellik bazında `js/` |
-| `content/` | Proje kayıtları ve takım/etkinlik ilişkileri |
+| `content/` | Proje, etkinlik, takım, üye, rol ve istatistik kayıtları |
 | `scripts/` · `tests/` | Temiz derleme, içerik sözleşmesi, çıktı ve izole sınama |
 | `_site/` · `_preview/` | Sürümlenmeyen üretim ve geliştirme çıktıları |
 
 Yalnız `src/` şablonları işlenir. Ortak web varlıkları `scripts/public-assets.json` listesinde tanımlanır. Eleventy ayrıca gösterilen kayıtların onaylı proje görsellerini ve üretimde `CNAME` ile `src/.nojekyll` dosyalarını kopyalar. Dosya bağları çıktı denetiminden geçmez. `.github/workflows/validate.yml` dal ve PR denetimlerini çalıştırır. `.github/workflows/pages-release.yml`, doğrulanmış `main` commit’inden yalnız `_site/` dizinini GitHub Pages’e gönderir. [Yayın kılavuzu](../pages-release.md) Kök fragment’ları ve eski İngilizce içeriğin geçişi [ürün tanımında](../../PRODUCT.md#eski-bağlantıların-geçişi) kayıtlıdır.
+
+Üye ve takım sayfaları için ilişki verisi derleme sırasında `catalog.organization` altında üretilir. Yayıma uygun veriler ve ters ilişkiler aynı kaynaklardan türetilir. [İçerik sözleşmesi](../content.md#üyeler-takımlar-ve-ilişkiler)
 
 ## Performans bütçesi
 
@@ -40,7 +42,9 @@ Sabit mobil ağ ve CPU profiliyle önbelleksiz üç çalıştırmanın medyanın
 
 ## English
 
-Eleventy builds static HTML from Nunjucks templates and JSON records. See the directory table above for file locations. In particular, `content/` holds projects, teams, events and statistics, `src/_data/` holds navigation and localized copy, and `src/_includes/` holds shared layouts and components. `scripts/public-assets.json` lists shared files copied into the output. Approved project images are copied from their records.
+Eleventy builds static HTML from Nunjucks templates and JSON records. See the directory table above for file locations. In particular, `content/` holds projects, teams, events, members, roles and statistics, `src/_data/` holds navigation and localized copy, and `src/_includes/` holds shared layouts and components. `scripts/public-assets.json` lists shared files copied into the output. Approved project images are copied from their records.
+
+The build exposes approved organization records and their derived relationships through `catalog.organization`. [Content contract](../content.md#members-teams-and-relationships)
 
 The generated pages work with JavaScript disabled. Theme, homepage orbit, catalog filters and Snake load at their respective entry points. Light and dark choices are stored under `uhret-theme` in the browser. System mode clears the preference.
 

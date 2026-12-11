@@ -14,6 +14,8 @@ python3 -m http.server 4174 --bind 127.0.0.1 --directory _review
 
 Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnceleme çıktısı paylaşılmaz, tünel veya proxy arkasında sunulmaz. `noindex` erişim denetimi sağlamaz. Eleventy geliştirme sunucusu ağ arayüzlerini dinleyebildiği için bu sunucuda aday içerik açma. Python’un standart sunucusu eksik bir yola HTTP 404 verir. Fenix içeren özel 404 ekranını aynı yanıtta sınamak için bulunamayan yollarda `_site/404.html` dosyasını 404 durumuyla döndüren yerel sunucu kullan.
 
+Özel etkinlik kadrosunu dışarıda tutulan bir JSON dosyasından incelemek için `npm run build:private -- /mutlak/yol/kadro.json` çalıştır. Komut dosyanın yanına ayrı bir inceleme dizini oluşturur. Çıktıyı `python3 scripts/check.py <çıktı-yolu> --review --private-roster /mutlak/yol/kadro.json` ile kontrol et. Yalnızca loopback üzerinde aç. Ardından kamusal adayı `npm run build` ile ayrı üret.
+
 ## İçeriği güncelle
 
 [İçerik sözleşmesi](docs/content.md) alanları ve örnek kayıtları açıklar. Türkçe ve İngilizceyi aynı değişiklikte düzenle.
@@ -26,6 +28,10 @@ Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnc
 | Aşama ve geliştirme | Projenin `maturity` ve `development` alanlarını özgün proje kanıtından güncelle. `status` katalog sayımına, `publication` web onayına aittir. Kanıtsız aşama ya da sürüm yazma. |
 | İletişim ve gezinme | `src/_data/site.json` içinde her kanal için URL, iki etiket, yerleşim ve onay durumu kullan. Sorumlu ve kamusal kullanım kapsamını teyit et. Üyelik başvuru verisini, test mesajlarını ve kanal erişim bilgilerini depo dışında tut. |
 | Diğer iki dilli metinler | Ortak etiketler `src/_data/site.json`, ana sayfa `src/_data/home.json`, kurum sayfaları `src/_data/institution.json` içindedir. Aday kurum alanlarını yayın kapısından geçir. |
+
+Üye kayıtlarını, rolleri ve sayfa uygunluğunu [üye içerik sözleşmesine](docs/content.md#üyeler-takımlar-ve-ilişkiler) göre güncelle. Yerel önizleme için `npm run dev`, kamusal çıktı ve kayıt doğrulaması için `npm run build` ve `npm run check` çalıştır.
+
+Sentetik üye sayfalarını ayrı incelemek için `npm run build:synthetic` ve `python3 scripts/check.py _synthetic --synthetic` çalıştır. `python3 -m http.server 4175 --bind 127.0.0.1 --directory _synthetic` ile yalnız kendi bilgisayarında aç. Sentetik çıktı yerel test içindir. Kamusal dağıtıma gönderilecek dizin `_site/` dizinidir.
 
 ## Medya
 
