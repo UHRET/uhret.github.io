@@ -18,6 +18,8 @@ Website 2.0, Eleventy tabanlı Türkçe ve İngilizce sayfaları, paylaşılan p
 
 ## v2.1.0
 
+v2.1.0 kapsamında iki dilli ekip ve takım dizinleri, üye profilleri, görevler ve katkı bağlantıları tamamlandı.
+
 ### W0 + W1
 
 Eleventy’de [kamusal üye kayıtları, roller ve ilişkiler](docs/content.md#üyeler-takımlar-ve-ilişkiler) hazır. Üye dizini boş başlar. Mevcut beş takım, proje kataloğu ve etkinlik kayıtları korunur.

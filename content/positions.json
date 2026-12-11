@@ -9,14 +9,14 @@
       {
         "id": "ceo",
         "label": {
-          "tr": "Kurucu, Topluluk Başkanı",
+          "tr": "Kurucu & Topluluk Başkanı",
           "en": "Founder & Chief Executive Officer (CEO)"
         }
       },
       {
         "id": "evp",
         "label": {
-          "tr": "Kurucu Ortak, Topluluk Başkan Yardımcısı",
+          "tr": "Kurucu Ortak & Topluluk Başkan Yardımcısı",
           "en": "Co-Founder & Executive Vice President (EVP)"
         }
       },
@@ -32,6 +32,13 @@
         "label": {
           "tr": "Dış İlişkiler Başkanı",
           "en": "Chief External Affairs Officer (CEAO)"
+        }
+      },
+      {
+        "id": "cho",
+        "label": {
+          "tr": "Donanım Başkanı",
+          "en": "Chief Hardware Officer (CHO)"
         }
       }
     ]
@@ -101,8 +108,8 @@
   {
     "id": "general",
     "label": {
-      "tr": "Genel Üyeler",
-      "en": "General Members"
+      "tr": "Üyeler",
+      "en": "Members"
     },
     "roles": [
       {

@@ -16,13 +16,17 @@ function fieldsOnly(item, keys) {
   return isObject(item) && Object.keys(item).every(key => keys.includes(key));
 }
 
-function registrations(items, event, projects, publication) {
+function registrations(items, event, projects, publication, members) {
   requireField(Array.isArray(items), "event registrations list");
   for (const item of items) {
-    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions", "organizationRole", "teamRole"]),
+    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions", "organizationRole", "teamRole", "memberId"]),
       "event registration fields");
     requireField(item.publication === publication, "event registration publication");
-    requireField(isText(item.name) && isText(item.id) && slugPattern.test(item.id), "event registration name and id");
+    const member = item.memberId === undefined ? undefined : members.get(item.memberId);
+    requireField(member ? publication === "approved" && item.name === undefined && item.github === undefined
+      && member.eventIds?.includes(event.id) : item.memberId === undefined && isText(item.name),
+    "event registration person");
+    requireField(isText(item.id) && slugPattern.test(item.id), "event registration id");
     requireField(event.teamIds.includes(item.teamId), "event registration team reference");
     requireField(item.designation === undefined || item.designation === "owner", "event registration designation");
     requireField(item.github === undefined || isGithubProfile(item.github), "event registration GitHub profile");
@@ -31,7 +35,7 @@ function registrations(items, event, projects, publication) {
     requireField(item.teamRole === undefined || (publication === "pending" && ["captain", "member"].includes(item.teamRole)
       && item.organizationRole !== undefined), "private current team role");
     if (item.contributions !== undefined) {
-      requireField(isGithubProfile(item.github) && Array.isArray(item.contributions), "event contribution account");
+      requireField(isGithubProfile(member?.links?.github ?? item.github) && Array.isArray(item.contributions), "event contribution account");
       for (const evidence of item.contributions) {
         requireField(fieldsOnly(evidence, ["projectId", "source", "branch"]) && isHttps(evidence.source)
           && new URL(evidence.source).origin === "https://github.com"
@@ -43,10 +47,13 @@ function registrations(items, event, projects, publication) {
     }
   }
   referenceIds(items.map(item => item.id), () => true, "event registration ids");
-  return items;
+  return items.map(item => item.memberId === undefined ? item : {
+    ...item, name: members.get(item.memberId).name, github: members.get(item.memberId).links?.github
+  });
 }
 
-function loadEventRosters(events, teams, projects, privateRoster) {
+function loadEventRosters(events, teams, projects, privateRoster, published, synthetic) {
+  const members = new Map(published.map(member => [member.id, member]));
   const pending = privateRoster ? readRecord(externalRosterPath(privateRoster), input => {
     requireField(isObject(input) && Object.keys(input).every(id => Object.hasOwn(events, id)), "private roster event references");
     return input;
@@ -61,9 +68,9 @@ function loadEventRosters(events, teams, projects, privateRoster) {
       }
       event.teamIds = [...new Set([...event.teamIds, ...Object.keys(event.teamContext)])];
     }
-    const approved = registrations(event.registrations === undefined ? [] : event.registrations, event, projects, "approved");
-    const local = registrations(Object.hasOwn(pending, event.id) ? pending[event.id] : [], event, projects, "pending");
-    const combined = [...approved, ...local];
+    const approved = registrations(event.registrations === undefined ? [] : event.registrations, event, projects, "approved", members);
+    const local = registrations(Object.hasOwn(pending, event.id) ? pending[event.id] : [], event, projects, "pending", members);
+    const combined = [...(synthetic ? [] : approved), ...local];
     referenceIds(combined.map(item => item.id), () => true, "combined event registration ids");
     referenceIds(combined.filter(item => item.designation === "owner").map(item => item.teamId),
       id => event.teamIds.includes(id), "event team owners");

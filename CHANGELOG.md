@@ -8,7 +8,7 @@
 - Beş özgün takım logosu, iki dilli tanıtımlar, NASA Space Apps 2026 takım sayfaları ve yarışma konuları. Proje ayrıntılarından ilgili takımlara geçiş.
 - Ekip ve takım dizinlerine ana sayfa sayaçları ile ortak gezinmeden erişim. Kısa sayfalarda düzenli alt bilgi yerleşimi.
 
-- Üye profillerinde takım görevleri ve kaynak depodaki yazara göre süzülen proje katkısı bağlantıları için destek.
+- 15 üyeye ait 30 Türkçe ve İngilizce profil, topluluk ve takım görevleri, etkinlik kadrosu ve özgün depolardaki yazara göre süzülen katkı bağlantıları.
 
 ## 2.0.4
 

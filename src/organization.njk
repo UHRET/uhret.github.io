@@ -59,9 +59,6 @@ permalink: "{{ destination.url }}"
       </ul>
     </section>
     {% else %}{% if not view.eventRosters.length %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endif %}{% endfor %}
-    {% if view.showVacancy %}
-    <section class="org-section"><h2>{{ labels.vacant }}</h2><p>{{ labels.cho }}</p></section>
-    {% endif %}
     {% if view.eventRosters.length %}
     <section class="org-section" aria-labelledby="registered-participants">
       <h2 id="registered-participants">{{ labels.eventParticipants }}</h2>

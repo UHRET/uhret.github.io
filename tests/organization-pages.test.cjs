@@ -79,6 +79,10 @@ test("production renders eligible public routes and rejects invalid image files"
   const member = { id: "isolated-person", slug: "isolated-person", name: "Isolated test record", publication: "approved",
     status: "current", profile: true };
   writeFileSync(join(root, "content/members.json"), JSON.stringify([member]));
+  const eventPath = join(root, "content/events/space-apps-bursa-2026.json");
+  const event = JSON.parse(readFileSync(eventPath, "utf8"));
+  delete event.registrations;
+  writeFileSync(eventPath, JSON.stringify(event));
   writeFileSync(join(root, "content/teams.json"), JSON.stringify(teams));
   const project = require("../content/projects/earthsona.json");
   writeFileSync(join(root, "content/projects/earthsona.json"), JSON.stringify({ ...project, additionalTeamIds: ["7page"] }));

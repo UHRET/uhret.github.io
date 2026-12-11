@@ -18,6 +18,8 @@ The publication scope, build checks and live verification steps for the first re
 
 ## v2.1.0
 
+v2.1.0 completes the bilingual member and team directories, individual profiles, roles and contribution links.
+
 ### W0 + W1
 
 Eleventy has the [public member records, roles and relationships](../content.md#members-teams-and-relationships) needed by the page phase. The roster starts empty. The five teams, project catalog and event records carry forward.

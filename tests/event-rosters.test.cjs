@@ -10,7 +10,7 @@ const { locales } = require("../src/_data/site.json");
 const eventId = "space-apps-bursa-2026";
 const sample = {
   id: "temporary-participant", name: "Isolated event registrant", teamId: "7page",
-  publication: "pending", designation: "owner", github: "https://github.com/example",
+  publication: "pending", github: "https://github.com/example",
   contributions: [{ projectId: "ares-mission-planner", source: "https://github.com/example/example/pull/1" }]
 };
 
@@ -31,11 +31,11 @@ test("registered participation stays separate from membership and is gated by pu
   assert.throws(() => load({ privateRoster: resolve("content/members.json") }), /outside the source tree/);
   assert.throws(() => load({ organizationFixture: resolve("tests/fixtures/organization/members.json") }), /separate review mode/);
   const organization = load().organization;
-  assert.deepEqual(organization.events[eventId].registrations, [sample]);
+  assert.deepEqual(organization.events[eventId].registrations.filter(item => item.id === sample.id), [sample]);
   assert.equal(organization.members[sample.id], undefined);
-  assert.deepEqual(organization.teams["7page"].memberships, []);
+  assert.ok(!organization.teams["7page"].memberships.some(item => item.memberId === sample.id));
   assert.deepEqual(organization.projects["ares-mission-planner"].memberIds, []);
-  assert.deepEqual(loadCatalog("content", locales).organization.events[eventId].registrations, []);
+  assert.ok(!loadCatalog("content", locales).organization.events[eventId].registrations.some(item => item.id === sample.id));
 
   for (const [rows, error] of [
     [[{ ...sample, publication: "approved" }], /registration publication/],
@@ -70,7 +70,7 @@ test("the private preview renders event attribution with private bilingual profi
   const read = path => readFileSync(join(output, path, "index.html"), "utf8");
   assert.match(read("ekip"), /Etkinlik katılımcıları[\s\S]*Isolated event registrant/);
   assert.match(read("en/teams/7page"), /Team Captain/);
-  assert.match(read("en/team"), /Executive Leadership[\s\S]*Chief Software Officer[\s\S]*Vacant Positions/);
+  assert.match(read("en/team"), /Executive Leadership[\s\S]*Chief Software Officer/);
   assert.match(read("en/projects/ares-mission-planner"), /Project contributions[\s\S]*Isolated event registrant/);
   assert.match(read("en/team"), /noindex, nofollow/);
   const slug = eventId + "-" + sample.id;

@@ -8,7 +8,7 @@
 - Five original team logos, bilingual introductions, NASA Space Apps 2026 team pages and challenges, and links from project details to the teams.
 - Member and team directory links in the homepage statistics and shared navigation, plus improved footer placement on short pages.
 
-- Member profile support for team responsibilities and author-filtered contribution links in upstream repositories.
+- 30 Turkish and English profiles for 15 members, including community and team roles, event rosters and author-filtered contribution links in upstream repositories.
 
 ## 2.0.4
 

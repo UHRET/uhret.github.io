@@ -7,7 +7,7 @@ const { loadCatalog } = require("../scripts/catalog.cjs");
 const { locales } = require("../src/_data/site.json");
 const roles = require("../content/roles.json");
 const earthsona = require("../content/projects/earthsona.json");
-const spaceApps = require("../content/events/space-apps-bursa-2026.json");
+const { registrations: _published, ...spaceApps } = require("../content/events/space-apps-bursa-2026.json");
 
 const synthetic = {
   id: "test-person-id",
@@ -21,6 +21,8 @@ function setup(t) {
   const root = mkdtempSync(join(tmpdir(), "uhret-organization-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   cpSync("content", root, { recursive: true });
+  writeFileSync(join(root, "events", spaceApps.id + ".json"), JSON.stringify(spaceApps));
+  writeFileSync(join(root, "members.json"), "[]");
   return {
     write: (file, value) => writeFileSync(join(root, file), JSON.stringify(value)),
     load: options => loadCatalog(root, locales, options)
@@ -59,7 +61,8 @@ test("canonical relationships support multiple roles, teams, projects and events
   write("members.json", [member, former]);
 
   const { organization, details } = load();
-  assert.deepEqual(organization.roles, roles);
+  assert.deepEqual(organization.roles.organization.slice(0, roles.organization.length), roles.organization);
+  assert.deepEqual(organization.roles.team, roles.team);
   assert.deepEqual(organization.members[member.id], member);
   assert.equal(organization.members[former.id].profile, false);
   assert.deepEqual(organization.members[former.id].roleIds, []);

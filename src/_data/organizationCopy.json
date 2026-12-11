@@ -40,8 +40,6 @@
     "commits": "Commit’ler",
     "pulls": "Pull Request’ler",
     "repository": "Depo",
-    "vacant": "Atama Bekleyen Pozisyonlar",
-    "cho": "Donanım Başkanı",
     "captain": "Takım Kaptanı"
   },
   "en": {
@@ -85,8 +83,6 @@
     "commits": "Commits",
     "pulls": "Pull requests",
     "repository": "Repository",
-    "vacant": "Vacant Positions",
-    "cho": "Chief Hardware Officer (CHO)",
     "captain": "Team Captain"
   }
 }

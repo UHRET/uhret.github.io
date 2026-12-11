@@ -1,3 +1,4 @@
+const positions = require("../content/positions.json");
 const { join } = require("node:path");
 const { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject,
   isHttps, isGithubProfile, readRecord, referenceIds } = require("./content-validation.cjs");
@@ -68,7 +69,8 @@ function loadRoles(content) {
     }
     referenceIds(roles.team.map(role => role.id), id => ["captain", "member"].includes(id), "team role ids");
     requireField(roles.team.length === 2, "captain and member team roles");
-    return roles;
+    const publishedPositions = positions.flatMap(group => group.roles.map(role => ({ ...role, section: group.id })));
+    return { ...roles, organization: [...roles.organization, ...publishedPositions] };
   });
 }
 
@@ -142,7 +144,7 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
       event.teamIds = [...new Set([...event.teamIds, ...project.teamIds])];
     }
   }
-  loadEventRosters(publicEvents, publicTeams, publicProjects, privateRoster);
+  loadEventRosters(publicEvents, publicTeams, publicProjects, privateRoster, published, Boolean(fixturePath));
   for (const event of Object.values(publicEvents)) {
     for (const teamId of event.teamIds) publicTeams[teamId].eventIds.push(event.id);
   }
