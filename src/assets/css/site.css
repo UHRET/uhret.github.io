@@ -743,3 +743,16 @@ body > main { flex: 1; }
 .org-list li .org-participant span { margin-inline-start: 0; color: inherit; font-size: inherit; }
 .org-qualifier { color: var(--muted); font-size: .88rem; font-weight: normal; }
 .org-list li > a:last-child:not(:first-child) { margin-inline-start: .35em; }
+
+.org-intro-detail { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.org-intro-detail .org-intro-summary { grid-column: 1 / -1; margin: 0; }
+.org-event { gap: 10px; }
+.org-event > .org-qualifier { margin-block: 0 4px; }
+.org-participant { max-inline-size: 100%; }
+.org-participant > span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
+.org-github { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 36px; min-block-size: 36px; vertical-align: middle; }
+@media (max-width: 420px) {
+  .org-intro-detail { gap: 12px; }
+  .org-intro-detail .org-picture-lead { inline-size: 65px; }
+  .org-intro-detail h1 { font-size: clamp(1.7rem, 7.5vw, 2.25rem); }
+}

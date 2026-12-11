@@ -30,7 +30,7 @@ function configure(config, options = {}) {
   config.setNunjucksEnvironmentOptions({ autoescape: true });
   config.addGlobalData("catalog", () => {
     const data = catalog();
-    return { ...data, organizationPages: Object.fromEntries(organizationPages(data, readSite().locales, directoryCopy)), statistics: loadStatistics("content/statistics.json", data.counts, options) };
+    return { ...data, organizationPages: Object.fromEntries(organizationPages(data, readSite().locales, directoryCopy, Boolean(options.privateRoster))), statistics: loadStatistics("content/statistics.json", data.counts, options) };
   });
   config.addGlobalData("contentReview", Boolean(options.review));
   config.addGlobalData("privateReview", Boolean(options.privateRoster));

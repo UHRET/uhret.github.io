@@ -5,7 +5,7 @@ permalink: "{{ destination.url }}"
 {% set locale = site.locales[destination.lang] %}
 {% set labels = organizationCopy[destination.lang] %}
 {% set view = catalog.organizationPages[destination.lang] %}
-{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants %}
+{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants, githubLink %}
 <div class="wrap org-page">
   {% if destination.kind == "profile" or destination.kind == "team" %}
     <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
@@ -23,9 +23,11 @@ permalink: "{{ destination.url }}"
       <h1>{{ destination.title }}</h1>
       {% if destination.kind == "members" or destination.kind == "teams" %}
         <p>{{ destination.description }}</p>
-      {% elif destination.summary %}<p>{{ destination.summary }}</p>{% endif %}
+      {% endif %}
+      {% if destination.historical %}<p class="org-state">{{ labels.historical }}</p>{% endif %}
       {% if destination.status == "former" or destination.status == "active" or destination.status == "inactive" %}<p class="org-state">{{ labels[destination.status] }}</p>{% endif %}
     </div>
+    {% if destination.summary %}<p class="org-intro-summary">{{ destination.summary }}</p>{% endif %}
   </div>
 
   {% if destination.kind == "members" %}
@@ -85,11 +87,17 @@ permalink: "{{ destination.url }}"
       <section class="org-section"><h2>{{ labels.teams }}</h2>{{ memberships(destination.memberships, labels) }}</section>
       {% endif %}
       {{ related(labels.projects, destination.projects, destination.lang) }}
+      {{ related(labels.associatedProjects, destination.associatedProjects, destination.lang) }}
+      {% if destination.credits.length %}
+      <section class="org-section"><h2>{{ labels.evidence }}</h2><ul class="org-list" role="list">
+        {% for credit in destination.credits %}<li><a href="{{ credit.url }}">{{ credit.name }}</a> <a href="{{ credit.evidence }}" aria-label="{{ credit.name }} · {{ labels.evidence }}">{{ labels.evidence }}</a></li>{% endfor %}
+      </ul></section>
+      {% endif %}
       {{ related(labels.events, destination.events, destination.lang) }}
       {% if destination.links.github or destination.links.portfolio %}
       <section class="org-section"><h2>{{ labels.links }}</h2>
         <ul class="org-list" role="list">
-          {% if destination.links.github %}<li><a href="{{ destination.links.github }}">GitHub</a></li>{% endif %}
+          {% if destination.links.github %}<li>{{ githubLink(destination.links.github, destination.name) }}</li>{% endif %}
           {% if destination.links.portfolio %}<li><a href="{{ destination.links.portfolio }}">{{ labels.portfolio }}</a></li>{% endif %}
         </ul>
       </section>

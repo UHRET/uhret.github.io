@@ -59,7 +59,7 @@ test("registered participation stays separate from membership and is gated by pu
   assert.equal(loadCatalog(localContent, locales).organization.events[eventId].registrations[0].id, sample.id);
 });
 
-test("the private preview renders event attribution without creating a profile or changing public output", t => {
+test("the private preview renders event attribution with private bilingual profiles and isolated public output", t => {
   const root = isolatedDirectory(t);
   const file = join(root, "roster.json");
   writeFileSync(file, JSON.stringify({ [eventId]: [sample] }));
@@ -72,7 +72,10 @@ test("the private preview renders event attribution without creating a profile o
   assert.match(read("en/teams/7page"), /Registered Team Owner/);
   assert.match(read("en/projects/ares-mission-planner"), /Isolated event registrant[\s\S]*Contribution record/);
   assert.match(read("en/team"), /noindex, nofollow/);
-  assert.throws(() => read("en/team/" + sample.id), { code: "ENOENT" });
+  const slug = eventId + "-" + sample.id;
+  assert.match(read("en/team/" + slug), /Team projects at the event[\s\S]*Contribution record/);
+  assert.ok(read("ekip/" + slug).includes(`href="/en/team/${slug}/"`));
+  assert.ok(read("en/teams/7page").includes(`href="/en/team/${slug}/"`));
   assert.throws(() => readFileSync(join(output, "sitemap.xml")), { code: "ENOENT" });
 
   const publicBuild = spawnSync(process.execPath, [resolve("node_modules/@11ty/eleventy/cmd.cjs"), `--output=${join(root, "public")}`], {

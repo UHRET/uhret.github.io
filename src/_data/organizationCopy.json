@@ -35,7 +35,9 @@
     "eventTeamPage": "Space Apps takım sayfası",
     "challenge": "Yarışma konusu",
     "evidence": "Katkı kaydı",
-    "privateNotice": "Özel yerel inceleme. Etkinlik kadroları ve kişisel bağlantılar yayın onayı bekliyor."
+    "privateNotice": "Özel yerel inceleme. Etkinlik kadroları ve kişisel bağlantılar yayın onayı bekliyor.",
+    "historical": "Geçmiş etkinlik katılımcıları",
+    "associatedProjects": "Etkinlikte takım projeleri"
   },
   "en": {
     "members": "Members",
@@ -73,6 +75,8 @@
     "eventTeamPage": "Space Apps team page",
     "challenge": "Challenge",
     "evidence": "Contribution record",
-    "privateNotice": "Private local review. Event rosters and personal links are pending publication approval."
+    "privateNotice": "Private local review. Event rosters and personal links are pending publication approval.",
+    "historical": "Past event participants",
+    "associatedProjects": "Team projects at the event"
   }
 }

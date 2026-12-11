@@ -84,7 +84,7 @@ def valid_anchor(reference):
     return not url.scheme and not url.netloc and not reference.lstrip().startswith("//")
 
 
-def expected_content(include_fixture, review, synthetic):
+def expected_content(include_fixture, review, synthetic, private_roster):
     routes = {
         NOT_FOUND: ("tr", None),
         "/": ("tr", "/en/"), "/en/": ("en", "/"),
@@ -118,6 +118,10 @@ def expected_content(include_fixture, review, synthetic):
     teams = json.loads(Path("content/teams.json").read_text(encoding="utf-8"))
     members = json.loads((ORGANIZATION_FIXTURE if synthetic else Path("content/members.json")).read_text(encoding="utf-8"))
     members = [member for member in members if member.get("publication") == "approved"]
+    if private_roster:
+        roster = json.loads(private_roster.read_text(encoding="utf-8"))
+        members += [dict(slug=f"{event}-{item['id']}", profile=True)
+                    for event, items in roster.items() for item in items]
     organization_assets = set()
     for section, items, image_key in (
         ("teams", [(key, value, True) for key, value in teams.items()], "logo"),
@@ -163,7 +167,7 @@ def check_first_release():
         raise SystemExit("First release is blocked:\n" + "\n".join(missing))
 
 
-def check_site(root, include_fixture, review, synthetic=False):
+def check_site(root, include_fixture, review, synthetic=False, private_roster=None):
     errors = []
 
     def expect(condition, context, message):
@@ -193,7 +197,7 @@ def check_site(root, include_fixture, review, synthetic=False):
         raise SystemExit("\n".join(errors))
     files = [file for file in entries if file.is_file()]
     html = [file for file in files if file.suffix == ".html"]
-    routes, listings, project_assets, group_keys, organization_assets, member_filters = expected_content(include_fixture, review, synthetic)
+    routes, listings, project_assets, group_keys, organization_assets, member_filters = expected_content(include_fixture, review, synthetic, private_roster)
     def route(file):
         return "/" + file.relative_to(root).as_posix().removesuffix("index.html")
     pages = {route(file): Page(file) for file in html}
@@ -534,9 +538,12 @@ if __name__ == "__main__":
     parser.add_argument("--review", action="store_true")
     parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--first-release", action="store_true")
+    parser.add_argument("--private-roster", type=Path)
     args = parser.parse_args()
+    if args.private_roster and (not args.review or args.fixture or args.synthetic):
+        parser.error("--private-roster requires separate --review output")
     if args.first_release:
         if args.review or args.fixture or args.synthetic:
             parser.error("--first-release requires production output")
         check_first_release()
-    check_site(args.output.resolve(), args.fixture, args.review or args.fixture or args.synthetic, args.synthetic)
+    check_site(args.output.resolve(), args.fixture, args.review or args.fixture or args.synthetic, args.synthetic, args.private_roster)

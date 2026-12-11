@@ -79,7 +79,7 @@
   <ul class="org-list" role="list">
     {% for person in items %}
     <li>{{ participant(person) }}{% if person.designation == "owner" %}<span class="org-qualifier">{{ labels.eventOwner }}</span>{% endif %}
-      {% if person.github %}<a href="{{ person.github }}" aria-label="{{ person.name }} · GitHub">GitHub</a>{% endif %}
+      {% if person.github %}{{ githubLink(person.github, person.name) }}{% endif %}
     </li>
     {% endfor %}
   </ul>
@@ -96,4 +96,10 @@
     </ul>
   </section>
   {% endif %}
+{% endmacro %}
+
+{% macro githubLink(url, name) %}
+  <a class="org-github" href="{{ url }}" aria-label="{{ name }} · GitHub">
+    {% set item = { id: "github" } %}{% include "social-icon.njk" %}
+  </a>
 {% endmacro %}
