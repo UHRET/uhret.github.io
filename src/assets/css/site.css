@@ -716,7 +716,7 @@ img { display: block; max-inline-size: 100%; height: auto; }
 .org-role { font-weight: 650; }
 .org-empty { border-block-start: 1px solid var(--rule); padding-block-start: 16px; }
 .org-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-block-end: 22px; }
-.org-filters label { display: grid; gap: 4px; min-inline-size: 0; font-weight: 650; }
+.org-filters label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-inline-size: 0; max-inline-size: 100%; font-weight: 650; }
 .org-filters input, .org-filters select { min-block-size: 44px; max-inline-size: 100%; color: var(--ink); background: var(--raised); border: 1px solid var(--control-rule); border-radius: 3px; padding-inline: 9px; font: inherit; }
 .org-filters p { flex-basis: 100%; }
 .org-filters p:empty { margin: 0; }
