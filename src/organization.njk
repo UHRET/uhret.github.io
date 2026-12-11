@@ -1,0 +1,96 @@
+---
+layout: base.njk
+permalink: "{{ destination.url }}"
+---
+{% set locale = site.locales[destination.lang] %}
+{% set labels = organizationCopy[destination.lang] %}
+{% set view = catalog.organizationPages[destination.lang] %}
+{% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships %}
+<div class="wrap org-page">
+  {% if destination.kind == "profile" or destination.kind == "team" %}
+    <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
+      <ol role="list">
+        <li><a href="{{ locale.home }}">{{ locale.homeLabel }}</a></li>
+        <li><a href="{{ locale[destination.section] }}">{{ labels[destination.section] }}</a></li>
+        <li aria-current="page">{{ destination.name }}</li>
+      </ol>
+    </nav>
+  {% endif %}
+  <div class="org-intro{% if destination.kind == 'profile' or destination.kind == 'team' %} org-intro-detail{% endif %}">
+    {% if destination.kind == "profile" %}{{ picture(destination.portrait, destination.lang, false, true) }}{% endif %}
+    {% if destination.kind == "team" %}{{ picture(destination.logo, destination.lang, true, true) }}{% endif %}
+    <div>
+      <h1>{{ destination.title }}</h1>
+      {% if destination.kind == "members" or destination.kind == "teams" %}
+        <p>{{ destination.description }}</p>
+      {% elif destination.summary %}<p>{{ destination.summary }}</p>{% endif %}
+      {% if destination.status == "former" or destination.status == "active" or destination.status == "inactive" %}<p class="org-state">{{ labels[destination.status] }}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if destination.kind == "members" %}
+    {% if view.filters %}
+    <div class="org-filters" data-member-filters hidden>
+      <label>{{ labels.search }} <input type="search" data-member-search autocomplete="off"></label>
+      {% if view.filterRoles.length %}
+      <label>{{ labels.role }} <select data-member-role><option value="">{{ labels.allRoles }}</option>
+        {% for role in view.filterRoles %}<option value="{{ role.id }}">{{ role.label }}</option>{% endfor %}
+      </select></label>
+      {% endif %}
+      {% if view.filterTeams.length %}
+      <label>{{ locale.teamLabel }} <select data-member-team><option value="">{{ labels.allTeams }}</option>
+        {% for team in view.filterTeams %}<option value="{{ team.id }}">{{ team.name }}</option>{% endfor %}
+      </select></label>
+      {% endif %}
+      <p role="status" data-member-empty></p>
+      <template data-member-empty-text>{{ labels.noResults }}</template>
+    </div>
+    {% endif %}
+    {% for section in view.sections %}
+    <section class="org-section" aria-labelledby="section-{{ section.id }}" data-member-section>
+      <h2 id="section-{{ section.id }}">{{ section.title }}</h2>
+      <ul class="org-grid" role="list">
+        {% for member in section.members %}
+        <li data-member-card data-name="{{ member.name }}" data-roles="{{ member.filterRoleIds | join(' ') }}" data-teams="{% for item in member.memberships %}{{ item.teamId }} {% endfor %}">{{ memberCard(member, destination.lang, labels) }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% else %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endfor %}
+  {% elif destination.kind == "teams" %}
+    <ul class="org-grid org-team-grid" role="list">
+      {% for team in view.teams %}<li>{{ teamCard(team, destination.lang, labels) }}</li>{% endfor %}
+    </ul>
+  {% elif destination.kind == "profile" %}
+    <div class="org-sections">
+      {% if destination.roles.length %}
+      <section class="org-section"><h2>{{ labels.roles }}</h2><p>{{ destination.roles | join(" · ") }}</p></section>
+      {% endif %}
+      {% if destination.memberships.length %}
+      <section class="org-section"><h2>{{ labels.teams }}</h2>{{ memberships(destination.memberships, labels) }}</section>
+      {% endif %}
+      {{ related(labels.projects, destination.projects, destination.lang) }}
+      {{ related(labels.events, destination.events, destination.lang) }}
+      {% if destination.links.github or destination.links.portfolio %}
+      <section class="org-section"><h2>{{ labels.links }}</h2>
+        <ul class="org-list" role="list">
+          {% if destination.links.github %}<li><a href="{{ destination.links.github }}">GitHub</a></li>{% endif %}
+          {% if destination.links.portfolio %}<li><a href="{{ destination.links.portfolio }}">{{ labels.portfolio }}</a></li>{% endif %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="org-sections">
+      {{ roster(labels.captains, destination.captains) }}
+      {{ roster(labels.teamMembers, destination.people) }}
+      {{ roster(labels.formerMembers, destination.former) }}
+      {{ related(labels.projects, destination.projects, destination.lang) }}
+      {{ related(labels.events, destination.events, destination.lang) }}
+      {% if destination.links.length %}
+      <section class="org-section"><h2>{{ labels.links }}</h2><ul class="org-list" role="list">
+        {% for link in destination.links %}<li><a href="{{ link.url }}">{{ link.label[destination.lang] }}</a></li>{% endfor %}
+      </ul></section>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

@@ -3,7 +3,7 @@
     {% for item in site.navigation.pages %}
     {% set url = locale[item.route] %}
     <li>
-      <a href="{{ url }}"{% if page.url == url %} aria-current="page"{% elif item.route == "projects" and entry %} aria-current="location"{% endif %}>{{ item.label[lang] }}</a>
+      <a href="{{ url }}"{% if page.url == url %} aria-current="page"{% elif (item.route == "projects" and entry) or item.route == directorySection %} aria-current="location"{% endif %}>{{ item.label[lang] }}</a>
     </li>
     {% endfor %}
   </ul>

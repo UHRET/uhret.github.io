@@ -1,0 +1,82 @@
+{% macro picture(image, lang, logo, lead) %}
+  <span class="org-picture{% if logo %} org-logo{% endif %}{% if lead %} org-picture-lead{% endif %}"{% if not image %} aria-hidden="true"{% endif %}>
+    {% if image %}
+      {% set asset = image.thumbnail if image.thumbnail and not lead else image %}
+      <img src="{{ asset.src }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="{{ image.alt[lang] }}"{% if not lead %} loading="lazy"{% endif %} decoding="async">
+    {% else %}
+      {% if logo %}<span class="org-mark"></span>{% else %}<span class="org-silhouette"></span>{% endif %}
+    {% endif %}
+  </span>
+{% endmacro %}
+
+{% macro personName(member) %}
+  {% if member.url %}<a href="{{ member.url }}">{{ member.name }}</a>{% else %}{{ member.name }}{% endif %}
+{% endmacro %}
+
+{% macro memberships(items, labels) %}
+  {% if items.length %}
+  <ul class="org-list" role="list">
+    {% for item in items %}
+    <li><a href="{{ item.url }}">{{ item.name }}</a> <span>{{ item.label }}{% if item.status == "former" %} · {{ labels.formerTeam }}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+{% endmacro %}
+
+{% macro memberCard(member, lang, labels) %}
+  <article class="org-card">
+    {{ picture(member.portrait, lang, false, false) }}
+    <div>
+      <h3>{{ personName(member) }}</h3>
+      {% if member.roles.length %}<p class="org-role">{{ member.roles | join(" · ") }}</p>{% endif %}
+      {% if member.summary %}<p>{{ member.summary }}</p>{% endif %}
+      {{ memberships(member.memberships, labels) }}
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro teamCard(team, lang, labels) %}
+  <article class="org-card">
+    {{ picture(team.logo, lang, true, false) }}
+    <div>
+      <h2><a href="{{ team.url }}">{{ team.name }}</a></h2>
+      {% if team.summary %}<p>{{ team.summary }}</p>{% endif %}
+      {% if team.captains.length %}
+      <p class="org-role">{% for item in team.captains %}{{ personName(item.person) }}{% if not loop.last %}, {% endif %}{% endfor %} · {{ labels.captains }}</p>
+      {% elif team.people.length %}
+      <p class="org-role">{% for item in team.people %}{{ personName(item.person) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      {% endif %}
+      {% if team.projects.length %}
+      <ul class="org-list" role="list">
+        {% for project in team.projects %}<li><a href="{{ project.url }}"{% if project.lang != lang %} lang="{{ project.lang }}" hreflang="{{ project.lang }}"{% endif %}>{{ project.name }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro related(heading, items, lang) %}
+  {% if items.length %}
+  <section class="org-section">
+    <h2>{{ heading }}</h2>
+    <ul class="org-list" role="list">
+      {% for item in items %}
+      <li><a href="{{ item.url }}"{% if item.lang and item.lang != lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{{ item.name }}</a>{% if item.startOn %} <span>{{ item | eventDates(lang) }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endmacro %}
+
+{% macro roster(heading, items) %}
+  {% if items.length %}
+  <section class="org-section">
+    <h2>{{ heading }}</h2>
+    <ul class="org-list" role="list">
+      {% for item in items %}
+      <li>{{ personName(item.person) }}{% if item.label %} <span>{{ item.label }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endmacro %}

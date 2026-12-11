@@ -683,3 +683,47 @@ img { display: block; max-inline-size: 100%; height: auto; }
 [data-fenix] { margin-block-start: 30px; }
 [data-game-error]:empty { display: none; }
 [data-game-launch] button { font: inherit; cursor: pointer; }
+
+/* Organization directories use the same editorial rules and type as the portfolio. */
+.org-page { padding-block: clamp(28px, 5vw, 64px) var(--section); }
+.org-intro { padding-block-end: clamp(21px, 4vw, 38px); }
+.org-intro h1 { font-size: clamp(2.25rem, 6vw, 4.2rem); overflow-wrap: anywhere; }
+.org-intro p { max-inline-size: 59ch; margin-block-start: 10px; color: var(--muted); }
+.org-intro-detail { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; }
+.org-intro-detail > div { flex: 1 1 14rem; min-inline-size: 0; }
+.org-intro .org-state { font-weight: 650; }
+.org-section { border-block-start: 1px solid var(--rule); padding-block-start: 16px; min-inline-size: 0; }
+.org-section h2 { font-size: clamp(1.27rem, 2.8vw, 1.85rem); margin-block-end: 12px; }
+.org-page > .org-section + .org-section { margin-block-start: 24px; }
+.org-grid, .org-list { list-style: none; margin: 0; padding: 0; }
+.org-grid, .org-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 22px 44px; }
+.org-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.org-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 17px; padding-block: 13px; }
+.org-card h2, .org-card h3 { font-size: clamp(1.18rem, 2.5vw, 1.64rem); overflow-wrap: anywhere; }
+.org-card p { margin-block-start: 6px; color: var(--muted); max-inline-size: 55ch; }
+.org-team-grid > li { border-block-start: 1px solid var(--rule); }
+.org-picture { display: grid; place-items: center; inline-size: 56px; aspect-ratio: 1; background: var(--raised); border: 1px solid var(--rule); border-radius: 50%; overflow: hidden; color: var(--muted); }
+.org-picture-lead { inline-size: clamp(76px, 14vw, 136px); }
+.org-picture img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.org-logo { border-radius: 5px; }
+.org-logo img { inline-size: 90%; block-size: 90%; object-fit: contain; }
+.org-mark { inline-size: 30%; aspect-ratio: 1; border: 2px solid currentColor; transform: rotate(45deg); }
+.org-silhouette { inline-size: 50%; block-size: 29%; border-radius: 50% 50% 18% 18%; background: currentColor; margin-block-start: 30%; position: relative; }
+.org-silhouette::before { content: ""; position: absolute; inline-size: 52%; aspect-ratio: 1; inset: auto 24% 110%; border-radius: 50%; background: currentColor; }
+.org-list { margin-block-start: 8px; display: grid; gap: 6px; }
+.org-list li { overflow-wrap: anywhere; }
+.org-list li span { color: var(--muted); font-size: .88rem; margin-inline-start: .3em; }
+.org-role { font-weight: 650; }
+.org-empty { border-block-start: 1px solid var(--rule); padding-block-start: 16px; }
+.org-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-block-end: 22px; }
+.org-filters label { display: grid; gap: 4px; min-inline-size: 0; font-weight: 650; }
+.org-filters input, .org-filters select { min-block-size: 44px; max-inline-size: 100%; color: var(--ink); background: var(--raised); border: 1px solid var(--control-rule); border-radius: 3px; padding-inline: 9px; font: inherit; }
+.org-filters p { flex-basis: 100%; }
+.org-filters p:empty { margin: 0; }
+.project-contributors { margin-block-end: var(--section); }
+@media (max-width: 880px) {
+  .mast .desktop-nav ul { gap: 0 13px; }
+}
+@media (max-width: 620px) {
+  .org-team-grid { grid-template-columns: 1fr; gap: 10px; }
+}

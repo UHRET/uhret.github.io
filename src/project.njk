@@ -8,6 +8,8 @@ pagination:
 permalink: "{{ entry.url }}"
 ---
 {% set locale = site.locales[entry.lang] %}
+{% set relationships = catalog.organizationPages[entry.lang].projects[entry.slug] %}
+{% from "organization-components.njk" import personName %}
 <div class="wrap detail">
   <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
     <ol role="list">
@@ -22,7 +24,7 @@ permalink: "{{ entry.url }}"
       <h1>{{ entry.title }}</h1>
       <p>{{ entry.summary }}</p>
       <dl class="project-essentials">
-        <div><dt>{{ locale.teamLabel }}</dt><dd>{{ entry.team }}</dd></div>
+        <div><dt>{{ locale.teamLabel }}</dt><dd>{% if relationships %}{% for team in relationships.teams %}<a href="{{ team.url }}">{{ team.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{{ entry.team }}{% endif %}</dd></div>
         {% if entry.event %}
         <div><dt>{{ locale.periodLabel }}</dt><dd>{{ entry.event | eventDates(entry.lang) }}</dd></div>
         {% endif %}
@@ -53,5 +55,13 @@ permalink: "{{ entry.url }}"
       {% set hasFacts = entry.publishedOn or entry.category or entry.event or entry.technologies or entry.codeLicense %}
       {% if hasFacts or entry.links.length %}{% include "project-facts.njk" %}{% endif %}
     </div>
+    {% if relationships.members.length %}
+    <section class="org-section project-contributors">
+      <h2>{{ organizationCopy[entry.lang].contributors }}</h2>
+      <ul class="org-list" role="list">
+        {% for member in relationships.members %}<li>{{ personName(member) }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
   </article>
 </div>

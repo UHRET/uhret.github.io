@@ -29,6 +29,8 @@ The [content schema](../content.md) explains fields and records. Edit Turkish an
 
 Use the [member content contract](../content.md#members-teams-and-relationships) for member records, roles and profile eligibility. Run `npm run dev` for local preview and `npm run build` and `npm run check` to verify public output and records.
 
+Run `npm run build:synthetic` and `python3 scripts/check.py _synthetic --synthetic` to check the isolated synthetic pages. Preview them on your own computer with `python3 -m http.server 4175 --bind 127.0.0.1 --directory _synthetic`. Use the synthetic output for local testing and `_site/` for public deployment.
+
 ## Media
 
 Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies.

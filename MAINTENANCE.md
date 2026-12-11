@@ -29,6 +29,8 @@ Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnc
 
 Üye kayıtlarını, rolleri ve sayfa uygunluğunu [üye içerik sözleşmesine](docs/content.md#üyeler-takımlar-ve-ilişkiler) göre güncelle. Yerel önizleme için `npm run dev`, kamusal çıktı ve kayıt doğrulaması için `npm run build` ve `npm run check` çalıştır.
 
+Sentetik üye sayfalarını ayrı incelemek için `npm run build:synthetic` ve `python3 scripts/check.py _synthetic --synthetic` çalıştır. `python3 -m http.server 4175 --bind 127.0.0.1 --directory _synthetic` ile yalnız kendi bilgisayarında aç. Sentetik çıktı yerel test içindir. Kamusal dağıtıma gönderilecek dizin `_site/` dizinidir.
+
 ## Medya
 
 Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle.

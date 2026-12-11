@@ -2,7 +2,7 @@
 {% set locale = site.locales[lang] %}
 {% set otherLang = "en" if lang == "tr" else "tr" %}
 {% set otherLocale = site.locales[otherLang] %}
-{% set pageTitle = title + " | " + site.name + (" · " + locale.projectsLabel if entry else "") %}
+{% set pageTitle = title + " | " + site.name + (" · " + locale.projectsLabel if entry else (" · " + organizationCopy[lang][directorySection] if destination.kind == "profile" or destination.kind == "team" else "")) %}
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
@@ -18,13 +18,14 @@
   <link rel="preload" href="/assets/fonts/bricolage-650.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/js/theme.js"></script>
   {% if projectFilters and catalog.directories[lang].groups.length %}<script src="/assets/js/projects.js"></script>{% endif %}
+  {% if destination.kind == "members" and catalog.organizationPages[lang].filters %}<script defer src="/assets/js/members.js"></script>{% endif %}
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main-content">{{ locale.skip }}</a>
   {% include "header.njk" %}
   <main id="main-content" tabindex="-1">
-    {% if contentReview %}<p class="wrap review-notice">{{ locale.reviewNotice }}</p>{% endif %}
+    {% if contentReview %}<p class="wrap review-notice">{{ organizationCopy[lang].syntheticNotice if syntheticReview else locale.reviewNotice }}</p>{% endif %}
     {{ content | safe }}
   </main>
   {% include "footer.njk" %}

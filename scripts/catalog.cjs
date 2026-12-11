@@ -72,7 +72,8 @@ function groupProjects(entries) {
   });
 }
 
-function loadCatalog(content, locales, { review = false, fixture } = {}) {
+function loadCatalog(content, locales, { review = false, fixture, organizationFixture } = {}) {
+  requireField(!organizationFixture || review, "organization fixtures require review mode");
   const teams = readRecord(join(content, "teams.json"), value => {
     requireField(isObject(value), "team map");
     for (const [id, team] of Object.entries(value)) {
@@ -182,7 +183,7 @@ function loadCatalog(content, locales, { review = false, fixture } = {}) {
         const url = lang === "tr" || !hasEnglishDetail ? trUrl : enUrl;
         const detailLang = url === trUrl ? "tr" : "en";
         const entry = {
-          ...translation, lang, url, detailLang, maturity: record.maturity, development: record.development,
+          ...translation, slug: record.slug, lang, url, detailLang, maturity: record.maturity, development: record.development,
           teamId: record.team,
           team: isFixture ? record.team : teams[record.team].name,
           event, publishedOn: record.publishedOn,
@@ -219,7 +220,7 @@ function loadCatalog(content, locales, { review = false, fixture } = {}) {
     return [lang, { groups, ids: groups.map(group => group.id), teams,
       maturities: maturities.filter(maturity => visibleMaturities.has(maturity)) }];
   }));
-  const organization = loadOrganization(content, teams, projectRelations, events);
+  const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture);
   return { lists, details, directories, events: visibleEvents, counts, organization };
 }
 
@@ -236,7 +237,7 @@ function loadStatistics(path, counts, { review = false } = {}) {
       }
       requireField(Object.hasOwn(counts, source) && value === undefined
         && publication === undefined && verifiedOn === undefined, "derived statistic source");
-      return counts[source] > 0 ? [{ value: counts[source], label }] : [];
+      return counts[source] > 0 ? [{ value: counts[source], label, source }] : [];
     });
   });
 }

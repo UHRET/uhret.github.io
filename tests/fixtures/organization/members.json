@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fixture-alpha", "slug": "fixture-deniz", "name": "Deniz Örnek", "publication": "approved", "status": "current", "profile": true,
+    "roleIds": ["leadership", "advisor"],
+    "bio": { "tr": "Sentetik örnek. Topluluk çalışmalarının eşgüdümünü ve proje katkısını gösterir.", "en": "Synthetic example of community coordination and project contributions." },
+    "portrait": {
+      "src": "/assets/fixture-members/portrait-full.png", "width": 512, "height": 512, "alt": { "tr": "", "en": "" },
+      "thumbnail": { "src": "/assets/fixture-members/portrait-small.png", "width": 192, "height": 192 }
+    },
+    "links": { "github": "https://github.com/example", "portfolio": "https://example.invalid/portfolio" },
+    "teamMemberships": [
+      { "teamId": "asteronix", "role": "captain", "status": "current" },
+      { "teamId": "7page", "role": "captain", "status": "current" }
+    ],
+    "projectIds": ["earthsona", "ares-mission-planner"], "eventIds": ["space-apps-bursa-2026"]
+  },
+  {
+    "id": "fixture-beta", "slug": "fixture-ada", "name": "Ada Örnek", "publication": "approved", "status": "current", "profile": true,
+    "roleIds": ["advisor"],
+    "bio": { "tr": "Sentetik danışman kaydı.", "en": "Synthetic advisor record." }
+  },
+  {
+    "id": "fixture-gamma", "slug": "fixture-umut", "name": "Umut Örnek", "publication": "approved", "status": "current",
+    "teamMemberships": [{ "teamId": "asteronix", "role": "member", "status": "current" }],
+    "projectIds": ["earthsona"]
+  },
+  {
+    "id": "fixture-delta", "slug": "fixture-derya", "name": "Derya Örnek", "publication": "approved", "status": "former", "profile": true,
+    "teamMemberships": [{ "teamId": "calys-check-engine-club", "role": "captain", "status": "former" }],
+    "projectIds": ["caly-left-behind"]
+  }
+]

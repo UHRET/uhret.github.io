@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "eleventy --serve --output=_preview",
     "build": "node scripts/build.mjs",
+    "build:synthetic": "node scripts/build.mjs --synthetic",
     "build:review": "node scripts/build.mjs --review",
-    "check": "node --test tests/catalog.test.cjs tests/organization.test.cjs && python3 scripts/check.py"
+    "check": "node --test tests/*.test.cjs && python3 scripts/check.py"
   },
   "devDependencies": { "@11ty/eleventy": "3.1.8" }
 }

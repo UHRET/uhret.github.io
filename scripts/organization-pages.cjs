@@ -1,0 +1,70 @@
+function organizationPages(catalog, locales, copy) {
+  return Object.entries(locales).map(([lang, locale]) => {
+    const other = locales[lang === "tr" ? "en" : "tr"];
+    const text = copy[lang];
+    const organization = catalog.organization;
+    const labels = Object.fromEntries(organization.roles.team.map(role => [role.id, role.label[lang]]));
+    const projectLinks = Object.fromEntries(catalog.lists[lang].map(project =>
+      [project.slug, { name: project.title, url: project.url, lang: project.detailLang }]));
+    // A record with no translation still has a usable Turkish project page.
+    for (const project of catalog.lists.tr) {
+      projectLinks[project.slug] ??= { name: project.title, url: project.url, lang: "tr" };
+    }
+    const projectItems = ids => ids.map(id => projectLinks[id]);
+    const eventItems = ids => ids.map(id => {
+      const { name, source, startOn, endOn } = organization.events[id];
+      return { name, url: source, startOn, endOn };
+    });
+    const teams = Object.fromEntries(Object.values(organization.teams).map(team => [team.id, {
+      ...team, url: locale.teams + team.id + "/", alternate: other.teams + team.id + "/",
+      title: team.name, description: text.teamDescription.replace("{name}", () => team.name),
+      summary: team.description?.[lang], projects: projectItems(team.projectIds), events: eventItems(team.eventIds)
+    }]));
+    const members = Object.fromEntries(Object.values(organization.members).map(member => {
+      const roles = organization.roles.organization.filter(role => member.roleIds.includes(role.id));
+      const memberships = member.teamMemberships.map(item => ({
+        ...item, name: teams[item.teamId].name, url: teams[item.teamId].url, label: labels[item.role]
+      }));
+      const filterRoleIds = member.roleIds.map(id => "org-" + id);
+      if (memberships.some(item => item.role === "captain" && item.status === "current")) {
+        filterRoleIds.push("team-captain");
+      }
+      const section = member.status === "former" ? "formerMembers" :
+        ["leadership", "advisors"].find(group => roles.some(role => role.section === group)) ?? "general";
+      return [member.id, {
+        ...member, section, title: member.name, description: text.memberDescription.replace("{name}", () => member.name),
+        url: member.profile ? locale.members + member.slug + "/" : undefined,
+        alternate: member.profile ? other.members + member.slug + "/" : undefined,
+        summary: member.bio?.[lang], roles: roles.map(role => role.label[lang]), memberships, filterRoleIds,
+        projects: projectItems(member.projectIds), events: eventItems(member.eventIds)
+      }];
+    }));
+    const teamList = Object.values(teams);
+    for (const team of teamList) {
+      const roster = team.memberships.map(item => ({ ...item, person: members[item.memberId] }));
+      team.captains = roster.filter(item => item.role === "captain" && item.status === "current");
+      team.people = roster.filter(item => item.role === "member" && item.status === "current");
+      team.former = roster.filter(item => item.status === "former").map(item => ({ ...item, label: labels[item.role] }));
+    }
+    const sections = ["leadership", "advisors", "general", "formerMembers"].map(id => ({
+      id, title: text[id], members: Object.values(members).filter(member => member.section === id)
+        .sort((a, b) => a.name.localeCompare(b.name, lang))
+    })).filter(section => section.members.length);
+    const filterRoles = organization.roles.organization.filter(role =>
+      Object.values(members).some(member => member.roleIds.includes(role.id)))
+      .map(role => ({ id: "org-" + role.id, label: role.label[lang] }));
+    if (Object.values(members).some(member => member.filterRoleIds.includes("team-captain"))) {
+      filterRoles.push({ id: "team-captain", label: labels.captain });
+    }
+    return [lang, { sections, filterRoles, filterTeams: teamList.filter(team => team.memberships.length),
+      filters: Object.keys(members).length >= 4,
+      teams: teamList, profiles: Object.values(members).filter(member => member.profile),
+      projects: Object.fromEntries(Object.entries(organization.projects).map(([id, project]) => [id, {
+        teams: project.teamIds.map(teamId => teams[teamId]),
+        members: project.memberIds.map(memberId => members[memberId])
+      }]))
+    }];
+  });
+}
+
+module.exports = { organizationPages };

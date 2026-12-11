@@ -3,6 +3,7 @@
 __pycache__/
 /_preview/
 /_review/
+/_synthetic/
 
 # Local environment overrides
 .env
