@@ -55,13 +55,12 @@ permalink: "{{ entry.url }}"
       {% set hasFacts = entry.publishedOn or entry.category or entry.event or entry.technologies or entry.codeLicense %}
       {% if hasFacts or entry.links.length %}{% include "project-facts.njk" %}{% endif %}
     </div>
-    {% if relationships.members.length or relationships.recordedContributions.length %}
+    {% if relationships.members.length %}
     <section class="org-section project-contributors">
-      <h2>{{ organizationCopy[entry.lang].evidence }}</h2>
+      <h2>{{ organizationCopy[entry.lang].contributors }}</h2>
       <ul class="org-list" role="list">
-        {% for member in relationships.members %}<li>{{ participant(member) }}</li>{% endfor %}
-        {% for credit in relationships.recordedContributions %}
-        <li>{{ participant(credit.person) }} {{ contributionLinks(credit, organizationCopy[entry.lang]) }}</li>
+        {% for member in relationships.members %}
+        <li>{{ participant(member.person) }}{% if member.credit %} {{ contributionLinks(member.credit, organizationCopy[entry.lang]) }}{% endif %}</li>
         {% endfor %}
       </ul>
     </section>

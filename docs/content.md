@@ -144,3 +144,9 @@ Collect these fields in a private working note. Transfer approved fields to the 
 | Roles and participation | `roleIds`, `{teamId, role, status}` for each team, `projectIds`, `eventIds` |
 | Optional member content | `bio.tr`, `bio.en`, `links.github`, `links.portfolio`, approved portrait and alt text |
 | Optional team content | Team ID, bilingual short description, approved logo, documented status and verified links |
+
+### Profil adresi / Profile URL
+
+`id` ilişki anahtarıdır. Benzersiz ASCII `slug` profil adresini, `name` görünen adı belirler.
+
+Use `id` for relationships, a unique ASCII `slug` for the profile URL and `name` for the display name.

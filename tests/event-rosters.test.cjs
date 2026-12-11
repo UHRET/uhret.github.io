@@ -71,7 +71,7 @@ test("the private preview renders event attribution with private bilingual profi
   assert.match(read("ekip"), /Etkinlik katılımcıları[\s\S]*Isolated event registrant/);
   assert.match(read("en/teams/7page"), /Team Captain/);
   assert.match(read("en/team"), /Executive Leadership[\s\S]*Chief Software Officer/);
-  assert.match(read("en/projects/ares-mission-planner"), /Project contributions[\s\S]*Isolated event registrant/);
+  assert.match(read("en/projects/ares-mission-planner"), /Project members[\s\S]*Isolated event registrant/);
   assert.match(read("en/team"), /noindex, nofollow/);
   const slug = eventId + "-" + sample.id;
   assert.match(read("en/team/" + slug), /Team projects at the event[\s\S]*Project contributions/);

@@ -2,6 +2,11 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.1.1
+
+- Homepage project link, About emblem and transparent team logos.
+- Short member profile URLs and linked event rosters on project pages.
+
 ## 2.1.0
 
 - Turkish and English member and team directories, five team detail pages, and static profile support for individually approved member profiles.

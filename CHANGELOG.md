@@ -2,6 +2,11 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.1.1
+
+- Ana sayfa proje bağlantısı, Hakkımızda amblemi ve saydam takım logoları.
+- Kısa üye profil adresleri ve proje sayfalarında bağlantılı etkinlik kadroları.
+
 ## 2.1.0
 
 - Türkçe ve İngilizce ekip ve takım dizinleri, beş takımın ayrıntı sayfaları ve onaya bağlı üye profilleri için statik sayfa desteği.

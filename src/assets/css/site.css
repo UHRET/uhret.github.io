@@ -731,7 +731,8 @@ img { display: block; max-inline-size: 100%; height: auto; }
 body { min-block-size: 100vh; display: flex; flex-direction: column; }
 body > main { flex: 1; }
 .org-team-grid .org-logo { inline-size: clamp(62px, 8vw, 78px); }
-.org-logo-image { background: #fff; }
+.org-logo-image { background: transparent; border-color: transparent; }
+.about-mark { display: block; margin-block-end: 1rem; object-fit: contain; }
 .org-event { display: grid; gap: 8px; }
 .org-event + .org-event { margin-block-start: 18px; }
 .org-event h4 { margin-block-start: 4px; }
