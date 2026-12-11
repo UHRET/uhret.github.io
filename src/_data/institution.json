@@ -3,9 +3,9 @@
     "identity": "Bursa’daki {school} öğrencilerinin yürüttüğü teknoloji topluluğu.",
     "membershipTitle": "Üyelik",
     "membership": [
-      "Yeni üyeleri okul dönemlerinin başında alıyoruz. Başvuru hakkı şimdilik Öztimurlar MTAL’de Anadolu Teknik Programı (ATP) öğrencileriyle sınırlı.",
-      "İleride Anadolu Meslek Programı (AMP) öğrencilerine, daha sonra da okul dışından öğrencilere açılmayı hedefliyoruz.",
-      "Katılmayı düşünüyorsanız UHRET ekibine danışabilirsiniz."
+      "Öztimurlar MTAL’de Anadolu Teknik Programı (ATP) veya Anadolu Meslek Programı (AMP) öğrencisiyseniz okul dönemlerinin başında başvurabilirsiniz.",
+      "Başvuruları UHRET değerlendirir. Başvurmak üyeliği garanti etmez. Katılmayı düşünüyorsanız danışman öğretmenlerimize veya yetkili UHRET temsilcilerine ulaşabilirsiniz.",
+      "İleride üyeliği okul dışından öğrencilere de açmayı hedefliyoruz."
     ],
     "activitySummary": "Hackathonlarda geliştirdiğimiz yazılım prototiplerini ve kaynaklarını paylaşıyoruz. Robotik ve elektronik çalışmaları için hazırlık yapıyoruz.",
     "about": {
@@ -33,9 +33,9 @@
     "identity": "A technology community run by students from {school} in Bursa, Türkiye.",
     "membershipTitle": "Membership",
     "membership": [
-      "We welcome new members at the start of school terms. For now, only students in the Anadolu Teknik Programı (ATP), the technical education track at Öztimurlar MTAL, are eligible to apply.",
-      "In the future, we hope to open membership to students in the Anadolu Meslek Programı (AMP), the vocational education track, and eventually to students from other schools.",
-      "If you’re interested in joining, ask the UHRET team."
+      "Students at Öztimurlar MTAL can apply at the start of each school term, whether they are in the Anadolu Teknik Programı (ATP) or the Anadolu Meslek Programı (AMP).",
+      "UHRET reviews applications. Applying does not guarantee membership. If you’re interested in joining, contact our advising teachers or an authorized UHRET representative.",
+      "We hope to open membership to students from other schools in the future."
     ],
     "activitySummary": "We share the software prototypes we build at hackathons and link to their source repositories. Our robotics and electronics work is in preparation.",
     "about": {
