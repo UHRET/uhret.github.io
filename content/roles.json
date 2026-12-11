@@ -1,0 +1,10 @@
+{
+  "organization": [
+    { "id": "leadership", "section": "leadership", "label": { "tr": "Yönetim", "en": "Leadership" } },
+    { "id": "advisor", "section": "advisors", "label": { "tr": "Danışman", "en": "Advisor" } }
+  ],
+  "team": [
+    { "id": "captain", "label": { "tr": "Takım kaptanı", "en": "Team captain" } },
+    { "id": "member", "label": { "tr": "Takım üyesi", "en": "Team member" } }
+  ]
+}

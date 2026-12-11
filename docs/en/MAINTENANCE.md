@@ -27,6 +27,8 @@ The [content schema](../content.md) explains fields and records. Edit Turkish an
 | Channels and navigation | Use `src/_data/site.json` for each channel’s URL, two labels, placement and approval. Confirm the responsible person and permitted public use. Keep applications, test messages and access details outside Git. |
 | Other bilingual text | Shared labels live in `src/_data/site.json`, home copy in `src/_data/home.json` and institutional copy in `src/_data/institution.json`. Pass pending institutional fields through publication review. |
 
+Use the [member content contract](../content.md#members-teams-and-relationships) for member records, roles and profile eligibility. Run `npm run dev` for local preview and `npm run build` and `npm run check` to verify public output and records.
+
 ## Media
 
 Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies.

@@ -27,6 +27,8 @@ Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnc
 | İletişim ve gezinme | `src/_data/site.json` içinde her kanal için URL, iki etiket, yerleşim ve onay durumu kullan. Sorumlu ve kamusal kullanım kapsamını teyit et. Üyelik başvuru verisini, test mesajlarını ve kanal erişim bilgilerini depo dışında tut. |
 | Diğer iki dilli metinler | Ortak etiketler `src/_data/site.json`, ana sayfa `src/_data/home.json`, kurum sayfaları `src/_data/institution.json` içindedir. Aday kurum alanlarını yayın kapısından geçir. |
 
+Üye kayıtlarını, rolleri ve sayfa uygunluğunu [üye içerik sözleşmesine](docs/content.md#üyeler-takımlar-ve-ilişkiler) göre güncelle. Yerel önizleme için `npm run dev`, kamusal çıktı ve kayıt doğrulaması için `npm run build` ve `npm run check` çalıştır.
+
 ## Medya
 
 Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle.

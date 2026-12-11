@@ -1,6 +1,6 @@
 # İçerik bakımı
 
-[English](#english)
+[English](#english) · [Members in English](#members-teams-and-relationships)
 
 Varlıkların kökeni, lisansları ve izinleri [marka ve hak envanterinde](../BRAND.md) tutulur.
 
@@ -29,6 +29,26 @@ Varlıkların kökeni, lisansları ve izinleri [marka ve hak envanterinde](../BR
 Bir slug değişimi gerekiyorsa eski bağlantının geçişini aynı değişiklikte ele al.
 
 Ana sayfa ve proje dizini aynı kataloğu kullanır. Dizinde etkinlik alanı boş projeler önce gelir. Projesi olan etkinlikler başlangıç tarihine, eşitlikte etkinlik kimliğine göre sıralanır. Grup içinde ve ana sayfada sıra ASCII slug’a göredir. Arama ve filtre seçenekleri yayıma uygun, statik listeden türetilir. Takım, etkinlik, bağlantı, teknoloji, lisans ve medya alanlarını iki dil için aynı kayıtta tut.
+
+## Üyeler, takımlar ve ilişkiler
+
+Onaylı kamusal kayıtları `content/members.json` dizisine ekle. Yeni üye için kalıcı ve benzersiz bir `id`, iki dilde ortak, küçük ASCII harf/rakam/kısa çizgili benzersiz bir `slug`, görünen `name`, `publication: "approved"` ve `status: "current"` veya `"former"` gir. Kimliği sonraki düzenlemelerde koru. Bir profil yolu yayımlandıktan sonra slug değişirse eski adresin geçişini aynı değişiklikte ele al.
+
+| Alan | Kullanım |
+|---|---|
+| `bio`, `links`, `portrait` | İsteğe bağlı. Kısa biyografide hem `tr` hem `en` gerekir. `links.github`, HTTPS GitHub profil adresidir. `links.portfolio`, bir HTTPS portföy adresidir. Portre için aşağıdaki medya biçimini kullan. |
+| `profile` | Varsayılan `false`. `true` değeri, gelecekte iki dilde ayrı profil sayfası üretmeye izin verir. Dizin, katkı listeleri ve Git kaydı için yayın izni ayrı olarak gereklidir. |
+| `roleIds` | `content/roles.json` içindeki kuruluş rol kimliklerinin isteğe bağlı, tekrarsız dizisi. Genel üyeler rol ataması olmadan kayıtlı olabilir. `organization` sırası gösterim sırasıdır. Her rolün `label.tr`, `label.en` ve `section` (`leadership`, `advisors`, `general`) alanı vardır. Bölümler sunum içindir. |
+| `teamMemberships` | Takım başına tek `{teamId, role, status}` nesnesi. `role`, `captain` veya `member`; `status`, `current` veya `former`. Eski üyenin takım üyelikleri de `former` olur. Takım etiketleri ve gösterim sırası `roles.json` içindeki `team` dizisindedir. |
+| `projectIds`, `eventIds` | Üyenin doğrudan katıldığı onaylı proje slug’ları ve etkinlik kimlikleri. Her listede bir kimlik bir kez geçer. Her üyenin katkısını açıkça kaydet. |
+
+Takım adı ve kimliği `content/teams.json` içinde kalır. İsteğe bağlı `description` alanında `tr` ve `en`, isteğe bağlı `status` alanında `active` veya `inactive` kullan. Durumu yalnız teyitli kayıt varsa yaz. Portre ve takım logosu (`logo`) için `src`, gerçek piksel `width` ve `height`, `alt.tr` ve `alt.en` kullan. Bilgi taşıyan görsellerde iki alanı da doldur. Yanındaki metni tekrarlayan dekoratif görsel için ikisini de boş bırak. Onaylı raster portreleri `/assets/members/`, logoları `/assets/teams/` altında tanımla. Görsel dosyalarının kontrolü ve statik çıktıya eklenmesi sayfa aşamasında yapılır.
+
+Projede mevcut `team` ve isteğe bağlı `event` alanları katalogdaki ana takım ve ana etkinliktir. Ortak ekipler veya ek etkinlikler için sırasıyla `additionalTeamIds` ve `additionalEventIds` kullan. Ana kimliği ek diziye tekrar yazma. Üretimde onaylı bir projenin bağlı etkinlikleri de onaylı olmalıdır. Projeden bağımsız takım katılımı etkinlikte isteğe bağlı `teamIds` ile kaydedilir. Takım ve etkinlik bağı, bu kayıt ile yayıma uygun proje ilişkilerinin tekrarsız birleşimidir.
+
+Eleventy’nin `catalog.organization` verisi, üye, takım, proje ve etkinlikleri kimliğe göre erişilebilir kılar. Kaptan ve üye listeleri, katkı listeleri ve karşılıklı bağlantılar bu ilişkilerden türetilir. Eski katalog sıralaması, tekil filtreleri ve sayaçları birincil alanları kullanmaya devam eder. Kurum metinleri ve teyitli manuel üye sayısı kendi kaynaklarında kalır.
+
+Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üyeyi `former` yap. Yalnız profil sayfasını kapatmak için `profile: false` kullan. Üyeyi kamusal içerikten tamamen çıkarmak için kaydı ve varsa yalnız o üyeye ait görselleri kaldır. Daha önce açık Git’e eklenen verinin geçmişte kalabileceğini yayın sorumlusuyla ele al. Aday kayıtlar, kişisel iletişim bilgileri, özel öğrenci kayıtları, özgün fotoğraflar ve izin belgeleri kamusal çalışma ağacının dışında kalır. Üye yükleyicisi incelemede de yalnız onaylı kayıtları kabul eder. Test kayıtları sadece izole test ağacına yazılır. `fixture-` öneki kamusal üye kimliği ve slug için ayrılmıştır. [Yayın kapsamı](publication.md#gizlilik-ve-iletişim)
 
 ## Kurumsal içerik ve kanallar
 
@@ -68,3 +88,23 @@ Update the shared team name in `content/teams.json` and event details under `con
 Keep contact destinations, localized labels and navigation in `src/_data/site.json`. Edit memberships and institutional copy in `src/_data/institution.json` and `src/_data/institutionDraft.json`. Edit homepage content in `src/_data/home.json`. Review both languages before changing a publication status.
 
 Use the production build and regression checks in the [README](en/README.md#local-development). For pending text, use the loopback-only review steps in [Maintenance](en/MAINTENANCE.md). Confirm website and public Git permissions for each image and document credits and alt text. Avoid changing generated HTML, canonical URLs, sitemap entries or language links by hand.
+
+### Members, teams and relationships
+
+Add approved public entries to the `content/members.json` array. Set a stable, unique `id`, a unique `slug` shared by both languages, a public display `name`, `publication: "approved"` and a `status` of `current` or `former`. Use lowercase ASCII letters, digits and hyphens for IDs and slugs. Keep the ID when editing. If a published slug changes, handle the old URL in the same change.
+
+| Field | Use |
+|---|---|
+| `bio`, `links`, `portrait` | Optional. A short bio needs both `tr` and `en`. Use an HTTPS GitHub profile for `links.github` and an HTTPS portfolio URL for `links.portfolio`. Use the image format below for portraits. |
+| `profile` | Defaults to `false`. Setting it to `true` makes the member eligible for individual pages in both languages once those routes exist. Public directory listings, credits and Git distribution also require approval. |
+| `roleIds` | Optional list of unique organization role IDs from `content/roles.json`. General members can have no role assignments. The `organization` array sets display order. Each role has `label.tr`, `label.en` and a presentation `section` of `leadership`, `advisors` or `general`. |
+| `teamMemberships` | One `{teamId, role, status}` per team. The role is `captain` or `member` and the status is `current` or `former`. A former member can only have former team memberships. The `team` array in `roles.json` sets team role labels and display order. |
+| `projectIds`, `eventIds` | Unique slugs of approved projects and IDs of approved events the member directly contributed to or attended. Record individual participation explicitly. |
+
+Team names and IDs stay in `content/teams.json`. The optional `description` requires `tr` and `en`. Set optional `status` to `active` or `inactive` when supported by records. Portraits and team logos (`logo`) use `src`, pixel `width` and `height`, and `alt.tr` and `alt.en`. Provide both alt texts for informative images and leave both empty for images that repeat adjacent text. Use approved raster assets under `/assets/members/` and `/assets/teams/` respectively. File validation and copying into the site are part of the page phase.
+
+A project's existing `team` and optional `event` remain the primary catalog relationships. Use `additionalTeamIds` and `additionalEventIds` for other teams and events. List each ID once across the primary field and the corresponding additional list. In production, an approved project's linked events must also be approved. Record direct team participation in an event with its optional `teamIds`. Each team–event relationship is derived from direct participation and approved projects, with duplicates removed.
+
+Eleventy exposes records keyed by ID under `catalog.organization` for members, teams, projects and events. Use its derived membership, contributor and related-record lists. The existing catalog continues to use primary fields for ordering, filters and counts. Institutional copy and the verified manual member count remain in their existing sources.
+
+Edit the same record to update a member. If public permission is still in effect, mark a departing member `former`. Set `profile: false` to disable only the individual page. Remove the record and any media exclusive to it to withdraw the member from public content. Work with the publication maintainer if the data was already in public Git history. Keep candidates, personal contact details, private student records, original portraits and permission documents outside the public working tree. The member loader accepts only approved records in both production and review. Keep synthetic records in isolated tests. The `fixture-` prefix is reserved for test IDs and slugs. [Publication policy](publication.md#english)

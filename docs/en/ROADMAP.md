@@ -18,10 +18,22 @@ The publication scope, build checks and live verification steps for the first re
 
 ## v2.1.0
 
-- A teams page and a page for each team.
-- A community member directory and optional member profiles that can include photos, short biographies and project participation records. Community leadership, advisors, team captains and participating members.
-- Links between members, teams, projects and events.
-- Reusable structured content and static page generation. Publication of member information with privacy in mind.
+### W0 + W1
+
+Eleventy has the [public member records, roles and relationships](../content.md#members-teams-and-relationships) needed by the page phase. The roster starts empty. The five teams, project catalog and event records carry forward.
+
+### V21-W2 + W3
+
+| Destination | Turkish | English |
+|---|---|---|
+| Community directory | `/ekip/` | `/en/team/` |
+| Optional profile | `/ekip/<slug>/` | `/en/team/<slug>/` |
+| Team directory | `/takimlar/` | `/en/teams/` |
+| Team detail | `/takimlar/<id>/` | `/en/teams/<id>/` |
+
+Build shared Nunjucks member summaries and cards, leadership and advisor sections, team summaries and rosters. Add contributor lists to projects and related project and event lists to teams. Use role array order and the relationships in `catalog.organization`. Link events to an existing destination or show the name as text until event detail routes exist.
+
+Use local portraits and logos with dimensions. Keep cards readable when an image is absent. Copy approved assets through the existing static asset checks. Preserve the navy, cream and orange tokens, both themes, typography, Fenix and the portfolio layout. Add language alternates and navigation once both destinations exist. Check publication and profile eligibility, keyboard navigation and mobile budgets.
 
 ## v2.2.0
 

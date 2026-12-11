@@ -12,6 +12,8 @@ Bir görseli sitede ve açık Git deposunda yayımlamadan önce telif, marka ko�
 
 Site kodu form, üyelik veritabanı, analitik, reklam, izleme çerezi veya harici gömme kullanmaz. Tema depolama davranışı [mimari kararda](adr/001-static-site.md) kayıtlıdır. Fenix Snake sesi varsayılan olarak kapalıdır. Oyun sesi ve puan, açık tarayıcı oturumundaki bellekte kalır. Ziyaretçi okul, proje veya platform bağlantısını izlerse hedef hizmet kendi veri akışını yönetir. E-posta gönderildiğinde gönderen adresi, mesaj ve ekler posta hizmetlerince ve gelen kutusu sorumlusunca işlenebilir. Öğrenciye ait belge talep edilmeden önce yetkili kanal ve süreç belirlenir. Depo katkıları ve bildirimleri GitHub üzerinden yürüyen ayrı süreçlerdir. Danışmanlar ilk uygunluk incelemesini yapabilir ve okul yönetiminden hangi onayların gerektiğini belirleyebilir.
 
+Üye kaydı eklemeden önce izin verilen ad, roller, katılım, biyografi, bağlantılar ve portre kapsamını yayın sorumlusuyla teyit et. Kamusal web sitesi ve açık Git dağıtımı kapsamını ayrı doğrula. İzin kanıtı, henüz onaylanmamış içerik ve fotoğraf asılları özel alanda kalır. Onaylı portreden konum ve diğer tanımlayıcı metadata’yı çıkar. Yetki değişirse kaydı ve ilgili medyayı güncelle veya kaldır. [Üye kayıt biçimi](content.md#üyeler-takımlar-ve-ilişkiler)
+
 ## İnsan kontrolleri
 
 İlk sürümün ekran okuyucu testi v2.0.2 yol haritasındadır. Önceki fiziksel cihaz kabulünü ilgili sürümle kaydedin. Tarayıcı otomasyonu sonuçlarını ayrı raporlayın.
@@ -30,5 +32,7 @@ Doğrulanmış özel bildirim yolu ve sorumlusu için [depo güvenlik politikas�
 Authorized maintainers can approve routine updates and releases. Factual project descriptions and routine maintenance need no school approval. Verify authority for statements made on the school's behalf. For assets, check copyright, brand terms, privacy, and permission for website use and public Git distribution. Informal permission from the rightsholder is sufficient when its scope is clear. Minor updates need no separate approval package. Keep private records and credentials out of the repository.
 
 The website uses no forms, analytics or tracking cookies. Theme preference stays in the browser. External links and email are handled by the destination services. Keep any new data collection within an authorized scope.
+
+Before adding a member, confirm the permitted display name, roles, participation, bio, links and portrait with the publication maintainer. Verify permission for public website use and public Git distribution separately. Keep permission evidence, pending content and original photos in private storage. Strip location and other identifying metadata from approved portraits. Update or remove records and media when permission changes. [Member content contract](content.md#members-teams-and-relationships)
 
 Record automated checks, physical device tests and human screen-reader tests separately. For release and rollback, follow the [Pages guide](pages-release.md#english). See the [security policy](en/SECURITY.md) for sensitive reports.

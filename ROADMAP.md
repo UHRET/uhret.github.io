@@ -18,10 +18,22 @@ Website 2.0, Eleventy tabanlı Türkçe ve İngilizce sayfaları, paylaşılan p
 
 ## v2.1.0
 
-- Takımlar sayfası ve her takım için ayrı sayfa.
-- Topluluk üye dizini ve isteğe bağlı üye profilleri. Profillerde üye fotoğrafları, kısa biyografiler ve proje katılım kayıtları yer alabilir. Yönetim, danışmanlar, takım kaptanları ve katılımcı üyeler.
-- Üyeler, takımlar, projeler ve etkinlikler arasında bağlantılar.
-- Yeniden kullanılabilir yapılandırılmış içerik ve statik sayfa üretimi. Üye bilgilerinin mahremiyeti gözetilerek yayımlanması.
+### W0 + W1
+
+Eleventy’de [kamusal üye kayıtları, roller ve ilişkiler](docs/content.md#üyeler-takımlar-ve-ilişkiler) hazır. Üye dizini boş başlar. Mevcut beş takım, proje kataloğu ve etkinlik kayıtları korunur.
+
+### V21-W2 + W3
+
+| Hedef | Türkçe | İngilizce |
+|---|---|---|
+| Topluluk dizini | `/ekip/` | `/en/team/` |
+| İsteğe bağlı profil | `/ekip/<slug>/` | `/en/team/<slug>/` |
+| Takım dizini | `/takimlar/` | `/en/teams/` |
+| Takım ayrıntısı | `/takimlar/<id>/` | `/en/teams/<id>/` |
+
+Nunjucks’ta ortak üye özeti/kartı, liderlik ve danışman bölümleri, takım kartı ve kadro listesi oluştur. Projeye katkı listesi, takıma ilgili proje ve etkinlik listeleri ekle. Sıralamayı rol dizilerinden, ilişkileri `catalog.organization` verisinden al. Etkinlik ayrıntısı yerine mevcut, geçerli bir hedefe bağlan veya etkinliği metin olarak göster.
+
+Portre ve logolar için boyutlu, yerel görseller ve görsel olmadığında metinle çalışan kartlar tasarla. İzinli dosyaları mevcut statik varlık sınırından geçir. Lacivert, krem ve turuncu token’ları, iki tema, tipografi, Fenix ve portföy düzenini koru. Her iki hedef oluştuğunda dil eşlerini ve gezinme bağlantılarını ekle. Onay kapısını, profil uygunluğunu, klavye gezinmesini ve mobil bütçeleri doğrula.
 
 ## v2.2.0
 

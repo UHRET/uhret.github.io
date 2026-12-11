@@ -1,9 +1,9 @@
-const { readFileSync, readdirSync } = require("node:fs");
-const { basename, join } = require("node:path");
+const { readdirSync } = require("node:fs");
+const { join } = require("node:path");
+const { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject, isDate,
+  isHttps, readRecord, validateIdentity, referenceIds } = require("./content-validation.cjs");
+const { loadOrganization, validateTeamDetails } = require("./organization.cjs");
 
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const assetPattern = /^\/assets\/(?:[\w-]+\/)*[\w-]+\.[\w]+$/;
-const rasterExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const fixtureSlug = "w2-fixture-project";
 const statuses = ["documented", "ongoing", "planned"];
 const maturities = ["prototype", "released"];
@@ -11,40 +11,9 @@ const developmentStates = ["active", "maintenance", "paused", "archived"];
 const linkTypes = ["repository", "fork", "demo", "source", "documentation"];
 const publicationStates = ["approved", "pending"];
 
-function requireField(condition, field) {
-  if (!condition) throw new Error(`Invalid or missing ${field}`);
-}
-
-const isText = value => typeof value === "string" && value.trim().length > 0;
-const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
-const isDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
-  && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
-
-function isHttps(value) {
-  if (!isText(value) || !value.startsWith("https://")) return false;
-  const url = URL.parse(value);
-  return url?.hostname && !url.username && !url.password;
-}
-
 function recordsAt(directory) {
   return readdirSync(directory).filter(name => name.endsWith(".json"))
     .sort().map(name => join(directory, name));
-}
-
-function readRecord(path, validate) {
-  try {
-    const record = JSON.parse(readFileSync(path, "utf8"));
-    return validate(record, basename(path, ".json"));
-  } catch (error) {
-    throw new Error(`${path}: ${error.message}`, { cause: error });
-  }
-}
-
-function validateIdentity(value, fileId, seen, field) {
-  requireField(typeof value === "string" && slugPattern.test(value), field);
-  requireField(!seen.has(value), `duplicate ${field}: ${value}`);
-  requireField(value === fileId, `${field} (must match the filename)`);
-  seen.add(value);
 }
 
 function validateTranslation(entry, lang) {
@@ -108,6 +77,7 @@ function loadCatalog(content, locales, { review = false, fixture } = {}) {
     requireField(isObject(value), "team map");
     for (const [id, team] of Object.entries(value)) {
       requireField(slugPattern.test(id) && isObject(team) && isText(team.name), `team ${id}`);
+      validateTeamDetails(team, id);
     }
     return value;
   });
@@ -126,10 +96,12 @@ function loadCatalog(content, locales, { review = false, fixture } = {}) {
     }
     requireField(event.kind === undefined || slugPattern.test(event.kind) && isText(event.kind), "event kind");
     requireField(publicationStates.includes(event.publication), "event publication");
+    referenceIds(event.teamIds === undefined ? [] : event.teamIds, teamId => Object.hasOwn(teams, teamId), "event.teamIds");
     return [id, event];
   })));
 
   const slugs = new Set();
+  const projectRelations = new Map();
   const lists = { tr: [], en: [] };
   const details = [];
   const projectTeams = new Set();
@@ -177,9 +149,22 @@ function loadCatalog(content, locales, { review = false, fixture } = {}) {
         }
       }
 
+      const additionalTeams = record.additionalTeamIds === undefined ? [] : record.additionalTeamIds;
+      const additionalEvents = record.additionalEventIds === undefined ? [] : record.additionalEventIds;
+      referenceIds(additionalTeams, id => Object.hasOwn(teams, id), "project.additionalTeamIds");
+      referenceIds(additionalEvents, id => events.has(id), "project.additionalEventIds");
+      const teamIds = [record.team, ...additionalTeams];
+      const eventIds = [...(record.event ? [record.event] : []), ...additionalEvents];
+      requireField(new Set(teamIds).size === teamIds.length, "duplicate project team");
+      requireField(new Set(eventIds).size === eventIds.length, "duplicate project event");
+      if (!isFixture) {
+        requireField(review || record.publication !== "approved"
+          || eventIds.every(id => events.get(id).publication === "approved"), "approved project event publication");
+        projectRelations.set(record.slug, { teamIds, eventIds, publication: record.publication });
+      }
+
       const event = events.get(record.event);
       if (!review && record.publication !== "approved") return;
-      requireField(review || !event || event.publication === "approved", "approved project event publication");
 
       if (!isFixture) {
         projectTeams.add(record.team);
@@ -234,7 +219,8 @@ function loadCatalog(content, locales, { review = false, fixture } = {}) {
     return [lang, { groups, ids: groups.map(group => group.id), teams,
       maturities: maturities.filter(maturity => visibleMaturities.has(maturity)) }];
   }));
-  return { lists, details, directories, events: visibleEvents, counts };
+  const organization = loadOrganization(content, teams, projectRelations, events);
+  return { lists, details, directories, events: visibleEvents, counts, organization };
 }
 
 function loadStatistics(path, counts, { review = false } = {}) {
