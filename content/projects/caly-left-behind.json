@@ -19,8 +19,7 @@
         "heading": "Fotoğrafların içine yakından bakın",
         "paragraphs": [
           "İşaretli bir nesne seçip Caly’nin anlattıklarını okuyun. Örneğin Ay aracının tel örgü tekerleklerini inceleyin, isteğe bağlı bir soru sorun ve kaynak panelinden Apollo 17 fotoğrafını büyütün. Dört Ay keşfinden sonra açılan Mars bölümünde paraşüt ve ısı kalkanı dâhil dört iniş parçası daha bulunur.",
-          "Ren’Py 8.5.3 ile geliştirilen oyunda Türkçe ve İngilizce diyaloglar, fotoğraf odakları ve kaynak anahtarları senaryo dosyalarında eşleştirilir. Dili ayarlardan değiştirebilirsiniz. Özgün deponun kaynak kaydı tarihsel iddiaları ve arşiv görsellerinin kredilerini tek tek gösteriyor.",
-          "Sayfadaki Apollo 17 arşiv fotoğrafı, oyunda kaynak panelinden açılabilen fotoğraflardan biridir."
+          "Ren’Py 8.5.3 ile geliştirilen oyunda Türkçe ve İngilizce diyaloglar, fotoğraf odakları ve kaynak anahtarları senaryo dosyalarında eşleştirilir. Dili ayarlardan değiştirebilirsiniz. Özgün deponun kaynak kaydı tarihsel iddiaları ve arşiv görsellerinin kredilerini tek tek gösteriyor."
         ]
       },
       {
@@ -45,8 +44,7 @@
         "heading": "Take a closer look at the photographs",
         "paragraphs": [
           "Choose a marked object and read Caly’s account. For example, inspect the rover’s wire-mesh wheels, ask a follow-up question, and enlarge the Apollo 17 photograph from its source panel. After four lunar discoveries, the Mars chapter opens with four more pieces of landing hardware, including the parachute and heat shield.",
-          "The game uses Ren’Py 8.5.3. Its scripts pair English and Turkish dialogue with photo cues and source keys. You can switch languages in Settings. The original repository’s source record connects individual historical claims to references and includes credits for the archive photographs.",
-          "The Apollo 17 archive photograph on this page is one of the images available through the game’s source panel."
+          "The game uses Ren’Py 8.5.3. Its scripts pair English and Turkish dialogue with photo cues and source keys. You can switch languages in Settings. The original repository’s source record connects individual historical claims to references and includes credits for the archive photographs."
         ]
       },
       {

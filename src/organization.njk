@@ -106,7 +106,7 @@ permalink: "{{ destination.url }}"
     </div>
   {% else %}
     <div class="org-sections">
-      {{ roster(labels.captains, destination.captains) }}
+      {{ roster(labels.captain if destination.captains.length == 1 else labels.captains, destination.captains) }}
       {{ roster(labels.teamMembers, destination.people) }}
       {{ roster(labels.formerMembers, destination.former) }}
       {{ related(labels.projects, destination.projects, destination.lang) }}

@@ -20,6 +20,7 @@ eleventyComputed:
 {% set showDraft = draft and (contentReview or institutionDraft.publication == "approved") %}
 <div class="wrap simple">
   <div class="page-intro">
+    <img class="about-mark" src="{{ site.logo }}" width="112" height="112" alt="UHRET">
     <h1>{{ title }}</h1>
     <p><strong>{{ locale.description }}</strong><br>{% include "identity.njk" %}</p>
     {% if showDraft %}<p>{{ draft.aboutIntro }}</p>{% endif %}

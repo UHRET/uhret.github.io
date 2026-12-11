@@ -143,8 +143,14 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       teams: teamList, profiles: [...Object.values(members).filter(member => member.profile), ...historical],
       projects: Object.fromEntries(Object.entries(organization.projects).map(([id, project]) => [id, {
         teams: project.teamIds.map(teamId => teams[teamId]),
-        members: project.memberIds.map(memberId => members[memberId]),
-        recordedContributions: recordedContributions.filter(item => item.projectId === id)
+        members: [...new Map([
+          ...project.memberIds.map(memberId => members[memberId]),
+          ...Object.values(organization.events).filter(event => event.projectIds.includes(id)).flatMap(event =>
+            event.registrations.filter(person => project.teamIds.includes(person.teamId)).map(person => participant(person, event)))
+        ].map(person => [person.memberId ?? person.id, person])).values()].map(person => ({
+          person, credit: recordedContributions.find(credit => credit.projectId === id
+            && (credit.person.memberId ?? credit.person.id) === (person.memberId ?? person.id))
+        }))
       }]))
     }];
   });

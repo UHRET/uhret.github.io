@@ -42,7 +42,7 @@
       <h2><a href="{{ team.url }}">{{ team.name }}</a></h2>
       {% if team.summary %}<p>{{ team.summary }}</p>{% endif %}
       {% if team.captains.length %}
-      <p class="org-role">{% for item in team.captains %}{{ personName(item.person) }}{% if not loop.last %}, {% endif %}{% endfor %} · {{ labels.captains }}</p>
+      <p class="org-role">{% for item in team.captains %}{{ personName(item.person) }}{% if not loop.last %}, {% endif %}{% endfor %} · {{ labels.captain if team.captains.length == 1 else labels.captains }}</p>
       {% elif team.people.length %}
       <p class="org-role">{% for item in team.people %}{{ personName(item.person) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
       {% endif %}
