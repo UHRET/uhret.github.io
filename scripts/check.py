@@ -20,6 +20,8 @@ HERO_SCRIPT = {"async": None, "src": "/assets/js/hero.js"}
 FENIX_LAUNCH = {"defer": None, "src": "/assets/js/fenix-launch.js"}
 ORGANIZATION_FIXTURE = Path("tests/fixtures/organization/members.json")
 MEMBER_SCRIPT = {"defer": None, "src": "/assets/js/members.js"}
+ARCHIVE_FILTER = {"defer": None, "src": "/assets/js/archive-filter.js"}
+PHOTO_VIEWER = {"defer": None, "src": "/assets/js/photo-viewer.js"}
 PROJECT_SCRIPT = {"src": "/assets/js/projects.js"}
 STRUCTURED_DATA = {"type": "application/ld+json"}
 INSTITUTION_DRAFT = json.loads(Path("src/_data/institutionDraft.json").read_text())
@@ -84,7 +86,74 @@ def valid_anchor(reference):
     return not url.scheme and not url.netloc and not reference.lstrip().startswith("//")
 
 
-def expected_content(include_fixture, review, synthetic, private_roster):
+def archive_records(folder, fixture):
+    paths = list(Path("content", folder).glob("*.json"))
+    if fixture:
+        paths.extend((fixture / folder).glob("*.json"))
+    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(paths)]
+
+
+def expected_archive(routes, events, archive_fixture, review):
+    types = json.loads(Path("content/archive-taxonomy.json").read_text(encoding="utf-8"))["categories"]
+    events = [record for record in events if record["publication"] == "approved"
+              or review and not archive_fixture]
+    albums = [record for record in archive_records("albums", archive_fixture) if record["publication"] == "approved"]
+    categories = {key for album in albums for key in album["categoryIds"]}
+    assets = set()
+    display = set()
+    scripts = {}
+    cover_displays = {}
+    pending = []
+
+    def add(section, suffix, script=None):
+        tr, en = (LOCALES[lang][section] + suffix(lang) for lang in ("tr", "en"))
+        if tr in routes or en in routes:
+            raise SystemExit(f"Duplicate archive route: {tr} or {en}")
+        routes.update({tr: ("tr", en), en: ("en", tr)})
+        if script:
+            scripts[tr] = scripts[en] = script
+
+    add("events", lambda lang: "", ARCHIVE_FILTER if len(events) > 1 else None)
+    add("gallery", lambda lang: "", ARCHIVE_FILTER if len(albums) > 1 else None)
+    for event in events:
+        add("events", lambda lang: event["slug"] + "/")
+        cover = event.get("cover", {})
+        if cover.get("albumId"):
+            album = next((album for album in albums if album["id"] == cover["albumId"]), None)
+            cover = next((photo for photo in album["photos"] if photo["id"] == album["coverId"]
+                          and photo["publication"] == "approved"), {}) if album else {}
+        elif cover:
+            derivatives = [cover["display"], *cover["thumbnails"]]
+            if cover["publication"] == "approved" and event["publication"] == "approved":
+                assets.update(item["src"].lstrip("/") for item in derivatives)
+            else:
+                pending.extend(item["src"] for item in derivatives)
+        if cover.get("publication") == "approved" and event["publication"] == "approved":
+            url = cover["display"]["src"]
+            display.add(url)
+            for locale in LOCALES.values():
+                cover_displays[locale["events"] + event["slug"] + "/"] = url
+    for album in albums:
+        add("gallery", lambda lang: album["slug"] + "/", PHOTO_VIEWER)
+        for photo in album["photos"]:
+            derivatives = [photo["display"], *photo["thumbnails"]]
+            if photo["publication"] == "approved":
+                display.add(photo["display"]["src"])
+                assets.update(item["src"].lstrip("/") for item in derivatives)
+            else:
+                pending.extend(item["src"] for item in derivatives)
+    for key in sorted(categories):
+        size = sum(key in album["categoryIds"] for album in albums)
+        add("gallery", lambda lang: f"{LOCALES[lang]['galleryCategory']}/{types[key]['slug']}/",
+            ARCHIVE_FILTER if size > 1 else None)
+    pending.extend(f"{locale['gallery']}{album['slug']}/" for album in archive_records("albums", archive_fixture)
+                   if album["publication"] != "approved" for locale in LOCALES.values())
+    if not archive_fixture:
+        pending.extend(("/assets/fixture-gallery/", "/assets/fixture-events/"))
+    return assets, display, scripts, pending, cover_displays
+
+
+def expected_content(include_fixture, review, synthetic, private_roster, archive_fixture=None):
     routes = {
         NOT_FOUND: ("tr", None),
         "/": ("tr", "/en/"), "/en/": ("en", "/"),
@@ -93,22 +162,26 @@ def expected_content(include_fixture, review, synthetic, private_roster):
     for section in ("about", "contact", "members", "teams"):
         tr, en = (LOCALES[lang][section] for lang in ("tr", "en"))
         routes.update({tr: ("tr", en), en: ("en", tr)})
+    events = archive_records("events", archive_fixture)
+    events_by_id = {event["id"]: event for event in events}
+    overlay = json.loads((archive_fixture / "project-events.json").read_text(encoding="utf-8")) if archive_fixture else {}
+    gallery = expected_archive(routes, events, archive_fixture, review)
     lists = {lang: [] for lang in LOCALES}
     assets = set()
     group_keys = {}
     records = sorted([*Path("content/projects").glob("*.json"), *([FIXTURE] if include_fixture else [])])
     for path in records:
         record = json.loads(path.read_text(encoding="utf-8"))
-        if not review and record.get("publication") != "approved":
+        if (not review or archive_fixture) and record.get("publication") != "approved":
             continue
         event_id = record.get("event", "")
-        event = json.loads((Path("content/events") / f"{event_id}.json").read_text(encoding="utf-8")) if event_id else {}
+        event = events_by_id.get(event_id, {})
         tr = f"{LOCALES['tr']['projects']}{record['slug']}/"
         en = f"{LOCALES['en']['projects']}{record['slug']}/"
         has_en = bool(record.get("en") and not record["en"].get("summaryOnly"))
         contexts = [(bool(event_id), event.get("startOn", ""), event_id)] if event_id else []
-        for other in record.get("additionalEventIds", []):
-            details = json.loads((Path("content/events") / f"{other}.json").read_text(encoding="utf-8"))
+        for other in record.get("additionalEventIds", []) + overlay.get(record["slug"], []):
+            details = events_by_id[other]
             contexts.append((True, details["startOn"], other))
         group_keys[tr] = group_keys[en] = contexts or [(False, "", "")]
         routes[tr] = ("tr", en if has_en else None)
@@ -141,7 +214,7 @@ def expected_content(include_fixture, review, synthetic, private_roster):
                 organization_assets.add(image["src"].lstrip("/"))
                 if thumbnail := image.get("thumbnail"):
                     organization_assets.add(thumbnail["src"].lstrip("/"))
-    return routes, lists, assets, group_keys, organization_assets, len(members) >= 4
+    return routes, lists, assets, group_keys, organization_assets, len(members) >= 4, gallery
 
 
 def check_first_release():
@@ -171,8 +244,9 @@ def check_first_release():
         raise SystemExit("First release is blocked:\n" + "\n".join(missing))
 
 
-def check_site(root, include_fixture, review, synthetic=False, private_roster=None):
+def check_site(root, include_fixture, review, synthetic=False, private_roster=None, archive_fixture=None):
     errors = []
+    include_pending = review and not archive_fixture
 
     def expect(condition, context, message):
         if not condition:
@@ -201,7 +275,9 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
         raise SystemExit("\n".join(errors))
     files = [file for file in entries if file.is_file()]
     html = [file for file in files if file.suffix == ".html"]
-    routes, listings, project_assets, group_keys, organization_assets, member_filters = expected_content(include_fixture, review, synthetic, private_roster)
+    routes, listings, project_assets, group_keys, organization_assets, member_filters, gallery = expected_content(
+        include_fixture, review, synthetic, private_roster, archive_fixture)
+    gallery_assets, display_images, archive_scripts, gallery_pending, cover_displays = gallery
     def route(file):
         return "/" + file.relative_to(root).as_posix().removesuffix("index.html")
     pages = {route(file): Page(file) for file in html}
@@ -218,13 +294,13 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
         about = pages.get(locale["about"])
         if about and club.get("name"):
             has_club = club["name"] in (root / locale["about"].lstrip("/") / "index.html").read_text(encoding="utf-8")
-            expect(has_club == (review or club["publication"] == "approved"), locale["about"],
+            expect(has_club == (include_pending or club["publication"] == "approved"), locale["about"],
                    "incorrect parent club visibility")
         contact = pages.get(locale["contact"])
         if contact:
             anchors = contact.elements("a")
             for channel in SITE["channels"]:
-                eligible = review or channel["publication"] in {"baseline", "approved"}
+                eligible = include_pending or channel["publication"] in {"baseline", "approved"}
                 matches = [a for a in anchors if a.get("href") == channel["url"]]
                 expect(bool(matches) == eligible and all(a.get("hreflang") == channel.get("language") for a in matches),
                        locale["contact"], f"incorrect visibility or language for {channel['id']}")
@@ -234,7 +310,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                                   ("contact", draft.get("collaborationTitle"))]:
             if marker and locale[route_key] in pages:
                 markup = (root / locale[route_key].lstrip("/") / "index.html").read_text(encoding="utf-8")
-                expect((marker in markup) == (review or INSTITUTION_DRAFT["publication"] == "approved"),
+                expect((marker in markup) == (include_pending or INSTITUTION_DRAFT["publication"] == "approved"),
                        locale[route_key], "incorrect visibility for institutional draft")
     deployment_files = {"CNAME", ".nojekyll", "robots.txt", "sitemap.xml"}
     if review:
@@ -281,7 +357,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
     markers = [fixture[key].encode() for key in ("slug", "team")]
     markers += [fixture[lang][field].encode() for lang in ("tr", "en") for field in ("title", "summary")]
     pending_markers = []
-    if not review:
+    if not include_pending:
         pending_markers += [item["url"] for item in SITE["channels"] if item["publication"] == "pending"]
         if club["publication"] == "pending" and club.get("name"):
             pending_markers.append(club["name"])
@@ -294,7 +370,11 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
         for member in json.loads(ORGANIZATION_FIXTURE.read_text(encoding="utf-8")):
             pending_markers += [member["name"], member["slug"], member["id"]]
         pending_markers.append("/assets/fixture-members/")
-    approved_assets = project_assets | organization_assets | PUBLIC_ASSETS
+    pending_markers.extend(gallery_pending)
+    if not review or archive_fixture:
+        pending_markers.extend(f"{locale['events']}{event['slug']}/" for event in archive_records("events", archive_fixture)
+                               if event["publication"] != "approved" for locale in LOCALES.values())
+    approved_assets = project_assets | organization_assets | gallery_assets | PUBLIC_ASSETS
     expect(all((root / asset).is_file() for asset in approved_assets), root, "missing public asset")
     for file in files:
         relative = file.relative_to(root).as_posix()
@@ -365,6 +445,8 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
             executable.append(PROJECT_SCRIPT)
         if path == LOCALES[lang]["members"] and member_filters:
             executable.append(MEMBER_SCRIPT)
+        if path in archive_scripts:
+            executable.append(archive_scripts[path])
         if path == NOT_FOUND:
             executable.append(FENIX_LAUNCH)
         expected_schema = {}
@@ -430,26 +512,26 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
             document /= "index.html"
         markup = document.read_text(encoding="utf-8")
         for channel in SITE["channels"]:
-            eligible = (channel.get("footer") or channel.get("footerIcon")) and (review or channel["publication"] in {"baseline", "approved"})
+            eligible = (channel.get("footer") or channel.get("footerIcon")) and (include_pending or channel["publication"] in {"baseline", "approved"})
             expect((f'href="{channel["url"]}"' in markup.partition('<footer')[2]) == bool(eligible),
                    path, f"incorrect visibility for footer channel {channel['id']}")
         expect([item.get("value") for item in page.elements("input") if item.get("name") == "theme"]
                == ["system", "light", "dark"], path, "theme choices differ across routes")
         summary = SITE["footer"]["summary"]
         expect(bool(summary.get(lang) and summary[lang] in markup)
-               == bool(summary.get(lang) and (review or summary["publication"] == "approved")),
+               == bool(summary.get(lang) and (include_pending or summary["publication"] == "approved")),
                path, "incorrect visibility for footer summary")
         copyright_notice = SITE["footer"]["copyright"]
         expect(bool(copyright_notice.get(lang) and copyright_notice[lang] in markup)
-               == bool(copyright_notice.get(lang) and (review or copyright_notice["publication"] == "approved")),
+               == bool(copyright_notice.get(lang) and (include_pending or copyright_notice["publication"] == "approved")),
                path, "incorrect visibility for footer copyright")
         if path == LOCALES[lang]["home"]:
             intro = HOME[lang].get("intro", "").replace("{school}", SITE.get("school", ""))
             if intro:
-                expect((intro in markup) == (review or HOME["publication"] == "approved"),
+                expect((intro in markup) == (include_pending or HOME["publication"] == "approved"),
                        path, "incorrect visibility for homepage introduction")
             for activity in HOME[lang].get("activities", []):
-                expect((activity["summary"] in markup) == (review or HOME["publication"] == "approved"),
+                expect((activity["summary"] in markup) == (include_pending or HOME["publication"] == "approved"),
                        path, "incorrect visibility for homepage activity")
         switches = [a for a in page.elements("a") if a.get("rel") == "alternate"]
         expect(len(switches) == int(bool(alternate)) and (
@@ -462,6 +544,9 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
         expect(all(LOCALES[lang][item["route"]] in anchors for item in SITE["navigation"]["pages"]), path, "missing menu route")
 
         assets = set()
+        if cover_url := cover_displays.get(path):
+            expect(sum(image.get("src") == cover_url for image in page.elements("img")) == 1,
+                   path, "one event cover display image required")
         for tag, attrs in page.tags:
             expect(not any(name.startswith("on") for name in attrs), path, "inline event handler")
             if tag == "img":
@@ -471,6 +556,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
             if "srcset" in attrs:
                 references = [candidate.split()[0] for candidate in attrs["srcset"].split(",") if candidate.strip()]
                 for ref in references:
+                    expect(ref not in display_images, path, "large photo in an image candidate")
                     resource = check_ref(ref, path)
                     expect(resource is not None, path, "image candidate must be a local asset")
                     if resource and attrs.get("loading") != "lazy":
@@ -484,6 +570,9 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                     resource = check_ref(attrs[key], path)
                     loaded = key != "href" or (tag == "link" and attrs.get("rel") in {"stylesheet", "preload", "icon"})
                     if loaded:
+                        expect(attrs[key] not in display_images or
+                               (tag == "img" and key == "src" and attrs[key] == cover_displays.get(path)),
+                               path, "large photo loads on initial render")
                         expect(resource is not None, path, "page resource must be a local asset")
                         if resource and attrs.get("loading") != "lazy":
                             assets.add(resource)
@@ -543,13 +632,16 @@ if __name__ == "__main__":
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--review", action="store_true")
     parser.add_argument("--synthetic", action="store_true")
+    parser.add_argument("--archive-fixture", type=Path)
     parser.add_argument("--first-release", action="store_true")
     parser.add_argument("--private-roster", type=Path)
     args = parser.parse_args()
     if args.private_roster and (not args.review or args.fixture or args.synthetic):
         parser.error("--private-roster requires separate --review output")
+    if args.archive_fixture and (not args.review or args.synthetic or args.fixture or args.private_roster):
+        parser.error("--archive-fixture requires separate --review output")
     if args.first_release:
         if args.review or args.fixture or args.synthetic:
             parser.error("--first-release requires production output")
         check_first_release()
-    check_site(args.output.resolve(), args.fixture, args.review or args.fixture or args.synthetic, args.synthetic, args.private_roster)
+    check_site(args.output.resolve(), args.fixture, args.review or args.fixture or args.synthetic, args.synthetic, args.private_roster, args.archive_fixture)

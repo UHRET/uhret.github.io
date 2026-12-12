@@ -39,8 +39,11 @@ Use local portraits and logos with dimensions. Keep cards readable when an image
 
 ## v2.2.0
 
-- A gallery, event archive, photo albums and event detail pages.
-- Links between events, projects, teams and gallery entries.
+Bilingual event archive, NASA Space Apps Challenge 2026 in Bursa, and gallery infrastructure. The gallery remains empty until photographs with the required permissions are available. [Content workflow](../content.md#event-archive-and-gallery)
+
+## v2.2.1
+
+- Upcoming event records and approved media as it becomes available.
 
 ## v2.3.0
 

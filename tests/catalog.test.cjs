@@ -97,7 +97,8 @@ test("publication approval controls project sitemap, social metadata and JSON-LD
   };
 
   const event = {
-    id: "synthetic-event", name: "Synthetic Event", location: "Example City",
+    id: "synthetic-event", slug: "synthetic-event", kind: "hackathon", roles: ["participant"],
+    summary: { tr: "Örnek etkinlik.", en: "Example event." }, name: "Synthetic Event", location: "Example City",
     startOn: "2026-01-01", endOn: "2026-01-02", statusOn: "2026-01-02",
     source: "https://example.com/event", status: "documented", publication: "approved"
   };
@@ -191,7 +192,8 @@ test("publication gates apply to lists, details, related events and project medi
   assert.equal(loadCatalog(root, site.locales).details.length, 2);
 
   const event = {
-    id: "test-event", name: "Event", location: "Bursa", publication: "pending",
+    id: "test-event", slug: "test-event", kind: "hackathon", roles: ["participant"],
+    summary: { tr: "Etkinlik özeti.", en: "Event summary." }, name: "Event", location: "Bursa", publication: "pending",
     startOn: "2026-11-14", endOn: "2026-11-15", status: "documented", statusOn: "2026-12-01",
     source: "https://example.invalid/event"
   };
@@ -251,7 +253,7 @@ test("community statistics count only eligible records, independently of transla
   ]) writeProject(root, record);
 
   const event = {
-    name: "Bursa", location: "Bursa", startOn: "2026-11-14", endOn: "2026-11-15",
+    roles: ["participant"], summary: { tr: "Etkinlik özeti.", en: "Event summary." }, name: "Bursa", location: "Bursa", startOn: "2026-11-14", endOn: "2026-11-15",
     status: "documented", statusOn: "2026-12-01", source: "https://example.invalid/event"
   };
   for (const [id, kind, publication, status] of [
@@ -260,8 +262,8 @@ test("community statistics count only eligible records, independently of transla
     ["third", "conference", "approved", "documented"],
     ["fourth", "competition", "approved", "planned"],
     ["fifth", "training", "approved", "ongoing"],
-    ["sixth", "community", "approved", "documented"]
-  ]) fs.writeFileSync(path.join(root, "events", `${id}.json`), JSON.stringify({ ...event, id, kind, publication, status }));
+    ["sixth", "meeting", "approved", "documented"]
+  ]) fs.writeFileSync(path.join(root, "events", `${id}.json`), JSON.stringify({ ...event, id, slug: id, kind, publication, status }));
 
   const metrics = [
     { source: "manual", value: 7, verifiedOn: "2026-01-01", publication: "pending",
@@ -273,7 +275,7 @@ test("community statistics count only eligible records, independently of transla
     .map(metric => metric.value);
   fs.writeFileSync(file, JSON.stringify(metrics));
   assert.deepEqual(read(), [2, 2, 3]);
-  assert.deepEqual(read({ review: true }), [7, 3, 2, 4]);
+  assert.deepEqual(read({ review: true }), [7, 3, 2, 3]);
   assert.deepEqual(metrics.map(metric => metric.label.tr), ["Aktif üye", "Proje", "Takım", "Etkinlik"]);
   assert.deepEqual(metrics.map(metric => metric.label.en), ["Active members", "Projects", "Teams", "Events"]);
   metrics[0].publication = "approved";
@@ -283,10 +285,10 @@ test("community statistics count only eligible records, independently of transla
   fs.writeFileSync(file, JSON.stringify(metrics));
   assert.throws(() => read(), /manual statistic value, verification and publication/);
   const invalidEvent = path.join(root, "events", "too-early.json");
-  fs.writeFileSync(invalidEvent, JSON.stringify({ ...event, id: "too-early", publication: "approved", statusOn: event.startOn }));
+  fs.writeFileSync(invalidEvent, JSON.stringify({ ...event, id: "too-early", slug: "too-early", kind: "hackathon", publication: "approved", statusOn: event.startOn }));
   assert.throws(() => loadCatalog(root, site.locales), /documented event verification date/);
   fs.writeFileSync(invalidEvent, JSON.stringify({
-    ...event, id: "too-early", publication: "approved", statusOn: "2099-01-01"
+    ...event, id: "too-early", slug: "too-early", kind: "hackathon", publication: "approved", statusOn: "2099-01-01"
   }));
   assert.throws(() => loadCatalog(root, site.locales), /documented event verification date/);
 });
@@ -327,13 +329,14 @@ test("output validation rejects unapproved scripts and executable inline content
 test("directory groups eligible projects independently of catalogue order and locale", t => {
   const root = temporaryCatalog(t);
   const events = [
-    { id: "z-early", startOn: "2026-10-01", kind: "educational" },
+    { id: "z-early", startOn: "2026-10-01", kind: "training" },
     { id: "a-later", startOn: "2026-10-17", kind: "hackathon" },
     { id: "unused-event", startOn: "2026-10-01", kind: "workshop" }
   ];
   for (const event of events) {
     fs.writeFileSync(path.join(root, "events", event.id + ".json"), JSON.stringify({
-      ...event, name: event.id, location: "Bursa", endOn: event.startOn, statusOn: event.startOn,
+      ...event, slug: event.id, roles: ["participant"],
+      summary: { tr: "Etkinlik özeti.", en: "Event summary." }, name: event.id, location: "Bursa", endOn: event.startOn, statusOn: event.startOn,
       status: "documented", publication: "approved", source: "https://example.invalid/event"
     }));
   }

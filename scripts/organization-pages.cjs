@@ -1,3 +1,4 @@
+const { eventName, eventUrl } = require("./archive-pages.cjs");
 const positions = require("../content/positions.json");
 
 function historyLinks(evidence, profile) {
@@ -22,9 +23,12 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       projectLinks[project.slug] ??= { name: project.title, url: project.url, lang: "tr" };
     }
     const projectItems = ids => ids.map(id => projectLinks[id]);
-    const eventItems = ids => ids.map(id => {
-      const { name, source, startOn, endOn } = organization.events[id];
-      return { name, url: source, startOn, endOn };
+    const eventItems = (ids, memberId) => ids.map(id => {
+      const event = organization.events[id];
+      const registeredTeams = memberId ? new Set(event.registrations
+        .filter(person => person.memberId === memberId).map(person => person.teamId)) : [];
+      return { id, contexts: [...registeredTeams].map(teamId => event.teamContext?.[teamId]).filter(Boolean), name: eventName(event, lang), url: eventUrl(event, locale), source: event.source,
+        startOn: event.startOn, endOn: event.endOn };
     });
     const teams = Object.fromEntries(Object.values(organization.teams).map(team => [team.id, {
       ...team, url: locale.teams + team.id + "/", alternate: other.teams + team.id + "/",
@@ -55,7 +59,7 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
         credits: registrations.flatMap(person => (person.contributions ?? []).map(evidence => ({
           ...projectLinks[evidence.projectId], ...historyLinks(evidence, person.github)
         }))),
-        projects: projectItems(member.projectIds), events: eventItems(member.eventIds)
+        projects: projectItems(member.projectIds), events: eventItems(member.eventIds, member.id)
       }];
     }));
     const previewProfiles = new Map();
@@ -87,7 +91,7 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       return previewProfiles.get(slug);
     }
     const eventRosters = Object.values(organization.events).filter(event => event.registrations.length).map(event => ({
-      ...event, rosters: event.teamIds.map(id => ({
+      ...event, name: eventName(event, lang), url: eventUrl(event, locale), rosters: event.teamIds.map(id => ({
         team: teams[id], people: event.registrations.filter(item => item.teamId === id).map(item => participant(item, event))
       })).filter(roster => roster.people.length)
     }));

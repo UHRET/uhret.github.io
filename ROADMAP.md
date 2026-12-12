@@ -39,8 +39,11 @@ Portre ve logolar için boyutlu, yerel görseller ve görsel olmadığında meti
 
 ## v2.2.0
 
-- Galeri, etkinlik arşivi, fotoğraf albümleri ve etkinlik ayrıntı sayfaları.
-- Etkinlikler, projeler, takımlar ve galeri kayıtları arasında bağlantılar.
+İki dilli etkinlik arşivi, Bursa NASA Space Apps Challenge 2026 kaydı ve galeri altyapısı. Galeri, gerekli izinleri alınmış fotoğraflar sağlanana kadar boş kalır. [İçerik iş akışı](docs/content.md#etkinlik-arşivi-ve-galeri)
+
+## v2.2.1
+
+- Yaklaşan etkinliklerin kayıtları ve uygun olduğunda yayın onayı alınmış görseller.
 
 ## v2.3.0
 

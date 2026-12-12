@@ -37,6 +37,18 @@ Run `npm run build:synthetic` and `python3 scripts/check.py _synthetic --synthet
 
 Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies.
 
+### Gallery images
+
+Keep originals and permission evidence outside Git. Confirm website display and public Git redistribution. For identifiable students, confirm the applicable school, guardian and personal-content permissions. Keep a publishable credit and, where available, a public source.
+
+Generate each WebP directly from the original. Use a 320 px and 640 px long edge for thumbnails and up to 1600 px for the large display copy. Keep at least one smaller variant and omit duplicate dimensions. Use ImageMagick to orient before stripping metadata, then record the actual dimensions. [Example commands](../../MAINTENANCE.md#galeri-görselleri)
+
+Limit a thumbnail to 64 KiB and a display copy to 320 KiB. Reduce quality or dimensions as needed and review the result. Check the album’s cover crop and the uncropped photo grid. Place approved derivatives in `src/assets/gallery/<album-id>/`. The build accepts still WebP files with a single image chunk and no supplemental metadata. [Album record](../content.md#event-archive-and-gallery)
+
+For a synthetic preview, install ImageMagick and run `npm run build:archive-review -- /absolute/path/to/new-directory`. Check it with `python3 scripts/check.py <new-directory>/site --review --archive-fixture <new-directory>/fixture`. Serve it on loopback only.
+
+Event covers use the same WebP dimension and metadata checks. For transparent logos, keep alpha and use `-define webp:lossless=true` for still lossless WebP. The larger event detail cover counts toward the existing initial transfer budget. Refer to an approved album cover by ID to reuse its files. [Event cover records](../content.md#event-covers-venues-and-challenge-links)
+
 ### School photograph
 
 For a school photograph, get permission for the specific image from the photographer and an authorized school representative. Keep faces, license plates and other identifiers out of the frame. Store the original offline. Apply the image orientation and export WebP variants without EXIF, including GPS, XMP or IPTC. Verify the result with a metadata inspector.

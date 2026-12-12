@@ -13,6 +13,7 @@ eleventyComputed:
   description: "{{ site.locales[language].projectListDescription }}"
   alternate: "{{ site.locales.en.projects if language == 'tr' else site.locales.tr.projects }}"
 ---
+{% from "event-components.njk" import place, challenge %}
 {% set locale = site.locales[language] %}
 {% set directory = catalog.directories[language] %}
 {% set entryHeading = "h3" %}
@@ -32,7 +33,7 @@ eleventyComputed:
           <label>{{ locale.filters.context }}
             <select data-context>
               <option value="">{{ locale.filters.allContexts }}</option>
-              {% for group in directory.groups %}<option value="{{ group.id }}">{{ group.event.name if group.event else locale.filters.independent }}</option>{% endfor %}
+              {% for group in directory.groups %}<option value="{{ group.id }}">{{ (group.event | eventName(language)) if group.event else locale.filters.independent }}</option>{% endfor %}
             </select>
           </label>
           <label>{{ locale.teamLabel }}
@@ -61,10 +62,10 @@ eleventyComputed:
   <section class="project-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title" data-context-group>
     <div class="project-group-heading">
       <div>
-        <h2 id="{{ group.id }}-title">{{ event.name if event else locale.filters.independent }}</h2>
-        {% if event %}<p><span lang="tr">{{ event.location }}</span> · {{ event | eventDates(language) }}</p>{% endif %}
+        <h2 id="{{ group.id }}-title">{% if event %}<a href="{{ event | eventUrl(locale) }}">{{ event | eventName(language) }}</a>{% else %}{{ locale.filters.independent }}{% endif %}</h2>
+        {% if event %}<p>{% set venue = event | eventLocation(language) %}{% if venue.label %}{{ place(venue) }} · {% endif %}{{ event | eventDates(language) }}</p>{% endif %}
       </div>
-      {% if event %}<a class="event-link" href="{{ event.source }}">{{ locale.eventSource }}</a>{% endif %}
+      {% if event.source %}<a class="event-link" href="{{ event.source }}">{{ locale.eventSource }}</a>{% endif %}
     </div>
     {% include "project-list.njk" %}
   </section>

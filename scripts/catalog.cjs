@@ -1,8 +1,12 @@
-const { readdirSync } = require("node:fs");
+const { readdirSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject, isDate,
   isHttps, readRecord, validateIdentity, referenceIds } = require("./content-validation.cjs");
 const { loadOrganization, validateTeamDetails } = require("./organization.cjs");
+
+const { archiveDefinitions, archiveFiles, loadAlbums, routeSlug, validateEvent } = require("./archive-content.cjs");
+
+const { loadLocations } = require("./locations.cjs");
 
 const fixtureSlug = "w2-fixture-project";
 const statuses = ["documented", "ongoing", "planned"];
@@ -74,7 +78,7 @@ function groupProjects(entries) {
   });
 }
 
-function loadCatalog(content, locales, { review = false, fixture, organizationFixture, privateRoster } = {}) {
+function loadCatalog(content, locales, { review = false, fixture, organizationFixture, privateRoster, archiveFixture } = {}) {
   requireField(!organizationFixture || review, "organization fixtures require review mode");
   requireField(!privateRoster || (review && !organizationFixture && !fixture),
     "private roster requires separate review mode");
@@ -87,25 +91,31 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     return value;
   });
 
+  requireField(!archiveFixture || (review && !organizationFixture && !fixture && !privateRoster),
+    "archive fixtures require an isolated review build");
+  const includePending = review && !archiveFixture;
+  const definitions = archiveDefinitions(content);
+  const locations = loadLocations(content);
   const eventIds = new Set();
-  const events = new Map(recordsAt(join(content, "events")).map(path => readRecord(path, (event, id) => {
+  const eventSlugs = new Set();
+  const fixtureEvents = archiveFixture ? archiveFiles(join(archiveFixture, "events")) : [];
+  const events = new Map([...recordsAt(join(content, "events")), ...fixtureEvents].map(path => readRecord(path, (event, id) => {
     requireField(isObject(event), "event object");
     validateIdentity(event.id, id, eventIds, "event id");
-    requireField(event.id !== "independent", "reserved event id");
-    requireField(isText(event.name) && isText(event.location) && isHttps(event.source), "event name, location and source");
-    requireField(isDate(event.startOn) && isDate(event.endOn) && event.startOn <= event.endOn, "event dates");
-    requireField(statuses.includes(event.status) && isDate(event.statusOn), "event status and status date");
-    if (event.status === "documented") {
-      const today = new Date().toISOString().slice(0, 10);
-      requireField(event.endOn <= event.statusOn && event.statusOn <= today, "documented event verification date");
-    }
-    requireField(event.kind === undefined || slugPattern.test(event.kind) && isText(event.kind), "event kind");
-    requireField(publicationStates.includes(event.publication), "event publication");
+    const synthetic = fixtureEvents.includes(path);
+    requireField(event.id !== "independent" && event.id.startsWith("fixture-") === synthetic, "reserved event id or fixture prefix");
+    routeSlug(event, eventSlugs, "event");
+    requireField(event.slug.startsWith("fixture-") === synthetic, "event fixture slug prefix");
+    validateEvent(event, definitions, synthetic);
+    requireField(event.locationId === undefined || typeof event.locationId === "string"
+      && Object.hasOwn(locations, event.locationId), "public event location reference");
     requireField(event.registrations === undefined || event.publication === "approved", "event registrations require approved event");
-    referenceIds(event.teamIds === undefined ? [] : event.teamIds, teamId => Object.hasOwn(teams, teamId), "event.teamIds");
-    return [id, event];
+    referenceIds(event.teamIds ?? [], teamId => Object.hasOwn(teams, teamId), "event.teamIds");
+    return [id, { ...event, synthetic, publicLocation: event.locationId === undefined ? undefined : locations[event.locationId] }];
   })));
 
+  const archiveProjectEvents = archiveFixture
+    ? JSON.parse(readFileSync(join(archiveFixture, "project-events.json"), "utf8")) : {};
   const slugs = new Set();
   const projectRelations = new Map();
   const lists = { tr: [], en: [] };
@@ -156,15 +166,17 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
       }
 
       const additionalTeams = record.additionalTeamIds === undefined ? [] : record.additionalTeamIds;
-      const additionalEvents = record.additionalEventIds === undefined ? [] : record.additionalEventIds;
+      const additionalEvents = record.additionalEventIds ?? [];
+      const previewEvents = Object.hasOwn(archiveProjectEvents, record.slug) ? archiveProjectEvents[record.slug] : [];
+      referenceIds(previewEvents, id => events.get(id)?.synthetic, "synthetic project events");
       referenceIds(additionalTeams, id => Object.hasOwn(teams, id), "project.additionalTeamIds");
       referenceIds(additionalEvents, id => events.has(id), "project.additionalEventIds");
       const teamIds = [record.team, ...additionalTeams];
-      const eventIds = [...(record.event ? [record.event] : []), ...additionalEvents];
+      const eventIds = [...(record.event ? [record.event] : []), ...additionalEvents, ...previewEvents];
       requireField(new Set(teamIds).size === teamIds.length, "duplicate project team");
       requireField(new Set(eventIds).size === eventIds.length, "duplicate project event");
       if (!isFixture) {
-        requireField(review || record.publication !== "approved"
+        requireField(includePending || record.publication !== "approved"
           || eventIds.every(id => events.get(id).publication === "approved"), "approved project event publication");
         projectRelations.set(record.slug, { teamIds, eventIds, publication: record.publication });
       }
@@ -174,7 +186,7 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
       const eventVersions = record.eventVersions === undefined ? {} : record.eventVersions;
       requireField(isObject(eventVersions) && Object.entries(eventVersions).every(([id, version]) =>
         eventIds.includes(id) && isText(version)), "project event versions");
-      if (!review && record.publication !== "approved") return;
+      if (!includePending && record.publication !== "approved") return;
 
       if (!isFixture) {
         projectTeams.add(record.team);
@@ -215,11 +227,11 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     });
   }
 
-  const visibleEvents = Object.fromEntries([...events].filter(([, event]) => review || event.publication === "approved"));
+  const visibleEvents = Object.fromEntries([...events].filter(([, event]) => includePending || event.publication === "approved"));
   const counts = {
     projects: documentedProjects,
     teams: projectTeams.size,
-    events: Object.values(visibleEvents).filter(event => event.status === "documented").length
+    events: Object.values(visibleEvents).filter(event => event.status === "documented" && event.publication === "approved" && !event.synthetic).length
   };
   const directories = Object.fromEntries(Object.entries(lists).map(([lang, entries]) => {
     const teams = [...new Map(entries.map(entry => [entry.teamId, entry.team]))]
@@ -230,10 +242,11 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
       maturities: maturities.filter(maturity => visibleMaturities.has(maturity)) }];
   }));
   const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture, privateRoster);
-  return { lists, details, directories, events: visibleEvents, counts, organization };
+  const albums = loadAlbums(content, archiveFixture, definitions, events, teams, projectRelations);
+  return { lists, details, directories, events: visibleEvents, counts, organization, locations, archive: { definitions, albums } };
 }
 
-function loadStatistics(path, counts, { review = false } = {}) {
+function loadStatistics(path, counts, { review = false, archiveFixture } = {}) {
   return readRecord(path, records => {
     requireField(Array.isArray(records), "statistics list");
     return records.flatMap(record => {
@@ -243,7 +256,7 @@ function loadStatistics(path, counts, { review = false } = {}) {
         requireField(Number.isSafeInteger(value) && value >= 0 && isDate(verifiedOn)
           && (id === undefined || (isText(id) && slugPattern.test(id)))
           && publicationStates.includes(publication), "manual statistic value, verification and publication");
-        return review || publication === "approved" ? [{ value, label, id }] : [];
+        return review && !archiveFixture || publication === "approved" ? [{ value, label, id }] : [];
       }
       requireField(Object.hasOwn(counts, source) && value === undefined
         && publication === undefined && verifiedOn === undefined, "derived statistic source");

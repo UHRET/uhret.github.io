@@ -116,7 +116,7 @@ test("multiple events share a canonical project and registrations name the exact
   }
   const eventPath = join(root, "content/events/space-apps-bursa-2026.json");
   const primary = JSON.parse(readFileSync(eventPath, "utf8"));
-  const second = { ...primary, id: "isolated-second-event", name: "Isolated second event",
+  const second = { ...primary, id: "isolated-second-event", slug: "isolated-second-event", name: "Isolated second event",
     teamContext: undefined, registrations: [{ id: "isolated-entrant", name: "Isolated entrant",
       teamId: "asteronix", publication: "approved", projectIds: ["isolated-other-project"] }] };
   const secondPath = join(root, "content/events", second.id + ".json");
@@ -140,7 +140,7 @@ test("multiple events share a canonical project and registrations name the exact
     const detail = html(out, route);
     assert.equal(catalogue.split(`href="${route}"`).length - 1, 2);
     assert.match(catalogue, /value="isolated-second-event"/);
-    assert.ok(detail.includes(`href="${locale.projects}#${second.id}"`));
+    assert.ok(detail.includes(`href="${locale.events}${second.slug}/"`));
     assert.match(detail, /Isolated candidate/);
     assert.doesNotMatch(detail, /Isolated entrant/);
     assert.match(html(out, locale.projects + "isolated-other-project/"), /Isolated entrant/);

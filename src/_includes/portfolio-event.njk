@@ -1,9 +1,10 @@
-<section class="event" id="{{ eventAnchor }}" aria-labelledby="{{ event.id }}-title">
+{% from "event-components.njk" import place, challenge %}
+<section class="event" id="{{ eventAnchor }}" aria-labelledby="{{ eventAnchor }}-title">
   <div class="wrap event-inner">
     <div>
-      <h2 id="{{ event.id }}-title">{{ event.name }}</h2>
-      <p><span lang="tr">{{ event.location }}</span> · {{ event | eventDates(lang) }}<br>{{ locale.eventParticipation }}</p>
+      <h2 id="{{ eventAnchor }}-title"><a href="{{ event | eventUrl(locale) }}">{{ event | eventName(lang) }}</a></h2>
+      <p>{{ event | eventDates(lang) }}{% set venue = event | eventLocation(lang) %}{% if venue.label %} · {{ place(venue) }}{% endif %}<br>{{ event.summary[lang] }}</p>
     </div>
-    <a class="event-link" href="{{ event.source }}">{{ locale.eventSource }}</a>
+    {% if event.source %}<a class="event-link" href="{{ event.source }}">{{ locale.eventSource }}</a>{% endif %}
   </div>
 </section>

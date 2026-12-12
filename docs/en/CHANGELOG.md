@@ -2,6 +2,13 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.0
+
+- Bilingual event directory, the Bursa event page and links from existing project, member and team pages.
+- Category-based albums, approved WebP derivatives and a keyboard-accessible photo viewer.
+
+- Verified venue and challenge links for the Bursa event. The gallery remains empty until the required photo permissions are obtained.
+
 ## 2.1.2
 
 - Multiple event contexts on project pages and in the catalogue, explicit event project rosters and simpler contribution links.

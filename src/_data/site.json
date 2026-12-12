@@ -22,6 +22,9 @@
       "home": "/",
       "about": "/hakkimizda/",
       "contact": "/iletisim/",
+      "events": "/etkinlikler/",
+      "gallery": "/galeri/",
+      "galleryCategory": "kategori",
       "projects": "/projeler/",
       "skip": "Ana içeriğe geç",
       "navigation": "Ana gezinme",
@@ -97,6 +100,9 @@
       "home": "/en/",
       "about": "/en/about/",
       "contact": "/en/contact/",
+      "events": "/en/events/",
+      "gallery": "/en/gallery/",
+      "galleryCategory": "category",
       "projects": "/en/projects/",
       "skip": "Skip to main content",
       "navigation": "Main navigation",
@@ -195,6 +201,22 @@
         "label": {
           "tr": "Projeler",
           "en": "Projects"
+        }
+      },
+      {
+        "route": "events",
+        "footer": "explore",
+        "label": {
+          "tr": "Etkinlikler",
+          "en": "Events"
+        }
+      },
+      {
+        "route": "gallery",
+        "footer": "explore",
+        "label": {
+          "tr": "Galeri",
+          "en": "Gallery"
         }
       },
       {
@@ -339,5 +361,5 @@
     }
   ],
   "school": "Öztimurlar Mesleki ve Teknik Anadolu Lisesi",
-  "schoolLocation": "Osmangazi, Bursa"
+  "schoolLocationId": "oztimurlar"
 }

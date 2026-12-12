@@ -1,0 +1,45 @@
+{% from "event-components.njk" import place %}
+
+{% macro filters(page, labels) %}
+{% if page.items.length > 1 %}
+<form class="org-filters archive-filters" data-archive-filters hidden>
+  <label>{{ labels.search }} <input type="search" data-archive-search autocomplete="off"></label>
+  {% if page.filters.length %}
+  <details data-archive-options>
+    <summary>{{ labels.filterOptions }}</summary>
+    <div class="archive-filter-options">
+    {% for filter in page.filters %}
+    <label>{{ filter.label }} <select data-archive-filter="{{ filter.key | lower }}">
+      <option value="">{{ labels.all }}</option>
+      {% for option in filter.options %}<option value="{{ option[0] }}">{{ option[1] }}</option>{% endfor %}
+    </select></label>
+    {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+  <button type="reset" data-archive-reset hidden>{{ labels.reset }}</button>
+  <p role="status" data-archive-results data-empty="{{ labels.noResults }}" data-one="{{ labels.oneResult }}" data-many="{{ labels.resultsCount }}"></p>
+</form>
+{% endif %}
+{% endmacro %}
+
+{% macro thumbnail(photo, lang, cover, eager = false, sizes = "(max-width: 520px) calc(100vw - 32px), (max-width: 900px) 46vw, 360px") %}
+{% set smallest = photo.thumbnails[0] %}
+<img src="{{ smallest.src }}" srcset="{% for image in photo.thumbnails %}{{ image.src }} {{ image.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" width="{{ smallest.width }}" height="{{ smallest.height }}" alt="{{ '' if cover else photo.alt[lang] }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{% endmacro %}
+
+{% macro dates(record, lang) %}
+<time datetime="{{ record.startOn }}">{{ record | eventDates(lang) }}</time>
+{% endmacro %}
+
+{% macro count(size, copy) %}
+{{ copy.photo if size == 1 else copy.photos | replace("{count}", size) }}
+{% endmacro %}
+
+{% macro eventMeta(event, type, taxonomy, lang) %}
+<p class="archive-meta">
+  {{ taxonomy.statuses[event.status][lang] }} · {{ taxonomy.types[type][lang] }} ·
+  {% for role in event.roles %}{{ taxonomy.roles[role][lang] }}{% if not loop.last %}, {% endif %}{% endfor %}
+  {% if event.venueLink.label %} · {{ place(event.venueLink) }}{% elif event.format %} · {{ taxonomy.formats[event.format][lang] }}{% endif %}
+</p>
+{% endmacro %}

@@ -1,0 +1,14 @@
+{% macro place(location) -%}
+  {%- if location.url -%}<a href="{{ location.url }}">{{ location.label }}</a>{%- else -%}{{ location.label }}{%- endif -%}
+{%- endmacro %}
+
+{% macro publicPlace(location, lang, label) -%}
+  {{- place({ label: label or location.label[lang], url: location.mapUrl }) -}}
+{%- endmacro %}
+
+{% macro challenge(context, labels) %}
+  {% if context %}
+  <p>{{ labels.challenge }} · {% if context.challengeUrl %}<a href="{{ context.challengeUrl }}" lang="en">{{ context.challenge }}</a>{% else %}<span lang="en">{{ context.challenge }}</span>{% endif %}</p>
+  <p><a href="{{ context.source }}">{{ labels.eventTeamPage }}</a></p>
+  {% endif %}
+{% endmacro %}

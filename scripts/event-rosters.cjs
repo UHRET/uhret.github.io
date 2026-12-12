@@ -19,7 +19,7 @@ function fieldsOnly(item, keys) {
 function registrations(items, event, projects, publication, members) {
   requireField(Array.isArray(items), "event registrations list");
   for (const item of items) {
-    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "github", "contributions", "organizationRole", "teamRole", "memberId", "projectIds"]),
+    requireField(fieldsOnly(item, ["id", "name", "teamId", "publication", "designation", "confirmedCaptain", "github", "contributions", "organizationRole", "teamRole", "memberId", "projectIds"]),
       "event registration fields");
     requireField(item.publication === publication, "event registration publication");
     const member = item.memberId === undefined ? undefined : members.get(item.memberId);
@@ -29,6 +29,8 @@ function registrations(items, event, projects, publication, members) {
     requireField(isText(item.id) && slugPattern.test(item.id), "event registration id");
     requireField(event.teamIds.includes(item.teamId), "event registration team reference");
     requireField(item.designation === undefined || item.designation === "owner", "event registration designation");
+    requireField(item.confirmedCaptain === undefined || (item.confirmedCaptain === true
+      && publication === "approved"), "confirmed historical team captain");
     requireField(item.github === undefined || isGithubProfile(item.github), "event registration GitHub profile");
     requireField(item.organizationRole === undefined || (publication === "pending"
       && positions.some(group => group.roles.some(role => role.id === item.organizationRole))), "private organization role");
@@ -64,7 +66,9 @@ function loadEventRosters(events, teams, projects, privateRoster, published, syn
       requireField(isObject(event.teamContext), "event team context");
       for (const [id, context] of Object.entries(event.teamContext)) {
         requireField(Object.hasOwn(teams, id), "event team context reference");
-        requireField(fieldsOnly(context, ["source", "challenge"]) && isHttps(context.source) && isText(context.challenge),
+        requireField(fieldsOnly(context, ["source", "challenge", "challengeUrl"]) && isHttps(context.source) && isText(context.challenge)
+          && (context.challengeUrl === undefined || isHttps(context.challengeUrl) && context.challengeUrl !== context.source
+            && !/\/find-a-team(?:\/|$)/.test(new URL(context.challengeUrl).pathname)),
           "event team context source and challenge");
       }
       event.teamIds = [...new Set([...event.teamIds, ...Object.keys(event.teamContext)])];

@@ -1,0 +1,95 @@
+{% from "organization-components.njk" import related, personName, picture %}
+{% from "event-components.njk" import place, challenge %}
+{% set language = archivePage.lang %}
+{% set event = archivePage %}
+<div class="archive-detail">
+  <div class="event-overview{% if event.media %} event-overview-covered{% endif %}">
+  {% if event.media %}
+  {% set image = event.media.display %}
+  <figure class="event-feature event-media-{{ event.media.type }}">
+    <img src="{{ image.src }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ event.media.alt[language] }}" decoding="async" fetchpriority="high">
+    {% if event.media.caption or event.media.credit %}<figcaption>{% if event.media.caption %}{{ event.media.caption[language] }}{% endif %}{% if event.media.credit %}<small>{{ event.media.credit }}</small>{% endif %}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="event-information">
+  <dl class="archive-facts">
+    <div><dt>{{ labels.date }}</dt><dd>{{ dates(event, language) }}</dd></div>
+    {% if event.startTime or event.endTime %}
+    <div><dt>{{ labels.time if event.startTime and event.endTime else (labels.startTime if event.startTime else labels.endTime) }}</dt><dd>{{ event.startTime or event.endTime }}{% if event.startTime and event.endTime %}–{{ event.endTime }}{% endif %} ({{ event.timeZone }})</dd></div>
+    {% endif %}
+    <div><dt>{{ labels.status }}</dt><dd>{{ taxonomy.statuses[event.status][language] }}</dd></div>
+    <div><dt>{{ labels.kind }}</dt><dd>{{ taxonomy.types[event.type][language] }}</dd></div>
+    <div><dt>{{ labels.roles }}</dt><dd>{% for role in event.roles %}{{ taxonomy.roles[role][language] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+    {% if event.venueLink.label %}<div><dt>{{ labels.location }}</dt><dd>{{ place(event.venueLink) }}</dd></div>{% endif %}
+    {% if event.format %}<div><dt>{{ labels.format }}</dt><dd>{{ taxonomy.formats[event.format][language] }}</dd></div>{% endif %}
+    {% for key in ["organizer", "fees", "eligibility"] %}
+      {% if event[key] %}<div><dt>{{ labels[key] }}</dt><dd>{{ event[key][language] }}</dd></div>{% endif %}
+    {% endfor %}
+    {% if event.registrationDeadline %}
+    <div><dt>{{ labels.registrationDeadline }}</dt><dd>{{ dates({ startOn: event.registrationDeadline }, language) }}</dd></div>
+    {% endif %}
+  </dl>
+  {% if event.source or event.registrationUrl or event.verificationSource %}
+  <ul class="archive-links" role="list">
+    {% if event.source %}<li><a href="{{ event.source }}">{{ labels.official }}</a></li>{% endif %}
+    {% if event.registrationUrl %}<li><a href="{{ event.registrationUrl }}">{{ labels.registration }}</a></li>{% endif %}
+    {% if event.verificationSource and event.verificationSource != event.source %}<li><a href="{{ event.verificationSource }}">{{ labels.verification }}</a></li>{% endif %}
+  </ul>
+  {% endif %}
+  </div>
+  </div>
+  {% if event.details %}
+  <section class="org-section"><h2>{{ labels.details }}</h2><p>{{ event.details }}</p></section>
+  {% endif %}
+  {% if event.program.length %}
+  <section class="org-section"><h2>{{ labels.program }}</h2>
+    <ul>{% for item in event.program %}<li>{{ item[language] }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if event.results %}<section class="org-section"><h2>{{ labels.results }}</h2><p>{{ event.results[language] }}</p></section>{% endif %}
+  {% if event.teams.length %}
+  <section class="org-section">
+    <h2>{{ org.teams }}</h2>
+    <ul class="org-grid org-team-grid" role="list">
+    {% for team in event.teams %}
+      <li class="org-event-team">
+        <h3 class="event-team-heading">{% if team.logo %}{{ picture(team.logo, language, true, false) }}{% endif %}<a href="{{ team.url }}">{{ team.name }}</a></h3>
+        {{ challenge(team.context, org) }}
+        {% if team.participants.length %}
+        <h4>{{ org.eventParticipants }}</h4>
+        <ul class="org-list" role="list">
+          {% for person in team.participants %}
+          <li>{{ personName(person) }}{% if person.confirmedCaptain %} <span>{{ org.captain }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if event.otherMembers.length %}
+  <section class="org-section"><h2>{{ org.eventParticipants }}</h2>
+    <ul class="org-list" role="list">{% for member in event.otherMembers %}<li>{{ personName(member) }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if event.projectItems.length %}
+  <section class="org-section"><h2>{{ org.projects }}</h2>
+    <ul class="org-grid org-team-grid" role="list">
+      {% for project in event.projectItems %}
+      <li class="org-event-team">
+        <h3><a href="{{ project.url }}"{% if project.lang != language %} lang="{{ project.lang }}" hreflang="{{ project.lang }}"{% endif %}>{{ project.name }}</a></h3>
+        {% if project.version %}<p>{{ org.projectVersion }} · {{ project.version }}</p>{% endif %}
+        {% if project.participants.length %}
+        <p>{{ org.eventRoster }}</p>
+        <ul class="org-list" role="list">
+          {% for person in project.participants %}<li>{{ personName(person) }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {{ related(labels.relatedAlbums, event.relatedAlbums, language) }}
+</div>

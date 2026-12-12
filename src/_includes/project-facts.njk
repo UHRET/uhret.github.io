@@ -1,3 +1,4 @@
+{% from "event-components.njk" import place, challenge %}
 <section class="facts" aria-labelledby="project-info-title">
   <h2 id="project-info-title">{{ locale.projectInfo }}</h2>
   {% if hasFacts %}
@@ -13,11 +14,12 @@
       <dt>{{ locale.eventLabel if entry.events.length == 1 else locale.eventsLabel }}</dt>
       {% for event in entry.events %}
       <dd>
-        <a href="{{ locale.projects }}#{{ event.id }}">{{ event.name }}</a><br>
-        <span lang="tr">{{ event.location }}</span> · {{ event | eventDates(entry.lang) }}
+        <a href="{{ event | eventUrl(locale) }}">{{ event | eventName(entry.lang) }}</a><br>
+        {% set venue = event | eventLocation(entry.lang) %}{% if venue.label %}{{ place(venue) }} · {% endif %}{{ event | eventDates(entry.lang) }}
+        {% if event.source %}<br><a href="{{ event.source }}">{{ locale.eventSource }}</a>{% endif %}
         {% for teamId in entry.teamIds %}
         {% set context = event.teamContext[teamId] if event.teamContext %}
-        {% if context %}<br><a href="{{ context.source }}" lang="en">{{ context.challenge }}</a>{% endif %}
+        {{ challenge(context, organizationCopy[entry.lang]) }}
         {% endfor %}
         {% if entry.eventVersions[event.id] %}<br>{{ organizationCopy[entry.lang].projectVersion }} · {{ entry.eventVersions[event.id] }}{% endif %}
       </dd>

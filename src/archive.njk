@@ -1,0 +1,72 @@
+---
+layout: base.njk
+permalink: "{{ archivePage.url }}"
+---
+{% set locale = site.locales[archivePage.lang] %}
+{% set labels = archiveCopy[archivePage.lang] %}
+{% set org = organizationCopy[archivePage.lang] %}
+{% set taxonomy = catalog.archive.definitions %}
+{% from "archive-components.njk" import filters, thumbnail, dates, eventMeta, count %}
+<div class="wrap org-page archive-page" data-archive>
+  <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
+    <ol role="list">
+      <li><a href="{{ locale.home }}">{{ locale.homeLabel }}</a></li>
+      {% if archivePage.url != locale[archivePage.section] %}
+      <li><a href="{{ locale[archivePage.section] }}">{{ labels[archivePage.section] }}</a></li>
+      {% endif %}
+      <li aria-current="page">{{ archivePage.title }}</li>
+    </ol>
+  </nav>
+  <div class="org-intro">
+    <h1>{{ archivePage.title }}</h1>
+    {% if archivePage.kind != "album" or archivePage.summary %}<p>{{ archivePage.description }}</p>{% endif %}
+  </div>
+
+  {% if archivePage.kind == "events" %}
+    {{ filters(archivePage, labels) }}
+    {% for group in archivePage.groups %}
+    <section class="org-section" data-archive-group aria-labelledby="archive-{{ group.id }}">
+      <h2 id="archive-{{ group.id }}">{{ group.title }}</h2>
+      <ul class="archive-events" role="list">
+      {% for event in group.items %}
+        <li data-archive-item data-name="{{ event.name }}" data-kind="{{ event.kind }}" data-roles="{{ event.roles | join(' ') }}" data-year="{{ event.year }}" data-status="{{ event.status }}">
+          <article{% if event.media %} class="archive-event-covered"{% endif %}>
+            {% if event.media %}
+            <a class="event-thumb event-media-{{ event.media.type }}" href="{{ event.url }}" tabindex="-1">
+              {{ thumbnail(event.media, archivePage.lang, false, false, "(max-width: 520px) 110px, 160px") }}
+            </a>
+            {% endif %}
+            <div>
+              <p class="event-row-date">{{ dates(event, archivePage.lang) }}</p>
+              <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
+              {{ eventMeta(event, event.kind, taxonomy, archivePage.lang) }}
+              <p>{{ event.description }}</p>
+            </div>
+          </article>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+    {% else %}<p class="org-empty">{{ labels.emptyEvents }}</p>{% endfor %}
+  {% elif archivePage.kind == "event" %}
+    {% include "archive-event.njk" %}
+  {% elif archivePage.kind == "album" %}
+    {% include "archive-album.njk" %}
+  {% else %}
+    {{ filters(archivePage, labels) }}
+    <ul class="archive-albums" role="list">
+    {% for album in archivePage.items %}
+      <li data-archive-item data-name="{{ album.name }}" data-year="{{ album.year }}" data-categoryids="{{ album.categoryIds | join(' ') }}">
+        <article>
+          <h2><a href="{{ album.url }}"><span class="archive-cover">{{ thumbnail(album.cover, archivePage.lang, true, loop.first and archivePage.kind == "gallery") }}</span>{{ album.name }}</a></h2>
+          <p>{{ dates(album, archivePage.lang) }} · {{ count(album.photos.length, labels) }}</p>
+          <p class="archive-related">
+            {% for category in album.categories %}<a href="{{ category.url }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+          </p>
+          {% if album.event %}<p><a href="{{ album.event.url }}">{{ album.event.name }}</a></p>{% endif %}
+        </article>
+      </li>
+    {% else %}<li class="org-empty">{{ labels.emptyGallery }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</div>

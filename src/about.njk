@@ -12,6 +12,7 @@ eleventyComputed:
   description: "{{ institution[language].about.description }}"
   alternate: "{{ site.locales.en.about if language == 'tr' else site.locales.tr.about }}"
 ---
+{% from "event-components.njk" import publicPlace %}
 {% set locale = site.locales[language] %}
 {% set membershipContact = locale.contact %}
 {% set copy = institution[language] %}
@@ -50,7 +51,7 @@ eleventyComputed:
     <aside class="editorial-aside">
       <section class="prose" aria-labelledby="organization-title">
         <h2 id="organization-title">{{ draft.organization.title }}</h2>
-        <p lang="tr">{{ site.school }}</p>
+        <p lang="tr">{{ publicPlace(catalog.locations[site.schoolLocationId], language, site.school) }}</p>
         {% if site.parentClub.name and (contentReview or site.parentClub.publication == "approved") %}
         <p class="parent-club" lang="tr">{{ site.parentClub.name }}</p>
         {% endif %}

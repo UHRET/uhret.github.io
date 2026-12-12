@@ -2,6 +2,13 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.0
+
+- İki dilli etkinlik dizini, Bursa etkinlik ayrıntısı ve mevcut proje, üye ve takım sayfalarından bağlantılar.
+- Kategorilere ayrılan albümler, onaylı WebP türevleri ve klavyeyle kullanılan fotoğraf görüntüleyicisi.
+
+- Bursa etkinliğine doğrulanmış mekân ve yarışma konusu bağlantıları eklendi. Galeri, gerekli fotoğraf izinleri alınana kadar boş kalır.
+
 ## 2.1.2
 
 - Proje ayrıntılarında ve katalogda çoklu etkinlik desteği, etkinliğe özgü proje üyesi kayıtları ve sade katkı bağlantıları.

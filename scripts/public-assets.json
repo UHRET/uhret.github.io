@@ -16,5 +16,7 @@
   "assets/brand/fenix-game.webp",
   "assets/legal/BlindSpot-Apache-2.0.txt",
   "assets/legal/BlindSpot-Model-C-NOTICE.txt",
-  "assets/js/members.js"
+  "assets/js/members.js",
+  "assets/js/archive-filter.js",
+  "assets/js/photo-viewer.js"
 ]
