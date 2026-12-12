@@ -290,6 +290,7 @@
     },
     {
       "id": "github",
+      "sameAs": true,
       "kind": "github",
       "url": "https://github.com/UHRET",
       "label": {
@@ -313,6 +314,7 @@
     },
     {
       "id": "instagram",
+      "sameAs": true,
       "kind": "social",
       "url": "https://www.instagram.com/oztimurlaruhret/",
       "label": {
@@ -349,6 +351,7 @@
     },
     {
       "id": "x",
+      "sameAs": true,
       "kind": "social",
       "url": "https://x.com/oztimurlaruhret",
       "label": {

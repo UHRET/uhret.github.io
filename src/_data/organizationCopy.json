@@ -2,7 +2,7 @@
   "tr": {
     "members": "Ekip",
     "teams": "Takımlar",
-    "membersDescription": "UHRET topluluğunun üyeleri, danışmanları ve takım rolleri.",
+    "membersDescription": "UHRET’in yayımlanan üye profillerini ve topluluktaki rollerini inceleyin.",
     "teamsDescription": "UHRET takımlarını ve geliştirdikleri projeleri keşfedin.",
     "memberDescription": "{name} · UHRET üye profili",
     "teamDescription": "{name} · UHRET takım sayfası",
@@ -45,7 +45,7 @@
   "en": {
     "members": "Members",
     "teams": "Teams",
-    "membersDescription": "Meet the members, advisors and team roles of the UHRET community.",
+    "membersDescription": "Explore UHRET’s published member profiles and their roles in the community.",
     "teamsDescription": "Explore UHRET’s teams and the projects they have built.",
     "memberDescription": "{name} · UHRET member profile",
     "teamDescription": "{name} · UHRET team page",

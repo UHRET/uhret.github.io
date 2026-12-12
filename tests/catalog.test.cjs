@@ -440,3 +440,49 @@ test("primary links and independent lifecycle facts are shared by both languages
     assert.throws(() => loadCatalog(root, site.locales), message);
   }
 });
+
+test("institutional JSON-LD uses eligible channels and safely round-trips localized data", () => {
+  const { structuredData, jsonForHtml } = require("../scripts/seo.cjs");
+  const description = 'Türkçe “örnek” & "alıntı" <metin> </script>';
+  const graph = structuredData(site, "/", undefined, description)["@graph"];
+  const [organization, website] = graph;
+  assert.equal(organization["@id"], site.origin + "/#organization");
+  assert.equal(website["@id"], site.origin + "/#website");
+  assert.deepEqual(website.publisher, { "@id": organization["@id"] });
+  assert.equal(organization.description, description);
+  assert.equal(organization.email, "oztimurlarmtaluhret@gmail.com");
+  assert.deepEqual(organization.sameAs, [
+    "https://github.com/UHRET", "https://www.instagram.com/oztimurlaruhret/", "https://x.com/oztimurlaruhret"
+  ]);
+  assert.equal(structuredData(site, "/en/", undefined, description), null);
+
+  const channels = site.channels.map(channel => ["uhret-email", "instagram"].includes(channel.id)
+    ? { ...channel, publication: "pending" }
+    : channel);
+  const [pendingOrganization] = structuredData({ ...site, channels }, "/", undefined, description)["@graph"];
+  assert.equal(pendingOrganization.email, undefined);
+  assert.deepEqual(pendingOrganization.sameAs, organization.sameAs.filter(url => !url.includes("instagram")));
+  assert.throws(() => validateChannels({ ...site, channels }), /identity channel publication/);
+
+  for (const [id, update] of [
+    ["x", { sameAs: "true" }],
+    ["x", { url: "https://localhost/name" }],
+    ["x", { url: site.origin + "/name" }],
+    ["github", { url: "https://github.com/UHRET/project" }],
+    ["website-source", { sameAs: true }],
+    ["school", { sameAs: true }],
+    ["uhret-email", { sameAs: true }]
+  ]) {
+    const invalid = site.channels.map(channel => channel.id === id ? { ...channel, ...update } : channel);
+    assert.throws(() => validateChannels({ ...site, channels: invalid }), /identity channel selection|institutional identity URL/);
+  }
+
+  const instagram = site.channels.find(channel => channel.id === "instagram");
+  assert.throws(() => validateChannels({ ...site, channels: [...site.channels, {
+    ...instagram, id: "instagram-duplicate", url: instagram.url.slice(0, -1)
+  }] }), /unique institutional identity URL/);
+
+  const serialized = jsonForHtml(graph);
+  assert.ok(!serialized.includes("<"));
+  assert.deepEqual(JSON.parse(serialized), graph);
+});

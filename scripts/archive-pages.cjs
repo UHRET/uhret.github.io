@@ -1,3 +1,4 @@
+const { detailBreadcrumbs } = require("./seo.cjs");
 const { eventCover } = require("./archive-content.cjs");
 const { eventLocation } = require("./locations.cjs");
 const isoCompare = (a, b) => a < b ? -1 : Number(a > b);
@@ -94,7 +95,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
             kind: translated(definitions.types), roles: translated(definitions.roles), year: years(events),
             status: translated(definitions.statuses)
           }, labels), items: events },
-        { kind: "gallery", section: "gallery", title: labels.gallery, description: labels.galleryDescription,
+        { kind: "gallery", section: "gallery", title: labels.gallery, description: albumCards.length ? labels.galleryDescription : labels.emptyGallery,
           url: locale.gallery, alternate: other.gallery, items: albumCards, filters: galleryFilters(albumCards) },
         ...eventDetails,
         ...albumCards.map(album => ({ ...album, title: album.name, kind: "album", section: "gallery",
@@ -105,7 +106,11 @@ function archivePages(catalog, locales, copy, organizationPages) {
           })
         })),
         ...categoryPages
-      ].map(page => ({ ...page, lang, seoTitle: ["event", "album", "category"].includes(page.kind)
+      ].map(page => ({ ...page, lang,
+        ...(page.kind === "event" ? {
+          breadcrumbs: detailBreadcrumbs(locale, labels.events, locale.events, page.title, page.url)
+        } : {}),
+        seoTitle: ["event", "album", "category"].includes(page.kind)
         ? page.title + " · " + labels[page.kind] : page.title }))
     }];
   }));

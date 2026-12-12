@@ -2,6 +2,11 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.1 (yerel aday)
+
+- Türkçe ve İngilizce dizin açıklamaları yayımlanan içeriği yansıtıyor.
+- Kuruluşun kimlik bağlantıları açıkça seçiliyor ve takım ile etkinlik ayrıntıları görünür sayfa yollarını JSON-LD olarak sunuyor.
+
 ## 2.2.0
 
 - İki dilli etkinlik dizini, Bursa etkinlik ayrıntısı ve mevcut proje, üye ve takım sayfalarından bağlantılar.

@@ -37,6 +37,8 @@ Sentetik üye sayfalarını ayrı incelemek için `npm run build:synthetic` ve `
 
 Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle.
 
+Dizin açıklamaları etkinlik ve galeri için `src/_data/archiveCopy.json`, üyeler için `src/_data/organizationCopy.json` içindedir. Galeri açıklamasını yayıma uygun albüm listesi belirler. Yayımlanmış albüm yoksa her iki dilde boş durum metni kullanılır. Kuruluşun `sameAs` alanına yalnız kimliği doğrulanmış, yayımlanabilir ve `sameAs: true` seçilmiş kurumsal kanallar girer. Normal iletişim bağlantılarında ayrı yayın koşulu geçerlidir. Takım ve etkinlik detaylarında görünür sayfa yolu ve JSON-LD ortak sayfa kayıtlarını kullanır. Üretim ve inceleme derlemelerinde `npm run check` ve `python3 scripts/check.py _review --review` ile doğrula.
+
 ### Galeri görselleri
 
 Özgün dosyaları ve izin kanıtını depo dışında tut. Fotoğrafın site gösterimi ve kamusal Git dağıtımı kapsamını, tanınabilir öğrenciler için okul, veli ve kişisel içerik izinleriyle birlikte teyit et. Yayımlanabilir kredi ve gerekliyse kamusal kaynak kaydını sakla. Albümdeki her fotoğraf için küçük resimler ve sınırlı büyük WebP türevi üret.

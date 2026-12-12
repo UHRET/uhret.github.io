@@ -2,6 +2,11 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.1 (local candidate)
+
+- Turkish and English directory descriptions reflect published content.
+- Organization identity links are explicitly selected, and team and event details publish their visible breadcrumbs as JSON-LD.
+
 ## 2.2.0
 
 - Bilingual event directory, the Bursa event page and links from existing project, member and team pages.

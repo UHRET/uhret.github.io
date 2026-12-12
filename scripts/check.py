@@ -24,6 +24,9 @@ ARCHIVE_FILTER = {"defer": None, "src": "/assets/js/archive-filter.js"}
 PHOTO_VIEWER = {"defer": None, "src": "/assets/js/photo-viewer.js"}
 PROJECT_SCRIPT = {"src": "/assets/js/projects.js"}
 STRUCTURED_DATA = {"type": "application/ld+json"}
+INSTITUTION = json.loads(Path("src/_data/institution.json").read_text())
+ARCHIVE_COPY = json.loads(Path("src/_data/archiveCopy.json").read_text())
+ORGANIZATION_COPY = json.loads(Path("src/_data/organizationCopy.json").read_text())
 INSTITUTION_DRAFT = json.loads(Path("src/_data/institutionDraft.json").read_text())
 HOME = json.loads(Path("src/_data/home.json").read_text())
 PUBLIC_ASSETS = set(json.loads(Path("scripts/public-assets.json").read_text()))
@@ -45,6 +48,10 @@ class Page(HTMLParser):
         self.text = {}
         self.text_tag = None
         self.script_text = []
+        self.breadcrumbs = []
+        self.in_breadcrumbs = False
+        self.crumb_text = None
+        self.crumb_url = None
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
         self.ids = Counter(attrs["id"] for _, attrs in self.tags if "id" in attrs)
@@ -53,7 +60,14 @@ class Page(HTMLParser):
         self.doctype |= declaration.lower() == "doctype html"
 
     def handle_starttag(self, name, attrs):
-        self.tags.append((name, dict(attrs)))
+        attrs = dict(attrs)
+        self.tags.append((name, attrs))
+        if name == "nav" and "breadcrumbs" in attrs.get("class", "").split():
+            self.in_breadcrumbs = True
+        if self.in_breadcrumbs and name == "li":
+            self.crumb_text, self.crumb_url = [], None
+        if self.in_breadcrumbs and name == "a":
+            self.crumb_url = attrs.get("href")
         if name in {"title", "h1", "script"}:
             self.text_tag = name
             self.text[name] = []
@@ -61,10 +75,17 @@ class Page(HTMLParser):
                 self.script_text.append(self.text[name])
 
     def handle_data(self, data):
+        if self.crumb_text is not None:
+            self.crumb_text.append(data)
         if self.text_tag:
             self.text[self.text_tag].append(data)
 
     def handle_endtag(self, name):
+        if self.in_breadcrumbs and name == "li" and self.crumb_text is not None:
+            self.breadcrumbs.append((" ".join("".join(self.crumb_text).split()), self.crumb_url))
+            self.crumb_text = None
+        if self.in_breadcrumbs and name == "nav":
+            self.in_breadcrumbs = False
         if name == self.text_tag:
             self.text_tag = None
 
@@ -427,6 +448,15 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
             entries = [m.get("content") for m in meta if m.get("name") == name]
             expect(len(entries) == 1 and entries[0] and entries[0].strip(), path, f"invalid {name}")
         description = next((m.get("content", "").strip() for m in meta if m.get("name") == "description"), "")
+        locale = LOCALES[lang]
+        if path == locale["gallery"]:
+            has_albums = any("data-archive-item" in attrs for attrs in page.elements("li"))
+            key = "galleryDescription" if has_albums else "emptyGallery"
+            expect(description == ARCHIVE_COPY[lang][key], path, "gallery description must match visible albums")
+        elif path == locale["events"]:
+            expect(description == ARCHIVE_COPY[lang]["eventsDescription"], path, "event archive description")
+        elif path == locale["members"]:
+            expect(description == ORGANIZATION_COPY[lang]["membersDescription"], path, "member directory description")
         expect(member_profile or description not in descriptions, path, "duplicated description")
         if not member_profile:
             descriptions.add(description)
@@ -465,20 +495,32 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                 expected_og["og:locale:alternate"] = LOCALES[other]["socialLocale"]
             expect(Counter(og) == Counter(expected_og.items()) and cards == ["summary_large_image" if social else "summary"],
                    path, "invalid social metadata")
-            is_project = path.startswith(LOCALES[lang]["projects"]) and path != LOCALES[lang]["projects"]
+            breadcrumb_section = next((section for section in ("projects", "teams", "events")
+                                       if path.startswith(locale[section]) and path != locale[section]), None)
             if path == "/":
                 org_id = ORIGIN + "/#organization"
+                email = next((channel["url"].removeprefix("mailto:") for channel in SITE["channels"]
+                              if channel["id"] == "uhret-email" and channel["kind"] == "email"
+                              and channel["contact"] == "community" and channel["publication"] == "approved"), None)
                 expected_schema = {"@context": "https://schema.org", "@graph": [
                     {"@type": "Organization", "@id": org_id, "name": SITE["name"], "url": ORIGIN + "/",
-                     **({"logo": ORIGIN + SITE["logo"]} if SITE.get("logo") else {}), "sameAs": [channel["url"] for channel in SITE["channels"]
-                         if channel["kind"] in {"github", "social"} and channel["publication"] != "pending"]},
+                     **({"logo": ORIGIN + SITE["logo"]} if SITE.get("logo") else {}),
+                     "description": INSTITUTION["tr"]["identity"].replace("{school}", SITE.get("school", "")),
+                     **({"email": email} if email else {}),
+                     "sameAs": [channel["url"] for channel in SITE["channels"] if channel.get("sameAs") is True
+                                and channel["kind"] in {"github", "social"} and channel["publication"] in {"approved", "baseline"}]},
                     {"@type": "WebSite", "@id": ORIGIN + "/#website", "name": SITE["name"], "url": ORIGIN + "/",
                      "inLanguage": list(LOCALES), "publisher": {"@id": org_id}},
                 ]}
-            elif is_project:
-                locale = LOCALES[lang]
-                crumbs = [(locale["homeLabel"], locale["home"]), (locale["projectsLabel"], locale["projects"]),
-                          (heading, path)]
+            elif breadcrumb_section:
+                labels = {"projects": locale["projectsLabel"], "teams": ORGANIZATION_COPY[lang]["teams"],
+                          "events": ARCHIVE_COPY[lang]["events"]}
+                parent = locale[breadcrumb_section]
+                expect(page.breadcrumbs == [(locale["homeLabel"], locale["home"]),
+                                            (labels[breadcrumb_section], parent), (heading, None)],
+                       path, "visible breadcrumb names or destinations")
+                crumbs = [(name, url or path) for name, url in page.breadcrumbs]
+                expect(all(url in routes for _, url in crumbs), path, "breadcrumb target must be a canonical route")
                 expected_schema = {"@context": "https://schema.org", "@type": "BreadcrumbList",
                                    "itemListElement": [{"@type": "ListItem", "position": index, "name": name,
                                                         "item": ORIGIN + url}
