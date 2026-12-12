@@ -1,3 +1,5 @@
+{% from "event-components.njk" import challenge %}
+
 {% macro picture(image, lang, logo, lead) %}
   <span class="org-picture{% if logo %} org-logo{% endif %}{% if logo and image %} org-logo-image{% endif %}{% if lead %} org-picture-lead{% endif %}"{% if not image %} aria-hidden="true"{% endif %}>
     {% if image %}
@@ -55,13 +57,13 @@
   </article>
 {% endmacro %}
 
-{% macro related(heading, items, lang, sourceLabel) %}
+{% macro related(heading, items, lang, sourceLabel, challengeLabels) %}
   {% if items.length %}
   <section class="org-section">
     <h2>{{ heading }}</h2>
     <ul class="org-list" role="list">
       {% for item in items %}
-      <li><a href="{{ item.url }}"{% if item.lang and item.lang != lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{{ item.name }}</a>{% if item.startOn %} <span>{{ item | eventDates(lang) }}</span>{% endif %}{% if item.source and sourceLabel %} · <a href="{{ item.source }}">{{ sourceLabel }}</a>{% endif %}</li>
+      <li><a href="{{ item.url }}"{% if item.lang and item.lang != lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{{ item.name }}</a>{% if item.startOn %} <span>{{ item | eventDates(lang) }}</span>{% endif %}{% if item.source and sourceLabel %} · <a href="{{ item.source }}">{{ sourceLabel }}</a>{% endif %}{% if challengeLabels %}{% for context in item.contexts %}{{ challenge(context, challengeLabels) }}{% endfor %}{% endif %}</li>
       {% endfor %}
     </ul>
   </section>
@@ -78,7 +80,7 @@
 {% macro eventParticipants(items, labels) %}
   <ul class="org-list" role="list">
     {% for person in items %}
-    <li>{{ participant(person) }}{% if person.teamRole == "captain" %}<span class="org-qualifier">{{ labels.captain }}</span>{% endif %}
+    <li>{{ participant(person) }}{% if person.confirmedCaptain %}<span class="org-qualifier">{{ labels.captain }}</span>{% endif %}
       {% if person.github %}{{ githubLink(person.github, person.name) }}{% endif %}
     </li>
     {% endfor %}

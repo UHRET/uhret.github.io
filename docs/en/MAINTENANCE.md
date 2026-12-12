@@ -47,6 +47,8 @@ Limit a thumbnail to 64 KiB and a display copy to 320 KiB. Reduce quality or dim
 
 For a synthetic preview, install ImageMagick and run `npm run build:archive-review -- /absolute/path/to/new-directory`. Check it with `python3 scripts/check.py <new-directory>/site --review --archive-fixture <new-directory>/fixture`. Serve it on loopback only.
 
+Event covers use the same WebP dimension and metadata checks. For transparent logos, keep alpha and use `-define webp:lossless=true` for still lossless WebP. The larger event detail cover counts toward the existing initial transfer budget. Refer to an approved album cover by ID to reuse its files. [Event cover records](../content.md#event-covers-venues-and-challenge-links)
+
 ### School photograph
 
 For a school photograph, get permission for the specific image from the photographer and an authorized school representative. Keep faces, license plates and other identifiers out of the frame. Store the original offline. Apply the image orientation and export WebP variants without EXIF, including GPS, XMP or IPTC. Verify the result with a metadata inspector.

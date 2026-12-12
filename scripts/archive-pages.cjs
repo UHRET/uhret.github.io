@@ -1,7 +1,8 @@
+const { eventCover } = require("./archive-content.cjs");
+const { eventLocation } = require("./locations.cjs");
 const isoCompare = (a, b) => a < b ? -1 : Number(a > b);
 const chronological = (direction = 1) => (a, b) => direction * isoCompare(a.startOn, b.startOn)
   || isoCompare(a.id, b.id);
-const localized = (value, lang) => typeof value === "string" ? value : value?.[lang];
 const eventName = (event, lang) => event.title?.[lang] ?? event.name;
 const eventUrl = (event, locale) => locale.events + event.slug + "/";
 const categoryUrl = (category, locale) => locale.gallery + locale.galleryCategory + "/" + category.slug + "/";
@@ -10,7 +11,7 @@ function filters(items, groups, labels) {
   return Object.entries(groups).flatMap(([key, choices]) => {
     const values = new Set(items.flatMap(item => item[key]));
     const options = Object.entries(choices).filter(([id]) => values.has(id));
-    return options.length ? [{ key, label: labels[key], options }] : [];
+    return options.length > 1 ? [{ key, label: labels[key], options }] : [];
   });
 }
 
@@ -26,7 +27,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
     const archiveEvent = event => ({
       ...event, details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
       alternate: eventUrl(event, other), description: event.summary[lang], year: event.startOn.slice(0, 4),
-      locationLabel: localized(event.location, lang) ?? [event.venue?.[lang], event.city?.[lang]].filter(Boolean).join(", ")
+      venueLink: eventLocation(event, lang), media: event.publication === "approved" ? eventCover(event, albums) : undefined
     });
     const events = Object.values(eventById).map(archiveEvent);
     const groups = Object.keys(definitions.statuses).map(id => ({
@@ -53,13 +54,10 @@ function archivePages(catalog, locales, copy, organizationPages) {
       year: years(items)
     }, labels);
     const populated = Object.entries(definitions.categories).filter(([id]) => albumCards.some(album => album.categoryIds.includes(id)));
-    const categoryLinks = populated.map(([, category]) => {
-      return { name: category.label[lang], url: categoryUrl(category, locale) };
-    });
     const categoryPages = populated.map(([id, category]) => {
       const items = albumCards.filter(album => album.categoryIds.includes(id));
       return { kind: "category", section: "gallery", title: category.label[lang], description: category.description[lang],
-        url: categoryUrl(category, locale), alternate: categoryUrl(category, other), items, filters: galleryFilters(items) };
+        url: categoryUrl(category, locale), alternate: categoryUrl(category, other), items, filters: galleryFilters(items).filter(filter => filter.key !== "categoryIds") };
     });
     const eventDetails = events.map(event => {
       const relation = catalog.organization.events[event.id];
@@ -77,7 +75,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
         }),
         teams: organization.teams.filter(team => relation?.teamIds.includes(team.id)).map(team => {
           const entry = team.events.find(item => item.id === event.id);
-          return { name: team.name, url: team.url, context: entry?.context, participants: entry?.participants ?? [] };
+          return { name: team.name, url: team.url, logo: team.logo, context: entry?.context, participants: entry?.participants ?? [] };
         }),
         otherMembers: (relation?.memberIds ?? []).filter(id => !registered.has(id)).map(id => {
           const member = catalog.organization.members[id];
@@ -97,8 +95,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
             status: translated(definitions.statuses)
           }, labels), items: events },
         { kind: "gallery", section: "gallery", title: labels.gallery, description: labels.galleryDescription,
-          url: locale.gallery, alternate: other.gallery, items: albumCards, filters: galleryFilters(albumCards),
-          categoryLinks },
+          url: locale.gallery, alternate: other.gallery, items: albumCards, filters: galleryFilters(albumCards) },
         ...eventDetails,
         ...albumCards.map(album => ({ ...album, title: album.name, kind: "album", section: "gallery",
           teams: (album.teamIds ?? []).map(id => organization.teams.find(team => team.id === id)),

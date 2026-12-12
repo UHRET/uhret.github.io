@@ -23,9 +23,11 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       projectLinks[project.slug] ??= { name: project.title, url: project.url, lang: "tr" };
     }
     const projectItems = ids => ids.map(id => projectLinks[id]);
-    const eventItems = ids => ids.map(id => {
+    const eventItems = (ids, memberId) => ids.map(id => {
       const event = organization.events[id];
-      return { id, name: eventName(event, lang), url: eventUrl(event, locale), source: event.source,
+      const registeredTeams = memberId ? new Set(event.registrations
+        .filter(person => person.memberId === memberId).map(person => person.teamId)) : [];
+      return { id, contexts: [...registeredTeams].map(teamId => event.teamContext?.[teamId]).filter(Boolean), name: eventName(event, lang), url: eventUrl(event, locale), source: event.source,
         startOn: event.startOn, endOn: event.endOn };
     });
     const teams = Object.fromEntries(Object.values(organization.teams).map(team => [team.id, {
@@ -57,7 +59,7 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
         credits: registrations.flatMap(person => (person.contributions ?? []).map(evidence => ({
           ...projectLinks[evidence.projectId], ...historyLinks(evidence, person.github)
         }))),
-        projects: projectItems(member.projectIds), events: eventItems(member.eventIds)
+        projects: projectItems(member.projectIds), events: eventItems(member.eventIds, member.id)
       }];
     }));
     const previewProfiles = new Map();

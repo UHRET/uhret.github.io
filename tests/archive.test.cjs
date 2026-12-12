@@ -190,3 +190,71 @@ test("the synthetic completed event is visible in review and excluded from produ
   assert.equal(preview.organization.events["fixture-completed"].registrations.length, 0);
   assert.equal(production.events["fixture-completed"], undefined);
 });
+
+test("eligible event covers support standalone artwork and reuse the album cover by reference", t => {
+  const { writeEvent, writeAlbum, load } = isolated(t);
+  const { eventCover } = require("../scripts/archive-content.cjs");
+  for (const type of ["event-logo", "organizer-logo", "poster", "photo", "group-photo"]) {
+    const cover = { ...album.photos[0], type,
+      display: { ...album.photos[0].display, src: "/assets/events/sample-event/cover.webp" },
+      thumbnails: [{ ...album.photos[0].thumbnails[0], src: "/assets/events/sample-event/cover-small.webp" }] };
+    writeEvent({ ...event, cover });
+    assert.equal(eventCover(load().events[event.id], []).type, type);
+    writeEvent({ ...event, cover: { ...cover, publication: "pending" } });
+    assert.equal(eventCover(load().events[event.id], []), undefined);
+    writeEvent({ ...event, cover: { ...cover, thumbnails: [{ ...cover.thumbnails[0], height: 300 }] } });
+    assert.throws(load, /thumbnail ordering/);
+  }
+  writeEvent({ ...event, cover: { albumId: album.id } });
+  assert.equal(eventCover(load().events[event.id], []), undefined);
+  writeAlbum(album);
+  const { events, archive } = load();
+  assert.deepEqual(eventCover(events[event.id], archive.albums).display, album.photos[0].display);
+});
+
+test("event venues share a checked location and fall back to unlinked legacy text", t => {
+  const { writeEvent, load, content } = isolated(t);
+  const { eventLocation } = require("../scripts/locations.cjs");
+  writeEvent({ ...event, locationId: "arena-nilufer" });
+  const record = load().events[event.id];
+  assert.equal(eventLocation(record, "tr").label, "Arena Okulları, Nilüfer, Bursa");
+  assert.match(eventLocation(record, "en").url, /google\.com\/maps\?cid=\d+$/);
+  writeEvent({ ...event, location: "Bursa" });
+  assert.deepEqual(eventLocation(load().events[event.id], "tr"), { label: "Bursa", url: undefined });
+  writeEvent({ ...event, locationId: "missing" });
+  assert.throws(load, /location reference/);
+  const file = join(content, "locations.json");
+  const locations = JSON.parse(readFileSync(file, "utf8"));
+  locations.oztimurlar.mapUrl = "https://www.openstreetmap.org/way/123";
+  writeFileSync(file, JSON.stringify(locations));
+  writeEvent({ ...event, locationId: "oztimurlar" });
+  assert.equal(eventLocation(load().events[event.id], "en").url, locations.oztimurlar.mapUrl);
+  locations.oztimurlar.mapUrl = "https://www.google.com/maps/embed/v1/place?q=school";
+  writeFileSync(file, JSON.stringify(locations));
+  assert.throws(load, /map link and verification source/);
+});
+
+test("challenge destinations are separate from team registrations and historical captaincy is explicit", t => {
+  const { writeEvent, load } = isolated(t);
+  const nasa = require("../content/events/space-apps-bursa-2026.json");
+  const teams = Object.values(nasa.teamContext);
+  assert.equal(teams.length, 5);
+  assert.equal(new Set(teams.map(team => team.challengeUrl)).size, 5);
+  assert(teams.every(team => new URL(team.challengeUrl).pathname.startsWith("/2026/challenges/")
+    && new URL(team.source).pathname.startsWith("/2026/find-a-team/")));
+  assert.equal(nasa.registrations.filter(person => person.confirmedCaptain).length, 5);
+  const invalid = structuredClone(nasa);
+  invalid.teamContext["7page"].challengeUrl = invalid.teamContext["7page"].source;
+  writeEvent(invalid);
+  assert.throws(load, /team context source and challenge/);
+  const legacy = structuredClone(nasa);
+  delete legacy.teamContext["7page"].challengeUrl;
+  delete legacy.registrations.find(person => person.confirmedCaptain).confirmedCaptain;
+  writeEvent(legacy);
+  assert.equal(load().organization.events[nasa.id].registrations.filter(person => person.confirmedCaptain).length, 4);
+  const captain = legacy.registrations.find(person => person.designation === "owner" && !person.confirmedCaptain);
+  delete captain.designation;
+  captain.confirmedCaptain = true;
+  writeEvent(legacy);
+  assert.equal(load().organization.events[nasa.id].registrations.filter(person => person.confirmedCaptain).length, 5);
+});

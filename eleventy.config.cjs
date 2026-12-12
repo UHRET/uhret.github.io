@@ -5,6 +5,7 @@ const { projectBreadcrumbs, structuredData, jsonForHtml } = require("./scripts/s
 const { organizationPages } = require("./scripts/organization-pages.cjs");
 const { archivePages, eventName, eventUrl } = require("./scripts/archive-pages.cjs");
 const { validateGalleryWebp } = require("./scripts/archive-content.cjs");
+const { eventLocation } = require("./scripts/locations.cjs");
 const archiveCopy = require("./src/_data/archiveCopy.json");
 const directoryCopy = require("./src/_data/organizationCopy.json");
 const publicAssets = require("./scripts/public-assets.json");
@@ -54,6 +55,7 @@ function configure(config, options = {}) {
       : channel.kind !== "social" && channel.footer === group)
       && (review || channel.publication !== "pending")
   ));
+  config.addFilter("eventLocation", eventLocation);
   config.addFilter("eventName", eventName);
   config.addFilter("eventUrl", eventUrl);
   config.addFilter("eventDates", (event, lang) => new Intl.DateTimeFormat(lang, {
@@ -61,6 +63,10 @@ function configure(config, options = {}) {
   }).formatRange(new Date(event.startOn), new Date(event.endOn ?? event.startOn)));
   config.addWatchTarget("./content/", { resetConfig: true });
   const data = catalog();
+  const schoolLocationId = readSite().schoolLocationId;
+  if (schoolLocationId !== undefined && !Object.hasOwn(data.locations, schoolLocationId)) {
+    throw new Error("Unknown institutional schoolLocationId: " + schoolLocationId);
+  }
   const mediaPaths = new Set(data.details.flatMap(({ media }) => media
     ? [media.src, ...(media.variants ?? []).map(variant => variant.src)] : []));
   const projectImages = [...mediaPaths].filter(path => path.startsWith("/assets/projects/"));
@@ -73,13 +79,20 @@ function configure(config, options = {}) {
     [photo.display.src, { image: photo.display, album, thumbnail: false }],
     ...photo.thumbnails.map(image => [image.src, { image, album, thumbnail: true }])
   ])));
+  const eventAssets = new Map(Object.values(data.events).filter(event =>
+    event.publication === "approved" && event.cover?.publication === "approved"
+  ).flatMap(event => [
+    [event.cover.display.src, { image: event.cover.display, event, thumbnail: false }],
+    ...event.cover.thumbnails.map(image => [image.src, { image, event, thumbnail: true }])
+  ]));
   const root = realpathSync(".");
-  for (const url of [...publicAssets.map(path => `/${path}`), ...projectImages, ...organizationAssets.keys(), ...galleryAssets.keys()]) {
+  for (const url of [...publicAssets.map(path => `/${path}`), ...projectImages, ...organizationAssets.keys(), ...galleryAssets.keys(), ...eventAssets.keys()]) {
     const fixtureImage = options.organizationFixture && url.startsWith("/assets/fixture-members/");
-    const gallery = galleryAssets.get(url);
-    const fixtureGallery = gallery?.album.synthetic;
-    const input = fixtureGallery
-      ? resolve(options.archiveFixture, "images", gallery.album.id, url.split("/").at(-1))
+    const media = galleryAssets.get(url) ?? eventAssets.get(url);
+    const record = media?.album ?? media?.event;
+    const fixtureArchive = record?.synthetic;
+    const input = fixtureArchive
+      ? resolve(options.archiveFixture, "images", record.id, url.split("/").at(-1))
       : fixtureImage
       ? resolve(options.organizationFixture, "../images", url.split("/").at(-1))
       : `src${url}`;
@@ -89,8 +102,8 @@ function configure(config, options = {}) {
       throw new Error(`Public asset must be an ordinary file: ${input}`);
     }
     if (organizationAssets.has(url)) validateOrganizationImage(source, organizationAssets.get(url));
-    if (gallery) validateGalleryWebp(source, gallery.image, gallery.thumbnail);
-    config.addPassthroughCopy(fixtureImage || fixtureGallery ? { [input]: url.slice(1) } : input);
+    if (media) validateGalleryWebp(source, media.image, media.thumbnail);
+    config.addPassthroughCopy(fixtureImage || fixtureArchive ? { [input]: url.slice(1) } : input);
   }
   if (options.review) {
     config.ignores.add("src/sitemap.njk");

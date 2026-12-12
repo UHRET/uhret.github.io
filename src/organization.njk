@@ -5,6 +5,7 @@ permalink: "{{ destination.url }}"
 {% set locale = site.locales[destination.lang] %}
 {% set labels = organizationCopy[destination.lang] %}
 {% set view = catalog.organizationPages[destination.lang] %}
+{% from "event-components.njk" import challenge %}
 {% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants, githubLink, contributionLinks %}
 <div class="wrap org-page">
   {% if destination.kind == "profile" or destination.kind == "team" %}
@@ -95,7 +96,7 @@ permalink: "{{ destination.url }}"
         {% for credit in destination.credits %}<li><a href="{{ credit.url }}">{{ credit.name }}</a> {{ contributionLinks(credit, labels) }}</li>{% endfor %}
       </ul></section>
       {% endif %}
-      {{ related(labels.events, destination.events, destination.lang, locale.eventSource) }}
+      {{ related(labels.events, destination.events, destination.lang, locale.eventSource, labels) }}
       {% if destination.links.github or destination.links.portfolio %}
       <section class="org-section"><h2>{{ labels.links }}</h2>
         <ul class="org-list" role="list">
@@ -119,12 +120,9 @@ permalink: "{{ destination.url }}"
           <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
           <p class="org-qualifier">{{ event | eventDates(destination.lang) }}</p>
           {% if event.source %}<p><a href="{{ event.source }}">{{ locale.eventSource }}</a></p>{% endif %}
-          {% if event.context %}
-          <p>{{ labels.challenge }} <span lang="en">{{ event.context.challenge }}</span></p>
-          <p><a href="{{ event.context.source }}">{{ labels.eventTeamPage }}</a></p>
-          {% endif %}
+          {{ challenge(event.context, labels) }}
           {% if event.participants.length %}
-          <h4>{{ labels.eventRoster }}</h4>
+          <h4>{{ labels.eventParticipants }}</h4>
           {{ eventParticipants(event.participants, labels) }}
           {% endif %}
         </div>

@@ -8,6 +8,24 @@ const summary = twin("Bu kayıt, arayüzü denemek için oluşturulmuş sentetik
 const alt = twin("Soyut renk alanlarından oluşan test görseli.", "Synthetic image with abstract fields of color.");
 const credit = "UHRET test fixture";
 
+function eventCover(root, id, type, width, height, transparent = false) {
+  const dir = join(root, "images", id);
+  mkdirSync(dir, { recursive: true });
+  const files = [Math.round(width / 3), Math.round(width / 2), width].map(size => {
+    const name = "cover-" + size + ".webp";
+    execFileSync("magick", ["-limit", "thread", "2", "-size", width + "x" + height,
+      transparent ? "xc:none" : "gradient:#ebbd81-#243f64",
+      "-fill", transparent ? "#eea269" : "#12273e", "-draw",
+      "rectangle " + Math.round(width * .19) + "," + Math.round(height * .19) + " "
+        + Math.round(width * .81) + "," + Math.round(height * .81),
+      "-resize", size + "x", "-strip", ...(transparent ? ["-define", "webp:lossless=true"] : ["-quality", "80"]),
+      join(dir, name)]);
+    return { src: "/assets/fixture-events/" + id + "/" + name, width: size, height: Math.round(height * size / width) };
+  });
+  return { type, publication: "approved", alt, caption: twin("Sentetik etkinlik kapağı", "Synthetic event cover"),
+    credit, display: files.pop(), thumbnails: files };
+}
+
 export function writeArchiveFixture(root) {
   function write(folder, id, record) {
     mkdirSync(join(root, folder), { recursive: true });
@@ -24,7 +42,15 @@ export function writeArchiveFixture(root) {
   ];
   for (const [key, status, kind, roles, startOn, tr, en] of events) {
     const id = "fixture-" + key;
-    write("events", id, { slug: id, name: en, title: twin(tr, en), summary: twin(tr + ". " + summary.tr, en + ". " + summary.en), kind, roles, startOn,
+    const covers = {
+      upcoming: ["event-logo", 720, 480, true],
+      organizer: ["poster", 480, 750],
+      ongoing: ["organizer-logo", 600, 360, true],
+      postponed: ["group-photo", 900, 525]
+    };
+    const cover = covers[key] ? eventCover(root, id, ...covers[key])
+      : key === "completed" ? { albumId: "fixture-hackathon" } : undefined;
+    write("events", id, { slug: id, cover, name: en, title: twin(tr, en), summary: twin(tr + ". " + summary.tr, en + ". " + summary.en), kind, roles, startOn,
       endOn: key === "completed" ? "2026-12-04" : undefined,
       status, statusOn: "2026-12-12", publication: "approved",
       source: key === "completed" ? "https://example.org/" : undefined,
@@ -52,13 +78,14 @@ export function writeArchiveFixture(root) {
     const photos = Array.from({ length: count }, (_, index) => {
       const photoId = "shape-" + (index + 1);
       const color = (index * 61 + count * 11) % 360;
-      const [width, height] = index % 4 === 2 ? [900, 1300] : [1440, 960];
+      const [width, height] = index === 2 ? [450, 1500] : index === 3 ? [1440, 480]
+        : index % 4 === 2 ? [900, 1300] : [1440, 960];
       const display = { src: "/assets/fixture-gallery/" + id + "/" + photoId + ".webp", width, height };
       execFileSync("magick", ["-limit", "thread", "2", "-size", width + "x" + height, "gradient:hsl(" + color + ",42%,69%)-#142644",
         "-fill", "#f4dab2", "-draw", "circle 260,330 " + (345 + index * 7) + ",330",
         "-fill", "#203653", "-draw", "rectangle 0,480 " + (520 + index * 6) + ",700",
         "-strip", "-quality", "80", join(directory, photoId + ".webp")]);
-      const thumbnails = (width < height ? [240, 480] : [320, 640]).map(target => {
+      const thumbnails = (index === 2 ? [100, 220] : width < height ? [240, 480] : [320, 640]).map(target => {
         const name = photoId + "-" + target + ".webp";
         execFileSync("magick", ["-limit", "thread", "2", join(directory, photoId + ".webp"), "-resize", target + "x", "-strip",
           "-quality", "78", join(directory, name)]);
@@ -66,7 +93,10 @@ export function writeArchiveFixture(root) {
           height: Math.round(target * height / width) };
       });
       return { id: photoId, publication: "approved", alt, credit, display, thumbnails,
-        caption: twin("Soyut test deseni " + (index + 1), "Abstract test pattern " + (index + 1)) };
+        caption: index === 2 ? twin(
+          "Dikey fotoğrafta uzun açıklama ve kaydırma sınaması. ".repeat(18).trim(),
+          "This tall photo tests a long caption and scrolling in the viewer. ".repeat(18).trim())
+          : twin("Soyut test deseni " + (index + 1), "Abstract test pattern " + (index + 1)) };
     });
     write("albums", id, { slug: id, title, summary: twin(title.tr + ". " + summary.tr, title.en + ". " + summary.en), startOn: id === "fixture-community" ? "2025-12-03" : "2026-12-03",
       categoryIds, eventId, coverId: photos[0].id, photos, publication: "approved",

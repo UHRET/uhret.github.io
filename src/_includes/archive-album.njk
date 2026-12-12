@@ -1,4 +1,12 @@
 {% from "organization-components.njk" import related %}
+{% macro icon(name) %}
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if name == "close" %}<path d="m6 6 12 12M18 6 6 18"/>
+  {% elif name == "previous" %}<path d="m15 5-7 7 7 7"/>
+  {% elif name == "next" %}<path d="m9 5 7 7-7 7"/>
+  {% else %}<path d="M13 5h6v6m0-6-8 8m0-7H5v13h13v-6"/>{% endif %}
+</svg>
+{% endmacro %}
 {% set language = archivePage.lang %}
 {% set album = archivePage %}
 <div class="archive-detail">
@@ -14,27 +22,28 @@
   {% for photo in album.photos %}
     <li>
       <figure>
-        <a href="{{ photo.display.src }}" data-archive-photo data-width="{{ photo.display.width }}" data-height="{{ photo.display.height }}">
+        <a id="photo-{{ photo.id }}" href="{{ photo.display.src }}" data-archive-photo data-width="{{ photo.display.width }}" data-height="{{ photo.display.height }}">
           {{ thumbnail(photo, language, false, loop.first) }}
         </a>
-        <figcaption>{% if photo.caption %}{{ photo.caption[language] }}<br>{% endif %}<small>{{ photo.credit }}</small></figcaption>
+        <figcaption>{% if photo.caption %}<span>{{ photo.caption[language] }}</span>{% endif %}<small>{{ photo.credit }}</small></figcaption>
       </figure>
     </li>
   {% endfor %}
   </ul>
   <dialog class="photo-viewer" aria-label="{{ labels.imageViewer }}" data-photo-viewer>
-    <div class="photo-viewer-inner">
-      <div class="photo-controls">
-        <button type="button" data-photo-close autofocus>{{ labels.close }}</button>
-        {% if album.photos.length > 1 %}
-        <button type="button" data-photo-previous>{{ labels.previous }}</button>
-        <button type="button" data-photo-next>{{ labels.next }}</button>
-        {% endif %}
-        <a data-photo-file>{{ labels.openImage }}</a>
-      </div>
-      <p role="status" data-photo-position data-format="{{ labels.photoPosition }}"></p>
-      <figure><div data-photo-image></div><figcaption data-photo-caption></figcaption></figure>
+    <div class="photo-controls">
+      <button type="button" data-photo-close aria-label="{{ labels.close }}" autofocus>{{ icon("close") }}</button>
+      <p role="status" data-photo-position data-format="{{ labels.photoPosition }}"><span data-photo-number aria-hidden="true"></span><span class="visually-hidden" data-photo-announcement></span></p>
+      {% if album.photos.length > 1 %}
+      <button type="button" data-photo-previous aria-label="{{ labels.previous }}">{{ icon("previous") }}</button>
+      <button type="button" data-photo-next aria-label="{{ labels.next }}">{{ icon("next") }}</button>
+      {% endif %}
+      <a data-photo-file aria-label="{{ labels.openImage }}">{{ icon("file") }}</a>
     </div>
+    <figure>
+      <div class="photo-viewer-image" data-photo-image></div>
+      <figcaption><span data-photo-caption></span><small data-photo-credit></small></figcaption>
+    </figure>
   </dialog>
   {{ related(org.teams, album.teams, language) }}
   {{ related(org.projects, album.projects, language) }}

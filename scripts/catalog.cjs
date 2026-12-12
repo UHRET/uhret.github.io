@@ -6,6 +6,8 @@ const { loadOrganization, validateTeamDetails } = require("./organization.cjs");
 
 const { archiveDefinitions, archiveFiles, loadAlbums, routeSlug, validateEvent } = require("./archive-content.cjs");
 
+const { loadLocations } = require("./locations.cjs");
+
 const fixtureSlug = "w2-fixture-project";
 const statuses = ["documented", "ongoing", "planned"];
 const maturities = ["prototype", "released"];
@@ -93,6 +95,7 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     "archive fixtures require an isolated review build");
   const includePending = review && !archiveFixture;
   const definitions = archiveDefinitions(content);
+  const locations = loadLocations(content);
   const eventIds = new Set();
   const eventSlugs = new Set();
   const fixtureEvents = archiveFixture ? archiveFiles(join(archiveFixture, "events")) : [];
@@ -103,10 +106,12 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     requireField(event.id !== "independent" && event.id.startsWith("fixture-") === synthetic, "reserved event id or fixture prefix");
     routeSlug(event, eventSlugs, "event");
     requireField(event.slug.startsWith("fixture-") === synthetic, "event fixture slug prefix");
-    validateEvent(event, definitions);
+    validateEvent(event, definitions, synthetic);
+    requireField(event.locationId === undefined || typeof event.locationId === "string"
+      && Object.hasOwn(locations, event.locationId), "public event location reference");
     requireField(event.registrations === undefined || event.publication === "approved", "event registrations require approved event");
     referenceIds(event.teamIds ?? [], teamId => Object.hasOwn(teams, teamId), "event.teamIds");
-    return [id, { ...event, synthetic }];
+    return [id, { ...event, synthetic, publicLocation: event.locationId === undefined ? undefined : locations[event.locationId] }];
   })));
 
   const archiveProjectEvents = archiveFixture
@@ -238,7 +243,7 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
   }));
   const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture, privateRoster);
   const albums = loadAlbums(content, archiveFixture, definitions, events, teams, projectRelations);
-  return { lists, details, directories, events: visibleEvents, counts, organization, archive: { definitions, albums } };
+  return { lists, details, directories, events: visibleEvents, counts, organization, locations, archive: { definitions, albums } };
 }
 
 function loadStatistics(path, counts, { review = false, archiveFixture } = {}) {

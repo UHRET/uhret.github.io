@@ -102,6 +102,7 @@ def expected_archive(routes, events, archive_fixture, review):
     assets = set()
     display = set()
     scripts = {}
+    cover_displays = {}
     pending = []
 
     def add(section, suffix, script=None):
@@ -112,10 +113,26 @@ def expected_archive(routes, events, archive_fixture, review):
         if script:
             scripts[tr] = scripts[en] = script
 
-    add("events", lambda lang: "", ARCHIVE_FILTER if events else None)
-    add("gallery", lambda lang: "", ARCHIVE_FILTER if albums else None)
+    add("events", lambda lang: "", ARCHIVE_FILTER if len(events) > 1 else None)
+    add("gallery", lambda lang: "", ARCHIVE_FILTER if len(albums) > 1 else None)
     for event in events:
         add("events", lambda lang: event["slug"] + "/")
+        cover = event.get("cover", {})
+        if cover.get("albumId"):
+            album = next((album for album in albums if album["id"] == cover["albumId"]), None)
+            cover = next((photo for photo in album["photos"] if photo["id"] == album["coverId"]
+                          and photo["publication"] == "approved"), {}) if album else {}
+        elif cover:
+            derivatives = [cover["display"], *cover["thumbnails"]]
+            if cover["publication"] == "approved" and event["publication"] == "approved":
+                assets.update(item["src"].lstrip("/") for item in derivatives)
+            else:
+                pending.extend(item["src"] for item in derivatives)
+        if cover.get("publication") == "approved" and event["publication"] == "approved":
+            url = cover["display"]["src"]
+            display.add(url)
+            for locale in LOCALES.values():
+                cover_displays[locale["events"] + event["slug"] + "/"] = url
     for album in albums:
         add("gallery", lambda lang: album["slug"] + "/", PHOTO_VIEWER)
         for photo in album["photos"]:
@@ -126,12 +143,14 @@ def expected_archive(routes, events, archive_fixture, review):
             else:
                 pending.extend(item["src"] for item in derivatives)
     for key in sorted(categories):
-        add("gallery", lambda lang: f"{LOCALES[lang]['galleryCategory']}/{types[key]['slug']}/", ARCHIVE_FILTER)
+        size = sum(key in album["categoryIds"] for album in albums)
+        add("gallery", lambda lang: f"{LOCALES[lang]['galleryCategory']}/{types[key]['slug']}/",
+            ARCHIVE_FILTER if size > 1 else None)
     pending.extend(f"{locale['gallery']}{album['slug']}/" for album in archive_records("albums", archive_fixture)
                    if album["publication"] != "approved" for locale in LOCALES.values())
     if not archive_fixture:
-        pending.append("/assets/fixture-gallery/")
-    return assets, display, scripts, pending
+        pending.extend(("/assets/fixture-gallery/", "/assets/fixture-events/"))
+    return assets, display, scripts, pending, cover_displays
 
 
 def expected_content(include_fixture, review, synthetic, private_roster, archive_fixture=None):
@@ -258,7 +277,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
     html = [file for file in files if file.suffix == ".html"]
     routes, listings, project_assets, group_keys, organization_assets, member_filters, gallery = expected_content(
         include_fixture, review, synthetic, private_roster, archive_fixture)
-    gallery_assets, display_images, archive_scripts, gallery_pending = gallery
+    gallery_assets, display_images, archive_scripts, gallery_pending, cover_displays = gallery
     def route(file):
         return "/" + file.relative_to(root).as_posix().removesuffix("index.html")
     pages = {route(file): Page(file) for file in html}
@@ -525,6 +544,9 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
         expect(all(LOCALES[lang][item["route"]] in anchors for item in SITE["navigation"]["pages"]), path, "missing menu route")
 
         assets = set()
+        if cover_url := cover_displays.get(path):
+            expect(sum(image.get("src") == cover_url for image in page.elements("img")) == 1,
+                   path, "one event cover display image required")
         for tag, attrs in page.tags:
             expect(not any(name.startswith("on") for name in attrs), path, "inline event handler")
             if tag == "img":
@@ -548,7 +570,9 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                     resource = check_ref(attrs[key], path)
                     loaded = key != "href" or (tag == "link" and attrs.get("rel") in {"stylesheet", "preload", "icon"})
                     if loaded:
-                        expect(attrs[key] not in display_images, path, "large photo loads on initial render")
+                        expect(attrs[key] not in display_images or
+                               (tag == "img" and key == "src" and attrs[key] == cover_displays.get(path)),
+                               path, "large photo loads on initial render")
                         expect(resource is not None, path, "page resource must be a local asset")
                         if resource and attrs.get("loading") != "lazy":
                             assets.add(resource)

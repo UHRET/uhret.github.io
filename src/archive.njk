@@ -30,9 +30,14 @@ permalink: "{{ archivePage.url }}"
       <ul class="archive-events" role="list">
       {% for event in group.items %}
         <li data-archive-item data-name="{{ event.name }}" data-kind="{{ event.kind }}" data-roles="{{ event.roles | join(' ') }}" data-year="{{ event.year }}" data-status="{{ event.status }}">
-          <article>
-            <div>{{ dates(event, archivePage.lang) }}</div>
+          <article{% if event.media %} class="archive-event-covered"{% endif %}>
+            {% if event.media %}
+            <a class="event-thumb event-media-{{ event.media.type }}" href="{{ event.url }}" tabindex="-1">
+              {{ thumbnail(event.media, archivePage.lang, false, false, "(max-width: 520px) 110px, 160px") }}
+            </a>
+            {% endif %}
             <div>
+              <p class="event-row-date">{{ dates(event, archivePage.lang) }}</p>
               <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
               {{ eventMeta(event, event.kind, taxonomy, archivePage.lang) }}
               <p>{{ event.description }}</p>
@@ -48,19 +53,12 @@ permalink: "{{ archivePage.url }}"
   {% elif archivePage.kind == "album" %}
     {% include "archive-album.njk" %}
   {% else %}
-    {% if archivePage.categoryLinks.length %}
-    <nav class="archive-categories" aria-label="{{ labels.categoryIds }}">
-      <ul role="list">
-        {% for category in archivePage.categoryLinks %}<li><a href="{{ category.url }}">{{ category.name }}</a></li>{% endfor %}
-      </ul>
-    </nav>
-    {% endif %}
     {{ filters(archivePage, labels) }}
     <ul class="archive-albums" role="list">
     {% for album in archivePage.items %}
       <li data-archive-item data-name="{{ album.name }}" data-year="{{ album.year }}" data-categoryids="{{ album.categoryIds | join(' ') }}">
         <article>
-          <h2><a href="{{ album.url }}"><span class="archive-cover">{{ thumbnail(album.cover, archivePage.lang, true) }}</span>{{ album.name }}</a></h2>
+          <h2><a href="{{ album.url }}"><span class="archive-cover">{{ thumbnail(album.cover, archivePage.lang, true, loop.first and archivePage.kind == "gallery") }}</span>{{ album.name }}</a></h2>
           <p>{{ dates(album, archivePage.lang) }} · {{ count(album.photos.length, labels) }}</p>
           <p class="archive-related">
             {% for category in album.categories %}<a href="{{ category.url }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}

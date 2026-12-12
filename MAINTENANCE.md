@@ -53,6 +53,8 @@ Küçük resim başına 64 KiB, büyük görsel başına 320 KiB sınırını ko
 
 Sentetik inceleme için ImageMagick ile `npm run build:archive-review -- /mutlak/yol/yeni-dizin` çalıştır. `python3 scripts/check.py <yeni-dizin>/site --review --archive-fixture <yeni-dizin>/fixture` ile denetle. Artifaktı yalnızca loopback üzerinden aç.
 
+Etkinlik kapağı için aynı WebP boyut ve metadata denetimleri geçerlidir. Saydam logoyu işlerken `-alpha off` seçeneğini kullanma ve `-define webp:lossless=true` ile tek kareli kayıpsız WebP üret. Etkinlik ayrıntısındaki büyük türev ilk yük bütçesine dahildir. Albüm kapağı yeniden kullanıldığında dosyaları çoğaltma. [Etkinlik kapak kayıtları](docs/content.md#etkinlik-kapağı-konum-ve-yarışma-bağlantıları)
+
 ### Okul fotoğrafı
 
 Okul fotoğrafı için fotoğrafçıdan ve okulun yetkili temsilcisinden dosya bazında izin al. Yüz, plaka ve başka tanımlayıcıları kadraj dışında tut. Özgün dosyayı çevrimdışı sakla. Görsel yönünü uygula, GPS dahil EXIF, XMP ve IPTC içermeyen WebP varyantları dışa aktar ve çıktıyı metadata denetleyicisiyle kontrol et.

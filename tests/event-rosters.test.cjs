@@ -68,7 +68,7 @@ test("the private preview renders event attribution with private bilingual profi
   assert.equal(build.status, 0, build.stdout + build.stderr);
   const output = build.stdout.match(/^Private review output: (.+)$/m)[1];
   const read = path => readFileSync(join(output, path, "index.html"), "utf8");
-  assert.match(read("ekip"), /Etkinlik katılımcıları[\s\S]*Isolated event registrant/);
+  assert.match(read("ekip"), /Katılımcılar[\s\S]*Isolated event registrant/);
   assert.match(read("en/teams/7page"), /Team Captain/);
   assert.match(read("en/team"), /Executive Leadership[\s\S]*Chief Software Officer/);
   assert.match(read("en/projects/ares-mission-planner"), /Project members[\s\S]*Isolated event registrant/);

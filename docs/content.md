@@ -52,7 +52,7 @@ Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üye
 
 ### Etkinlik kadroları
 
-Etkinlik kaydındaki `teamContext`, takım kimliğiyle eşlenen `{source, challenge}` nesnelerinden oluşur. Bu nesneler takımın etkinliğe kendi kaydıyla katıldığını belirtir. Katılımcı kaydı `id`, `name`, `teamId` ve `publication` alanlarını kullanır. İsteğe bağlı `designation: "owner"` etkinliğin Team Owner kaydını gösterir. Etkinlik kaydı tek başına güncel üyeliğe, kaptanlığa veya bireysel katkıya dayanak oluşturmaz. Kaynakla doğrulanan katkılar için `github` ile `contributions: [{projectId, source}]` girilebilir.
+Etkinlik kaydındaki `teamContext`, takım kimliğiyle eşlenen `{source, challenge, challengeUrl?}` nesnelerinden oluşur. Bu nesneler takımın etkinliğe kendi kaydıyla katıldığını belirtir. Katılımcı kaydı `id`, `name`, `teamId` ve `publication` alanlarını kullanır. İsteğe bağlı `designation: "owner"` etkinliğin Team Owner kaydını gösterir. Etkinlik kaydı tek başına güncel üyeliğe, kaptanlığa veya bireysel katkıya dayanak oluşturmaz. Kaynakla doğrulanan katkılar için `github` ile `contributions: [{projectId, source}]` girilebilir.
 
 Kamusal etkinlik kaydına yalnızca yayın kapsamı teyitli `registrations` öğeleri `publication: "approved"` ile eklenir. Özel inceleme dosyası ise etkinlik kimliklerini `publication: "pending"` öğeleri dizileriyle eşleyen bir JSON nesnesidir. Dosya depo dışında tutulur. [Yerel inceleme komutu](../MAINTENANCE.md#başlangıç-ve-yerel-inceleme)
 
@@ -89,6 +89,13 @@ Yeni kategori için `archive-taxonomy.json` içindeki `categories` haritasına b
 `photos` dizisindeki her öğe `id`, `publication`, iki dilli `alt`, `credit`, `display: {src, width, height}` ve genişliğe göre artan `thumbnails: [{src, width, height}]` kullanır. `caption` varsa iki dilli, kamusal `source` varsa HTTPS olmalıdır. `coverId` onaylı bir fotoğrafın kimliğidir. Fotoğraf sırası dizi sırasıdır. [Görsel işleme ve izinler](../MAINTENANCE.md#galeri-görselleri)
 
 Yeni kayıt ve görselleri özel çalışma alanında hazırla. Site ve kamusal Git kullanımı onaylandığında `publication: "approved"` yap. Bir fotoğrafı kaldırırken kaydını ve artık kullanılmayan türevleri çıkar, gerekirse yeni `coverId` seç. Albüm geri çekilince türetilmiş bağlantıları ve varsa boşalan kategori sayfalarını derleme kaldırır. Etkinliği geri çekerken bağlı proje ve albümlerdeki ilişkileri güncelle, onaylı üye referanslarını ve gerekiyorsa etkinliğe özel kadro ilişkilerini temizle. Kayıt silmeden önce diğer dosyalardaki kimlik referanslarını ara. Eksik veya yayıma uygun olmayan zorunlu ilişkiler derlemeyi durdurur.
+
+### Etkinlik kapağı, konum ve yarışma bağlantıları
+
+- Bağımsız kapak için etkinliğe `cover` ekle. `type`, `event-logo`, `organizer-logo`, `poster`, `photo` veya `group-photo` olur. `publication`, iki dilli `alt`, isteğe bağlı iki dilli `caption`, `credit` ve kamusal `source` kullan. `display: {src, width, height}` ve boyuta göre sıralı `thumbnails: [{src, width, height}]` albümle aynı biçimdedir. İzinli türevler `/assets/events/<etkinlik-id>/` altında tutulur.
+- Albümün mevcut kapağını kullanmak için `cover: {"albumId":"atolye-2027"}` yaz. Albümün veya kapak fotoğrafının yayından kalkması durumunda etkinlik kapaksız görünür. Başka bir kapağa geçmek için kaydı düzenle.
+- Kamusal mekân için `content/locations.json` dosyasına bir kimlik ve `{label:{tr,en}, mapUrl, source}` gir. Kurumun ve adresin eşleştiğini resmî sayfa ve harita kaydından doğrula. Etkinliğe `locationId` yaz. Harita doğrulanamadığında `mapUrl` ekleme veya etkinlikte `location` ile düz metin kullan. Bu kayıt yalnız kamusal mekânlar içindir.
+- `teamContext[teamId].source` resmî takım kaydıdır. `challenge` yarışma konusunun başlığı, `challengeUrl` ilgili yılın doğrulanmış konu sayfasıdır. Konu adresi bilinmiyorsa `challengeUrl` alanını çıkar. Etkinliğe özgü kaptanlık ayrı kaynakla doğrulanmışsa ilgili onaylı kayda `confirmedCaptain: true` gir. Platformun `designation: "owner"` kaydı kendi başına kaptanlık etiketi üretmez.
 
 ## Kurumsal içerik ve kanallar
 
@@ -151,7 +158,7 @@ Edit the same record to update a member. If public permission is still in effect
 
 #### Event rosters
 
-The event record may include `teamContext`, with a `{source, challenge}` object for each directly registered team ID. A registration has `id`, `name`, `teamId` and `publication`. Optional `designation: "owner"` identifies the registered Team Owner for that event. Record current membership, captaincy and individual contributions only with separate evidence. Source-backed contributions may use `github` and `contributions: [{projectId, source}]`.
+The event record may include `teamContext`, with a `{source, challenge, challengeUrl?}` object for each directly registered team ID. A registration has `id`, `name`, `teamId` and `publication`. Optional `designation: "owner"` identifies the registered Team Owner for that event. Record current membership, captaincy and individual contributions only with separate evidence. Source-backed contributions may use `github` and `contributions: [{projectId, source}]`.
 
 Add `registrations` to the public event record only for entries with confirmed publication scope and `publication: "approved"`. For private review, use an external JSON object mapping event IDs to arrays of entries with `publication: "pending"`. [Local review command](en/MAINTENANCE.md)
 
@@ -200,3 +207,10 @@ To add a category, give it a unique key and `{slug, label: {tr, en}, description
 Each ordered photo entry has `id`, `publication`, bilingual `alt`, `credit`, `display: {src, width, height}` and `thumbnails: [{src, width, height}]` in increasing width order. Optional `caption` is bilingual and optional public `source` uses HTTPS. The `coverId` identifies an approved photo. [Gallery media workflow](en/MAINTENANCE.md#gallery-images)
 
 Review new records and rights privately before setting `publication: "approved"`. To withdraw a photo, remove its entry and unused derivatives and choose a new cover if necessary. Withdrawing an album removes derived links and any category left empty. When withdrawing or deleting an event, update dependent projects, albums and approved member references. Check the event’s roster links too. The build reports broken and ineligible references.
+
+### Event covers, venues and challenge links
+
+- Add a `cover` to the event with `type` set to `event-logo`, `organizer-logo`, `poster`, `photo` or `group-photo`. Use `publication`, bilingual `alt` and optional bilingual `caption`, `credit` and public `source`. Use the album image format for `display` and ascending `thumbnails`, with approved derivatives in `/assets/events/<event-id>/`.
+- To reuse an album cover, set `cover: {"albumId":"atolye-2027"}`. The current eligible cover appears on the event. When the album or photo is withdrawn, the event falls back to the layout without a cover.
+- Add a verified public venue under its stable ID in `content/locations.json` with `{label:{tr,en}, mapUrl, source}`. Match the official venue address to the Google Maps or OpenStreetMap listing. Reference the ID with `locationId`. If the map is unresolved, omit `mapUrl` or keep the event’s plain `location` text.
+- Keep the team registration URL in `teamContext[teamId].source`. Set `challenge` to the official challenge title and add `challengeUrl` after confirming the matching edition and destination. The title remains readable without a link. Use `confirmedCaptain: true` only with separate verification of event captaincy. The original `designation: "owner"` remains in the source record.

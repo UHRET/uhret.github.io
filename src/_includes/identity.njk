@@ -1,2 +1,3 @@
 {%- set identity = copy.identity.split("{school}") -%}
-{{ identity[0] }}{% if identity.length > 1 %}<span lang="tr">{{ site.school }}</span>{{ identity[1] }}{% endif %}
+{% from "event-components.njk" import publicPlace %}
+{{ identity[0] }}{% if identity.length > 1 %}<span lang="tr">{{ publicPlace(catalog.locations[site.schoolLocationId], lang, site.school) }}</span>{{ identity[1] }}{% endif %}

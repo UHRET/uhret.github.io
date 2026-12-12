@@ -23,7 +23,8 @@ function timezone(value) {
   }
 }
 
-function validateEvent(event, definitions) {
+function validateEvent(event, definitions, synthetic) {
+  if (event.cover !== undefined) validateEventCover(event.cover, event.id, synthetic);
   requireField(isText(event.name) && (event.title === undefined || bilingual(event.title)), "event name and translated title");
   dates(event, "event");
   requireField(lifecycle.includes(event.status)
@@ -90,12 +91,49 @@ function routeSlug(record, slugs, context, reserved = []) {
   slugs.add(record.slug);
 }
 
-function validateImage(image, id, max, fixture) {
-  const folder = fixture ? "fixture-gallery" : "gallery";
+function validateImage(image, folder, id, max) {
   requireField(isObject(image) && typeof image.src === "string"
     && new RegExp("^/assets/" + folder + "/" + id + "/[a-z0-9]+(?:-[a-z0-9]+)*\\.webp$").test(image.src)
     && [image.width, image.height].every(size => Number.isInteger(size) && size > 0 && size <= max),
-    "album " + id + " WebP derivative path and dimensions");
+    id + " WebP derivative path and dimensions");
+}
+
+function validateDerivatives(media, folder, id) {
+  validateImage(media.display, folder, id, 1600);
+  requireField(Array.isArray(media.thumbnails) && media.thumbnails.length > 0, "media thumbnails");
+  let lastWidth = 0;
+  for (const image of media.thumbnails) {
+    validateImage(image, folder, id, 800);
+    requireField(image.width > lastWidth && image.width < media.display.width
+      && Math.abs(image.height - image.width * media.display.height / media.display.width) <= 1,
+    "thumbnail ordering, size or aspect ratio");
+    lastWidth = image.width;
+  }
+}
+
+function validateEventCover(cover, id, synthetic) {
+  requireField(isObject(cover), "event cover");
+  if (cover.albumId !== undefined) {
+    requireField(isSlug(cover.albumId) && (synthetic || !cover.albumId.startsWith("fixture-"))
+      && Object.keys(cover).length === 1, "event cover album reference");
+    return;
+  }
+  requireField(["event-logo", "poster", "organizer-logo", "photo", "group-photo"].includes(cover.type), "event cover type");
+  requireField(["approved", "pending"].includes(cover.publication), "event cover publication");
+  requireField(bilingual(cover.alt) && (cover.caption === undefined || bilingual(cover.caption)), "event cover bilingual alt and caption");
+  requireField(cover.credit === undefined || isText(cover.credit), "event cover credit");
+  requireField(cover.source === undefined || isHttps(cover.source), "event cover source");
+  validateDerivatives(cover, synthetic ? "fixture-events" : "events", id);
+  const assets = [cover.display, ...cover.thumbnails];
+  requireField(new Set(assets.map(image => image.src)).size === assets.length, "duplicate event cover derivative");
+}
+
+function eventCover(event, albums) {
+  if (event.cover?.albumId) {
+    const album = albums.find(item => item.id === event.cover.albumId);
+    return album && { ...album.cover, type: "photo" };
+  }
+  if (event.cover?.publication === "approved") return event.cover;
 }
 
 function loadAlbums(content, fixture, definitions, events, teams, projects) {
@@ -130,16 +168,7 @@ function loadAlbums(content, fixture, definitions, events, teams, projects) {
       requireField(isObject(photo) && isSlug(photo.id) && ["approved", "pending"].includes(photo.publication), "album photo identity and publication");
       requireField(bilingual(photo.alt) && (photo.caption === undefined || bilingual(photo.caption)), "photo bilingual alt and caption");
       requireField(isText(photo.credit) && (photo.source === undefined || isHttps(photo.source)), "photo credit and public source");
-      validateImage(photo.display, id, 1600, synthetic);
-      requireField(Array.isArray(photo.thumbnails) && photo.thumbnails.length > 0, "photo thumbnails");
-      let lastWidth = 0;
-      for (const image of photo.thumbnails) {
-        validateImage(image, id, 800, synthetic);
-        requireField(image.width > lastWidth && image.width < photo.display.width
-          && Math.abs(image.height - image.width * photo.display.height / photo.display.width) <= 1,
-        "photo thumbnail ordering, size or aspect ratio");
-        lastWidth = image.width;
-      }
+      validateDerivatives(photo, synthetic ? "fixture-gallery" : "gallery", id);
       for (const image of [photo.display, ...photo.thumbnails]) {
         requireField(!files.has(image.src), "duplicate album image path: " + image.src);
         files.add(image.src);
@@ -175,4 +204,4 @@ function validateGalleryWebp(file, image, isThumbnail) {
   requireField(dimensions?.[0] === image.width && dimensions[1] === image.height, "gallery WebP dimensions: " + image.src);
 }
 
-module.exports = { archiveDefinitions, archiveFiles, loadAlbums, routeSlug, validateEvent, validateGalleryWebp };
+module.exports = { archiveDefinitions, archiveFiles, eventCover, loadAlbums, routeSlug, validateEvent, validateGalleryWebp };

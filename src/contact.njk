@@ -12,6 +12,7 @@ eleventyComputed:
   description: "{{ institution[language].contact.description }}"
   alternate: "{{ site.locales.en.contact if language == 'tr' else site.locales.tr.contact }}"
 ---
+{% from "event-components.njk" import publicPlace %}
 {% set copy = institution[language].contact %}
 {% set communityChannels = site.channels | contactChannels("community", contentReview) %}
 {% set draft = institutionDraft[language] %}
@@ -52,7 +53,7 @@ eleventyComputed:
       <section class="prose" aria-labelledby="school-contact-title">
         <h2 id="school-contact-title">{{ copy.schoolTitle }}</h2>
         {% if copy.schoolIntro %}<p>{{ copy.schoolIntro }}</p>{% endif %}
-        {% if showDraft %}<p lang="tr">{{ site.schoolLocation }}</p>{% endif %}
+        {% if catalog.locations[site.schoolLocationId] %}<p>{{ publicPlace(catalog.locations[site.schoolLocationId], language) }}</p>{% endif %}
         {% set channels = schoolChannels %}
         {% include "channel-list.njk" %}
       </section>

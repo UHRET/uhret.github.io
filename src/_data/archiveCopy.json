@@ -21,6 +21,10 @@
     "status": "Etkinlik durumu",
     "categoryIds": "Kategori",
     "all": "Tümü",
+    "filterOptions": "Filtreler",
+    "reset": "Filtreleri temizle",
+    "oneResult": "1 sonuç",
+    "resultsCount": "{count} sonuç",
     "search": "Ada göre ara",
     "noResults": "Aramanıza uygun kayıt bulunamadı.",
     "date": "Tarih",
@@ -48,8 +52,7 @@
     "next": "Sonraki",
     "close": "Kapat",
     "openImage": "Görsel dosyasını aç",
-    "imageViewer": "Fotoğraf görüntüleyici",
-    "eventOwner": "Etkinlik takım sahibi"
+    "imageViewer": "Fotoğraf görüntüleyici"
   },
   "en": {
     "events": "Events",
@@ -73,6 +76,10 @@
     "status": "Event status",
     "categoryIds": "Category",
     "all": "All",
+    "filterOptions": "Filters",
+    "reset": "Clear filters",
+    "oneResult": "1 result",
+    "resultsCount": "{count} results",
     "search": "Search by name",
     "noResults": "No records match your search.",
     "date": "Date",
@@ -100,7 +107,6 @@
     "next": "Next",
     "close": "Close",
     "openImage": "Open image file",
-    "imageViewer": "Photo viewer",
-    "eventOwner": "Event team owner"
+    "imageViewer": "Photo viewer"
   }
 }
