@@ -39,9 +39,11 @@ Portre ve logolar için boyutlu, yerel görseller ve görsel olmadığında meti
 
 ## v2.2.0
 
-**W0–W3 · Yerel aday.** İki dilli etkinlik dizini ve ayrıntıları, galeri, albümler ve dolu kategori sayfaları statik olarak üretilir. Etkinlik, proje, takım ve albüm ilişkileri ortak kayıtlardan türetilir. Bursa NASA Space Apps Challenge 2026 ilk etkinliktir. Yayıma uygun fotoğraflar geldiğinde galeri aynı içerik akışıyla dolacaktır. [İçerik iş akışı](docs/content.md#etkinlik-arşivi-ve-galeri)
+İki dilli etkinlik arşivi, Bursa NASA Space Apps Challenge 2026 kaydı ve galeri altyapısı. Galeri, gerekli izinleri alınmış fotoğraflar sağlanana kadar boş kalır. [İçerik iş akışı](docs/content.md#etkinlik-arşivi-ve-galeri)
 
-**W4 + W5 · İçerik ve yayın.** Gerçek içerik, görsel hakları ve çeviriler incelenir. Yayın yetkisinin ardından Pages dağıtımı ve canlı doğrulama yapılır.
+## v2.2.1
+
+- Yaklaşan etkinliklerin kayıtları ve uygun olduğunda yayın onayı alınmış görseller.
 
 ## v2.3.0
 
