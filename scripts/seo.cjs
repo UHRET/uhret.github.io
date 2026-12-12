@@ -1,19 +1,23 @@
-function projectBreadcrumbs(locale, title, url) {
+function detailBreadcrumbs(locale, label, directory, title, url) {
   return [
     { name: locale.homeLabel, url: locale.home },
-    { name: locale.projectsLabel, url: locale.projects },
+    { name: label, url: directory },
     { name: title, url }
   ];
 }
 
-function structuredData(site, lang, title, url, project) {
+function projectBreadcrumbs(locale, title, url) {
+  return detailBreadcrumbs(locale, locale.projectsLabel, locale.projects, title, url);
+}
+
+function structuredData(site, url, crumbs, description) {
   const context = { "@context": "https://schema.org" };
   const canonical = site.origin + url;
-  if (project) {
+  if (crumbs) {
     return {
       ...context,
       "@type": "BreadcrumbList",
-      itemListElement: projectBreadcrumbs(site.locales[lang], title, url).map((crumb, index) => ({
+      itemListElement: crumbs.map((crumb, index) => ({
         "@type": "ListItem", position: index + 1, name: crumb.name, item: site.origin + crumb.url
       }))
     };
@@ -21,13 +25,18 @@ function structuredData(site, lang, title, url, project) {
   if (url !== site.locales.tr.home) return null;
 
   const organization = site.origin + "/#organization";
+  const email = site.channels.find(channel => channel.id === "uhret-email" && channel.kind === "email"
+    && channel.contact === "community" && channel.publication === "approved");
   return {
     ...context,
     "@graph": [
       {
         "@type": "Organization", "@id": organization, name: site.name, url: canonical,
-        logo: site.origin + site.logo, sameAs: site.channels.filter(channel => ["github", "social"].includes(channel.kind)
-          && channel.publication !== "pending").map(channel => channel.url)
+        logo: site.origin + site.logo, description,
+        ...(email ? { email: email.url.slice("mailto:".length) } : {}),
+        sameAs: site.channels.filter(channel => channel.sameAs === true
+          && ["github", "social"].includes(channel.kind)
+          && ["approved", "baseline"].includes(channel.publication)).map(channel => channel.url)
       },
       {
         "@type": "WebSite", "@id": site.origin + "/#website", name: site.name, url: canonical,
@@ -42,4 +51,4 @@ function jsonForHtml(value) {
   return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
-module.exports = { projectBreadcrumbs, structuredData, jsonForHtml };
+module.exports = { detailBreadcrumbs, projectBreadcrumbs, structuredData, jsonForHtml };

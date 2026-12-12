@@ -1,3 +1,4 @@
+const { detailBreadcrumbs } = require("./seo.cjs");
 const { eventName, eventUrl } = require("./archive-pages.cjs");
 const positions = require("../content/positions.json");
 
@@ -35,6 +36,9 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       title: team.name, description: text.teamDescription.replace("{name}", () => team.name),
       summary: team.description?.[lang], projects: projectItems(team.projectIds), events: eventItems(team.eventIds)
     }]));
+    for (const team of Object.values(teams)) {
+      team.breadcrumbs = detailBreadcrumbs(locale, text.teams, locale.teams, team.name, team.url);
+    }
     const members = Object.fromEntries(Object.values(organization.members).map(member => {
       const roles = organization.roles.organization.filter(role => member.roleIds.includes(role.id));
       const memberships = member.teamMemberships.map(item => ({

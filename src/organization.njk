@@ -11,9 +11,9 @@ permalink: "{{ destination.url }}"
   {% if destination.kind == "profile" or destination.kind == "team" %}
     <nav class="breadcrumbs" aria-label="{{ locale.breadcrumb }}">
       <ol role="list">
-        <li><a href="{{ locale.home }}">{{ locale.homeLabel }}</a></li>
-        <li><a href="{{ locale[destination.section] }}">{{ labels[destination.section] }}</a></li>
-        <li aria-current="page">{{ destination.name }}</li>
+        <li><a href="{{ destination.breadcrumbs[0].url if destination.breadcrumbs else locale.home }}">{{ destination.breadcrumbs[0].name if destination.breadcrumbs else locale.homeLabel }}</a></li>
+        <li><a href="{{ destination.breadcrumbs[1].url if destination.breadcrumbs else locale[destination.section] }}">{{ destination.breadcrumbs[1].name if destination.breadcrumbs else labels[destination.section] }}</a></li>
+        <li aria-current="page">{{ destination.breadcrumbs[2].name if destination.breadcrumbs else destination.name }}</li>
       </ol>
     </nav>
   {% endif %}

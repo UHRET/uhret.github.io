@@ -95,6 +95,7 @@ test("albums share canonical paths across categories and build explicit reverse 
     const pages = new Map(view.pages.map(page => [page.url, page]));
     const locale = locales[lang];
     assert.equal(view.highlight.id, event.id);
+    assert.equal(pages.get(locale.gallery).description, archiveCopy[lang].galleryDescription);
     assert.equal(pages.get(locale.events + event.slug + "/").relatedAlbums.length, 2);
     assert.equal(pages.get(locale.gallery + independent.slug + "/").event, undefined);
     assert.equal(view.projectAlbums.earthsona.length, 2);
@@ -123,7 +124,12 @@ test("album validation rejects removed links, reserved routes and ineligible med
     assert.throws(load, issue);
   }
   writeAlbum({ ...album, publication: "pending" });
-  assert.equal(load().archive.albums.length, 0);
+  const pendingCatalog = load();
+  assert.equal(pendingCatalog.archive.albums.length, 0);
+  const views = Object.fromEntries(organizationPages(pendingCatalog, locales, organizationCopy));
+  for (const [lang, view] of Object.entries(archivePages(pendingCatalog, locales, archiveCopy, views))) {
+    assert.equal(view.pages.find(page => page.kind === "gallery").description, archiveCopy[lang].emptyGallery);
+  }
   writeAlbum(album);
   writeEvent({ ...event, publication: "pending" });
   assert.throws(load, /approved album event publication/);

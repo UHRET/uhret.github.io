@@ -269,6 +269,7 @@ function validateChannels(site) {
   requireField(Array.isArray(site.channels), "channel list");
   const ids = new Set();
   const urls = new Set();
+  const identities = new Set();
   const footerGroups = site.navigation.footerGroups.map(group => group.id);
   for (const channel of site.channels) {
     requireField(isObject(channel) && isText(channel.id) && slugPattern.test(channel.id)
@@ -286,6 +287,23 @@ function validateChannels(site) {
     requireField(["baseline", ...publicationStates].includes(channel.publication)
       && (channel.publication !== "baseline" || ["school", "github", "website-source"].includes(channel.id)),
     "channel publication");
+    if (channel.sameAs === true) {
+      const identity = new URL(channel.url);
+      const external = identity.hostname.includes(".") && !identity.hostname.endsWith(".localhost")
+        && !/^\d[\d.]*$/.test(identity.hostname) && identity.origin !== site.origin;
+      const profilePath = identity.pathname.split("/").filter(Boolean);
+      requireField(external && identity.protocol === "https:" && !identity.port
+        && !identity.search && !identity.hash && profilePath.length
+        && ((channel.kind === "github" && channel.contact === "projects"
+          && identity.hostname === "github.com" && profilePath.length === 1)
+          || (channel.kind === "social" && channel.contact === "social")), "institutional identity URL");
+      requireField(channel.publication === "approved" || channel.publication === "baseline", "identity channel publication");
+      const identityKey = identity.origin + identity.pathname.replace(/\/+$/, "");
+      requireField(!identities.has(identityKey), "unique institutional identity URL");
+      identities.add(identityKey);
+    } else {
+      requireField(channel.sameAs === undefined || channel.sameAs === false, "identity channel selection");
+    }
     ids.add(channel.id);
     urls.add(channel.url);
   }

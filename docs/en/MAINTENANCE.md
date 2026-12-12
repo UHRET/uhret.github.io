@@ -37,6 +37,8 @@ Run `npm run build:synthetic` and `python3 scripts/check.py _synthetic --synthet
 
 Use the [existing project media schema](../content.md#bir-proje-ekle). Record source and rightsholder, cropping and derivatives, credit, website use and public Git redistribution separately. Keep permission evidence and originals outside Git. Check dimensions, alternative text and credit on approved copies.
 
+Directory descriptions live in `src/_data/archiveCopy.json` for events and galleries and `src/_data/organizationCopy.json` for members. The gallery chooses its description from the publication-filtered album list and uses the localized empty message when there are no albums. Organization `sameAs` requires an eligible public channel with confirmed institutional identity and explicit `sameAs: true`. Ordinary contact links follow their own publication state. Team and event detail breadcrumbs share a page-model trail between visible navigation and JSON-LD. Run `npm run check` for production and `python3 scripts/check.py _review --review` for the review build.
+
 ### Gallery images
 
 Keep originals and permission evidence outside Git. Confirm website display and public Git redistribution. For identifiable students, confirm the applicable school, guardian and personal-content permissions. Keep a publishable credit and, where available, a public source.
