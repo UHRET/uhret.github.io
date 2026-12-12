@@ -39,8 +39,9 @@ Use local portraits and logos with dimensions. Keep cards readable when an image
 
 ## v2.2.0
 
-- A gallery, event archive, photo albums and event detail pages.
-- Links between events, projects, teams and gallery entries.
+**W0–W3 · Local candidate.** The bilingual event directory, event pages, gallery, albums and populated category pages are statically generated. Event, project, team and album links come from shared records. NASA Space Apps Challenge 2026 in Bursa is the first real event. Approved photographs can be added through the same content workflow. [Content workflow](../content.md#event-archive-and-gallery)
+
+**W4 + W5 · Content and publication.** Review actual records, photo rights and translations. Deploy to Pages and verify the live site once publication is authorized.
 
 ## v2.3.0
 

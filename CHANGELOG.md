@@ -2,6 +2,11 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.0 · Yerel aday
+
+- İki dilli etkinlik dizini, Bursa etkinlik ayrıntısı ve mevcut proje, üye ve takım sayfalarından bağlantılar.
+- Kategorilere ayrılan albümler, onaylı WebP türevleri ve klavyeyle kullanılan fotoğraf görüntüleyicisi.
+
 ## 2.1.2
 
 - Proje ayrıntılarında ve katalogda çoklu etkinlik desteği, etkinliğe özgü proje üyesi kayıtları ve sade katkı bağlantıları.

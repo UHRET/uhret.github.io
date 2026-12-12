@@ -1,0 +1,121 @@
+{
+  "types": {
+    "hackathon": {
+      "tr": "Hackathon",
+      "en": "Hackathon"
+    },
+    "competition": {
+      "tr": "Yarışma",
+      "en": "Competition"
+    },
+    "conference": {
+      "tr": "Konferans",
+      "en": "Conference"
+    },
+    "workshop": {
+      "tr": "Atölye",
+      "en": "Workshop"
+    },
+    "training": {
+      "tr": "Eğitim",
+      "en": "Training"
+    },
+    "meeting": {
+      "tr": "Toplantı",
+      "en": "Meeting"
+    },
+    "technical-visit": {
+      "tr": "Teknik gezi",
+      "en": "Technical visit"
+    }
+  },
+  "roles": {
+    "participant": {
+      "tr": "Katılımcı",
+      "en": "Participant"
+    },
+    "organizer": {
+      "tr": "Düzenleyen",
+      "en": "Organizer"
+    },
+    "co-organizer": {
+      "tr": "Ortak düzenleyen",
+      "en": "Co-organizer"
+    },
+    "supporter": {
+      "tr": "Destekleyen",
+      "en": "Supporting organization"
+    }
+  },
+  "statuses": {
+    "planned": {
+      "tr": "Yaklaşan",
+      "en": "Upcoming"
+    },
+    "ongoing": {
+      "tr": "Devam ediyor",
+      "en": "Ongoing"
+    },
+    "documented": {
+      "tr": "Tamamlandı",
+      "en": "Completed"
+    },
+    "postponed": {
+      "tr": "Ertelendi",
+      "en": "Postponed"
+    },
+    "cancelled": {
+      "tr": "İptal edildi",
+      "en": "Cancelled"
+    }
+  },
+  "formats": {
+    "physical": {
+      "tr": "Yüz yüze",
+      "en": "In person"
+    },
+    "online": {
+      "tr": "Çevrim içi",
+      "en": "Online"
+    },
+    "hybrid": {
+      "tr": "Hibrit",
+      "en": "Hybrid"
+    }
+  },
+  "categories": {
+    "hackathons": {
+      "slug": "hackathons",
+      "label": {
+        "tr": "Hackathonlar",
+        "en": "Hackathons"
+      },
+      "description": {
+        "tr": "UHRET’in katıldığı hackathonlardan fotoğraf albümleri.",
+        "en": "Photo albums from hackathons involving UHRET."
+      }
+    },
+    "workshops": {
+      "slug": "workshops",
+      "label": {
+        "tr": "Atölyeler",
+        "en": "Workshops"
+      },
+      "description": {
+        "tr": "UHRET atölyelerinden fotoğraf albümleri.",
+        "en": "Photo albums from UHRET workshops."
+      }
+    },
+    "community": {
+      "slug": "community",
+      "label": {
+        "tr": "Topluluk",
+        "en": "Community"
+      },
+      "description": {
+        "tr": "UHRET topluluğunun birlikte geçirdiği zamanlardan albümler.",
+        "en": "Photo albums from the UHRET community."
+      }
+    }
+  }
+}

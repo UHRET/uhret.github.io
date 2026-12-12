@@ -2,6 +2,11 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.0 · Local candidate
+
+- Bilingual event directory, the Bursa event page and links from existing project, member and team pages.
+- Category-based albums, approved WebP derivatives and a keyboard-accessible photo viewer.
+
 ## 2.1.2
 
 - Multiple event contexts on project pages and in the catalogue, explicit event project rosters and simpler contribution links.

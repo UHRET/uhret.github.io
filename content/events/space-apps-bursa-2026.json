@@ -1,5 +1,12 @@
 {
   "id": "space-apps-bursa-2026",
+  "slug": "space-apps-bursa-2026",
+  "roles": ["participant"],
+  "format": "physical",
+  "summary": {
+    "tr": "UHRET, Bursa’daki NASA Space Apps Challenge’a topluluk olarak katıldı.",
+    "en": "UHRET took part in the NASA Space Apps Challenge in Bursa as a community."
+  },
   "kind": "hackathon",
   "name": "NASA Space Apps Challenge 2026",
   "location": "Arena Okulları, Nilüfer, Bursa",

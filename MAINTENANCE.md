@@ -37,6 +37,22 @@ Sentetik üye sayfalarını ayrı incelemek için `npm run build:synthetic` ve `
 
 Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan. Kaynak ve hak sahibi, kırpma ve türevler, kredi, kamusal site ve Git deposunda dağıtım kapsamlarını ayrı kaydet. Onay kanıtı ve orijinal dosyalar depo dışında kalır. İzinli kopyalarda tarayıcı boyutlarını, alt metni ve atfı denetle.
 
+### Galeri görselleri
+
+Özgün dosyaları ve izin kanıtını depo dışında tut. Fotoğrafın site gösterimi ve kamusal Git dağıtımı kapsamını, tanınabilir öğrenciler için okul, veli ve kişisel içerik izinleriyle birlikte teyit et. Yayımlanabilir kredi ve gerekliyse kamusal kaynak kaydını sakla. Albümdeki her fotoğraf için küçük resimler ve sınırlı büyük WebP türevi üret.
+
+Aşağıdaki örnekte her türevi özgün fotoğraftan üretmek için aynı komutu `320x320>`, `640x640>` ve `1600x1600>` sınırlarıyla ayrı ayrı kullan. Daha küçük kaynaklarda yalnızca gerçek boyutu birbirinden farklı türevleri sakla. Büyük türevin en az bir küçük resmi olmalı.
+
+```sh
+magick '/özel/orijinal.jpg[0]' -auto-orient -colorspace sRGB -alpha off -strip \
+  -resize '640x640>' -quality 78 '/özel/inceleme/foto-640.webp'
+magick identify -format '%w %h\n' '/özel/inceleme/foto-640.webp'
+```
+
+Küçük resim başına 64 KiB, büyük görsel başına 320 KiB sınırını koru. Gerekirse kaliteyi veya piksel sınırını düşür ve gerçek boyutları kayda geçir. Albüm görünümünde fotoğraf oranı korunur. Kapak kırpması için uygun bir kare seç. Sadece onaylı türevleri `src/assets/gallery/<album-id>/` altına al. Derleme tek kareli, ek metadata bloğu taşımayan WebP’leri kabul eder. Albümü ve çevirileri üretim çıktısında doğrula. [Albüm kaydı](docs/content.md#etkinlik-arşivi-ve-galeri)
+
+Sentetik inceleme için ImageMagick ile `npm run build:archive-review -- /mutlak/yol/yeni-dizin` çalıştır. `python3 scripts/check.py <yeni-dizin>/site --review --archive-fixture <yeni-dizin>/fixture` ile denetle. Artifaktı yalnızca loopback üzerinden aç.
+
 ### Okul fotoğrafı
 
 Okul fotoğrafı için fotoğrafçıdan ve okulun yetkili temsilcisinden dosya bazında izin al. Yüz, plaka ve başka tanımlayıcıları kadraj dışında tut. Özgün dosyayı çevrimdışı sakla. Görsel yönünü uygula, GPS dahil EXIF, XMP ve IPTC içermeyen WebP varyantları dışa aktar ve çıktıyı metadata denetleyicisiyle kontrol et.

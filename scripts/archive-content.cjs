@@ -1,0 +1,178 @@
+const { existsSync, readdirSync, readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const { isDate, isHttps, isObject, isText, readRecord, referenceIds, requireField, slugPattern,
+  validateIdentity } = require("./content-validation.cjs");
+
+const lifecycle = ["planned", "ongoing", "documented", "postponed", "cancelled"];
+const bilingual = value => isObject(value) && isText(value.tr) && isText(value.en);
+const isSlug = value => typeof value === "string" && slugPattern.test(value);
+const isTime = value => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+const ordered = (start, end) => end === undefined || isDate(end) && start <= end;
+
+function dates(record, context) {
+  requireField(isDate(record.startOn) && ordered(record.startOn, record.endOn), context + " dates");
+}
+
+function timezone(value) {
+  if (!isText(value) || !/^(UTC|GMT|[a-z_+-]+(?:\/[a-z0-9_+-]+)+)$/i.test(value)) return false;
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function validateEvent(event, definitions) {
+  requireField(isText(event.name) && (event.title === undefined || bilingual(event.title)), "event name and translated title");
+  dates(event, "event");
+  requireField(lifecycle.includes(event.status)
+    && isDate(event.statusOn), "event status and status date");
+  if (event.status === "documented") {
+    // Reject future verification without changing the explicit lifecycle used for rendering.
+    const today = new Date().toISOString().slice(0, 10);
+    requireField((event.endOn ?? event.startOn) <= event.statusOn && event.statusOn <= today,
+      "documented event verification date");
+  }
+  requireField(["approved", "pending"].includes(event.publication), "event publication");
+  requireField(bilingual(event.summary), "event bilingual summary");
+  for (const field of ["description", "eligibility", "fees", "results", "organizer", "venue", "city"]) {
+    requireField(event[field] === undefined || bilingual(event[field]), "event bilingual " + field);
+  }
+  requireField(event.location === undefined || isText(event.location) || bilingual(event.location), "event location");
+  for (const field of ["source", "registrationUrl", "verificationSource"]) {
+    requireField(event[field] === undefined || isHttps(event[field]), "event " + field);
+  }
+  requireField(event.status !== "documented" || event.source || event.verificationSource, "documented event verification source");
+  requireField(event.registrationDeadline === undefined || isDate(event.registrationDeadline), "event registration deadline");
+  requireField(event.program === undefined || Array.isArray(event.program) && event.program.length > 0
+    && event.program.every(bilingual), "event bilingual program");
+  requireField(Object.hasOwn(definitions.types, event.kind), "event type");
+  requireField(event.format === undefined || Object.hasOwn(definitions.formats, event.format), "event format");
+  referenceIds(event.roles, role => Object.hasOwn(definitions.roles, role), "event UHRET roles");
+  requireField(event.roles.length > 0 && !(event.roles.includes("organizer") && event.roles.includes("co-organizer")),
+    "event UHRET role combination");
+  requireField(event.timeZone === undefined || timezone(event.timeZone), "event timezone");
+  requireField(event.startTime === undefined || isTime(event.startTime) && event.timeZone, "event start time and timezone");
+  requireField(event.endTime === undefined || isTime(event.endTime) && event.timeZone
+    && (!event.startTime || (event.endOn ?? event.startOn) > event.startOn || event.startTime <= event.endTime), "event end time");
+}
+
+function archiveDefinitions(content) {
+  // Small isolated legacy catalogue tests can omit the standalone taxonomy.
+  const path = join(content, "archive-taxonomy.json");
+  const definitions = readRecord(existsSync(path) ? path : join(__dirname, "../content/archive-taxonomy.json"), value => value);
+  for (const field of ["types", "roles", "statuses", "formats"]) {
+    requireField(isObject(definitions[field]) && Object.entries(definitions[field]).every(([id, label]) =>
+      isSlug(id) && bilingual(label)), "archive taxonomy " + field);
+  }
+  const slugs = new Set();
+  requireField(isObject(definitions.categories), "gallery categories object");
+  for (const status of lifecycle) {
+    requireField(Object.hasOwn(definitions.statuses, status), "archive lifecycle definition " + status);
+  }
+  for (const [id, category] of Object.entries(definitions.categories)) {
+    requireField(isSlug(id) && isObject(category) && isSlug(category.slug) && !slugs.has(category.slug)
+      && bilingual(category.label) && bilingual(category.description), "gallery category " + id + " fields or duplicate slug");
+    slugs.add(category.slug);
+  }
+  return definitions;
+}
+
+function archiveFiles(directory) {
+  return existsSync(directory) ? readdirSync(directory).filter(file => file.endsWith(".json"))
+    .sort().map(file => join(directory, file)) : [];
+}
+
+function routeSlug(record, slugs, context, reserved = []) {
+  requireField(isSlug(record.slug) && !reserved.includes(record.slug), context + " route slug");
+  requireField(!slugs.has(record.slug), "duplicate " + context + " slug: " + record.slug);
+  slugs.add(record.slug);
+}
+
+function validateImage(image, id, max, fixture) {
+  const folder = fixture ? "fixture-gallery" : "gallery";
+  requireField(isObject(image) && typeof image.src === "string"
+    && new RegExp("^/assets/" + folder + "/" + id + "/[a-z0-9]+(?:-[a-z0-9]+)*\\.webp$").test(image.src)
+    && [image.width, image.height].every(size => Number.isInteger(size) && size > 0 && size <= max),
+    "album " + id + " WebP derivative path and dimensions");
+}
+
+function loadAlbums(content, fixture, definitions, events, teams, projects) {
+  const ids = new Set();
+  const slugs = new Set();
+  const albums = archiveFiles(join(content, "albums")).concat(fixture ? archiveFiles(join(fixture, "albums")) : []);
+  return albums.map(path => readRecord(path, (album, id) => {
+    const synthetic = Boolean(fixture && path.startsWith(join(fixture, "albums") + "/"));
+    requireField(isObject(album), "album object");
+    validateIdentity(album.id, id, ids, "album id");
+    requireField(id.startsWith("fixture-") === synthetic, "album fixture prefix");
+    routeSlug(album, slugs, "album", ["kategori", "category"]);
+    requireField(album.slug.startsWith("fixture-") === synthetic, "album fixture slug prefix");
+    requireField(bilingual(album.title), "album bilingual title");
+    for (const field of ["summary", "description"]) {
+      requireField(album[field] === undefined || bilingual(album[field]), "album bilingual " + field);
+    }
+    dates(album, "album");
+    requireField(["approved", "pending"].includes(album.publication), "album publication");
+    referenceIds(album.categoryIds, key => Object.hasOwn(definitions.categories, key), "album categories");
+    requireField(album.categoryIds.length > 0, "album categories");
+    requireField(album.eventId === undefined || events.has(album.eventId), "album event reference");
+    requireField(album.eventId === undefined || album.publication !== "approved"
+      || events.get(album.eventId).publication === "approved", "approved album event publication");
+    referenceIds(album.teamIds ?? [], key => Object.hasOwn(teams, key), "album teams");
+    referenceIds(album.projectIds ?? [], key => projects.has(key), "album projects");
+    requireField(album.publication !== "approved" || (album.projectIds ?? []).every(key =>
+      projects.get(key).publication === "approved"), "approved album project publication");
+    requireField(Array.isArray(album.photos), "album photos");
+    const files = new Set();
+    for (const photo of album.photos) {
+      requireField(isObject(photo) && isSlug(photo.id) && ["approved", "pending"].includes(photo.publication), "album photo identity and publication");
+      requireField(bilingual(photo.alt) && (photo.caption === undefined || bilingual(photo.caption)), "photo bilingual alt and caption");
+      requireField(isText(photo.credit) && (photo.source === undefined || isHttps(photo.source)), "photo credit and public source");
+      validateImage(photo.display, id, 1600, synthetic);
+      requireField(Array.isArray(photo.thumbnails) && photo.thumbnails.length > 0, "photo thumbnails");
+      let lastWidth = 0;
+      for (const image of photo.thumbnails) {
+        validateImage(image, id, 800, synthetic);
+        requireField(image.width > lastWidth && image.width < photo.display.width
+          && Math.abs(image.height - image.width * photo.display.height / photo.display.width) <= 1,
+        "photo thumbnail ordering, size or aspect ratio");
+        lastWidth = image.width;
+      }
+      for (const image of [photo.display, ...photo.thumbnails]) {
+        requireField(!files.has(image.src), "duplicate album image path: " + image.src);
+        files.add(image.src);
+      }
+    }
+    referenceIds(album.photos.map(photo => photo.id), () => true, "album photos");
+    const photos = album.photos.filter(photo => photo.publication === "approved");
+    const cover = photos.find(photo => photo.id === album.coverId);
+    requireField(album.publication !== "approved" || cover, "approved album cover must reference an eligible photo");
+    return { ...album, photos, cover, synthetic };
+  })).filter(album => album.publication === "approved");
+}
+
+// Accept only a single still-image payload with no EXIF, XMP, ICC, animation or trailing data.
+function validateGalleryWebp(file, image, isThumbnail) {
+  const bytes = readFileSync(file);
+  const tag = (offset, length) => bytes.toString("ascii", offset, offset + length);
+  const validHeader = bytes.length >= 26 && tag(0, 4) === "RIFF" && tag(8, 4) === "WEBP"
+    && bytes.readUInt32LE(4) + 8 === bytes.length;
+  requireField(validHeader, "gallery WebP header: " + image.src);
+  const length = bytes.readUInt32LE(16);
+  requireField(20 + length + length % 2 === bytes.length && bytes.length <= (isThumbnail ? 64 : 320) * 1024,
+    "gallery WebP metadata, chunks or byte budget: " + image.src);
+  let dimensions;
+  if (tag(12, 4) === "VP8 " && length >= 10 && !(bytes[20] & 1)
+      && bytes.subarray(23, 26).toString("hex") === "9d012a") {
+    dimensions = [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  }
+  if (tag(12, 4) === "VP8L" && length >= 5 && bytes[20] === 0x2f) {
+    const bits = bytes.readUInt32LE(21);
+    dimensions = [1 + (bits & 0x3fff), 1 + ((bits >>> 14) & 0x3fff)];
+  }
+  requireField(dimensions?.[0] === image.width && dimensions[1] === image.height, "gallery WebP dimensions: " + image.src);
+}
+
+module.exports = { archiveDefinitions, archiveFiles, loadAlbums, routeSlug, validateEvent, validateGalleryWebp };

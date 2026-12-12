@@ -21,7 +21,7 @@ Varlıkların kökeni, lisansları ve izinleri [marka ve hak envanterinde](../BR
 | `links` | Zorunlu dizi. Öğe alanları `type` (`repository`, `fork`, `demo`, `source`, `documentation`), `label` (ortak metin veya `{tr, en}`) ve HTTPS `url`. Başlıca erişim bağlantısına bir kez `primary: true` ekle. Eski demo kayıtlarında ilk demo bu eylem olarak kullanılır. Diğer bağlantılar kaynaklar bölümünde görünür. `demo` tarayıcıda açılan demolar içindir. İndirilebilir demo deposuna `repository` kullan. Teknik veya lisans iddiası için mümkünse incelenen sürümdeki kaynak dosyasına bağla. |
 | `category`, `technologies`, `codeLicense` | İsteğe bağlı. `category`: `research`, `educational`, `visualNovel`. Teknolojiler metin dizisi, doğrulanmış yazılım lisansı metindir. Sadece proje belgesinden bilinen teknolojileri açıklamada belgeye atfet. |
 | `publishedOn` | Biliniyorsa `YYYY-MM-DD`. |
-| `event` | Varsa `content/events/<id>.json` kaydına referans. Kayıtta dosya adıyla eşleşen `id` (`independent` katalog için ayrılmıştır), `name`, `location`, `startOn`, `endOn`, HTTPS `source`, `status`, `statusOn` ve `publication` bulunur. Tarihler `YYYY-MM-DD` biçimindedir. İsteğe bağlı `kind`, etkinliğin türünü belirtir. Tamamlanmış katılımı `status: "documented"` ile ve etkinlik bitiminden önce olmayan teyit tarihiyle kaydet. Teyit kanıtını yayın sorumlusuyla doğrula. Yayıma uygun bir projenin bağlı etkinliği de onaylı olmalıdır. |
+| `event` | Varsa `content/events/<id>.json` kaydına referans. Birden çok etkinlik için aşağıdaki arşiv iş akışına bak. Yayıma uygun projenin bağlı etkinlikleri de onaylı olmalıdır. |
 | `media` | Varsa `publication: "approved"`, `src/assets/projects/` altında izinli AVIF, GIF, JPEG, PNG veya WebP dosyası, `src` alanında `/assets/projects/…` URL’si, `width`, `height`, `credit`, HTTPS `source`, `alt.tr` ve İngilizce ayrıntıda `alt.en`. Dekoratif görselde bilinçli olarak boş alt metin kullanılır. İsteğe bağlı `variants`, aynı görselin daha dar kopyaları için benzersiz `{src, width}` değerleri alır. Varyantların en-boy oranı ana görselle aynı olmalı. En geniş, 360 px veya daha dar varyant dizinde gecikmeli yüklenen küçük resim olarak kullanılır. Ana sayfa küçük resim yüklemez. Onaysız görseli web ağacının dışında incele. Derlemeye yalnızca gösterilen kayıtlara bağlı, izinli proje varlıkları kopyalanır. |
 
 Çalışan bir örnek için [EarthSona proje kaydına](../content/projects/earthsona.json) bakın. Testlere ayrılan `fixture` alanı gerçek proje kayıtlarında kullanılmaz.
@@ -67,6 +67,28 @@ Kamusal etkinlik kaydına yalnızca yayın kapsamı teyitli `registrations` öğ
 | Görevler ve katılım | `roleIds`, her takım için `{teamId, role, status}`, `projectIds`, `eventIds` |
 | İsteğe bağlı içerik | `bio.tr`, `bio.en`, `links.github`, `links.portfolio`, onaylı portre ve alternatif metin |
 | İsteğe bağlı takım içeriği | Takım kimliği, iki dilli kısa açıklama, onaylı logo, kaynakla doğrulanmış durum ve bağlantılar |
+
+## Etkinlik arşivi ve galeri
+
+Her etkinlik `content/events/<id>.json` dosyasında tutulur. `id` dosya adıyla eşleşir ve ilişkileri taşır. `slug`, iki dildeki sayfa adresidir. Ortak görünen ad için `name`, çevrilen adlar için ayrıca `title: {tr, en}` kullan. `summary` iki dilde zorunlu, `description` isteğe bağlıdır. Tür `kind` ile, UHRET’in doğrulanmış rolü `roles` ile kaydedilir. `content/archive-taxonomy.json` dosyasındaki türler ve galerinin kategori etiketleri şablon değişikliği olmadan genişletilebilir.
+
+| İş | Kayda yazılacaklar |
+|---|---|
+| Tamamlanan etkinlik ekle | [Bursa kaydındaki](../content/events/space-apps-bursa-2026.json) gibi `status: "documented"`, etkinlik bitiminden önce olmayan doğrulama tarihi `statusOn`, resmî `source` veya kamusal `verificationSource` ve doğrulanmış `roles` ekle. |
+| Haricî etkinliği duyur | `status: "planned"`, `roles: ["participant"]`, `startOn` ve biliniyorsa `endOn`, `organizer` ve `registrationUrl` gir. Durum, tamamlanmış katılım ifadesi veya sayaç artışı üretmez. |
+| UHRET’in etkinliğini ekle | `roles: ["organizer"]` ve `organizer: {"tr":"UHRET","en":"UHRET"}` kullan. Ortak düzenleme ve belgeye dayanan destek için sırasıyla `co-organizer` ve `supporter` kullan. |
+| Durumu güncelle | Devam ediyorsa `ongoing`, ertelendiyse `postponed`, iptal edildiyse `cancelled` ve teyit günü `statusOn` kullan. Tarih geçince durum kendiliğinden değişmez. Sadece doğrulanmış yeni tarih ve kayıt bilgilerini gir. |
+| Bir projeyi iki etkinliğe bağla | Projede ana `event` kimliğini koru, ikinci kimliği `additionalEventIds` dizisine ekle. Varsa her etkinlik sürümünü `eventVersions` içinde kimlikle eşle. Katılımcının gerçek proje kaydını ilgili etkinliğin `registrations[].projectIds` dizisine ekle. |
+
+Tarihler `YYYY-MM-DD`, saatler `HH:MM` kullanır. Saat eklersen `timeZone` için örneğin `Europe/Istanbul` yaz. Varsa `format` değeri `physical`, `online` veya `hybrid` olur. `venue`, `city`, `organizer`, `fees`, `eligibility` ve `results` iki dillidir. `program` iki dilli satır dizisidir. `source`, `verificationSource` ve `registrationUrl` HTTPS kullanır. `registrationDeadline` tarih biçimindedir. Kayıtlar ve takım ilişkileri isteğe bağlıdır.
+
+Bir albüm için `content/albums/<id>.json` oluştur. Örneğin `atolye-2027.json` içinde `id: "atolye-2027"`, sayfa için `slug: "elektronik-atolyesi"`, `title: {tr, en}`, `startOn`, `categoryIds: ["workshops", "community"]`, `photos`, `coverId` ve `publication` kullan. İsteğe bağlı `endOn`, `summary` ve `description` ekleyebilirsin. Bağımsız albümde `eventId` yoktur. Bir etkinliğe birden çok albüm bağlamak için her albüme aynı `eventId` yaz. Yalnız belgeli bağı olan takımları `teamIds`, projeleri `projectIds` ile ekle. Ters bağlantıları site üretir.
+
+Yeni kategori için `archive-taxonomy.json` içindeki `categories` haritasına benzersiz anahtar ve `{slug, label: {tr, en}, description: {tr, en}}` ekle. Bu anahtarı albümde kullan. Kategori, ilk onaylı albümüyle iki dilde görünür.
+
+`photos` dizisindeki her öğe `id`, `publication`, iki dilli `alt`, `credit`, `display: {src, width, height}` ve genişliğe göre artan `thumbnails: [{src, width, height}]` kullanır. `caption` varsa iki dilli, kamusal `source` varsa HTTPS olmalıdır. `coverId` onaylı bir fotoğrafın kimliğidir. Fotoğraf sırası dizi sırasıdır. [Görsel işleme ve izinler](../MAINTENANCE.md#galeri-görselleri)
+
+Yeni kayıt ve görselleri özel çalışma alanında hazırla. Site ve kamusal Git kullanımı onaylandığında `publication: "approved"` yap. Bir fotoğrafı kaldırırken kaydını ve artık kullanılmayan türevleri çıkar, gerekirse yeni `coverId` seç. Albüm geri çekilince türetilmiş bağlantıları ve varsa boşalan kategori sayfalarını derleme kaldırır. Etkinliği geri çekerken bağlı proje ve albümlerdeki ilişkileri güncelle, onaylı üye referanslarını ve gerekiyorsa etkinliğe özel kadro ilişkilerini temizle. Kayıt silmeden önce diğer dosyalardaki kimlik referanslarını ara. Eksik veya yayıma uygun olmayan zorunlu ilişkiler derlemeyi durdurur.
 
 ## Kurumsal içerik ve kanallar
 
@@ -156,3 +178,25 @@ Use `id` for relationships, a unique ASCII `slug` for the profile URL and `name`
 Örneğin `"event": "first-event", "additionalEventIds": ["second-event"]` ilk dönem bilgisini korur ve projeyi iki katalog grubunda gösterir. İsteğe bağlı `eventVersions` haritası etkinlik kimliğini doğrulanmış sürüm metnine bağlar. Etkinlik kaydında `projectIds` yalnızca kişinin o etkinlikte doğrulanmış projelerini içerir.
 
 For example, `"event": "first-event", "additionalEventIds": ["second-event"]` preserves the initial period and lists the project in both catalogue groups. Optional `eventVersions` maps event IDs to documented version labels. A registration’s `projectIds` lists only projects verified for that participant at that event.
+
+## Event archive and gallery
+
+Create an event at `content/events/<id>.json`. The stable `id` matches the filename. The separate `slug` sets both public URLs. Give it a shared `name`, optional translated `title: {tr, en}`, required bilingual `summary` and optional bilingual `description`. Use a `kind` from `archive-taxonomy.json` and explicit `roles` for UHRET’s involvement.
+
+| Task | Record change |
+|---|---|
+| Add a completed event | Follow the [Bursa record](../content/events/space-apps-bursa-2026.json). Use `documented`, set `statusOn` on or after the end date and include an official `source` or public `verificationSource`. Confirm UHRET’s role. |
+| Announce an outside event | Use `planned`, `roles: ["participant"]`, `startOn` and the confirmed optional organizer or registration information. |
+| Add a UHRET event | Use `roles: ["organizer"]` and `organizer: {"tr":"UHRET","en":"UHRET"}`. Use `co-organizer` for a jointly organized event or `supporter` for documented support. |
+| Update a status | Set `ongoing`, `postponed` or `cancelled` with the verification date in `statusOn`. Update dates and registration information as confirmed. Calendar changes never establish completed attendance. |
+| Link a project to two events | Keep its primary `event`, add the other ID to `additionalEventIds`, and add any verified `eventVersions` by ID. Use the relevant event’s `registrations[].projectIds` for individual project participation. |
+
+Dates use `YYYY-MM-DD`. For times, use `HH:MM` and a timezone such as `Europe/Istanbul`. Optional `format` values are `physical`, `online` and `hybrid`. Use bilingual values for `venue`, `city`, `organizer`, `fees`, `eligibility` and `results`, and bilingual rows for `program`. The optional `registrationDeadline` uses the date format. Use HTTPS for public sources and registration links.
+
+Create an album at `content/albums/<id>.json`. For example use `id: "atolye-2027"`, `slug: "elektronik-atolyesi"`, `title: {tr, en}`, `startOn`, `categoryIds: ["workshops", "community"]`, `photos`, `coverId` and `publication`. You can add `endOn`, `summary` or `description`. Omit `eventId` for an independent album. To link several albums to one event, give each album the same `eventId`. Use `teamIds` and `projectIds` for documented associations. The build derives the reverse links.
+
+To add a category, give it a unique key and `{slug, label: {tr, en}, description: {tr, en}}` under `categories` in `content/archive-taxonomy.json`. Refer to the key in an album. Categories get two pages once they have an approved album.
+
+Each ordered photo entry has `id`, `publication`, bilingual `alt`, `credit`, `display: {src, width, height}` and `thumbnails: [{src, width, height}]` in increasing width order. Optional `caption` is bilingual and optional public `source` uses HTTPS. The `coverId` identifies an approved photo. [Gallery media workflow](en/MAINTENANCE.md#gallery-images)
+
+Review new records and rights privately before setting `publication: "approved"`. To withdraw a photo, remove its entry and unused derivatives and choose a new cover if necessary. Withdrawing an album removes derived links and any category left empty. When withdrawing or deleting an event, update dependent projects, albums and approved member references. Check the event’s roster links too. The build reports broken and ineligible references.

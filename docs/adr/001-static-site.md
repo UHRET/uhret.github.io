@@ -23,6 +23,8 @@ Yalnız `src/` şablonları işlenir. Ortak web varlıkları `scripts/public-ass
 
 Üye ve takım sayfaları için ilişki verisi derleme sırasında `catalog.organization` altında üretilir. Yayıma uygun veriler ve ters ilişkiler aynı kaynaklardan türetilir. [İçerik sözleşmesi](../content.md#üyeler-takımlar-ve-ilişkiler)
 
+Etkinlik arşivi ve galeri için `catalog.archivePages`, aynı kataloğu dil ve rota bazında sunar. Yalnız dolu kategoriler sayfa üretir. Albümde ilk küçük resim öncelikli yüklenir ve mevcut ilk yük bütçesine dahildir. Diğer küçük resimler ve katalog kapakları gecikmeli yüklenir. Büyük türev yalnız bağlantı açıldığında istenir. Filtreler ve görüntüleyici ilgili rotalarda çalışır. [Arşiv içerik sözleşmesi](../content.md#etkinlik-arşivi-ve-galeri)
+
 ## Performans bütçesi
 
 Soğuk ilk yük, üstbilgiler hariç. JS sınırı rotadaki ilk çalıştırılabilir dosyaların toplamına uygulanır. HTML, CSS, JS ve metinsel SVG için dosya başına yerel gzip seviye 6 kullanılır. WOFF2 ve sıkıştırılmış medya dosya boyutuyla sayılır.
@@ -45,6 +47,8 @@ Sabit mobil ağ ve CPU profiliyle önbelleksiz üç çalıştırmanın medyanın
 Eleventy builds static HTML from Nunjucks templates and JSON records. See the directory table above for file locations. In particular, `content/` holds projects, teams, events, members, roles and statistics, `src/_data/` holds navigation and localized copy, and `src/_includes/` holds shared layouts and components. `scripts/public-assets.json` lists shared files copied into the output. Approved project images are copied from their records.
 
 The build exposes approved organization records and their derived relationships through `catalog.organization`. [Content contract](../content.md#members-teams-and-relationships)
+
+Archive pages use the same static catalog projection and shared localized layout. Populated categories have their own pages. The first album thumbnail is prioritized within the existing initial-load budget. Later album thumbnails and gallery covers are lazy loaded. Display derivatives load when explicitly opened. [Archive content contract](../content.md#event-archive-and-gallery)
 
 The generated pages work with JavaScript disabled. Theme, homepage orbit, catalog filters and Snake load at their respective entry points. Light and dark choices are stored under `uhret-theme` in the browser. System mode clears the preference.
 
