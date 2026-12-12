@@ -18,6 +18,5 @@
   <meta property="og:image:height" content="{{ social.height }}">
   <meta property="og:image:alt" content="{{ locale.sharingImageAlt }}">
   <meta name="twitter:card" content="summary_large_image">
-  {% set crumbs = (locale | projectBreadcrumbs(title, page.url)) if entry else (destination.breadcrumbs or archivePage.breadcrumbs) %}
-  {% set schema = site | structuredData(page.url, crumbs, description) %}
+  {% set crumbs = (locale | projectBreadcrumbs(title, page.url)) if entry else (destination.breadcrumbs or archivePage.breadcrumbs) %}{% set schema = site | structuredData(page.url, crumbs, description) %}
   {% if schema %}<script type="application/ld+json">{{ schema | jsonForHtml | safe }}</script>{% endif %}
