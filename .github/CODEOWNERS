@@ -1,0 +1,26 @@
+# Repository maintainers for contribution, build and publication boundaries.
+/.github/ @grassified @Efeatagul
+/AGENTS.md @grassified @Efeatagul
+/docs/en/AGENTS.md @grassified @Efeatagul
+/SECURITY.md @grassified @Efeatagul
+/docs/en/SECURITY.md @grassified @Efeatagul
+/MAINTENANCE.md @grassified @Efeatagul
+/docs/en/MAINTENANCE.md @grassified @Efeatagul
+/docs/publication.md @grassified @Efeatagul
+/docs/pages-release.md @grassified @Efeatagul
+/docs/pages-release.yml.example @grassified @Efeatagul
+/docs/content.md @grassified @Efeatagul
+/docs/platform-handoff.md @grassified @Efeatagul
+/.nvmrc @grassified @Efeatagul
+/CNAME @grassified @Efeatagul
+/eleventy*.cjs @grassified @Efeatagul
+/package.json @grassified @Efeatagul
+/package-lock.json @grassified @Efeatagul
+/scripts/ @grassified @Efeatagul
+/content/ @grassified @Efeatagul
+/src/_data/ @grassified @Efeatagul
+/src/archive* @grassified @Efeatagul
+/src/organization* @grassified @Efeatagul
+/src/_includes/archive-* @grassified @Efeatagul
+/src/_includes/event-components.njk @grassified @Efeatagul
+/src/_includes/organization-components.njk @grassified @Efeatagul

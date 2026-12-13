@@ -41,16 +41,18 @@ Use local portraits and logos with dimensions. Keep cards readable when an image
 
 Bilingual event archive, NASA Space Apps Challenge 2026 in Bursa, and gallery infrastructure. The gallery remains empty until photographs with the required permissions are available. [Content workflow](../content.md#event-archive-and-gallery)
 
-## v2.2.1
+## v2.2.1 · Released
 
-- Upcoming event records and approved media as it becomes available.
+SEO and institutional digital identity release. Updates metadata to reflect published content and improves verified institutional structured data. [Changelog](CHANGELOG.md)
 
-## v2.3.0
+## v2.2.2 · Planned
 
-- An expanded community history and historical records.
+Event and content updates. Add gallery media only when the required permissions are in place.
 
-## Exploration · UHRET Academy or UHRET Arena
+## v2.3.0 · Planned
 
-Competitive programming sites and Ulusiber CTF Arena could inform a future learning platform. Possibilities include accounts and private progress dashboards, programming and algorithm problems, Linux, Git, web, robotics and electronics exercises, and isolated, authorized educational CTF challenges. Server-validated XP and learning ranks, optional leaderboards, badges and community rewards are also worth exploring.
+UHRET community history and verified historical records.
 
-Learning ranks stay separate from organizational roles, membership eligibility, captaincy and administrative privileges. The existing website remains static. A future platform could use its own backend and data store. Planning would cover student privacy, authentication and authorization, server-side scoring, duplicate-award and abuse prevention, challenge isolation, operating costs and maintenance. The name and implementation remain exploratory.
+## UHRET Platform · P0 plan
+
+Independent architecture feasibility and a development project that runs in parallel with the website. [Platform handoff](../platform-handoff.md#english)
