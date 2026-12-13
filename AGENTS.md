@@ -9,3 +9,4 @@
 - [Yayın](docs/publication.md) ve [medya](MAINTENANCE.md#medya) kapılarını uygula. Öğrenci verisi, özel belge, onay kanıtı, korumalı inceleme çıktısı ve erişim bilgilerini Git ve kamusal artefakt dışında tut. Yeni izleme ve depolama için kapsam ve onay gerekir.
 - Commit ve uzak işlemler için o değişikliğe yetkili katkıcının kendi kimliğini kullan. Commit yazarı, committer ve uzak hesap kimliğini doğrula. Global Git ayarlarını değiştirme, başkasının kimliğini kullanma veya paylaşılan geçmişi yetkisiz yeniden yazma.
 - Rutin içerik ve sürümleri yetkili bakımcı onaylayabilir. Dağıtım, push, birleştirme, etiket, release, Pages ve DNS işlemleri açık yetki gerektirir. Kimlik bilgilerini çıktı, örnek veya commit’e koyma. [Bakım](MAINTENANCE.md) · [İlk yayın ve geri alma](docs/pages-release.md)
+- Platform geliştirmesi, üyelik sistemleri, eğitimler, XP, sıralamalar veya Arena ile ilgili çalışmalardan önce [Platform handoff belgesini](docs/platform-handoff.md) oku.

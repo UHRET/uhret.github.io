@@ -41,16 +41,18 @@ Portre ve logolar için boyutlu, yerel görseller ve görsel olmadığında meti
 
 İki dilli etkinlik arşivi, Bursa NASA Space Apps Challenge 2026 kaydı ve galeri altyapısı. Galeri, gerekli izinleri alınmış fotoğraflar sağlanana kadar boş kalır. [İçerik iş akışı](docs/content.md#etkinlik-arşivi-ve-galeri)
 
-## v2.2.1
+## v2.2.1 · Yayımlandı
 
-- Yaklaşan etkinliklerin kayıtları ve uygun olduğunda yayın onayı alınmış görseller.
+SEO ve kurumsal dijital kimlik sürümü. Canlı içeriği yansıtan meta açıklamaları ve doğrulanmış kurumsal yapılandırılmış verileri günceller. [Sürüm notları](CHANGELOG.md)
 
-## v2.3.0
+## v2.2.2 · Planlanan
 
-- Topluluk tarihçesinin genişletilmesi ve geçmiş kayıtların eklenmesi.
+Etkinlik ve içerik güncellemeleri. Galeriye yalnız gerekli izinleri alınmış medya eklenir.
 
-## Keşif · UHRET Academy veya UHRET Arena
+## v2.3.0 · Planlanan
 
-Olası bir öğrenme platformu için rekabetçi programlama siteleri ve Ulusiber CTF Arena örnek alınabilir. Hesaplar ve özel ilerleme panoları, algoritma ve programlama soruları, Linux, Git, web, robotik ve elektronik alıştırmaları ile izole ve yetkili eğitim amaçlı CTF çalışmaları değerlendirilebilir. Sunucunun doğruladığı XP ve öğrenme seviyeleri, isteğe bağlı sıralamalar, başarı rozetleri ve topluluk ödülleri de değerlendirilebilir.
+UHRET tarihçesi ve doğrulanmış geçmiş kayıtlar.
 
-Öğrenme seviyeleri topluluk görevlerinden, üyelik uygunluğundan, kaptanlıktan ve yönetim yetkilerinden bağımsız olur. Mevcut statik site korunur. Çalışma ilerlerse bağımsız bir arka uç ve veri deposu değerlendirilebilir. Ön inceleme öğrenci gizliliğini, kimlik doğrulama ve yetkilendirmeyi, sunucu tarafı puanlamayı, yinelenen ödülleri ve kötüye kullanımı önlemeyi, alıştırma izolasyonunu, işletme maliyetini ve bakımı kapsar. Ad ve uygulama kararı keşif aşamasındadır.
+## UHRET Platform · P0 planı
+
+Bağımsız mimari fizibilite ve web sitesine paralel yürütülecek geliştirme projesi. [Platform handoff](docs/platform-handoff.md)

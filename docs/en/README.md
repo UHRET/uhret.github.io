@@ -2,7 +2,7 @@
 
 [Türkçe](../../README.md)
 
-UHRET Website 2.0 is the website of the student-led UHRET community. It uses Turkish by default, with English pages under `/en/` generated from shared records. The source tree includes five project records, theme controls, UHRET brand assets and Fenix Snake. [Publication requirements](../publication.md) apply to institutional statements, contact channels and project images.
+UHRET Website 2.0 is the website of the student-led UHRET community. It uses Turkish by default, with English pages under `/en/` generated from shared records. The site includes a project catalog, member and team directories, an event archive and a gallery. Theme controls and Fenix Snake on the 404 page are also available. [Publication requirements](../publication.md) apply to institutional statements, contact channels and project images.
 
 [Live site](https://oztimurlarmtaluhret.tech/) · [English site](https://oztimurlarmtaluhret.tech/en/)
 

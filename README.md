@@ -2,7 +2,7 @@
 
 [English](docs/en/README.md)
 
-UHRET Website 2.0, öğrencilerin yürüttüğü UHRET topluluğunun web sitesidir. Türkçe varsayılan dildir. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Kaynak ağacı beş proje kaydını, tema seçeneklerini, UHRET marka görsellerini ve Fenix Snake’i içerir. Kurumsal beyanlar, iletişim kanalları ve proje görselleri için [yayın koşulları](docs/publication.md) geçerlidir.
+UHRET Website 2.0, öğrencilerin yürüttüğü UHRET topluluğunun web sitesidir. Türkçe varsayılan dildir. İngilizce sayfalar `/en/` altında ortak kayıtlardan üretilir. Site, proje kataloğu, üye ve takım dizinleri, etkinlik arşivi ve galeriyi içerir. Tema seçimi ve 404 sayfasındaki Fenix Snake de kullanılabilir. Kurumsal beyanlar, iletişim kanalları ve proje görselleri için [yayın koşulları](docs/publication.md) geçerlidir.
 
 [Canlı site](https://oztimurlarmtaluhret.tech/) · [English site](https://oztimurlarmtaluhret.tech/en/)
 
