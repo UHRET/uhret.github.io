@@ -1,12 +1,26 @@
 {
   "arena-nilufer": {
-    "label": {"tr": "Arena Okulları, Nilüfer, Bursa", "en": "Arena Okulları, Nilüfer, Bursa"},
+    "label": {
+      "tr": "Arena Okulları, Nilüfer, Bursa",
+      "en": "Arena Okulları, Nilüfer, Bursa"
+    },
     "mapUrl": "https://www.google.com/maps?cid=11425398428272723859",
     "source": "https://arenaokullari.k12.tr/Home/Contact"
   },
   "oztimurlar": {
-    "label": {"tr": "Emek Adnan Menderes Mah., Hasan Öztimur Cad. No: 1, Osmangazi, Bursa", "en": "Emek Adnan Menderes Mah., Hasan Öztimur Cad. No: 1, Osmangazi, Bursa"},
+    "label": {
+      "tr": "Emek Adnan Menderes Mah., Hasan Öztimur Cad. No: 1, Osmangazi, Bursa",
+      "en": "Emek Adnan Menderes Mah., Hasan Öztimur Cad. No: 1, Osmangazi, Bursa"
+    },
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=40.25280608964326%2C28.965554755326504",
     "source": "https://oztimurlarteml.meb.k12.tr/tema/harita.php"
+  },
+  "merinos-akkm": {
+    "label": {
+      "tr": "Merinos AKKM Fuar Alanı, Bursa, Türkiye",
+      "en": "Merinos AKKM Exhibition Center, Bursa, Türkiye"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Merinos+Akkm+Fuar+Alan%C4%B1+Ulubatl%C4%B1+Hasan+Bulvar%C4%B1+Osmangazi%CC%87%2C+Bursa+16200",
+    "source": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2026/"
   }
 }

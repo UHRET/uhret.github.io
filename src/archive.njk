@@ -40,6 +40,7 @@ permalink: "{{ archivePage.url }}"
               <p class="event-row-date">{{ dates(event, archivePage.lang) }}</p>
               <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
               {{ eventMeta(event, event.kind, taxonomy, archivePage.lang) }}
+              {% if event.participation %}<p><strong>{{ labels.participation }}</strong> · {{ taxonomy.participation[event.participation][archivePage.lang] }}</p>{% endif %}
               <p>{{ event.description }}</p>
             </div>
           </article>

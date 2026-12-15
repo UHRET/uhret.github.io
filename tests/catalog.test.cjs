@@ -268,7 +268,7 @@ test("community statistics count only eligible records, independently of transla
   const metrics = [
     { source: "manual", value: 7, verifiedOn: "2026-01-01", publication: "pending",
       label: { tr: "Aktif üye", en: "Active members" } },
-    ...structuredClone(require("../content/statistics.json")).filter(metric => metric.source !== "manual")
+    ...structuredClone(require("../content/statistics.json")).filter(metric => !["manual", "activeMembers"].includes(metric.source))
   ];
   const file = path.join(root, "statistics.json");
   const read = options => loadStatistics(file, loadCatalog(root, site.locales, options).counts, options)

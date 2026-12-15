@@ -27,6 +27,22 @@
     "technical-visit": {
       "tr": "Teknik gezi",
       "en": "Technical visit"
+    },
+    "game-jam": {
+      "tr": "Oyun geliştirme maratonu",
+      "en": "Game jam"
+    },
+    "developer-conference": {
+      "tr": "Yazılım geliştirici konferansı",
+      "en": "Developer conference"
+    },
+    "cybersecurity-conference": {
+      "tr": "Siber güvenlik konferansı",
+      "en": "Cybersecurity conference"
+    },
+    "entrepreneurship-competition": {
+      "tr": "Girişimcilik ve inovasyon yarışması",
+      "en": "Entrepreneurship and innovation competition"
     }
   },
   "roles": {
@@ -48,7 +64,7 @@
     }
   },
   "statuses": {
-    "planned": {
+    "upcoming": {
       "tr": "Yaklaşan",
       "en": "Upcoming"
     },
@@ -56,7 +72,7 @@
       "tr": "Devam ediyor",
       "en": "Ongoing"
     },
-    "documented": {
+    "completed": {
       "tr": "Tamamlandı",
       "en": "Completed"
     },
@@ -116,6 +132,63 @@
         "tr": "UHRET topluluğunun birlikte geçirdiği zamanlardan albümler.",
         "en": "Photo albums from the UHRET community."
       }
+    }
+  },
+  "referenceAt": "2026-12-16T09:00:00Z",
+  "participation": {
+    "under-consideration": {
+      "tr": "Değerlendiriliyor",
+      "en": "Under consideration"
+    },
+    "planned": {
+      "tr": "Katılım planlanıyor",
+      "en": "Participation planned"
+    },
+    "applied": {
+      "tr": "Başvuru yapıldı",
+      "en": "Applied"
+    },
+    "confirmed": {
+      "tr": "Katılım kesinleşti",
+      "en": "Participation confirmed"
+    },
+    "participated": {
+      "tr": "Katıldı",
+      "en": "Participated"
+    },
+    "not-participating": {
+      "tr": "Katılmıyor",
+      "en": "Not participating"
+    }
+  },
+  "milestones": {
+    "start": {
+      "tr": "Başlangıç",
+      "en": "Start"
+    },
+    "registration": {
+      "tr": "Son başvuru tarihi",
+      "en": "Application deadline"
+    },
+    "submission": {
+      "tr": "Son teslim zamanı",
+      "en": "Submission deadline"
+    },
+    "results": {
+      "tr": "Sonuçların açıklanması",
+      "en": "Results announcement"
+    },
+    "final": {
+      "tr": "Final",
+      "en": "Final"
+    },
+    "development": {
+      "tr": "Proje geliştirme ve mentörlük",
+      "en": "Project development and mentorship"
+    },
+    "doors": {
+      "tr": "Kapı açılışı",
+      "en": "Doors open"
     }
   }
 }

@@ -24,7 +24,7 @@ Aday sayfaları yerel tarayıcıda `http://127.0.0.1:4174/` adresinden aç. İnc
 |---|---|
 | Proje ekleme ve güncelleme | `content/projects/<slug>.json`. Yeni kayıt `pending` başlar. Slug’ı, özgün kaynağı, ilgili takımı ve iki dilde başlık, özet ve bölümleri doğrula. |
 | Takım ve etkinlik | Ortak takım adını `content/teams.json` içinde tut. `content/events/<id>.json` dosyasında tarih, konum, kaynak, durum ve onay kaydını güncelle. Projeyi etkinlik kimliğine bağla. |
-| Üyelik ve sayılar | Hakkımızda ve İletişim, `src/_data/institution.json` içindeki üyelik metnini paylaşır. `content/statistics.json` içindeki manuel üye sayısına yeni teyit tarihi ve onay durumu ekle. Proje, takım ve etkinlik toplamları görünür kayıtlardan hesaplanır. |
+| Üyelik ve sayılar | Hakkımızda ve İletişim, `src/_data/institution.json` içindeki üyelik metnini paylaşır. Aktif üye, proje, takım ve belgelenmiş etkinlik toplamları yayımlanan katalogdan türetilir. |
 | Aşama ve geliştirme | Projenin `maturity` ve `development` alanlarını özgün proje kanıtından güncelle. `status` katalog sayımına, `publication` web onayına aittir. Kanıtsız aşama ya da sürüm yazma. |
 | İletişim ve gezinme | `src/_data/site.json` içinde her kanal için URL, iki etiket, yerleşim ve onay durumu kullan. Sorumlu ve kamusal kullanım kapsamını teyit et. Üyelik başvuru verisini, test mesajlarını ve kanal erişim bilgilerini depo dışında tut. |
 | Diğer iki dilli metinler | Ortak etiketler `src/_data/site.json`, ana sayfa `src/_data/home.json`, kurum sayfaları `src/_data/institution.json` içindedir. Aday kurum alanlarını yayın kapısından geçir. |

@@ -1,0 +1,33 @@
+{
+  "id": "btu-evredot-game-jam-2026",
+  "slug": "btu-evredot-game-jam-2026",
+  "name": "BTÜ Evredot Game Jam",
+  "kind": "game-jam",
+  "format": "online",
+  "startOn": "2026-12-18",
+  "status": "scheduled",
+  "statusOn": "2026-12-16",
+  "publication": "approved",
+  "participation": "under-consideration",
+  "roles": [],
+  "anticipated": {
+    "students": 4
+  },
+  "endOn": "2026-12-20",
+  "startTime": "15:00",
+  "endTime": "15:00",
+  "timeZone": "Europe/Istanbul",
+  "organizer": {
+    "tr": "Bursa Teknik Üniversitesi Dijital Oyun Tasarım Topluluğu (BTÜ DOTT)",
+    "en": "Bursa Technical University Digital Game Design Community (BTÜ DOTT)"
+  },
+  "source": "https://www.hackathonradar.com/database/hackathon/btu-evredot-game-jam-2026",
+  "summary": {
+    "tr": "Root üzerinden çevrim içi düzenlenen 48 saatlik oyun geliştirme maratonu.",
+    "en": "A 48-hour online game jam hosted on Root."
+  },
+  "scheduleNote": {
+    "tr": "Saatler UHRET’in elindeki programa dayanmaktadır.",
+    "en": "The times are based on the schedule available to UHRET."
+  }
+}

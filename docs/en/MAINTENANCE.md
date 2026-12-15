@@ -24,7 +24,7 @@ The [content schema](../content.md) explains fields and records. Edit Turkish an
 |---|---|
 | Add or update a project | `content/projects/<slug>.json`. Start a new record as `pending`. Verify the slug, original source, team, and title, summary and sections in both languages. |
 | Teams and events | Keep the shared team name in `content/teams.json`. Update dates, location, source, status and approval in `content/events/<id>.json`. Link a project to the event ID. |
-| Membership and statistics | About and Contact share membership copy from `src/_data/institution.json`. Update the manual membership count, verification date and approval in `content/statistics.json`. Project, team and event counts derive from visible records. |
+| Membership and statistics | About and Contact share membership copy from `src/_data/institution.json`. Active member, project, team and documented activity counts derive from the published catalogue. |
 | Maturity and development | Update `maturity` and `development` using evidence from the original project. `status` controls catalog counts and `publication` records website approval. Leave unsupported stages or versions unspecified. |
 | Channels and navigation | Use `src/_data/site.json` for each channel’s URL, two labels, placement and approval. Confirm the responsible person and permitted public use. Keep applications, test messages and access details outside Git. |
 | Other bilingual text | Shared labels live in `src/_data/site.json`, home copy in `src/_data/home.json` and institutional copy in `src/_data/institution.json`. Pass pending institutional fields through publication review. |

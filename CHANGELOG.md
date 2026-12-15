@@ -2,7 +2,13 @@
 
 [English](docs/en/CHANGELOG.md)
 
-## 2.2.1 (yerel aday)
+## 2.2.2
+
+- Üst yönetim, beş kurul koltuğu, mentörler ve üç kalıcı çalışma ekibini güncelledik. Onaylı üye adları ve görevleri mevcut profil adreslerinde yayımlanır.
+- Üyelik durumunu profil görünürlüğünden ayırdık. Doğrulanmış geçmiş katkılar üyenin kimliğine bağlı kalır.
+- Altı ileriye dönük etkinlik ekledik. Etkinlik takvimi ile UHRET’in katılım durumu ayrı gösterilir. Galeri izinli medya için hazırdır.
+
+## 2.2.1
 
 - Türkçe ve İngilizce dizin açıklamaları yayımlanan içeriği yansıtıyor.
 - Kuruluşun kimlik bağlantıları açıkça seçiliyor ve takım ile etkinlik ayrıntıları görünür sayfa yollarını JSON-LD olarak sunuyor.

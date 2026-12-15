@@ -45,9 +45,13 @@ Portre ve logolar için boyutlu, yerel görseller ve görsel olmadığında meti
 
 SEO ve kurumsal dijital kimlik sürümü. Canlı içeriği yansıtan meta açıklamaları ve doğrulanmış kurumsal yapılandırılmış verileri günceller. [Sürüm notları](CHANGELOG.md)
 
-## v2.2.2 · Planlanan
+## v2.2.2 · Etkinlik takvimi ve organizasyon
 
-Etkinlik ve içerik güncellemeleri. Galeriye yalnız gerekli izinleri alınmış medya eklenir.
+Altı ileriye dönük etkinlik, güncel yönetim ve görevler, kalıcı çalışma ekipleri ve üyelik durumları.
+
+## Sonraki içerik güncellemesi
+
+Yayın izni doğrulanan galeri ve profil görselleri.
 
 ## v2.3.0 · Planlanan
 

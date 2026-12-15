@@ -25,7 +25,7 @@
     "projectIds": ["earthsona"]
   },
   {
-    "id": "fixture-delta", "slug": "fixture-derya", "name": "Derya Örnek", "publication": "approved", "status": "former", "profile": true,
+    "id": "fixture-delta", "slug": "fixture-derya", "name": "Derya Örnek", "publication": "approved", "status": "former", "profile": true, "publishMembershipStatus": true,
     "teamMemberships": [{ "teamId": "calys-check-engine-club", "role": "captain", "status": "former" }],
     "projectIds": ["caly-left-behind"]
   }

@@ -2,7 +2,13 @@
 
 [Türkçe](../../CHANGELOG.md)
 
-## 2.2.1 (local candidate)
+## 2.2.2
+
+- Updated executive leadership, five board seats, mentors and three operational departments. Approved names and roles use the existing member profile URLs.
+- Separated membership status from profile visibility and preserved documented contributions.
+- Added six prospective events with separate calendar and UHRET participation states. The gallery remains ready for approved media.
+
+## 2.2.1
 
 - Turkish and English directory descriptions reflect published content.
 - Organization identity links are explicitly selected, and team and event details publish their visible breadcrumbs as JSON-LD.

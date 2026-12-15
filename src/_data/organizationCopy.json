@@ -40,7 +40,17 @@
     "commits": "Değişiklik kayıtları",
     "pulls": "Birleştirme istekleri",
     "captain": "Takım Kaptanı",
-    "projectVersion": "Etkinlikteki sürüm"
+    "projectVersion": "Etkinlikteki sürüm",
+    "board": "Yönetim Kurulu",
+    "departments": "Kalıcı çalışma ekipleri",
+    "vacant": "Boş",
+    "membershipStatus": {
+      "current": "Aktif Üye",
+      "active": "Aktif Üye",
+      "inactive": "Pasif Üye",
+      "former": "Eski Üye",
+      "alumni": "Mezun Üye"
+    }
   },
   "en": {
     "members": "Members",
@@ -83,6 +93,16 @@
     "commits": "Commits",
     "pulls": "Pull requests",
     "captain": "Team Captain",
-    "projectVersion": "Version at the event"
+    "projectVersion": "Version at the event",
+    "board": "Board of Directors",
+    "departments": "Operational departments",
+    "vacant": "Vacant",
+    "membershipStatus": {
+      "current": "Active Member",
+      "active": "Active Member",
+      "inactive": "Inactive Member",
+      "former": "Former Member",
+      "alumni": "Alumni Member"
+    }
   }
 }

@@ -32,7 +32,7 @@ Ana sayfa ve proje dizini aynı kataloğu kullanır. Dizinde etkinlik alanı bo�
 
 ## Üyeler, takımlar ve ilişkiler
 
-Onaylı kamusal kayıtları `content/members.json` dizisine ekle. Yeni üye için kalıcı ve benzersiz bir `id`, iki dilde ortak, küçük ASCII harf/rakam/kısa çizgili benzersiz bir `slug`, görünen `name`, `publication: "approved"` ve `status: "current"` veya `"former"` gir. Kimliği sonraki düzenlemelerde koru. Bir profil yolu yayımlandıktan sonra slug değişirse eski adresin geçişini aynı değişiklikte ele al.
+Onaylı kamusal kayıtları `content/members.json` dizisine ekle. Yeni üye için kalıcı ve benzersiz bir `id`, iki dilde ortak, küçük ASCII harf/rakam/kısa çizgili benzersiz bir `slug`, görünen `name`, `publication: "approved"` ve `status` için `active`, `inactive`, `former` veya `alumni` gir. Eski `current` kayıtları aktif kabul edilir. Ad düzeltildiğinde veya üye geri döndüğünde aynı kimliği ve yayımlanmış slug’ı koru. Bir profil yolu yayımlandıktan sonra slug değişirse eski adresin geçişini aynı değişiklikte ele al.
 
 | Alan | Kullanım |
 |---|---|
@@ -46,9 +46,15 @@ Takım adı ve kimliği `content/teams.json` içinde kalır. İsteğe bağlı `d
 
 Projede mevcut `team` ve isteğe bağlı `event` alanları katalogdaki ana takım ve ana etkinliktir. Ortak ekipler veya ek etkinlikler için sırasıyla `additionalTeamIds` ve `additionalEventIds` kullan. Ana kimliği ek diziye tekrar yazma. Üretimde onaylı bir projenin bağlı etkinlikleri de onaylı olmalıdır. Projeden bağımsız takım katılımı etkinlikte isteğe bağlı `teamIds` ile kaydedilir. Takım ve etkinlik bağı, bu kayıt ile yayıma uygun proje ilişkilerinin tekrarsız birleşimidir.
 
-Eleventy’nin `catalog.organization` verisi, üye, takım, proje ve etkinlikleri kimliğe göre erişilebilir kılar. Kaptan ve üye listeleri, katkı listeleri ve karşılıklı bağlantılar bu ilişkilerden türetilir. Birincil etkinlik, projenin ilk geliştirme bağlamını korur. Katalog, projeyi ilişkili her etkinliğin altında gösterir ve etkinlik filtresi bu ilişkileri kullanır. Proje ve etkinlik sayaçları uygun kayıtları kanonik kimlik başına bir kez sayar. Etkinliğe özgü katılım, genel takım üyeliğinden ayrı kaydedilir. Kurum metinleri ve teyitli manuel üye sayısı kendi kaynaklarında kalır.
+Eleventy’nin `catalog.organization` verisi, üye, takım, proje ve etkinlikleri kimliğe göre erişilebilir kılar. Kaptan ve üye listeleri, katkı listeleri ve karşılıklı bağlantılar bu ilişkilerden türetilir. Birincil etkinlik, projenin ilk geliştirme bağlamını korur. Katalog, projeyi ilişkili her etkinliğin altında gösterir ve etkinlik filtresi bu ilişkileri kullanır. Proje ve etkinlik sayaçları uygun kayıtları kanonik kimlik başına bir kez sayar. Etkinliğe özgü katılım, genel takım üyeliğinden ayrı kaydedilir. Kurum metinleri kendi kaynağında kalır.
 
 Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üyeyi `former` yap. Yalnız profil sayfasını kapatmak için `profile: false` kullan. Üyeyi kamusal içerikten tamamen çıkarmak için kaydı ve varsa yalnız o üyeye ait görselleri kaldır. Daha önce açık Git’e eklenen verinin geçmişte kalabileceğini yayın sorumlusuyla ele al. Aday kayıtlar, kişisel iletişim bilgileri, özel öğrenci kayıtları, özgün fotoğraflar ve izin belgeleri kamusal çalışma ağacının dışında kalır. Üye yükleyicisi incelemede de yalnız onaylı kayıtları kabul eder. Test kayıtları sadece izole test ağacına yazılır. `fixture-` öneki kamusal üye kimliği ve slug için ayrılmıştır. [Yayın kapsamı](publication.md#gizlilik-ve-iletişim)
+
+### Kurul ve kalıcı çalışma ekipleri
+
+`positions.json` yürütme ve kurul koltuklarını tanımlar. `members.json` içindeki `roleIds` atamaları belirler. Yürütme üyeleri de kuruldadır. Ataması olmayan koltuk boş gösterilir. `departments.json` ekipleri, ekip başkanı ve koordinatör pozisyonlarını, iki dilli görevleri tanımlar. Ek ekip üyeliğini yalnız teyitliyse üyede `departmentMemberships: [{departmentId, status}]` ile kaydet. Buradaki durum `active` veya `former` olabilir. Yarışma takımı geçmişi `teamMemberships` alanında bağımsız kalır. Mentörlük ve okul danışmanlığı ayrı ilişkilerdir. Danışman öğretmen kimliklerini özel tut.
+
+Yalnız aktif üyelere güncel kurul ve ekip sorumluluğu atanabilir. `publication: "approved"`, `profile` ve `publishMembershipStatus` ayrı kararlardır. Sonuncusu ancak geçmiş üyelik durumunun gösterimi ayrıca onaylandıysa açılır. Mevcut proje ve etkinlik katkıları aynı kimliğe bağlı kalır.
 
 ### Etkinlik kadroları
 
@@ -74,13 +80,17 @@ Her etkinlik `content/events/<id>.json` dosyasında tutulur. `id` dosya adıyla 
 
 | İş | Kayda yazılacaklar |
 |---|---|
-| Tamamlanan etkinlik ekle | [Bursa kaydındaki](../content/events/space-apps-bursa-2026.json) gibi `status: "documented"`, etkinlik bitiminden önce olmayan doğrulama tarihi `statusOn`, resmî `source` veya kamusal `verificationSource` ve doğrulanmış `roles` ekle. |
-| Haricî etkinliği duyur | `status: "planned"`, `roles: ["participant"]`, `startOn` ve biliniyorsa `endOn`, `organizer` ve `registrationUrl` gir. Durum, tamamlanmış katılım ifadesi veya sayaç artışı üretmez. |
+| Tamamlanan etkinlik ekle | `status: "completed"` ve bağımsız `participation` durumunu kullan. `participated` için bitiş gününden erken olmayan teyit tarihi `statusOn`, kamusal `verificationSource` ve doğrulanmış rolü gir. Önceki `documented` kayıtlar kendi doğrulama kurallarıyla okunur. |
+| Haricî etkinliği duyur | `status: "scheduled"`, `startOn`, `statusOn` ve teyit edilen isteğe bağlı alanları gir. UHRET planını `participation` ile belirt. Yalnız ileriye dönük toplu sayılar için `anticipated.students`, `advisors` veya `teams` kullan. |
 | UHRET’in etkinliğini ekle | `roles: ["organizer"]` ve `organizer: {"tr":"UHRET","en":"UHRET"}` kullan. Ortak düzenleme ve belgeye dayanan destek için sırasıyla `co-organizer` ve `supporter` kullan. |
-| Durumu güncelle | Devam ediyorsa `ongoing`, ertelendiyse `postponed`, iptal edildiyse `cancelled` ve teyit günü `statusOn` kullan. Tarih geçince durum kendiliğinden değişmez. Sadece doğrulanmış yeni tarih ve kayıt bilgilerini gir. |
+| Durumu güncelle | Devam ediyorsa `ongoing`, ertelendiyse `postponed`, iptal edildiyse `cancelled` ve teyit günü `statusOn` kullan. Tarihe bağlı durum yalnız `scheduled` kayıtlar için derlemede güncellenir. Sadece doğrulanmış yeni tarih ve kayıt bilgilerini gir. |
 | Bir projeyi iki etkinliğe bağla | Projede ana `event` kimliğini koru, ikinci kimliği `additionalEventIds` dizisine ekle. Varsa her etkinlik sürümünü `eventVersions` içinde kimlikle eşle. Katılımcının gerçek proje kaydını ilgili etkinliğin `registrations[].projectIds` dizisine ekle. |
 
 Tarihler `YYYY-MM-DD`, saatler `HH:MM` kullanır. Saat eklersen `timeZone` için örneğin `Europe/Istanbul` yaz. Varsa `format` değeri `physical`, `online` veya `hybrid` olur. `venue`, `city`, `organizer`, `fees`, `eligibility` ve `results` iki dillidir. `program` iki dilli satır dizisidir. `source`, `verificationSource` ve `registrationUrl` HTTPS kullanır. `registrationDeadline` tarih biçimindedir. Kayıtlar ve takım ilişkileri isteğe bağlıdır.
+
+`publication` yayın uygunluğunu, `status` takvimi, `participation` UHRET’in katılım durumunu belirtir. Katılım durumları arşiv taksonomisindedir. İleriye dönük kişi listelerini ve başvuru verilerini kamusal Git dışında tut. `milestones` her aşama için taksonomiden farklı bir `kind`, tarih veya UTC `at` ve bunun düzenleyici `timeZone` değerini alır. Koşullu final için `conditional: true` kullan. Saatli aşamalar Türkiye saatiyle ve farklıysa düzenleyici saat dilimiyle gösterilir. Geçmiş başvurular kapalı görünür.
+
+Arşiv gruplarını yenilemek için `content/archive-taxonomy.json` içindeki UTC `referenceAt` değerini onaylanan yeni derleme tarihine ilerlet, değişikliği incelet ve korumalı yayın akışını kullan. `npm run build`, `npm run check`, `npm run build:review` ve `python3 scripts/check.py _review --review` ile doğrula.
 
 Bir albüm için `content/albums/<id>.json` oluştur. Örneğin `atolye-2027.json` içinde `id: "atolye-2027"`, sayfa için `slug: "elektronik-atolyesi"`, `title: {tr, en}`, `startOn`, `categoryIds: ["workshops", "community"]`, `photos`, `coverId` ve `publication` kullan. İsteğe bağlı `endOn`, `summary` ve `description` ekleyebilirsin. Bağımsız albümde `eventId` yoktur. Bir etkinliğe birden çok albüm bağlamak için her albüme aynı `eventId` yaz. Yalnız belgeli bağı olan takımları `teamIds`, projeleri `projectIds` ile ekle. Ters bağlantıları site üretir.
 
@@ -110,7 +120,7 @@ Yeni kayıt ve görselleri özel çalışma alanında hazırla. Site ve kamusal 
 - İsteğe bağlı `sameAs: true`, yalnız UHRET’i temsil ettiği doğrulanan yayımlanabilir GitHub organizasyonu veya kurumsal sosyal profil için geçerlidir. Kaynak depoları, okul ve kişisel hesaplar kapsam dışıdır. Site bağlantısı yayın onayı tek başına kimlik ilişkisi kurmaz.
 - Mevcut okul ve GitHub kaynakları `baseline` durumunda sürer. Yeni kanal `pending` olduğunda yalnız yerel incelemede, yetkili `approved` yaptığında üretim çıktısında görünür. Kanal sahipliği, kamusal adres ve web kullanımı onayını ayrı doğrula.
 - `content/statistics.json` satır sırasını, iki dilli etiketleri ve kaynak türünü tanımlar. `manual` için sayı, teyit tarihi (`verifiedOn`) ve yayın durumu gerekir. Üye bilgileri ve izin belgeleri depo dışında tutulur.
-- `projects` görünür belgelenmiş proje kayıtlarını, `teams` görünür projelerden benzersiz takım kimliklerini sayar. `events` etkinlik türünden bağımsız olarak tamamlanmış katılımı gösteren görünür, benzersiz `documented` kayıtları sayar. Planlanan ve devam eden etkinlikler sayılmaz. Çeviriler ve test kayıtları sayıyı artırmaz. Sonucu sıfır olan türetilmiş metrikler gösterilmez.
+- `projects` görünür belgelenmiş proje kayıtlarını, `teams` görünür projelerden benzersiz takım kimliklerini sayar. `events` etkinlik türünden bağımsız olarak tamamlanmış ve UHRET’in belgeli katılımını gösteren görünür, benzersiz kayıtları sayar. `activeMembers` onaylı katalogdaki aktif üye kimliklerini sayar. Planlanan ve devam eden etkinlikler sayılmaz. Çeviriler ve test kayıtları sayıyı artırmaz. Sonucu sıfır olan türetilmiş metrikler gösterilmez.
 
 ## Çeviri bakımı
 
@@ -131,7 +141,7 @@ Paylaşım kartı tanımlandığında görsel dosyası, boyutları ve iki dilde 
 
 Use [the EarthSona record](../content/projects/earthsona.json) as a working example. The project's filename and `slug` match and remain the same across languages. Put short summaries and sections under `tr` and `en`. The schema table above lists valid status values, link types, event fields and optional media properties.
 
-Update the shared team name in `content/teams.json` and event details under `content/events/`. A completed event must be documented and have an eligible verification date. The active-member count and verification date live in `content/statistics.json`. Project, team and event totals are derived from published records.
+Update the shared team name in `content/teams.json` and event details under `content/events/`. A completed event must be documented and have an eligible verification date. The homepage derives active members, projects, teams and documented activities from published records.
 
 Keep contact destinations, localized labels and navigation in `src/_data/site.json`. Edit memberships and institutional copy in `src/_data/institution.json` and `src/_data/institutionDraft.json`. Edit homepage content in `src/_data/home.json`. Review both languages before changing a publication status.
 
@@ -139,7 +149,7 @@ Use the production build and regression checks in the [README](en/README.md#loca
 
 ### Members, teams and relationships
 
-Add approved public entries to the `content/members.json` array. Set a stable, unique `id`, a unique `slug` shared by both languages, a public display `name`, `publication: "approved"` and a `status` of `current` or `former`. Use lowercase ASCII letters, digits and hyphens for IDs and slugs. Keep the ID when editing. If a published slug changes, handle the old URL in the same change.
+Add approved public entries to the `content/members.json` array. Set a stable, unique `id`, a unique `slug` shared by both languages, a public display `name`, `publication: "approved"` and a `status` of `active`, `inactive`, `former` or `alumni`. Existing `current` entries count as active. Use lowercase ASCII letters, digits and hyphens for IDs and slugs. Keep the original ID and published slug when correcting a name or reinstating a member. If a published slug changes, handle the old URL in the same change.
 
 | Field | Use |
 |---|---|
@@ -153,9 +163,15 @@ Team names and IDs stay in `content/teams.json`. The optional `description` requ
 
 A project's existing `team` and optional `event` remain the primary catalog relationships. Use `additionalTeamIds` and `additionalEventIds` for other teams and events. List each ID once across the primary field and the corresponding additional list. In production, an approved project's linked events must also be approved. Record direct team participation in an event with its optional `teamIds`. Each team–event relationship is derived from direct participation and approved projects, with duplicates removed.
 
-Eleventy exposes records keyed by ID under `catalog.organization` for members, teams, projects and events. Use its derived membership, contributor and related-record lists. The primary event preserves the original development context. The catalogue lists projects under every associated event and uses those relationships for event filtering. Project and event totals count eligible records once per canonical ID. Event-specific participation is recorded separately from general team membership. Institutional copy and the verified manual member count remain in their existing sources.
+Eleventy exposes records keyed by ID under `catalog.organization` for members, teams, projects and events. Use its derived membership, contributor and related-record lists. The primary event preserves the original development context. The catalogue lists projects under every associated event and uses those relationships for event filtering. Project and event totals count eligible records once per canonical ID. Event-specific participation is recorded separately from general team membership. Institutional copy remains in its existing source.
 
 Edit the same record to update a member. If public permission is still in effect, mark a departing member `former`. Set `profile: false` to disable only the individual page. Remove the record and any media exclusive to it to withdraw the member from public content. Work with the publication maintainer if the data was already in public Git history. Keep candidates, personal contact details, private student records, original portraits and permission documents outside the public working tree. The member loader accepts only approved records in both production and review. Keep synthetic records in isolated tests. The `fixture-` prefix is reserved for test IDs and slugs. [Publication policy](publication.md#english)
+
+#### Board and operational departments
+
+`positions.json` defines executive and board seats. Assign seats through `roleIds` in `members.json`. The executive officers also serve on the board. Unassigned seats appear as vacant. `departments.json` defines the permanent departments, head and coordinator positions, and bilingual responsibilities. Record additional confirmed assignments using `departmentMemberships: [{departmentId, status}]` on the member, with `active` or `former` status. Competition history uses the independent `teamMemberships` field. Mentorship is separate from official school advising. Keep advising teacher identities private.
+
+Only active members can hold current board and department appointments. Decide `publication: "approved"`, `profile` and `publishMembershipStatus` independently. Set the last flag only with specific eligibility to show a person's membership status. Existing project and event credits stay linked to the same identity.
 
 #### Event rosters
 
@@ -193,13 +209,17 @@ Create an event at `content/events/<id>.json`. The stable `id` matches the filen
 
 | Task | Record change |
 |---|---|
-| Add a completed event | Follow the [Bursa record](../content/events/space-apps-bursa-2026.json). Use `documented`, set `statusOn` on or after the end date and include an official `source` or public `verificationSource`. Confirm UHRET’s role. |
-| Announce an outside event | Use `planned`, `roles: ["participant"]`, `startOn` and the confirmed optional organizer or registration information. |
+| Add a completed event | Use `status: "completed"` alongside the independent `participation` state. For `participated`, add a public `verificationSource`, verification date `statusOn` on or after the end date, and confirmed roles. Earlier `documented` entries retain their verification requirements. |
+| Announce an outside event | Use `status: "scheduled"`, `startOn` and `statusOn`, plus any verified optional fields. Record UHRET’s plan with `participation`. Use `anticipated.students`, `advisors` or `teams` for approved prospective aggregates. |
 | Add a UHRET event | Use `roles: ["organizer"]` and `organizer: {"tr":"UHRET","en":"UHRET"}`. Use `co-organizer` for a jointly organized event or `supporter` for documented support. |
 | Update a status | Set `ongoing`, `postponed` or `cancelled` with the verification date in `statusOn`. Update dates and registration information as confirmed. Calendar changes never establish completed attendance. |
 | Link a project to two events | Keep its primary `event`, add the other ID to `additionalEventIds`, and add any verified `eventVersions` by ID. Use the relevant event’s `registrations[].projectIds` for individual project participation. |
 
 Dates use `YYYY-MM-DD`. For times, use `HH:MM` and a timezone such as `Europe/Istanbul`. Optional `format` values are `physical`, `online` and `hybrid`. Use bilingual values for `venue`, `city`, `organizer`, `fees`, `eligibility` and `results`, and bilingual rows for `program`. The optional `registrationDeadline` uses the date format. Use HTTPS for public sources and registration links.
+
+`publication` controls visibility, `status` controls the calendar and `participation` records UHRET’s involvement. See the archive taxonomy for allowed states. Keep future participant identities and registration details outside public Git. Each `milestones` entry uses a distinct taxonomy `kind`, either calendar dates or a UTC `at` instant with the organizer’s `timeZone`. Use `conditional: true` for a qualifying final. Timed milestones show Türkiye time and the organizer’s time when different. Past application deadlines display as closed.
+
+To refresh the archive groups, advance the UTC `referenceAt` in `content/archive-taxonomy.json`, have the change reviewed and follow the protected publication workflow. Verify with `npm run build`, `npm run check`, `npm run build:review` and `python3 scripts/check.py _review --review`.
 
 Create an album at `content/albums/<id>.json`. For example use `id: "atolye-2027"`, `slug: "elektronik-atolyesi"`, `title: {tr, en}`, `startOn`, `categoryIds: ["workshops", "community"]`, `photos`, `coverId` and `publication`. You can add `endOn`, `summary` or `description`. Omit `eventId` for an independent album. To link several albums to one event, give each album the same `eventId`. Use `teamIds` and `projectIds` for documented associations. The build derives the reverse links.
 

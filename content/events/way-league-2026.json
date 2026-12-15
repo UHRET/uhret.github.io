@@ -1,0 +1,52 @@
+{
+  "id": "way-league-2026",
+  "slug": "way-league-2026",
+  "name": "WAY League",
+  "kind": "entrepreneurship-competition",
+  "format": "hybrid",
+  "startOn": "2026-12-24",
+  "status": "scheduled",
+  "statusOn": "2026-12-16",
+  "publication": "approved",
+  "participation": "planned",
+  "roles": [],
+  "anticipated": {
+    "students": 12,
+    "teams": 4
+  },
+  "endOn": "2027-01-10",
+  "title": {
+    "tr": "WAY League — Liseler Arası Girişimcilik Yarışması",
+    "en": "WAY League — High School Entrepreneurship Competition"
+  },
+  "organizer": {
+    "tr": "Doping Hafıza",
+    "en": "Doping Hafıza"
+  },
+  "source": "https://wayleague.dopinghafiza.com/",
+  "summary": {
+    "tr": "Lise öğrencilerine yönelik girişimcilik yarışması. Proje geliştirme çevrim içi yürütülüyor. İstanbul’daki final, finale kalan takımlara açık.",
+    "en": "An entrepreneurship competition for high school students. Project development is online, with an in-person final in Istanbul for qualifying teams."
+  },
+  "milestones": [
+    {
+      "kind": "registration",
+      "at": "2026-12-15T20:59:00Z",
+      "timeZone": "Europe/Istanbul"
+    },
+    {
+      "kind": "development",
+      "startOn": "2026-12-24",
+      "endOn": "2027-01-10"
+    },
+    {
+      "kind": "final",
+      "startOn": "2027-01-29",
+      "location": {
+        "tr": "Point Hotel Barbaros, İstanbul, Türkiye",
+        "en": "Point Hotel Barbaros, Istanbul, Türkiye"
+      },
+      "conditional": true
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "cosmo-hacks-2026",
+  "slug": "cosmo-hacks-2026",
+  "name": "Cosmo Hacks 2026",
+  "kind": "hackathon",
+  "format": "online",
+  "startOn": "2026-12-19",
+  "status": "scheduled",
+  "statusOn": "2026-12-16",
+  "publication": "approved",
+  "participation": "planned",
+  "roles": [],
+  "anticipated": {
+    "students": 10
+  },
+  "endOn": "2027-01-18",
+  "startTime": "10:00",
+  "endTime": "16:00",
+  "timeZone": "America/Chicago",
+  "organizer": {
+    "tr": "Cosmo Hacks",
+    "en": "Cosmo Hacks"
+  },
+  "source": "https://www.cosmohacks.com/",
+  "summary": {
+    "tr": "Öğrenci ve topluluk yaşamına yönelik teknoloji çözümleri geliştirmeyi amaçlayan uluslararası çevrim içi öğrenci hackathonu.",
+    "en": "An international online student hackathon about building technology for student or community life."
+  },
+  "milestones": [
+    {
+      "kind": "start",
+      "at": "2026-12-19T16:00:00Z",
+      "timeZone": "America/Chicago"
+    },
+    {
+      "kind": "registration",
+      "at": "2027-01-18T22:00:00Z",
+      "timeZone": "America/Chicago"
+    },
+    {
+      "kind": "submission",
+      "at": "2027-01-18T22:00:00Z",
+      "timeZone": "America/Chicago"
+    },
+    {
+      "kind": "results",
+      "at": "2027-01-23T16:00:00Z",
+      "timeZone": "America/Chicago"
+    }
+  ],
+  "eligibility": {
+    "tr": "13 yaş ve üzeri öğrenciler.",
+    "en": "Students ages 13 and up."
+  },
+  "registrationUrl": "https://cosmohacks.devpost.com/",
+  "description": {
+    "tr": "Bir ila dört kişilik ekipler, proje kodunu herkese açık bir GitHub deposunda ve iki ila üç dakikalık bir demo videosuyla sunar.",
+    "en": "Teams of one to four submit their code in a public GitHub repository and include a two- to three-minute demo video."
+  }
+}
