@@ -2,7 +2,7 @@
   "id": "way-league-2026",
   "slug": "way-league-2026",
   "name": "WAY League",
-  "kind": "entrepreneurship-competition",
+  "kind": "competition",
   "format": "hybrid",
   "startOn": "2026-12-24",
   "status": "scheduled",
@@ -10,14 +10,10 @@
   "publication": "approved",
   "participation": "planned",
   "roles": [],
-  "anticipated": {
-    "students": 12,
-    "teams": 4
-  },
   "endOn": "2027-01-29",
   "title": {
-    "tr": "WAY League — Liseler Arası Girişimcilik Yarışması",
-    "en": "WAY League — High School Entrepreneurship Competition"
+    "tr": "WAY League - Liseler Arası Girişimcilik Yarışması",
+    "en": "WAY League - High School Entrepreneurship Competition"
   },
   "organizer": {
     "tr": "Doping Hafıza",
@@ -35,9 +31,19 @@
       "timeZone": "Europe/Istanbul"
     },
     {
+      "kind": "selection",
+      "startOn": "2026-12-16",
+      "endOn": "2026-12-22"
+    },
+    {
       "kind": "development",
       "startOn": "2026-12-24",
       "endOn": "2027-01-10"
+    },
+    {
+      "kind": "finalists",
+      "startOn": "2027-01-11",
+      "endOn": "2027-01-19"
     },
     {
       "kind": "final",
@@ -48,5 +54,6 @@
       },
       "conditional": true
     }
-  ]
+  ],
+  "organizerUrl": "https://www.dopinghafiza.com/"
 }

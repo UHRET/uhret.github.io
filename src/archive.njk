@@ -29,7 +29,7 @@ permalink: "{{ archivePage.url }}"
       <h2 id="archive-{{ group.id }}">{{ group.title }}</h2>
       <ul class="archive-events" role="list">
       {% for event in group.items %}
-        <li data-archive-item data-name="{{ event.name }}" data-kind="{{ event.kind }}" data-roles="{{ event.roles | join(' ') }}" data-year="{{ event.year }}" data-status="{{ event.status }}">
+        <li data-archive-item data-name="{{ event.name }}" data-kind="{{ event.kind }}" data-roles="{{ event.roles | join(' ') }}" data-year="{{ event.year }}" data-status="{{ event.status }}" data-participation="{{ event.participation }}">
           <article{% if event.media %} class="archive-event-covered"{% endif %}>
             {% if event.media %}
             <a class="event-thumb event-media-{{ event.media.type }}" href="{{ event.url }}" tabindex="-1">
@@ -40,7 +40,6 @@ permalink: "{{ archivePage.url }}"
               <p class="event-row-date">{{ dates(event, archivePage.lang) }}</p>
               <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
               {{ eventMeta(event, event.kind, taxonomy, archivePage.lang) }}
-              {% if event.participation %}<p><strong>{{ labels.participation }}</strong> · {{ taxonomy.participation[event.participation][archivePage.lang] }}</p>{% endif %}
               <p>{{ event.description }}</p>
             </div>
           </article>

@@ -10,25 +10,16 @@
   "publication": "approved",
   "participation": "planned",
   "roles": [],
-  "anticipated": {
-    "students": 10
-  },
   "endOn": "2027-04-17",
   "organizer": {
-    "tr": "Harvard T.H. Chan School of Public Health — Health Systems Innovation Lab",
-    "en": "Harvard T.H. Chan School of Public Health — Health Systems Innovation Lab"
-  },
-  "location": {
-    "tr": "Planlanan merkez: Koç Üniversitesi, İstanbul, Türkiye",
-    "en": "Intended hub: Koç University, Istanbul, Türkiye"
+    "tr": "Harvard T.H. Chan School of Public Health - Health Systems Innovation Lab",
+    "en": "Harvard T.H. Chan School of Public Health - Health Systems Innovation Lab"
   },
   "source": "https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/",
   "summary": {
     "tr": "Yapay zekâyla daha yüksek değer üreten sağlık sistemleri geliştirmeye odaklanan uluslararası hackathonun sekizinci edisyonu.",
     "en": "The eighth edition of the international hackathon focuses on building high-value health systems with AI."
   },
-  "eligibility": {
-    "tr": "UHRET’in katılım planı, Koç Üniversitesi merkezinin lise öğrencilerine yönelik koşullarının doğrulanmasına bağlıdır.",
-    "en": "UHRET’s participation plan is subject to verification of the Koç University hub’s eligibility criteria for high school students."
-  }
+  "organizerUrl": "https://hsph.harvard.edu/research/health-systems-innovation-lab/",
+  "locationId": "koc-university"
 }

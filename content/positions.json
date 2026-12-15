@@ -78,8 +78,8 @@
   {
     "id": "engineering",
     "label": {
-      "tr": "Yazılım, Elektronik ve Robotik",
-      "en": "Software, Electronics and Robotics"
+      "tr": "Teknik Sorumlular",
+      "en": "Technical Leads"
     },
     "roles": [
       {
@@ -115,8 +115,8 @@
       {
         "id": "senior-mentor",
         "label": {
-          "tr": "Kıdemli Yazılım ve Robotik Tasarım Mentoru",
-          "en": "Senior Software & Robotics Design Mentor"
+          "tr": "Mentör",
+          "en": "Mentor"
         }
       }
     ]

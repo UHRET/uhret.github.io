@@ -206,7 +206,9 @@ test("approved board and department appointments refer to existing people", () =
   const { organizationPages } = require("../scripts/organization-pages.cjs");
   const copy = require("../src/_data/organizationCopy.json");
   for (const [, view] of organizationPages(catalogue, locales, copy)) {
-    const cards = [view.executive, view.mentors, ...view.sections].flatMap(section => section.members.map(person => person.id));
+    const cards = [...[view.executive, view.mentors, ...view.sections].flatMap(section => section.members),
+      ...view.boardMembers, ...view.departments.flatMap(item => [...item.coordinators.map(entry => entry.person), ...item.members])]
+      .map(person => person.id);
     assert.deepEqual(cards.sort(), Object.keys(organization.members).sort());
   }
   const { members, appointments, departments, boardRoleIds } = organization;
@@ -222,6 +224,10 @@ test("approved board and department appointments refer to existing people", () =
   assert.equal(members[appointments["content-coordinator"]].name, "Yusuf Ali DÖNER");
   assert.deepEqual(departments.map(item => item.headRole), ["cso", "cho", "cero"]);
   assert.deepEqual(Object.keys(departments[2].coordinators), ["social", "content-coordinator"]);
-  assert.ok(members["sa26-13"].roleIds.includes("senior-mentor"));
+  const mentor = members["sa26-13"];
+  assert.ok(mentor.roleIds.includes("senior-mentor"));
+  assert.equal(mentor.slug, "ilyascinarcaliova");
+  assert.deepEqual(organization.roles.organization.find(role => role.id === "senior-mentor").label,
+    { tr: "Mentör", en: "Mentor" });
   assert.equal(Object.values(members).some(person => person.roleIds.includes("advisor")), false);
 });

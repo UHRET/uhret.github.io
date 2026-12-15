@@ -42,15 +42,16 @@
     "captain": "Takım Kaptanı",
     "projectVersion": "Etkinlikteki sürüm",
     "board": "Yönetim Kurulu",
-    "departments": "Kalıcı çalışma ekipleri",
-    "vacant": "Boş",
+    "departments": "Çalışma Ekipleri",
+    "vacant": "Atanmadı",
     "membershipStatus": {
       "current": "Aktif Üye",
       "active": "Aktif Üye",
       "inactive": "Pasif Üye",
       "former": "Eski Üye",
       "alumni": "Mezun Üye"
-    }
+    },
+    "executiveOnBoard": "Üst yönetimin iki üyesi de Yönetim Kurulunda görev alır."
   },
   "en": {
     "members": "Members",
@@ -95,14 +96,15 @@
     "captain": "Team Captain",
     "projectVersion": "Version at the event",
     "board": "Board of Directors",
-    "departments": "Operational departments",
-    "vacant": "Vacant",
+    "departments": "Working Teams",
+    "vacant": "Not appointed",
     "membershipStatus": {
       "current": "Active Member",
       "active": "Active Member",
       "inactive": "Inactive Member",
       "former": "Former Member",
       "alumni": "Alumni Member"
-    }
+    },
+    "executiveOnBoard": "Both executive officers serve on the Board of Directors."
   }
 }

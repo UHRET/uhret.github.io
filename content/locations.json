@@ -22,5 +22,21 @@
     },
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Merinos+Akkm+Fuar+Alan%C4%B1+Ulubatl%C4%B1+Hasan+Bulvar%C4%B1+Osmangazi%CC%87%2C+Bursa+16200",
     "source": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2026/"
+  },
+  "mete-cengiz": {
+    "label": {
+      "tr": "Prof. Dr. Mete Cengiz Kültür Merkezi, Bursa",
+      "en": "Prof. Dr. Mete Cengiz Cultural Center, Bursa"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mete%20Cengiz%20K%C3%BClt%C3%BCr%20Merkezi%20Bursa%20Uluda%C4%9F%20%C3%9Cniversitesi",
+    "source": "https://www.uludag.edu.tr/yapiisleri/mete-cengiz-kultur-merkezi-55886"
+  },
+  "koc-university": {
+    "label": {
+      "tr": "Koç Üniversitesi, İstanbul",
+      "en": "Koç University, Istanbul"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko%C3%A7+University%2C+Istanbul",
+    "source": "https://www.ku.edu.tr/"
   }
 }

@@ -14,8 +14,8 @@
   <div class="event-information">
   <dl class="archive-facts">
     <div><dt>{{ labels.date }}</dt><dd>{{ dates(event, language) }}</dd></div>
-    {% if event.startTime or event.endTime %}
-    <div><dt>{{ labels.time if event.startTime and event.endTime else (labels.startTime if event.startTime else labels.endTime) }}</dt><dd>{{ event.startTime or event.endTime }}{% if event.startTime and event.endTime %}–{{ event.endTime }}{% endif %} ({{ event.timeZone }})</dd></div>
+    {% if event.timeZone == "Europe/Istanbul" and (not event.endOn or event.startOn == event.endOn) and (event.startTime or event.endTime) %}
+    <div><dt>{{ labels.time if event.startTime and event.endTime else (labels.startTime if event.startTime else labels.endTime) }}</dt><dd>{{ event.startTime or event.endTime }}{% if event.startTime and event.endTime %} - {{ event.endTime }}{% endif %} <span>{{ labels.timezone }}</span></dd></div>
     {% endif %}
     <div><dt>{{ labels.status }}</dt><dd>{{ taxonomy.statuses[event.status][language] }}</dd></div>
     <div><dt>{{ labels.kind }}</dt><dd>{{ taxonomy.types[event.type][language] }}</dd></div>
@@ -23,23 +23,19 @@
     {% if event.roles.length %}<div><dt>{{ labels.roles }}</dt><dd>{% for role in event.roles %}{{ taxonomy.roles[role][language] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
     {% if event.venueLink.label %}<div><dt>{{ labels.location }}</dt><dd>{{ place(event.venueLink) }}</dd></div>{% endif %}
     {% if event.format %}<div><dt>{{ labels.format }}</dt><dd>{{ taxonomy.formats[event.format][language] }}</dd></div>{% endif %}
-    {% for key in ["organizer", "fees", "eligibility"] %}
-      {% if event[key] %}<div><dt>{{ labels[key] }}</dt><dd>{{ event[key][language] }}</dd></div>{% endif %}
-    {% endfor %}
-    {% if event.anticipated.students %}<div><dt>{{ labels.interest if event.participation == "under-consideration" else labels.anticipatedStudents }}</dt><dd>{{ event.anticipated.students }}</dd></div>{% endif %}
-    {% if event.anticipated.advisors %}<div><dt>{{ labels.anticipatedAdvisors }}</dt><dd>{{ event.anticipated.advisors }}</dd></div>{% endif %}
-    {% if event.anticipated.teams %}<div><dt>{{ labels.anticipatedTeams }}</dt><dd>{{ event.anticipated.teams }}</dd></div>{% endif %}
+    {% if event.organizer %}
+    <div><dt>{{ labels.organizer }}</dt><dd>{% if event.organizerUrl and event.organizerUrl != event.source %}<a href="{{ event.organizerUrl }}">{{ event.organizer[language] }}</a>{% else %}{{ event.organizer[language] }}{% endif %}</dd></div>
+    {% endif %}
   </dl>
   {% if event.source or event.registrationUrl or event.verificationSource %}
   <ul class="archive-links" role="list">
-    {% if event.source %}<li><a href="{{ event.source }}">{{ labels.publishedSource }}</a></li>{% endif %}
+    {% if event.source %}<li><a href="{{ event.source }}">{{ labels.official }}</a></li>{% endif %}
     {% if event.registrationUrl %}<li><a href="{{ event.registrationUrl }}">{{ labels.registration }}</a></li>{% endif %}
     {% if event.verificationSource and event.verificationSource != event.source %}<li><a href="{{ event.verificationSource }}">{{ labels.verification }}</a></li>{% endif %}
   </ul>
   {% endif %}
   </div>
   </div>
-  {% if event.scheduleNote %}<p><strong>{{ labels.scheduleNote }}</strong> · {{ event.scheduleNote[language] }}</p>{% endif %}
   {% if event.milestones.length %}
   <section class="org-section">
     <h2>{{ labels.milestones }}</h2>
@@ -49,10 +45,7 @@
         <dt>{{ taxonomy.milestones[item.kind][language] }}</dt>
         <dd>
           {% if item.at %}
-          <time datetime="{{ item.at }}">{{ item | eventDates(language) }} · {{ item.time }}</time> ({{ item.displayZone }})
-          {% if item.timeZone != item.displayZone %}
-            <br>{{ { startOn: item.officialDate } | eventDates(language) }} · {{ item.officialTime }} ({{ item.timeZone }})
-          {% endif %}
+          <time datetime="{{ item.at }}">{{ item | eventDates(language) }} · {{ item.time }}</time> <span>{{ labels.timezone }}</span>
           {% else %}{{ dates(item, language) }}{% endif %}
           {% if item.location %} · {{ item.location[language] }}{% endif %}
           {% if item.conditional %}<br>{{ labels.conditional }}{% endif %}

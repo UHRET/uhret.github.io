@@ -7,13 +7,14 @@ permalink: "{{ destination.url }}"
 {% set view = catalog.organizationPages[destination.lang] %}
 {% from "event-components.njk" import challenge %}
 {% from "organization-components.njk" import picture, personName, memberCard, teamCard, related, roster, memberships, eventParticipants, githubLink, contributionLinks %}
+{% macro memberAttributes(member) %}data-member-card data-name="{{ member.name }}" data-roles="{{ member.filterRoleIds | join(' ') }}" data-teams="{% for item in member.memberships %}{{ item.teamId }} {% endfor %}"{% endmacro %}
 {% macro memberSection(section, lang, labels) %}
 {% if section %}
     <section class="org-section" aria-labelledby="section-{{ section.id }}" data-member-section>
       <h2 id="section-{{ section.id }}">{{ section.title }}</h2>
       <ul class="org-grid" role="list">
         {% for member in section.members %}
-        <li data-member-card data-name="{{ member.name }}" data-roles="{{ member.filterRoleIds | join(' ') }}" data-teams="{% for item in member.memberships %}{{ item.teamId }} {% endfor %}">{{ memberCard(member, lang, labels) }}</li>
+        <li {{ memberAttributes(member) }}>{{ memberCard(member, lang, labels) }}</li>
         {% endfor %}
       </ul>
     </section>
@@ -67,11 +68,15 @@ permalink: "{{ destination.url }}"
     {% if view.executive or view.departments.length %}
     <section class="org-section" aria-labelledby="board">
       <h2 id="board">{{ labels.board }}</h2>
-      <ul class="org-list" role="list">
-        {% for seat in view.board %}
-        <li>{{ seat.label }} · {% if seat.person %}{{ personName(seat.person) }}{% else %}{{ labels.vacant }}{% endif %}</li>
+      {% if view.executive %}<p>{{ labels.executiveOnBoard }}</p>{% endif %}
+      {% if view.boardMembers.length %}
+      <ul class="org-grid" role="list" data-member-section>
+        {% for member in view.boardMembers %}
+        <li {{ memberAttributes(member) }}>{{ memberCard(member, destination.lang, labels) }}</li>
         {% endfor %}
       </ul>
+      {% endif %}
+      {% for seat in view.board %}{% if not seat.person %}<p>{{ seat.label }} · {{ labels.vacant }}</p>{% endif %}{% endfor %}
     </section>
     {% endif %}
     {{ memberSection(view.mentors, destination.lang, labels) }}
@@ -83,8 +88,16 @@ permalink: "{{ destination.url }}"
         <li class="org-event-team" id="department-{{ department.id }}">
           <h3>{{ department.name }}</h3>
           <p>{{ department.head.label }} · {% if department.head.person %}{{ personName(department.head.person) }}{% else %}{{ labels.vacant }}{% endif %}</p>
-          {% for item in department.coordinators %}<p>{{ item.label }} · {{ personName(item.person) }}</p>{% endfor %}
-          {% for person in department.members %}<p>{{ personName(person) }}</p>{% endfor %}
+          {% if department.coordinators.length or department.members.length %}
+          <ul class="org-list" role="list" data-member-section>
+            {% for item in department.coordinators %}
+            <li {{ memberAttributes(item.person) }}>{{ personName(item.person) }} · {{ item.label }}</li>
+            {% endfor %}
+            {% for person in department.members %}
+            <li {{ memberAttributes(person) }}>{{ personName(person) }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
           <p>{{ department.responsibilities }}</p>
         </li>
         {% endfor %}
@@ -92,7 +105,7 @@ permalink: "{{ destination.url }}"
     </section>
     {% endif %}
     {% for section in view.sections %}{{ memberSection(section, destination.lang, labels) }}
-    {% else %}{% if not view.eventRosters.length and not view.executive and not view.mentors %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endif %}{% endfor %}
+    {% else %}{% if not view.executive and not view.mentors %}<p class="org-empty">{{ labels.emptyMembers }} <a href="{{ locale.teams }}">{{ labels.teams }}</a></p>{% endif %}{% endfor %}
     {% if view.eventRosters.length %}
     <section class="org-section" aria-labelledby="registered-participants">
       <h2 id="registered-participants">{{ labels.eventParticipants }}</h2>

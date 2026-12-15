@@ -10,9 +10,6 @@
   "publication": "approved",
   "participation": "planned",
   "roles": [],
-  "anticipated": {
-    "students": 10
-  },
   "endOn": "2027-01-18",
   "startTime": "10:00",
   "endTime": "16:00",
@@ -48,10 +45,6 @@
       "timeZone": "America/Chicago"
     }
   ],
-  "eligibility": {
-    "tr": "13 yaş ve üzeri öğrenciler.",
-    "en": "Students ages 13 and up."
-  },
   "registrationUrl": "https://cosmohacks.devpost.com/",
   "description": {
     "tr": "Bir ila dört kişilik ekipler, proje kodunu herkese açık bir GitHub deposunda ve iki ila üç dakikalık bir demo videosuyla sunar.",

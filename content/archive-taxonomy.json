@@ -29,20 +29,8 @@
       "en": "Technical visit"
     },
     "game-jam": {
-      "tr": "Oyun geliştirme maratonu",
-      "en": "Game jam"
-    },
-    "developer-conference": {
-      "tr": "Yazılım geliştirici konferansı",
-      "en": "Developer conference"
-    },
-    "cybersecurity-conference": {
-      "tr": "Siber güvenlik konferansı",
-      "en": "Cybersecurity conference"
-    },
-    "entrepreneurship-competition": {
-      "tr": "Girişimcilik ve inovasyon yarışması",
-      "en": "Entrepreneurship and innovation competition"
+      "tr": "Game Jam",
+      "en": "Game Jam"
     }
   },
   "roles": {
@@ -189,6 +177,14 @@
     "doors": {
       "tr": "Kapı açılışı",
       "en": "Doors open"
+    },
+    "selection": {
+      "tr": "Seçim ve sonuçlar",
+      "en": "Selection and results"
+    },
+    "finalists": {
+      "tr": "Finalist duyurusu",
+      "en": "Finalist announcement"
     }
   }
 }

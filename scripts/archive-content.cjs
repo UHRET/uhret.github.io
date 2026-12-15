@@ -6,7 +6,7 @@ const { isDate, isHttps, isObject, isText, readRecord, referenceIds, requireFiel
 const lifecycle = ["planned", "ongoing", "documented", "completed", "postponed", "cancelled", "scheduled"];
 const temporalStates = ["upcoming", "ongoing", "completed", "postponed", "cancelled"];
 const participationStates = ["under-consideration", "planned", "applied", "confirmed", "participated", "not-participating"];
-const milestoneKinds = ["registration", "submission", "results", "final", "development", "doors", "start"];
+const milestoneKinds = ["registration", "submission", "results", "final", "development", "doors", "start", "selection", "finalists"];
 const archiveTimeZone = "Europe/Istanbul";
 const isInstant = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value.replace("Z", ".000Z");
@@ -50,12 +50,8 @@ function validateParticipation(event, referenceAt) {
   const state = event.participation;
   requireField(state === undefined || participationStates.includes(state), "UHRET participation state");
   requireField(event.status !== "scheduled" && event.status !== "completed" || state !== undefined, "explicit UHRET participation state");
-  if (event.anticipated !== undefined) {
-    requireField(isObject(event.anticipated) && Object.keys(event.anticipated).length
-      && Object.entries(event.anticipated).every(([key, count]) => ["students", "advisors", "teams"].includes(key)
-        && Number.isSafeInteger(count) && count > 0)
-      && ["under-consideration", "planned", "applied", "confirmed"].includes(state), "prospective participation counts");
-  }
+  requireField(!["anticipated", "scheduleNote", "eligibility"].some(key => Object.hasOwn(event, key)),
+    "internal planning and editorial fields are excluded from public events");
   if (state === "participated") {
     requireField(event.verificationSource && isDate(event.statusOn) && event.statusOn <= referenceAt.slice(0, 10)
       && event.statusOn >= (event.endOn ?? event.startOn), "UHRET participation verification");
@@ -113,11 +109,11 @@ function validateEvent(event, definitions, synthetic, referenceAt = definitions.
   validateMilestones(event);
   requireField(["approved", "pending"].includes(event.publication), "event publication");
   requireField(bilingual(event.summary), "event bilingual summary");
-  for (const field of ["description", "eligibility", "fees", "results", "organizer", "venue", "city", "scheduleNote"]) {
+  for (const field of ["description", "fees", "results", "organizer", "venue", "city"]) {
     requireField(event[field] === undefined || bilingual(event[field]), "event bilingual " + field);
   }
   requireField(event.location === undefined || isText(event.location) || bilingual(event.location), "event location");
-  for (const field of ["source", "registrationUrl", "verificationSource"]) {
+  for (const field of ["source", "registrationUrl", "verificationSource", "organizerUrl"]) {
     requireField(event[field] === undefined || isHttps(event[field]), "event " + field);
   }
   requireField(event.status !== "documented" || event.source || event.verificationSource, "documented event verification source");

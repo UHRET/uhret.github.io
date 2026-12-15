@@ -32,7 +32,7 @@
     "startTime": "Başlangıç saati",
     "endTime": "Bitiş saati",
     "organizer": "Düzenleyen",
-    "registration": "Kayıt",
+    "registration": "Başvuru",
     "registrationDeadline": "Son kayıt tarihi",
     "fees": "Ücret",
     "eligibility": "Katılım koşulları",
@@ -53,16 +53,13 @@
     "imageViewer": "Fotoğraf görüntüleyici",
     "upcoming": "Yaklaşan etkinlikler",
     "completed": "Geçmiş etkinlikler",
-    "participation": "UHRET katılım durumu",
-    "anticipatedStudents": "Öngörülen öğrenci katılımı",
-    "anticipatedAdvisors": "Öngörülen danışman öğretmen katılımı",
-    "anticipatedTeams": "Önerilen takım sayısı",
-    "interest": "Katılımı değerlendiren öğrenci sayısı",
+    "participation": "UHRET katılımı",
     "milestones": "Takvim ve son tarihler",
     "closed": "Başvuru süresi doldu",
     "conditional": "Yalnızca finale kalan takımlar için",
-    "scheduleNote": "Takvim notu",
-    "publishedSource": "Etkinlik kaynağı"
+    "publishedSource": "Etkinlik kaynağı",
+    "timezone": "Türkiye saati (UTC+3)",
+    "homeUpcoming": "Yaklaşan Etkinlikler"
   },
   "en": {
     "events": "Events",
@@ -118,15 +115,12 @@
     "imageViewer": "Photo viewer",
     "upcoming": "Upcoming events",
     "completed": "Past events",
-    "participation": "UHRET participation status",
-    "anticipatedStudents": "Expected student participation",
-    "anticipatedAdvisors": "Expected advising teacher participation",
-    "anticipatedTeams": "Proposed teams",
-    "interest": "Students considering participation",
+    "participation": "UHRET participation",
     "milestones": "Schedule and deadlines",
     "closed": "Applications closed",
     "conditional": "For qualifying finalists only",
-    "scheduleNote": "Schedule note",
-    "publishedSource": "Event source"
+    "publishedSource": "Event source",
+    "timezone": "Türkiye time (UTC+3)",
+    "homeUpcoming": "Upcoming Events"
   }
 }

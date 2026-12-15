@@ -56,6 +56,8 @@ Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üye
 
 Yalnız aktif üyelere güncel kurul ve ekip sorumluluğu atanabilir. `publication: "approved"`, `profile` ve `publishMembershipStatus` ayrı kararlardır. Sonuncusu ancak geçmiş üyelik durumunun gösterimi ayrıca onaylandıysa açılır. Mevcut proje ve etkinlik katkıları aynı kimliğe bağlı kalır.
 
+Üye dizini her kişiyi bir kez aranabilir biçimde gösterir. Kurul ve ekip bağlantıları aynı kişi kimliklerine başvurur. Mentör rolü genel bir unvandır. Tarihsel katılım, ilgili etkinlik, takım, proje ve profil sayfalarında gösterilir.
+
 ### Etkinlik kadroları
 
 Etkinlik kaydındaki `teamContext`, takım kimliğiyle eşlenen `{source, challenge, challengeUrl?}` nesnelerinden oluşur. Bu nesneler takımın etkinliğe kendi kaydıyla katıldığını belirtir. Katılımcı kaydı `id`, `name`, `teamId` ve `publication` alanlarını kullanır. İsteğe bağlı `designation: "owner"` etkinliğin Team Owner kaydını gösterir. Etkinlik kaydı tek başına güncel üyeliğe, kaptanlığa veya bireysel katkıya dayanak oluşturmaz. Kaynakla doğrulanan katkılar için `github` ile `contributions: [{projectId, source}]` girilebilir.
@@ -81,14 +83,16 @@ Her etkinlik `content/events/<id>.json` dosyasında tutulur. `id` dosya adıyla 
 | İş | Kayda yazılacaklar |
 |---|---|
 | Tamamlanan etkinlik ekle | `status: "completed"` ve bağımsız `participation` durumunu kullan. `participated` için bitiş gününden erken olmayan teyit tarihi `statusOn`, kamusal `verificationSource` ve doğrulanmış rolü gir. Önceki `documented` kayıtlar kendi doğrulama kurallarıyla okunur. |
-| Haricî etkinliği duyur | `status: "scheduled"`, `startOn`, `statusOn` ve teyit edilen isteğe bağlı alanları gir. UHRET planını `participation` ile belirt. Yalnız ileriye dönük toplu sayılar için `anticipated.students`, `advisors` veya `teams` kullan. |
+| Haricî etkinliği duyur | `status: "scheduled"`, `startOn`, `statusOn` ve teyit edilen isteğe bağlı alanları gir. UHRET planını `participation` ile belirt. Planlama sayılarını, uygunluk notlarını ve doğrulama kayıtlarını özel çalışma alanında tut. |
 | UHRET’in etkinliğini ekle | `roles: ["organizer"]` ve `organizer: {"tr":"UHRET","en":"UHRET"}` kullan. Ortak düzenleme ve belgeye dayanan destek için sırasıyla `co-organizer` ve `supporter` kullan. |
 | Durumu güncelle | Devam ediyorsa `ongoing`, ertelendiyse `postponed`, iptal edildiyse `cancelled` ve teyit günü `statusOn` kullan. Tarihe bağlı durum yalnız `scheduled` kayıtlar için derlemede güncellenir. Sadece doğrulanmış yeni tarih ve kayıt bilgilerini gir. |
 | Bir projeyi iki etkinliğe bağla | Projede ana `event` kimliğini koru, ikinci kimliği `additionalEventIds` dizisine ekle. Varsa her etkinlik sürümünü `eventVersions` içinde kimlikle eşle. Katılımcının gerçek proje kaydını ilgili etkinliğin `registrations[].projectIds` dizisine ekle. |
 
 Tarihler `YYYY-MM-DD`, saatler `HH:MM` kullanır. Saat eklersen `timeZone` için örneğin `Europe/Istanbul` yaz. Varsa `format` değeri `physical`, `online` veya `hybrid` olur. `venue`, `city`, `organizer`, `fees`, `eligibility` ve `results` iki dillidir. `program` iki dilli satır dizisidir. `source`, `verificationSource` ve `registrationUrl` HTTPS kullanır. `registrationDeadline` tarih biçimindedir. Kayıtlar ve takım ilişkileri isteğe bağlıdır.
 
-`publication` yayın uygunluğunu, `status` takvimi, `participation` UHRET’in katılım durumunu belirtir. Katılım durumları arşiv taksonomisindedir. İleriye dönük kişi listelerini ve başvuru verilerini kamusal Git dışında tut. `milestones` her aşama için taksonomiden farklı bir `kind`, tarih veya UTC `at` ve bunun düzenleyici `timeZone` değerini alır. Koşullu final için `conditional: true` kullan. Saatli aşamalar Türkiye saatiyle ve farklıysa düzenleyici saat dilimiyle gösterilir. Geçmiş başvurular kapalı görünür.
+`publication` yayın uygunluğunu, `status` takvimi, `participation` UHRET’in katılım durumunu belirtir. Katılım durumları arşiv taksonomisindedir. İleriye dönük kişi listelerini ve başvuru verilerini kamusal Git dışında tut. `milestones` her aşama için taksonomiden farklı bir `kind`, tarih veya UTC `at` ve bunun düzenleyici `timeZone` değerini alır. Koşullu final için `conditional: true` kullan. Saatli aşamalar Türkiye saatiyle gösterilir. Düzenleyicinin saat dilimi kaynak kayıtta korunur. Yalnız doğrulanmış saatleri yayımla. Geçmiş başvurular kapalı görünür.
+
+Ana sayfa uygun kayıtlardan tarihe göre en çok üç yaklaşan etkinlik seçer. Etkinlik dizininde katılım ve takvim ayrı filtrelerdir. Ortak etkinlik türlerini kullan. Düzenleyici için doğrulanmış ayrı bir HTTPS adresi varsa `organizerUrl` ve konum için doğrulanmış katalog kaydı varsa `locationId` ekle.
 
 Arşiv gruplarını yenilemek için `content/archive-taxonomy.json` içindeki UTC `referenceAt` değerini onaylanan yeni derleme tarihine ilerlet, değişikliği incelet ve korumalı yayın akışını kullan. `npm run build`, `npm run check`, `npm run build:review` ve `python3 scripts/check.py _review --review` ile doğrula.
 
@@ -173,6 +177,8 @@ Edit the same record to update a member. If public permission is still in effect
 
 Only active members can hold current board and department appointments. Decide `publication: "approved"`, `profile` and `publishMembershipStatus` independently. Set the last flag only with specific eligibility to show a person's membership status. Existing project and event credits stay linked to the same identity.
 
+The Members directory gives each person one searchable entry. Board and department references use the same member identities. Mentor is a general title. Historical participation appears on its event, team, project and eligible profile pages.
+
 #### Event rosters
 
 The event record may include `teamContext`, with a `{source, challenge, challengeUrl?}` object for each directly registered team ID. A registration has `id`, `name`, `teamId` and `publication`. Optional `designation: "owner"` identifies the registered Team Owner for that event. Record current membership, captaincy and individual contributions only with separate evidence. Source-backed contributions may use `github` and `contributions: [{projectId, source}]`.
@@ -210,14 +216,16 @@ Create an event at `content/events/<id>.json`. The stable `id` matches the filen
 | Task | Record change |
 |---|---|
 | Add a completed event | Use `status: "completed"` alongside the independent `participation` state. For `participated`, add a public `verificationSource`, verification date `statusOn` on or after the end date, and confirmed roles. Earlier `documented` entries retain their verification requirements. |
-| Announce an outside event | Use `status: "scheduled"`, `startOn` and `statusOn`, plus any verified optional fields. Record UHRET’s plan with `participation`. Use `anticipated.students`, `advisors` or `teams` for approved prospective aggregates. |
+| Announce an outside event | Use `status: "scheduled"`, `startOn` and `statusOn`, plus any verified optional fields. Record UHRET’s plan with `participation`. Keep planning figures, eligibility notes and verification records in the private workspace. |
 | Add a UHRET event | Use `roles: ["organizer"]` and `organizer: {"tr":"UHRET","en":"UHRET"}`. Use `co-organizer` for a jointly organized event or `supporter` for documented support. |
 | Update a status | Set `ongoing`, `postponed` or `cancelled` with the verification date in `statusOn`. Update dates and registration information as confirmed. Calendar changes never establish completed attendance. |
 | Link a project to two events | Keep its primary `event`, add the other ID to `additionalEventIds`, and add any verified `eventVersions` by ID. Use the relevant event’s `registrations[].projectIds` for individual project participation. |
 
 Dates use `YYYY-MM-DD`. For times, use `HH:MM` and a timezone such as `Europe/Istanbul`. Optional `format` values are `physical`, `online` and `hybrid`. Use bilingual values for `venue`, `city`, `organizer`, `fees`, `eligibility` and `results`, and bilingual rows for `program`. The optional `registrationDeadline` uses the date format. Use HTTPS for public sources and registration links.
 
-`publication` controls visibility, `status` controls the calendar and `participation` records UHRET’s involvement. See the archive taxonomy for allowed states. Keep future participant identities and registration details outside public Git. Each `milestones` entry uses a distinct taxonomy `kind`, either calendar dates or a UTC `at` instant with the organizer’s `timeZone`. Use `conditional: true` for a qualifying final. Timed milestones show Türkiye time and the organizer’s time when different. Past application deadlines display as closed.
+`publication` controls visibility, `status` controls the calendar and `participation` records UHRET’s involvement. See the archive taxonomy for allowed states. Keep future participant identities and registration details outside public Git. Each `milestones` entry uses a distinct taxonomy `kind`, either calendar dates or a UTC `at` instant with the organizer’s `timeZone`. Use `conditional: true` for a qualifying final. Timed milestones display Türkiye time. Preserve the organizer’s timezone in the source record. Publish verified times only. Past application deadlines display as closed.
+
+The homepage selects up to three eligible upcoming events in date order. The directory filters calendar status and UHRET participation separately. Use broad shared event types. Set `organizerUrl` for a verified distinct HTTPS organizer address and `locationId` for a verified venue in the location catalogue.
 
 To refresh the archive groups, advance the UTC `referenceAt` in `content/archive-taxonomy.json`, have the change reviewed and follow the protected publication workflow. Verify with `npm run build`, `npm run check`, `npm run build:review` and `python3 scripts/check.py _review --review`.
 

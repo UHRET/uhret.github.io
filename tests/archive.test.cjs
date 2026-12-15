@@ -53,7 +53,11 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
     [{ endTime: "10:00", startTime: "13:00", timeZone: "Europe/Istanbul" }, /event end time/],
     [{ status: "documented" }, /verification date/],
     [{ status: "documented", startOn: "2026-11-10" }, /verification source/],
-    [{ publication: "public" }, /event publication/]
+    [{ publication: "public" }, /event publication/],
+    [{ organizerUrl: "http://example.org/" }, /event organizerUrl/],
+    [{ anticipated: { students: 1 } }, /internal planning/],
+    [{ eligibility: translated }, /internal planning/],
+    [{ scheduleNote: translated }, /internal planning/]
   ];
   for (const [change, issue] of invalid) {
     writeEvent({ ...event, ...change }, event.id);
@@ -265,7 +269,7 @@ test("challenge destinations are separate from team registrations and historical
   assert.equal(load().organization.events[nasa.id].registrations.filter(person => person.confirmedCaptain).length, 5);
 });
 
-test("the public calendar keeps temporal state, documented participation and prospective totals independent", () => {
+test("the public calendar keeps temporal state, documented participation and private planning independent", () => {
   const current = loadCatalog("content", locales);
   const future = loadCatalog("content", locales, { referenceAt: "2027-05-01T00:00:00Z" });
   const events = Object.values(current.events);
@@ -273,11 +277,8 @@ test("the public calendar keeps temporal state, documented participation and pro
   assert.equal(current.counts.events, 1);
   assert.equal(future.counts.events, 1);
   assert.equal(Object.values(future.events).filter(item => item.temporal === "completed").length, 7);
-  assert.equal(events.filter(item => item.participation === "under-consideration")
-    .reduce((total, item) => total + item.anticipated.students, 0), 4);
-  assert.equal(events.filter(item => item.participation === "planned")
-    .reduce((total, item) => total + item.anticipated.students, 0), 49);
-  for (const event of Object.values(current.organization.events).filter(item => item.anticipated)) {
+  for (const event of Object.values(current.organization.events).filter(item => item.temporal === "upcoming")) {
+    assert.equal(event.anticipated, undefined);
     assert.deepEqual(event.registrations, []);
     assert.deepEqual(event.teamIds, []);
     assert.deepEqual(event.memberIds, []);
@@ -314,7 +315,22 @@ test("Harvard's intended hub is Koç University and participation remains subjec
   const { events } = loadCatalog("content", locales);
   const event = events["harvard-hsil-hackathon-2027"];
   assert.equal(event.participation, "planned");
-  assert.match(event.location.tr, /Koç Üniversitesi/);
-  assert.match(event.eligibility.en, /subject to verification/);
+  assert.match(event.publicLocation.label.tr, /Koç Üniversitesi/);
+  assert.equal(event.eligibility, undefined);
   assert.equal(event.registrationUrl, undefined);
+});
+
+test("homepage selects up to three approved upcoming events in both languages", () => {
+  for (const [referenceAt, expected] of [
+    ["2026-12-16T09:00:00Z", ["btu-evredot-game-jam-2026", "gdg-devfest-bursa-2026", "cosmo-hacks-2026"]],
+    ["2027-01-19T09:00:00Z", ["harvard-hsil-hackathon-2027"]],
+    ["2027-05-01T09:00:00Z", []]
+  ]) {
+    const catalogue = loadCatalog("content", locales, { referenceAt });
+    const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+    for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
+      assert.deepEqual(view.upcoming.map(event => event.id), expected);
+      assert.ok(view.upcoming.every(event => event.url.startsWith(locales[lang].events)));
+    }
+  }
 });

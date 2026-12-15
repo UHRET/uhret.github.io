@@ -149,9 +149,15 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       members: Object.values(members).filter(person => person.departments.some(item => item.id === department.id)
         && !person.roleIds.some(id => id === department.headRole || Object.hasOwn(department.coordinators, id)))
     }));
+    const executiveIds = new Set(positions.find(group => group.id === "executive").roles.map(role => role.id));
+    const boardMembers = organization.boardRoleIds.filter(id => !executiveIds.has(id))
+      .flatMap(id => appointment(id).person ? [appointment(id).person] : []);
+    const assignedIds = new Set([...boardMembers, ...departments.flatMap(department =>
+      [...department.coordinators.map(item => item.person), ...department.members])].map(person => person.id));
     const historical = [...previewProfiles.values()].sort((a, b) => a.name.localeCompare(b.name, lang));
     for (const group of positions) {
-      const publicPeople = Object.values(members).filter(person => person.section === "current-" + group.id);
+      const publicPeople = Object.values(members).filter(person => person.section === "current-" + group.id
+        && (["executive", "mentors"].includes(group.id) || !assignedIds.has(person.id)));
       const matchingRoles = group.roles.flatMap(role => [
         ...publicPeople.filter(person => person.roleIds.includes(role.id)),
         ...historical.filter(person => person.organizationRole === role.id)
@@ -170,9 +176,9 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
     return [lang, {
       executive: sections.find(section => section.id === "current-executive"),
       mentors: sections.find(section => section.id === "current-mentors"),
-      board, departments,
+      board, boardMembers, departments,
       sections: sections.filter(section => !["current-executive", "current-mentors"].includes(section.id)),
-      eventRosters, filterRoles,
+      eventRosters: privateReview ? eventRosters : [], filterRoles,
       filterTeams: teamList.filter(team => team.memberships.length || eventTeams.has(team.id)),
       filters: Object.keys(members).length + historical.length >= 4,
       teams: teamList, profiles: [...Object.values(members).filter(member => member.profile), ...historical],
