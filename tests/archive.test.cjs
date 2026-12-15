@@ -305,6 +305,9 @@ test("CYBERPEAK distinguishes doors from program and WAY League closes applicati
   assert.equal(final.startOn, "2027-01-29");
   assert.equal(final.conditional, true);
   assert.equal(way.participation, "planned");
+  const duringFinals = loadCatalog("content", locales, { referenceAt: "2027-01-20T12:00:00Z" });
+  assert.equal(duringFinals.events[way.id].temporal, "ongoing");
+  assert.equal(duringFinals.events[way.id].participation, "planned");
 });
 
 test("Harvard's intended hub is Koç University and participation remains subject to eligibility", () => {
