@@ -152,10 +152,11 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
     const historical = [...previewProfiles.values()].sort((a, b) => a.name.localeCompare(b.name, lang));
     for (const group of positions) {
       const publicPeople = Object.values(members).filter(person => person.section === "current-" + group.id);
-      const people = group.roles.flatMap(role => [
+      const matchingRoles = group.roles.flatMap(role => [
         ...publicPeople.filter(person => person.roleIds.includes(role.id)),
         ...historical.filter(person => person.organizationRole === role.id)
-      ]).filter((person, index, all) => all.indexOf(person) === index);
+      ]);
+      const people = [...new Set([...matchingRoles, ...publicPeople])];
       if (people.length) sections.push({ id: "current-" + group.id, title: group.label[lang], members: people });
       for (const role of group.roles.filter(role => historical.some(person => person.organizationRole === role.id))) {
         filterRoles.push({ id: role.id, label: role.label[lang] });

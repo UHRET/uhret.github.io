@@ -201,7 +201,14 @@ test("membership lifecycle preserves stable identities, historical credits and i
 });
 
 test("approved board and department appointments refer to existing people", () => {
-  const { organization } = loadCatalog("content", locales);
+  const catalogue = loadCatalog("content", locales);
+  const { organization } = catalogue;
+  const { organizationPages } = require("../scripts/organization-pages.cjs");
+  const copy = require("../src/_data/organizationCopy.json");
+  for (const [, view] of organizationPages(catalogue, locales, copy)) {
+    const cards = [view.executive, view.mentors, ...view.sections].flatMap(section => section.members.map(person => person.id));
+    assert.deepEqual(cards.sort(), Object.keys(organization.members).sort());
+  }
   const { members, appointments, departments, boardRoleIds } = organization;
   assert.deepEqual(boardRoleIds, ["ceo", "evp", "cso", "cho", "cero"]);
   assert.equal(boardRoleIds.filter(id => appointments[id]).length, 4);
