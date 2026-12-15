@@ -302,6 +302,11 @@ img { display: block; max-inline-size: 100%; height: auto; }
 .event-link { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; min-block-size: 44px; }
 
 .section { padding-block: var(--section); }
+.home-upcoming { padding-block: clamp(20px, 3vw, 36px); }
+.home-upcoming-list { list-style: none; margin: 0; padding: 0; }
+.home-upcoming-list li { border-block-start: 1px solid var(--rule); padding-block: 10px; }
+.home-upcoming-list h3 { font-size: 1.12rem; }
+.home-upcoming-list p { color: var(--muted); font-size: .9rem; margin-block-start: 3px; }
 .section-heading {
   display: flex;
   align-items: baseline;

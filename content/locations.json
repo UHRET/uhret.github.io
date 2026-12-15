@@ -38,5 +38,13 @@
     },
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko%C3%A7+University%2C+Istanbul",
     "source": "https://www.ku.edu.tr/"
+  },
+  "point-hotel-barbaros": {
+    "label": {
+      "tr": "Point Hotel Barbaros, İstanbul, Türkiye",
+      "en": "Point Hotel Barbaros, Istanbul, Türkiye"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Point+Hotel+Barbaros%2C+Istanbul&query_place_id=ChIJwaQAAlK2yhQR4LX-cwbd02w",
+    "source": "https://www.pointhotel.com/barbaros/pages/iletisim.php?lang=en"
   }
 }

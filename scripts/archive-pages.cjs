@@ -27,6 +27,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
     const projectLinks = new Map(catalog.lists.tr.concat(catalog.lists[lang]).map(entry => [entry.slug, entry]));
     const archiveEvent = event => ({
       ...event, status: event.temporal,
+      displayRoles: event.roles.filter(role => role !== "participant" || event.participation !== "participated"),
       startOn: event.milestones?.find(item => item.kind === "start" && item.officialDate === event.startOn)?.startOn ?? event.startOn,
       endOn: event.milestones?.find(item => item.kind === "submission" && item.officialDate === event.endOn && item.officialTime === event.endTime)?.startOn ?? event.endOn, details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
       alternate: eventUrl(event, other), description: event.summary[lang], year: event.startOn.slice(0, 4),
@@ -69,7 +70,9 @@ function archivePages(catalog, locales, copy, organizationPages) {
         ...event, registrationUrl: event.milestones.some(item => item.closed)
           || ["completed", "cancelled", "postponed"].includes(event.temporal) ? undefined : event.registrationUrl,
         milestones: event.milestones.filter(item => item.kind !== "registration" || !item.at || item.closed
-          || !event.milestones.some(other => other.kind === "submission" && other.at === item.at)),
+          || !event.milestones.some(other => other.kind === "submission" && other.at === item.at)).map(item => ({
+          ...item, venueLink: eventLocation({ location: item.location, publicLocation: catalog.locations[item.locationId] }, lang)
+        })),
         title: event.name, kind: "event", type: event.kind, section: "events",
         projectItems: (relation?.projectIds ?? []).filter(id => projectLinks.has(id)).map(id => {
           const entry = projectLinks.get(id);

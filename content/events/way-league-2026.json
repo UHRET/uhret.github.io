@@ -48,11 +48,8 @@
     {
       "kind": "final",
       "startOn": "2027-01-29",
-      "location": {
-        "tr": "Point Hotel Barbaros, İstanbul, Türkiye",
-        "en": "Point Hotel Barbaros, Istanbul, Türkiye"
-      },
-      "conditional": true
+      "conditional": true,
+      "locationId": "point-hotel-barbaros"
     }
   ],
   "organizerUrl": "https://www.dopinghafiza.com/"

@@ -334,3 +334,20 @@ test("homepage selects up to three approved upcoming events in both languages", 
     }
   }
 });
+
+test("archive presentation keeps meaningful roles and localizes the conditional final map", () => {
+  const catalogue = loadCatalog("content", locales);
+  const nasa = catalogue.events["space-apps-bursa-2026"];
+  nasa.roles.push("supporter", "organizer");
+  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+  for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
+    assert.deepEqual(view.pages.find(page => page.id === nasa.id).displayRoles, ["supporter", "organizer"]);
+    const way = view.pages.find(page => page.id === "way-league-2026");
+    assert.equal(way.venueLink.label, "");
+    const final = way.milestones.find(item => item.kind === "final");
+    assert.equal(final.conditional, true);
+    assert.match(final.venueLink.label, lang === "tr" ? /İstanbul/ : /Istanbul/);
+    assert.match(final.venueLink.url, /query_place_id=ChIJwaQAAlK2yhQR4LX-cwbd02w/);
+  }
+  assert.equal(catalogue.counts.events, 1);
+});

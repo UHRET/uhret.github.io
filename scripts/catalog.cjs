@@ -113,6 +113,10 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
       && Object.hasOwn(locations, event.locationId), "public event location reference");
     requireField(event.registrations === undefined || event.publication === "approved", "event registrations require approved event");
     referenceIds(event.teamIds ?? [], teamId => Object.hasOwn(teams, teamId), "event.teamIds");
+    for (const item of event.milestones ?? []) {
+      requireField(item.locationId === undefined || typeof item.locationId === "string"
+        && Object.hasOwn(locations, item.locationId), "public milestone location reference");
+    }
     const participation = event.participation ?? (event.status === "documented" ? "participated" : undefined);
     return [id, { ...event, participation, temporal: eventTimeline(event, referenceAt),
       milestones: eventMilestones(event, referenceAt), synthetic, publicLocation: event.locationId === undefined ? undefined : locations[event.locationId] }];

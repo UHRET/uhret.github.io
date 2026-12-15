@@ -20,7 +20,7 @@
     <div><dt>{{ labels.status }}</dt><dd>{{ taxonomy.statuses[event.status][language] }}</dd></div>
     <div><dt>{{ labels.kind }}</dt><dd>{{ taxonomy.types[event.type][language] }}</dd></div>
     {% if event.participation %}<div><dt>{{ labels.participation }}</dt><dd>{{ taxonomy.participation[event.participation][language] }}</dd></div>{% endif %}
-    {% if event.roles.length %}<div><dt>{{ labels.roles }}</dt><dd>{% for role in event.roles %}{{ taxonomy.roles[role][language] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+    {% if event.displayRoles.length %}<div><dt>{{ labels.roles }}</dt><dd>{% for role in event.displayRoles %}{{ taxonomy.roles[role][language] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
     {% if event.venueLink.label %}<div><dt>{{ labels.location }}</dt><dd>{{ place(event.venueLink) }}</dd></div>{% endif %}
     {% if event.format %}<div><dt>{{ labels.format }}</dt><dd>{{ taxonomy.formats[event.format][language] }}</dd></div>{% endif %}
     {% if event.organizer %}
@@ -47,7 +47,7 @@
           {% if item.at %}
           <time datetime="{{ item.at }}">{{ item | eventDates(language) }} · {{ item.time }}</time> <span>{{ labels.timezone }}</span>
           {% else %}{{ dates(item, language) }}{% endif %}
-          {% if item.location %} · {{ item.location[language] }}{% endif %}
+          {% if item.venueLink.label %} · {{ place(item.venueLink) }}{% endif %}
           {% if item.conditional %}<br>{{ labels.conditional }}{% endif %}
           {% if item.closed %}<br>{{ labels.closed }}{% endif %}
         </dd>

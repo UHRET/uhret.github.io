@@ -68,7 +68,7 @@ function validateMilestones(event) {
   referenceIds(event.milestones.map(item => item?.kind), kind => milestoneKinds.includes(kind), "event milestone kinds");
   for (const item of event.milestones) {
     requireField(isObject(item) && Object.keys(item).every(key =>
-      ["kind", "startOn", "endOn", "at", "timeZone", "location", "conditional"].includes(key)), "event milestone fields");
+      ["kind", "startOn", "endOn", "at", "timeZone", "location", "locationId", "conditional"].includes(key)), "event milestone fields");
     requireField(item.at === undefined || isInstant(item.at) && timezone(item.timeZone)
       && item.startOn === undefined && item.endOn === undefined, "event milestone instant and timezone");
     if (item.at === undefined) {
@@ -76,7 +76,7 @@ function validateMilestones(event) {
       requireField(item.timeZone === undefined, "event milestone timezone requires an instant");
     }
     requireField((item.conditional === undefined || typeof item.conditional === "boolean")
-      && (item.location === undefined || bilingual(item.location)), "event milestone location and condition");
+      && (item.location === undefined || bilingual(item.location) && item.locationId === undefined), "event milestone location and condition");
   }
 }
 
