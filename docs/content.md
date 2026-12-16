@@ -56,7 +56,13 @@ Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üye
 
 Yalnız aktif üyelere güncel kurul ve ekip sorumluluğu atanabilir. `publication: "approved"`, `profile` ve `publishMembershipStatus` ayrı kararlardır. Sonuncusu ancak geçmiş üyelik durumunun gösterimi ayrıca onaylandıysa açılır. Mevcut proje ve etkinlik katkıları aynı kimliğe bağlı kalır.
 
-Üye dizini her kişiyi bir kez aranabilir biçimde gösterir. Kurul ve ekip bağlantıları aynı kişi kimliklerine başvurur. Mentör rolü genel bir unvandır. Tarihsel katılım, ilgili etkinlik, takım, proje ve profil sayfalarında gösterilir.
+Üye dizini sırasıyla Üst Yönetim, Yönetim Kurulu, Mentörler, PR, Medya & Sponsorluk Ekibi, Hackathon & Yazılım Ekibi, Donanım & Atölye Ekibi ve Üyeler bölümlerini gösterir. Kurulun en çok beş koltuğu vardır ve kişi başına bir koltuk atanabilir. İki üst yönetim üyesi bu koltukların içindedir.
+
+Her operasyonel ekip için `departments.json` içinde benzersiz, pozitif bir tam sayı olan `displayOrder` kullan. Ekip başkanı kısa bir profil bağlantısıyla, boş başkanlık atama etiketiyle gösterilir. Üye kartı önce üst yönetim, kurul veya mentör bölümünde, ardından ilk aktif operasyonel ekipte, kalan üyeler için Üyeler bölümünde görünür. Ekip sırası birden fazla ataması olan üyelerin kart konumunu belirler. Bütün aktif ekip ilişkileri profilde görünür. Yarışma takımı filtresi yarışma geçmişini kullanır.
+
+Mentörleri teknik, akademik veya mesleki deneyimlerine göre seç. Lise ve üniversite öğrencileri, akademisyenler, sektör çalışanları ve diğer deneyimli kişiler mentör olabilir. Mentörler tavsiye verir, beceri gelişimini ve projeleri destekler, deneyim paylaşır ve uygun etkinliklere katılabilir. Kurul üyeliği, ekip başkanlığı, idari yetki, bağlayıcı karar ve üye yönetimi ayrı atamalardır. Dizin sırası mentörlerin danışmanlık rolüne görünürlük kazandırır. Okul danışmanlığı ve gizliliği ayrı yürütülür.
+
+Önceki etkinlik katılımı bulunmayan yeni bir aktif üye için benzersiz kimlik, slug, onaylı ad, `status: "active"`, `publication: "approved"`, `profile: true` ve `roleIds: ["member"]` yeterlidir. Ek bilgi yayımlanmadığında profil varsayılan avatarı ve görevi gösterir. Tarihsel katılım mevcut ilgili etkinlik, takım, proje ve profil sayfalarında kalır.
 
 ### Etkinlik kadroları
 
@@ -93,6 +99,8 @@ Tarihler `YYYY-MM-DD`, saatler `HH:MM` kullanır. Saat eklersen `timeZone` için
 `publication` yayın uygunluğunu, `status` takvimi, `participation` UHRET’in katılım durumunu belirtir. Katılım durumları arşiv taksonomisindedir. İleriye dönük kişi listelerini ve başvuru verilerini kamusal Git dışında tut. `milestones` her aşama için taksonomiden farklı bir `kind`, tarih veya UTC `at` ve bunun düzenleyici `timeZone` değerini alır. Koşullu final için `conditional: true` kullan. Saatli aşamalar Türkiye saatiyle gösterilir. Düzenleyicinin saat dilimi kaynak kayıtta korunur. Yalnız doğrulanmış saatleri yayımla. Geçmiş başvurular kapalı görünür.
 
 Ana sayfa uygun kayıtlardan tarihe göre en çok üç yaklaşan etkinlik seçer. Etkinlik dizininde katılım ve takvim ayrı filtrelerdir. Ortak etkinlik türlerini kullan. Düzenleyici için doğrulanmış ayrı bir HTTPS adresi varsa `organizerUrl` ve konum için doğrulanmış katalog kaydı varsa `locationId` ekle.
+
+Etkinlik durumu filtresi, sonuç bulunmasa bile merkezi taksonomideki beş seçeneği sunar. İptal edilen etkinlik arşivde kalır, yaklaşan etkinlik tanıtımından çıkar ve kayıt bağlantısı kapanır. UHRET katılım durumu ayrı tutulur. İptal kaydı tek başına katılımı veya katılmama kararını doğrulamaz ve daha önce belgelenen ilişkileri silmez.
 
 Arşiv gruplarını yenilemek için `content/archive-taxonomy.json` içindeki UTC `referenceAt` değerini onaylanan yeni derleme tarihine ilerlet, değişikliği incelet ve korumalı yayın akışını kullan. `npm run build`, `npm run check`, `npm run build:review` ve `python3 scripts/check.py _review --review` ile doğrula.
 
@@ -177,7 +185,13 @@ Edit the same record to update a member. If public permission is still in effect
 
 Only active members can hold current board and department appointments. Decide `publication: "approved"`, `profile` and `publishMembershipStatus` independently. Set the last flag only with specific eligibility to show a person's membership status. Existing project and event credits stay linked to the same identity.
 
-The Members directory gives each person one searchable entry. Board and department references use the same member identities. Mentor is a general title. Historical participation appears on its event, team, project and eligible profile pages.
+The directory shows Executive Leadership, Board of Directors, Mentors, PR, Media & Sponsorship Team, Hackathon & Software Team, Hardware & Workshop Team, then Members. The board has up to five seats and each person may hold one. Both executive officers occupy seats within that limit.
+
+Give each operational department a unique positive integer `displayOrder` in `departments.json`. Show a compact profile link for its president or a vacancy label. Use the standard member card once per person, first in executive leadership, the board or mentorship, then in their first active department by display order, then in Members. All active department assignments appear on the profile. The competition team filter uses competition history.
+
+Select mentors for their technical, academic or professional experience. Mentors may be high school or university students, academics, industry professionals or other experienced individuals. They advise, support skill development and project work, share experience and may join appropriate activities. Board membership, department leadership, administrative authority, binding decisions and member management require separate appointments. Directory order gives visibility to the advisory role. Official school advising follows a separate confidential process.
+
+For a new active member with no event history, a unique ID, slug, approved name, `status: "active"`, `publication: "approved"`, `profile: true` and `roleIds: ["member"]` are sufficient. The minimal profile uses the default avatar and shows the role. Historical participation stays on the relevant event, team, project and eligible profile pages.
 
 #### Event rosters
 
@@ -226,6 +240,8 @@ Dates use `YYYY-MM-DD`. For times, use `HH:MM` and a timezone such as `Europe/Is
 `publication` controls visibility, `status` controls the calendar and `participation` records UHRET’s involvement. See the archive taxonomy for allowed states. Keep future participant identities and registration details outside public Git. Each `milestones` entry uses a distinct taxonomy `kind`, either calendar dates or a UTC `at` instant with the organizer’s `timeZone`. Use `conditional: true` for a qualifying final. Timed milestones display Türkiye time. Preserve the organizer’s timezone in the source record. Publish verified times only. Past application deadlines display as closed.
 
 The homepage selects up to three eligible upcoming events in date order. The directory filters calendar status and UHRET participation separately. Use broad shared event types. Set `organizerUrl` for a verified distinct HTTPS organizer address and `locationId` for a verified venue in the location catalogue.
+
+The event status filter offers all five centralized taxonomy options even when there are no matches. A cancelled event stays in the archive, leaves upcoming promotion and loses its active registration link. UHRET participation is tracked independently. A cancellation alone establishes neither attendance nor a decision to skip the event, and documented relationships remain intact.
 
 To refresh the archive groups, advance the UTC `referenceAt` in `content/archive-taxonomy.json`, have the change reviewed and follow the protected publication workflow. Verify with `npm run build`, `npm run check`, `npm run build:review` and `python3 scripts/check.py _review --review`.
 

@@ -26,7 +26,7 @@
     "search": "Ada göre ara",
     "role": "Görev",
     "allRoles": "Tüm görevler",
-    "allTeams": "Tüm takımlar",
+    "allTeams": "Tüm yarışma takımları",
     "noResults": "Aramanıza uygun üye bulunamadı.",
     "syntheticNotice": "Sentetik önizleme. Üye adları, portreler ve görevler test verisidir.",
     "eventParticipants": "Katılımcılar",
@@ -42,7 +42,7 @@
     "captain": "Takım Kaptanı",
     "projectVersion": "Etkinlikteki sürüm",
     "board": "Yönetim Kurulu",
-    "departments": "Çalışma Ekipleri",
+    "departments": "Ekip görevleri",
     "vacant": "Atanmadı",
     "membershipStatus": {
       "current": "Aktif Üye",
@@ -51,7 +51,9 @@
       "former": "Eski Üye",
       "alumni": "Mezun Üye"
     },
-    "executiveOnBoard": "Üst yönetimin iki üyesi de Yönetim Kurulunda görev alır."
+    "executiveOnBoard": "Üst yönetimin iki üyesi de Yönetim Kurulunda görev alır.",
+    "competitionTeam": "Yarışma takımı",
+    "mentorGuidance": "Mentörler deneyimlerini paylaşır ve teknik, akademik veya mesleki konularda rehberlik eder."
   },
   "en": {
     "members": "Members",
@@ -80,7 +82,7 @@
     "search": "Search by name",
     "role": "Role",
     "allRoles": "All roles",
-    "allTeams": "All teams",
+    "allTeams": "All competition teams",
     "noResults": "No members match your search.",
     "syntheticNotice": "Synthetic preview. Member names, portraits and roles are test data.",
     "eventParticipants": "Participants",
@@ -96,7 +98,7 @@
     "captain": "Team Captain",
     "projectVersion": "Version at the event",
     "board": "Board of Directors",
-    "departments": "Working Teams",
+    "departments": "Department assignments",
     "vacant": "Not appointed",
     "membershipStatus": {
       "current": "Active Member",
@@ -105,6 +107,8 @@
       "former": "Former Member",
       "alumni": "Alumni Member"
     },
-    "executiveOnBoard": "Both executive officers serve on the Board of Directors."
+    "executiveOnBoard": "Both executive officers serve on the Board of Directors.",
+    "competitionTeam": "Competition team",
+    "mentorGuidance": "Mentors share their experience and provide technical, academic or professional guidance."
   }
 }

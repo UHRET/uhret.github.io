@@ -63,6 +63,12 @@ In a future approved change, add a conditional image to the About template (`src
 - Run `npm ls --all`, `npm audit` and `npm audit --omit=dev`. Match affected versions and consuming packages to upstream advisories. Check [official announcements](https://nodejs.org/en/blog/vulnerability) and the LTS line for Node security updates. Update `.nvmrc`, `package.json` and `package-lock.json` together when changing the pins. Repeat clean installation, both builds and regressions.
 - Meet the [architecture budgets](../adr/001-static-site.md#performans-bütçesi). For changes to templates, CSS, fonts or media, record cold Lighthouse results for affected routes. Review output and shareable source independently for personal information, secrets and permissions.
 
+## Pull requests and review
+
+All production changes enter `main` through pull requests. [Protect main](https://github.com/UHRET/uhret.github.io/rules/28883232) enforces pull requests, the required `validate` check, an up-to-date branch, resolved conversations, deletion protection and force-push protection with no bypass actors. [Require independent review](https://github.com/UHRET/uhret.github.io/rules/29714891) governs independent approval, approval of the latest reviewable push, dismissal of stale approvals and extra approval for unattributed changes. Neither ruleset requires CODEOWNERS approval.
+
+Independent review is the default. A maintainer reviews contributions from other members. Authorized [Website Maintainers](https://github.com/orgs/UHRET/teams/website-maintainers) may exercise the review-only bypass on their own accepted pull requests. GitHub associates the bypass with the acting account. Limiting routine use to the maintainer’s own pull requests is UHRET policy. GitHub may still show `REVIEW_REQUIRED` or `BLOCKED` to those accounts. Record bypass use in the PR. The pull request, CI, branch protections and explicit merge authorization still apply. The active GitHub rulesets are authoritative.
+
 ## Release, rollback and handover
 
 For routine updates, summarize the scope and checks in the PR. Informal permission from the rightsholder is sufficient when its scope is clear. Resolve [publication approvals](../publication.md) with the authorized parties. The [Pages guide](../pages-release.md) covers a clean candidate, `npm run check -- --first-release`, deployment SHA, live checks and rollback. Update both changelogs with the release scope. Link the deployment SHA and checks from the GitHub release. Record authorization for tagging, releasing and deploying.

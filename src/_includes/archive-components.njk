@@ -1,7 +1,7 @@
 {% from "event-components.njk" import place %}
 
 {% macro filters(page, labels) %}
-{% if page.items.length > 1 %}
+{% if page.items.length > 1 or (page.kind == "events" and page.items.length) %}
 <form class="org-filters archive-filters" data-archive-filters hidden>
   <label>{{ labels.search }} <input type="search" data-archive-search autocomplete="off"></label>
   {% if page.filters.length %}

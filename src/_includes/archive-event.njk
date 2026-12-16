@@ -49,7 +49,7 @@
           {% else %}{{ dates(item, language) }}{% endif %}
           {% if item.venueLink.label %} · {{ place(item.venueLink) }}{% endif %}
           {% if item.conditional %}<br>{{ labels.conditional }}{% endif %}
-          {% if item.closed %}<br>{{ labels.closed }}{% endif %}
+          {% if item.closed %}<br>{{ labels.registrationClosed if event.status == "cancelled" else labels.closed }}{% endif %}
         </dd>
       </div>
       {% endfor %}

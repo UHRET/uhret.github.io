@@ -22,4 +22,6 @@ git diff
 5. Yalnız değiştirdiğiniz dosyaları ekleyin. Örneğin `git add content/projects/earthsona.json`, ardından `git commit -m "Update EarthSona summaries"` ve `git push -u origin content/update-project-summary`. Kendi katkıcı kimliğinizi kullanın.
 6. GitHub’da UHRET deposunun `main` dalına bir pull request (çekme isteği) açın. Ne değiştiğini, iki dile etkisini ve yaptığınız kontrolleri yazın. İlgili konu varsa bağlayın. CI, GitHub’da otomatik çalışan derleme ve testlerdir. Sonuçlarını ve bakımcı geri bildirimini takip edin. Depo kuralları ve yayın adımları için [bakım kılavuzuna](MAINTENANCE.md) bakın.
 
+Bağımsız inceleme varsayılandır. Katkıcı PR’larını bir bakımcı inceler. Yetkili bakımcıların kendi PR’larında kullanabildiği inceleme istisnası ve her PR için geçerli kontroller [bakım kılavuzunda](MAINTENANCE.md#pull-request-ve-inceleme) açıklanır.
+
 Özgün kodu [GPL-3.0-only](BRAND.md#yazılım-lisansı) kapsamında dağıtabildiğinizden emin olun. Dış malzemelerin kaynağını ve kullanım koşulunu kaydedin. Özel izin kayıtlarını, öğrenci bilgilerini, erişim bilgilerini ve üretilen dosyaları herkese açık Git geçmişine eklemeyin. [Davranış kuralları](CODE_OF_CONDUCT.md)

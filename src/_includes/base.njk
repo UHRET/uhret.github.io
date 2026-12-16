@@ -19,7 +19,7 @@
   <script src="/assets/js/theme.js"></script>
   {% if projectFilters and catalog.directories[lang].groups.length %}<script src="/assets/js/projects.js"></script>{% endif %}
   {% if destination.kind == "members" and catalog.organizationPages[lang].filters %}<script defer src="/assets/js/members.js"></script>{% endif %}
-  {% if archivePage.items.length > 1 %}<script defer src="/assets/js/archive-filter.js"></script>{% endif %}
+  {% if archivePage.items.length > 1 or (archivePage.kind == "events" and archivePage.items.length) %}<script defer src="/assets/js/archive-filter.js"></script>{% endif %}
   {% if archivePage.kind == "album" %}<script defer src="/assets/js/photo-viewer.js"></script>{% endif %}
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>

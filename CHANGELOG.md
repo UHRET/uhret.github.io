@@ -2,6 +2,13 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.3
+
+- Üye dizinini kurumsal sıraya göre düzenledik. Üç çalışma ekibi ayrı bölümler halinde, üyeler standart kartlarla ve ekip başkanları kısa profil bağlantılarıyla gösteriliyor.
+- Yazılım ve donanım ekiplerinin doğrulanmış atamalarını kaydettik. Bir yeni aktif üyeyi iki dilde asgari profille ekledik.
+- BTÜ Evredot Game Jam için katılım planını güncelledik. Etkinlik durumu filtresi artık iptal seçeneğini de sunuyor.
+- İki dilde içerik bakım kılavuzunu, katkı ve depo inceleme politikasını güncelledik.
+
 ## 2.2.2
 
 - Üst yönetim, beş kurul koltuğu, mentörler ve üç kalıcı çalışma ekibini güncelledik. Onaylı üye adları ve görevleri mevcut profil adreslerinde yayımlanır.

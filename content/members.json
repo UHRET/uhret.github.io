@@ -111,6 +111,12 @@
     ],
     "eventIds": [
       "space-apps-bursa-2026"
+    ],
+    "departmentMemberships": [
+      {
+        "departmentId": "hardware",
+        "status": "active"
+      }
     ]
   },
   {
@@ -246,7 +252,13 @@
     ],
     "links": {
       "github": "https://github.com/eeea2222"
-    }
+    },
+    "departmentMemberships": [
+      {
+        "departmentId": "software",
+        "status": "active"
+      }
+    ]
   },
   {
     "id": "sa26-12",
@@ -267,6 +279,12 @@
     ],
     "eventIds": [
       "space-apps-bursa-2026"
+    ],
+    "departmentMemberships": [
+      {
+        "departmentId": "hardware",
+        "status": "active"
+      }
     ]
   },
   {
@@ -333,6 +351,17 @@
     ],
     "eventIds": [
       "space-apps-bursa-2026"
+    ]
+  },
+  {
+    "id": "member-halilibrahimyaman",
+    "slug": "halilibrahimyaman",
+    "name": "Halil İbrahim YAMAN",
+    "publication": "approved",
+    "status": "active",
+    "profile": true,
+    "roleIds": [
+      "member"
     ]
   }
 ]
