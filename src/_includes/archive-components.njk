@@ -38,8 +38,9 @@
 
 {% macro eventMeta(event, type, taxonomy, lang) %}
 <p class="archive-meta">
-  {{ taxonomy.statuses[event.status][lang] }} · {{ taxonomy.types[type][lang] }} ·
-  {% for role in event.roles %}{{ taxonomy.roles[role][lang] }}{% if not loop.last %}, {% endif %}{% endfor %}
+  {{ taxonomy.statuses[event.status][lang] }} · {{ taxonomy.types[type][lang] }}
+  {% if event.displayRoles.length %} · {% for role in event.displayRoles %}{{ taxonomy.roles[role][lang] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+  {% if event.participation %} · {{ taxonomy.participation[event.participation][lang] }}{% endif %}
   {% if event.venueLink.label %} · {{ place(event.venueLink) }}{% elif event.format %} · {{ taxonomy.formats[event.format][lang] }}{% endif %}
 </p>
 {% endmacro %}

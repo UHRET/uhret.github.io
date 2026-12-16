@@ -10,9 +10,7 @@
     "galleryDescription": "UHRET’in fotoğraf albümlerini etkinliğe ve konuya göre keşfedin.",
     "emptyEvents": "Arşivde henüz yayımlanmış etkinlik yok.",
     "emptyGallery": "Henüz yayımlanmış fotoğraf albümü yok.",
-    "planned": "Yaklaşan etkinlikler",
     "ongoing": "Devam eden etkinlikler",
-    "documented": "Geçmiş etkinlikler",
     "postponed": "Ertelenen etkinlikler",
     "cancelled": "İptal edilen etkinlikler",
     "kind": "Etkinlik türü",
@@ -34,7 +32,7 @@
     "startTime": "Başlangıç saati",
     "endTime": "Bitiş saati",
     "organizer": "Düzenleyen",
-    "registration": "Kayıt",
+    "registration": "Başvuru",
     "registrationDeadline": "Son kayıt tarihi",
     "fees": "Ücret",
     "eligibility": "Katılım koşulları",
@@ -52,7 +50,16 @@
     "next": "Sonraki",
     "close": "Kapat",
     "openImage": "Görsel dosyasını aç",
-    "imageViewer": "Fotoğraf görüntüleyici"
+    "imageViewer": "Fotoğraf görüntüleyici",
+    "upcoming": "Yaklaşan etkinlikler",
+    "completed": "Geçmiş etkinlikler",
+    "participation": "UHRET katılımı",
+    "milestones": "Takvim ve son tarihler",
+    "closed": "Başvuru süresi doldu",
+    "conditional": "Yalnızca finale kalan takımlar için",
+    "publishedSource": "Etkinlik kaynağı",
+    "timezone": "Türkiye saati (UTC+3)",
+    "homeUpcoming": "Yaklaşan Etkinlikler"
   },
   "en": {
     "events": "Events",
@@ -65,9 +72,7 @@
     "galleryDescription": "Explore UHRET photo albums by event and topic.",
     "emptyEvents": "There are no published events in the archive yet.",
     "emptyGallery": "There are no published photo albums yet.",
-    "planned": "Upcoming events",
     "ongoing": "Ongoing events",
-    "documented": "Past events",
     "postponed": "Postponed events",
     "cancelled": "Cancelled events",
     "kind": "Event type",
@@ -107,6 +112,15 @@
     "next": "Next",
     "close": "Close",
     "openImage": "Open image file",
-    "imageViewer": "Photo viewer"
+    "imageViewer": "Photo viewer",
+    "upcoming": "Upcoming events",
+    "completed": "Past events",
+    "participation": "UHRET participation",
+    "milestones": "Schedule and deadlines",
+    "closed": "Applications closed",
+    "conditional": "For qualifying finalists only",
+    "publishedSource": "Event source",
+    "timezone": "Türkiye time (UTC+3)",
+    "homeUpcoming": "Upcoming Events"
   }
 }

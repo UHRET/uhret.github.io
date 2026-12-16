@@ -1,0 +1,25 @@
+{
+  "id": "harvard-hsil-hackathon-2027",
+  "slug": "harvard-hsil-hackathon-2027",
+  "name": "Harvard HSIL Hackathon 2027",
+  "kind": "hackathon",
+  "format": "physical",
+  "startOn": "2027-04-16",
+  "status": "scheduled",
+  "statusOn": "2026-12-16",
+  "publication": "approved",
+  "participation": "planned",
+  "roles": [],
+  "endOn": "2027-04-17",
+  "organizer": {
+    "tr": "Harvard T.H. Chan School of Public Health - Health Systems Innovation Lab",
+    "en": "Harvard T.H. Chan School of Public Health - Health Systems Innovation Lab"
+  },
+  "source": "https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/",
+  "summary": {
+    "tr": "Yapay zekâyla daha yüksek değer üreten sağlık sistemleri geliştirmeye odaklanan uluslararası hackathonun sekizinci edisyonu.",
+    "en": "The eighth edition of the international hackathon focuses on building high-value health systems with AI."
+  },
+  "organizerUrl": "https://hsph.harvard.edu/research/health-systems-innovation-lab/",
+  "locationId": "koc-university"
+}

@@ -53,7 +53,11 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
     [{ endTime: "10:00", startTime: "13:00", timeZone: "Europe/Istanbul" }, /event end time/],
     [{ status: "documented" }, /verification date/],
     [{ status: "documented", startOn: "2026-11-10" }, /verification source/],
-    [{ publication: "public" }, /event publication/]
+    [{ publication: "public" }, /event publication/],
+    [{ organizerUrl: "http://example.org/" }, /event organizerUrl/],
+    [{ anticipated: { students: 1 } }, /internal planning/],
+    [{ eligibility: translated }, /internal planning/],
+    [{ scheduleNote: translated }, /internal planning/]
   ];
   for (const [change, issue] of invalid) {
     writeEvent({ ...event, ...change }, event.id);
@@ -70,7 +74,7 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
 
 test("albums share canonical paths across categories and build explicit reverse relationships", t => {
   const { writeEvent, writeAlbum, load } = isolated(t);
-  writeEvent(event);
+  writeEvent({ ...event, startOn: "2026-12-17" });
   writeAlbum(album);
   const second = structuredClone(album);
   second.id = "second-album";
@@ -263,4 +267,87 @@ test("challenge destinations are separate from team registrations and historical
   captain.confirmedCaptain = true;
   writeEvent(legacy);
   assert.equal(load().organization.events[nasa.id].registrations.filter(person => person.confirmedCaptain).length, 5);
+});
+
+test("the public calendar keeps temporal state, documented participation and private planning independent", () => {
+  const current = loadCatalog("content", locales);
+  const future = loadCatalog("content", locales, { referenceAt: "2027-05-01T00:00:00Z" });
+  const events = Object.values(current.events);
+  assert.equal(events.length, 7);
+  assert.equal(current.counts.events, 1);
+  assert.equal(future.counts.events, 1);
+  assert.equal(Object.values(future.events).filter(item => item.temporal === "completed").length, 7);
+  for (const event of Object.values(current.organization.events).filter(item => item.temporal === "upcoming")) {
+    assert.equal(event.anticipated, undefined);
+    assert.deepEqual(event.registrations, []);
+    assert.deepEqual(event.teamIds, []);
+    assert.deepEqual(event.memberIds, []);
+    assert.deepEqual(event.projectIds, []);
+  }
+});
+
+test("Cosmo's Central Time deadline is the following day in Türkiye", () => {
+  const { events } = loadCatalog("content", locales, { referenceAt: "2027-01-18T21:59:59Z" });
+  const event = events["cosmo-hacks-2026"];
+  assert.equal(event.temporal, "ongoing");
+  const submission = event.milestones.find(item => item.kind === "submission");
+  assert.deepEqual([event.endOn, submission.officialDate, submission.officialTime, submission.startOn, submission.time],
+    ["2027-01-18", "2027-01-18", "16:00", "2027-01-19", "01:00"]);
+});
+
+test("CYBERPEAK distinguishes doors from program and WAY League closes applications", () => {
+  const { events } = loadCatalog("content", locales);
+  const summit = events["cyberpeak-2026"];
+  assert.deepEqual([summit.startOn, summit.startTime, summit.endTime, summit.milestones[0].time],
+    ["2026-12-22", "10:30", "15:30", "10:00"]);
+  const way = events["way-league-2026"];
+  assert.equal(way.milestones.find(item => item.kind === "registration").closed, true);
+  const final = way.milestones.find(item => item.kind === "final");
+  assert.equal(final.startOn, "2027-01-29");
+  assert.equal(final.conditional, true);
+  assert.equal(way.participation, "planned");
+  const duringFinals = loadCatalog("content", locales, { referenceAt: "2027-01-20T12:00:00Z" });
+  assert.equal(duringFinals.events[way.id].temporal, "ongoing");
+  assert.equal(duringFinals.events[way.id].participation, "planned");
+});
+
+test("Harvard's intended hub is Koç University and participation remains subject to eligibility", () => {
+  const { events } = loadCatalog("content", locales);
+  const event = events["harvard-hsil-hackathon-2027"];
+  assert.equal(event.participation, "planned");
+  assert.match(event.publicLocation.label.tr, /Koç Üniversitesi/);
+  assert.equal(event.eligibility, undefined);
+  assert.equal(event.registrationUrl, undefined);
+});
+
+test("homepage selects up to three approved upcoming events in both languages", () => {
+  for (const [referenceAt, expected] of [
+    ["2026-12-16T09:00:00Z", ["btu-evredot-game-jam-2026", "gdg-devfest-bursa-2026", "cosmo-hacks-2026"]],
+    ["2027-01-19T09:00:00Z", ["harvard-hsil-hackathon-2027"]],
+    ["2027-05-01T09:00:00Z", []]
+  ]) {
+    const catalogue = loadCatalog("content", locales, { referenceAt });
+    const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+    for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
+      assert.deepEqual(view.upcoming.map(event => event.id), expected);
+      assert.ok(view.upcoming.every(event => event.url.startsWith(locales[lang].events)));
+    }
+  }
+});
+
+test("archive presentation keeps meaningful roles and localizes the conditional final map", () => {
+  const catalogue = loadCatalog("content", locales);
+  const nasa = catalogue.events["space-apps-bursa-2026"];
+  nasa.roles.push("supporter", "organizer");
+  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+  for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
+    assert.deepEqual(view.pages.find(page => page.id === nasa.id).displayRoles, ["supporter", "organizer"]);
+    const way = view.pages.find(page => page.id === "way-league-2026");
+    assert.equal(way.venueLink.label, "");
+    const final = way.milestones.find(item => item.kind === "final");
+    assert.equal(final.conditional, true);
+    assert.match(final.venueLink.label, lang === "tr" ? /İstanbul/ : /Istanbul/);
+    assert.match(final.venueLink.url, /query_place_id=ChIJwaQAAlK2yhQR4LX-cwbd02w/);
+  }
+  assert.equal(catalogue.counts.events, 1);
 });

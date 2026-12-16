@@ -1,5 +1,6 @@
 const { detailBreadcrumbs } = require("./seo.cjs");
 const { eventName, eventUrl } = require("./archive-pages.cjs");
+const { isActiveMember } = require("./organization.cjs");
 const positions = require("../content/positions.json");
 
 function historyLinks(evidence, profile) {
@@ -52,10 +53,20 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       const position = group && roles.find(role => role.section === group.id)?.label[lang];
       const registrations = Object.values(organization.events).flatMap(event =>
         event.registrations.filter(person => person.memberId === member.id));
-      const section = member.status === "former" ? "formerMembers" :
-        (group ? "current-" + group.id : ["leadership", "advisors"].find(section => roles.some(role => role.section === section))) ?? "general";
+      const section = isActiveMember(member)
+        ? (group?.id === "board" || group?.id === "media" ? "current-general" : group ? "current-" + group.id : ["leadership", "advisors"].find(section => roles.some(role => role.section === section))) ?? "general"
+        : member.publishMembershipStatus ? "formerMembers" : undefined;
+      const departments = organization.departments.flatMap(department => {
+        const responsibilities = roles.flatMap(role => department.coordinators[role.id]
+          ? [department.coordinators[role.id][lang]] : []);
+        const leads = member.roleIds.includes(department.headRole);
+        if (leads) responsibilities.unshift(department.responsibilities[lang]);
+        const belongs = member.departmentMemberships?.some(item => item.departmentId === department.id && item.status === "active");
+        return leads || belongs || responsibilities.length
+          ? [{ id: department.id, name: department.label[lang], responsibilities }] : [];
+      });
       return [member.id, {
-        ...member, section, position, title: member.name, description: text.memberDescription.replace("{name}", () => member.name),
+        ...member, section, position, departments, title: member.name, description: text.memberDescription.replace("{name}", () => member.name),
         url: member.profile ? locale.members + member.slug + "/" : undefined,
         alternate: member.profile ? other.members + member.slug + "/" : undefined,
         summary: member.bio?.[lang], roles: roles.map(role => role.label[lang]), memberships, filterRoleIds,
@@ -128,13 +139,30 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
     if (Object.values(members).some(member => member.filterRoleIds.includes("team-captain"))) {
       filterRoles.push({ id: "team-captain", label: labels.captain });
     }
+    const roleById = Object.fromEntries(organization.roles.organization.map(role => [role.id, role.label[lang]]));
+    const appointment = id => ({ label: roleById[id], person: members[organization.appointments[id]] });
+    const board = organization.boardRoleIds.map(appointment);
+    const departments = organization.departments.map(department => ({
+      id: department.id, name: department.label[lang], responsibilities: department.responsibilities[lang],
+      head: appointment(department.headRole),
+      coordinators: Object.keys(department.coordinators).map(appointment).filter(item => item.person),
+      members: Object.values(members).filter(person => person.departments.some(item => item.id === department.id)
+        && !person.roleIds.some(id => id === department.headRole || Object.hasOwn(department.coordinators, id)))
+    }));
+    const executiveIds = new Set(positions.find(group => group.id === "executive").roles.map(role => role.id));
+    const boardMembers = organization.boardRoleIds.filter(id => !executiveIds.has(id))
+      .flatMap(id => appointment(id).person ? [appointment(id).person] : []);
+    const assignedIds = new Set([...boardMembers, ...departments.flatMap(department =>
+      [...department.coordinators.map(item => item.person), ...department.members])].map(person => person.id));
     const historical = [...previewProfiles.values()].sort((a, b) => a.name.localeCompare(b.name, lang));
     for (const group of positions) {
-      const publicPeople = Object.values(members).filter(person => person.section === "current-" + group.id);
-      const people = group.roles.flatMap(role => [
+      const publicPeople = Object.values(members).filter(person => person.section === "current-" + group.id
+        && (["executive", "mentors"].includes(group.id) || !assignedIds.has(person.id)));
+      const matchingRoles = group.roles.flatMap(role => [
         ...publicPeople.filter(person => person.roleIds.includes(role.id)),
         ...historical.filter(person => person.organizationRole === role.id)
-      ]).filter((person, index, all) => all.indexOf(person) === index);
+      ]);
+      const people = [...new Set([...matchingRoles, ...publicPeople])];
       if (people.length) sections.push({ id: "current-" + group.id, title: group.label[lang], members: people });
       for (const role of group.roles.filter(role => historical.some(person => person.organizationRole === role.id))) {
         filterRoles.push({ id: role.id, label: role.label[lang] });
@@ -145,7 +173,12 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
     if (historical.some(person => person.teamRole === "captain")
       && !filterRoles.some(role => role.id === "team-captain")) filterRoles.push({ id: "team-captain", label: labels.captain });
     const eventTeams = new Set(historical.map(person => person.teamId));
-    return [lang, { sections, eventRosters, filterRoles,
+    return [lang, {
+      executive: sections.find(section => section.id === "current-executive"),
+      mentors: sections.find(section => section.id === "current-mentors"),
+      board, boardMembers, departments,
+      sections: sections.filter(section => !["current-executive", "current-mentors"].includes(section.id)),
+      eventRosters: privateReview ? eventRosters : [], filterRoles,
       filterTeams: teamList.filter(team => team.memberships.length || eventTeams.has(team.id)),
       filters: Object.keys(members).length + historical.length >= 4,
       teams: teamList, profiles: [...Object.values(members).filter(member => member.profile), ...historical],

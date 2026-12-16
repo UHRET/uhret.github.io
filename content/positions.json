@@ -19,7 +19,16 @@
           "tr": "Kurucu Ortak & Topluluk Başkan Yardımcısı",
           "en": "Co-Founder & Executive Vice President (EVP)"
         }
-      },
+      }
+    ]
+  },
+  {
+    "id": "board",
+    "label": {
+      "tr": "Yönetim Kurulu",
+      "en": "Board of Directors"
+    },
+    "roles": [
       {
         "id": "cso",
         "label": {
@@ -28,17 +37,17 @@
         }
       },
       {
-        "id": "ceao",
-        "label": {
-          "tr": "Dış İlişkiler Başkanı",
-          "en": "Chief External Affairs Officer (CEAO)"
-        }
-      },
-      {
         "id": "cho",
         "label": {
           "tr": "Donanım Başkanı",
           "en": "Chief Hardware Officer (CHO)"
+        }
+      },
+      {
+        "id": "cero",
+        "label": {
+          "tr": "Dış İlişkiler Başkanı",
+          "en": "Chief External Relations Officer (CERO)"
         }
       }
     ]
@@ -54,7 +63,14 @@
         "id": "social",
         "label": {
           "tr": "Sosyal Medya Sorumlusu",
-          "en": "Social Media Specialist"
+          "en": "Social Media Coordinator"
+        }
+      },
+      {
+        "id": "content-coordinator",
+        "label": {
+          "tr": "Medya ve İçerik Sorumlusu",
+          "en": "Media & Content Coordinator"
         }
       }
     ]
@@ -62,8 +78,8 @@
   {
     "id": "engineering",
     "label": {
-      "tr": "Yazılım, Elektronik ve Robotik",
-      "en": "Software, Electronics and Robotics"
+      "tr": "Teknik Sorumlular",
+      "en": "Technical Leads"
     },
     "roles": [
       {
@@ -92,15 +108,15 @@
   {
     "id": "mentors",
     "label": {
-      "tr": "Mentorlar",
+      "tr": "Mentörler",
       "en": "Mentors"
     },
     "roles": [
       {
         "id": "senior-mentor",
         "label": {
-          "tr": "Kıdemli Yazılım ve Robotik Tasarım Mentoru",
-          "en": "Senior Software & Robotics Design Mentor"
+          "tr": "Mentör",
+          "en": "Mentor"
         }
       }
     ]

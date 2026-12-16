@@ -26,13 +26,16 @@ function archivePages(catalog, locales, copy, organizationPages) {
     const albumByEvent = Object.groupBy(albums.filter(album => album.eventId), album => album.eventId);
     const projectLinks = new Map(catalog.lists.tr.concat(catalog.lists[lang]).map(entry => [entry.slug, entry]));
     const archiveEvent = event => ({
-      ...event, details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
+      ...event, status: event.temporal,
+      displayRoles: event.roles.filter(role => role !== "participant" || event.participation !== "participated"),
+      startOn: event.milestones?.find(item => item.kind === "start" && item.officialDate === event.startOn)?.startOn ?? event.startOn,
+      endOn: event.milestones?.find(item => item.kind === "submission" && item.officialDate === event.endOn && item.officialTime === event.endTime)?.startOn ?? event.endOn, details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
       alternate: eventUrl(event, other), description: event.summary[lang], year: event.startOn.slice(0, 4),
       venueLink: eventLocation(event, lang), media: event.publication === "approved" ? eventCover(event, albums) : undefined
     });
     const events = Object.values(eventById).map(archiveEvent);
     const groups = Object.keys(definitions.statuses).map(id => ({
-      id, title: labels[id], items: events.filter(event => event.status === id).sort(chronological(id === "planned" ? 1 : -1))
+      id, title: labels[id], items: events.filter(event => event.temporal === id).sort(chronological(id === "upcoming" ? 1 : -1))
     })).filter(group => group.items.length);
     const albumCards = albums.map(album => ({
       ...album, albumDescription: album.description?.[lang], name: album.title[lang], url: locale.gallery + album.slug + "/",
@@ -64,7 +67,13 @@ function archivePages(catalog, locales, copy, organizationPages) {
       const relation = catalog.organization.events[event.id];
       const registered = new Set(relation?.registrations.map(person => person.memberId));
       return {
-        ...event, title: event.name, kind: "event", type: event.kind, section: "events",
+        ...event, registrationUrl: event.milestones.some(item => item.closed)
+          || ["completed", "cancelled", "postponed"].includes(event.temporal) ? undefined : event.registrationUrl,
+        milestones: event.milestones.filter(item => item.kind !== "registration" || !item.at || item.closed
+          || !event.milestones.some(other => other.kind === "submission" && other.at === item.at)).map(item => ({
+          ...item, venueLink: eventLocation({ location: item.location, publicLocation: catalog.locations[item.locationId] }, lang)
+        })),
+        title: event.name, kind: "event", type: event.kind, section: "events",
         projectItems: (relation?.projectIds ?? []).filter(id => projectLinks.has(id)).map(id => {
           const entry = projectLinks.get(id);
           return { name: entry.title, url: entry.url, lang: entry.detailLang, version: entry.eventVersions[event.id],
@@ -86,13 +95,19 @@ function archivePages(catalog, locales, copy, organizationPages) {
       };
     });
     return [lang, {
-      highlight: groups.find(group => group.id === "planned")?.items[0]
-        ?? groups.find(group => group.id === "documented")?.items[0],
+      upcoming: events.filter(event => event.status === "upcoming" && event.publication === "approved"
+        && !event.synthetic && event.participation !== "not-participating")
+        .sort((a, b) => isoCompare(a.startOn, b.startOn)
+          || isoCompare(a.startTime ?? "", b.startTime ?? "")
+          || Number(a.participation === "under-consideration") - Number(b.participation === "under-consideration")
+          || isoCompare(a.id, b.id)).slice(0, 3),
+      highlight: groups.find(group => group.id === "upcoming")?.items[0]
+        ?? groups.find(group => group.id === "completed")?.items[0],
       teamAlbums: relatedAlbums("teamIds"), projectAlbums: relatedAlbums("projectIds"),
       pages: [
         { kind: "events", section: "events", title: labels.events, description: labels.eventsDescription,
           url: locale.events, alternate: other.events, groups, filters: filters(events, {
-            kind: translated(definitions.types), roles: translated(definitions.roles), year: years(events),
+            kind: translated(definitions.types), participation: translated(definitions.participation), roles: translated(definitions.roles), year: years(events),
             status: translated(definitions.statuses)
           }, labels), items: events },
         { kind: "gallery", section: "gallery", title: labels.gallery, description: albumCards.length ? labels.galleryDescription : labels.emptyGallery,

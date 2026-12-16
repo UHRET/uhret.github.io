@@ -60,7 +60,7 @@ function configure(config, options = {}) {
   config.addFilter("eventUrl", eventUrl);
   config.addFilter("eventDates", (event, lang) => new Intl.DateTimeFormat(lang, {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
-  }).formatRange(new Date(event.startOn), new Date(event.endOn ?? event.startOn)));
+  }).formatRange(new Date(event.startOn), new Date(event.endOn ?? event.startOn)).replace(/\s*[–—]\s*/g, " - "));
   config.addWatchTarget("./content/", { resetConfig: true });
   const data = catalog();
   const schoolLocationId = readSite().schoolLocationId;

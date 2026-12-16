@@ -2,9 +2,9 @@ const { readdirSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject, isDate,
   isHttps, readRecord, validateIdentity, referenceIds } = require("./content-validation.cjs");
-const { loadOrganization, validateTeamDetails } = require("./organization.cjs");
+const { loadOrganization, validateTeamDetails, isActiveMember } = require("./organization.cjs");
 
-const { archiveDefinitions, archiveFiles, loadAlbums, routeSlug, validateEvent } = require("./archive-content.cjs");
+const { archiveDefinitions, archiveFiles, loadAlbums, routeSlug, validateEvent, eventTimeline, eventMilestones, isInstant } = require("./archive-content.cjs");
 
 const { loadLocations } = require("./locations.cjs");
 
@@ -78,7 +78,7 @@ function groupProjects(entries) {
   });
 }
 
-function loadCatalog(content, locales, { review = false, fixture, organizationFixture, privateRoster, archiveFixture } = {}) {
+function loadCatalog(content, locales, { review = false, fixture, organizationFixture, privateRoster, archiveFixture, referenceAt } = {}) {
   requireField(!organizationFixture || review, "organization fixtures require review mode");
   requireField(!privateRoster || (review && !organizationFixture && !fixture),
     "private roster requires separate review mode");
@@ -95,6 +95,8 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     "archive fixtures require an isolated review build");
   const includePending = review && !archiveFixture;
   const definitions = archiveDefinitions(content);
+  referenceAt ??= definitions.referenceAt;
+  requireField(isInstant(referenceAt), "archive reference instant");
   const locations = loadLocations(content);
   const eventIds = new Set();
   const eventSlugs = new Set();
@@ -106,12 +108,18 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     requireField(event.id !== "independent" && event.id.startsWith("fixture-") === synthetic, "reserved event id or fixture prefix");
     routeSlug(event, eventSlugs, "event");
     requireField(event.slug.startsWith("fixture-") === synthetic, "event fixture slug prefix");
-    validateEvent(event, definitions, synthetic);
+    validateEvent(event, definitions, synthetic, referenceAt);
     requireField(event.locationId === undefined || typeof event.locationId === "string"
       && Object.hasOwn(locations, event.locationId), "public event location reference");
     requireField(event.registrations === undefined || event.publication === "approved", "event registrations require approved event");
     referenceIds(event.teamIds ?? [], teamId => Object.hasOwn(teams, teamId), "event.teamIds");
-    return [id, { ...event, synthetic, publicLocation: event.locationId === undefined ? undefined : locations[event.locationId] }];
+    for (const item of event.milestones ?? []) {
+      requireField(item.locationId === undefined || typeof item.locationId === "string"
+        && Object.hasOwn(locations, item.locationId), "public milestone location reference");
+    }
+    const participation = event.participation ?? (event.status === "documented" ? "participated" : undefined);
+    return [id, { ...event, participation, temporal: eventTimeline(event, referenceAt),
+      milestones: eventMilestones(event, referenceAt), synthetic, publicLocation: event.locationId === undefined ? undefined : locations[event.locationId] }];
   })));
 
   const archiveProjectEvents = archiveFixture
@@ -178,6 +186,8 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
       if (!isFixture) {
         requireField(includePending || record.publication !== "approved"
           || eventIds.every(id => events.get(id).publication === "approved"), "approved project event publication");
+        requireField(eventIds.every(id => [undefined, "confirmed", "participated"].includes(events.get(id).participation)),
+          "project relationships require confirmed event participation");
         projectRelations.set(record.slug, { teamIds, eventIds, publication: record.publication });
       }
 
@@ -228,10 +238,13 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
   }
 
   const visibleEvents = Object.fromEntries([...events].filter(([, event]) => includePending || event.publication === "approved"));
+  const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture, privateRoster);
   const counts = {
+    activeMembers: Object.values(organization.members).filter(isActiveMember).length,
     projects: documentedProjects,
     teams: projectTeams.size,
-    events: Object.values(visibleEvents).filter(event => event.status === "documented" && event.publication === "approved" && !event.synthetic).length
+    events: Object.values(visibleEvents).filter(event => event.temporal === "completed" && event.participation === "participated"
+      && event.publication === "approved" && !event.synthetic).length
   };
   const directories = Object.fromEntries(Object.entries(lists).map(([lang, entries]) => {
     const teams = [...new Map(entries.map(entry => [entry.teamId, entry.team]))]
@@ -241,7 +254,6 @@ function loadCatalog(content, locales, { review = false, fixture, organizationFi
     return [lang, { groups, ids: groups.map(group => group.id), teams,
       maturities: maturities.filter(maturity => visibleMaturities.has(maturity)) }];
   }));
-  const organization = loadOrganization(content, teams, projectRelations, events, organizationFixture, privateRoster);
   const albums = loadAlbums(content, archiveFixture, definitions, events, teams, projectRelations);
   return { lists, details, directories, events: visibleEvents, counts, organization, locations, archive: { definitions, albums } };
 }

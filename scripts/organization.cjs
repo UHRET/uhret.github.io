@@ -1,9 +1,37 @@
 const positions = require("../content/positions.json");
+const { existsSync } = require("node:fs");
 const { join } = require("node:path");
 const { slugPattern, assetPattern, rasterExtension, requireField, isText, isObject,
   isHttps, isGithubProfile, readRecord, referenceIds } = require("./content-validation.cjs");
 
 const { loadEventRosters } = require("./event-rosters.cjs");
+const isActiveMember = member => ["active", "current"].includes(member.status);
+const boardRoleIds = positions.filter(group => ["executive", "board"].includes(group.id))
+  .flatMap(group => group.roles.map(role => role.id));
+
+function loadDepartments(content) {
+  const path = join(content, "departments.json");
+  if (!existsSync(path)) return [];
+  return readRecord(path, departments => {
+    requireField(Array.isArray(departments), "department list");
+    referenceIds(departments.map(item => item.id), id => slugPattern.test(id), "department ids");
+    const mediaRoleIds = positions.find(group => group.id === "media").roles.map(role => role.id);
+    const assignments = [];
+    for (const department of departments) {
+      checkFields(department, ["id", "label", "headRole", "responsibilities", "coordinators"], "department");
+      requireField(boardRoleIds.includes(department.headRole), "department head role");
+      validateBilingual(department.label, "department label");
+      validateBilingual(department.responsibilities, "department responsibilities");
+      requireField(isObject(department.coordinators), "department coordinators");
+      const roles = Object.keys(department.coordinators);
+      referenceIds(roles, id => mediaRoleIds.includes(id), "department coordinator roles");
+      for (const text of Object.values(department.coordinators)) validateBilingual(text, "coordinator responsibilities");
+      assignments.push(department.headRole, ...roles);
+    }
+    referenceIds(assignments, () => true, "department positions");
+    return departments;
+  });
+}
 
 function checkFields(record, fields, context) {
   requireField(isObject(record) && Object.keys(record).every(key => fields.includes(key)), `${context} fields`);
@@ -74,9 +102,9 @@ function loadRoles(content) {
   });
 }
 
-function validateMember(member, roles, teams, projects, events, synthetic) {
+function validateMember(member, roles, teams, projects, events, departments, appointedRoles, synthetic) {
   checkFields(member, ["id", "slug", "name", "publication", "status", "profile", "bio", "portrait",
-    "links", "roleIds", "teamMemberships", "projectIds", "eventIds"], "member");
+    "links", "roleIds", "teamMemberships", "departmentMemberships", "publishMembershipStatus", "projectIds", "eventIds"], "member");
   for (const field of ["id", "slug"]) {
     const value = member[field];
     requireField(isText(value) && slugPattern.test(value) && value.startsWith("fixture-") === synthetic,
@@ -84,8 +112,22 @@ function validateMember(member, roles, teams, projects, events, synthetic) {
   }
   requireField(isText(member.name), "member display name");
   requireField(member.publication === "approved", "member publication (approved public records only)");
-  requireField(["current", "former"].includes(member.status), "member status");
+  requireField(["current", "active", "inactive", "former", "alumni"].includes(member.status), "member status");
   requireField(member.profile === undefined || typeof member.profile === "boolean", "member profile");
+  requireField(member.publishMembershipStatus === undefined || typeof member.publishMembershipStatus === "boolean",
+    "public membership status eligibility");
+  if (member.departmentMemberships !== undefined) {
+    requireField(Array.isArray(member.departmentMemberships), "department memberships");
+    for (const assignment of member.departmentMemberships) {
+      checkFields(assignment, ["departmentId", "status"], "department membership");
+      requireField(["active", "former"].includes(assignment.status)
+        && (assignment.status === "former" || isActiveMember(member)), "department membership status");
+    }
+    referenceIds(member.departmentMemberships.map(item => item.departmentId),
+      id => departments.some(department => department.id === id), "member department ids");
+  }
+  requireField(isActiveMember(member) || !(member.roleIds ?? []).some(id => appointedRoles.has(id) || id === "leadership"),
+    "current leadership or department position requires an active member");
   if (member.bio !== undefined) validateBilingual(member.bio, "member.bio");
   if (member.portrait !== undefined) validateImage(member.portrait, synthetic ? "fixture-members" : "members", "member.portrait");
   if (member.links !== undefined) {
@@ -106,16 +148,19 @@ function validateMember(member, roles, teams, projects, events, synthetic) {
       checkFields(membership, ["teamId", "role", "status"], "team membership");
       requireField(roles.team.some(role => role.id === membership.role), "team membership role");
       requireField(["current", "former"].includes(membership.status), "team membership status");
-      requireField(member.status === "current" || membership.status === "former", "former member team membership status");
+      requireField(isActiveMember(member) || membership.status === "former", "former member team membership status");
     }
     referenceIds(member.teamMemberships.map(item => item.teamId), id => Object.hasOwn(teams, id), "member team ids");
   }
   if (member.projectIds !== undefined) referenceIds(member.projectIds, id => Object.hasOwn(projects, id), "member.projectIds");
-  if (member.eventIds !== undefined) referenceIds(member.eventIds, id => Object.hasOwn(events, id), "member.eventIds");
+  if (member.eventIds !== undefined) referenceIds(member.eventIds, id => Object.hasOwn(events, id)
+    && [undefined, "confirmed", "participated"].includes(events[id].participation), "member.eventIds");
 }
 
 function loadOrganization(content, teams, projects, events, fixturePath, privateRoster) {
   const roles = loadRoles(content);
+  const departments = loadDepartments(content);
+  const appointedRoles = new Set([...boardRoleIds, ...departments.flatMap(item => Object.keys(item.coordinators))]);
   const publicTeams = Object.fromEntries(Object.entries(teams).map(([id, team]) =>
     [id, { ...team, id, memberships: [], projectIds: [], eventIds: [] }]));
   const publicEvents = Object.fromEntries([...events]
@@ -128,7 +173,11 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
 
   const readMembers = (path, synthetic) => readRecord(path, members => {
     requireField(Array.isArray(members), "member list");
-    for (const member of members) validateMember(member, roles, teams, publicProjects, publicEvents, synthetic);
+    for (const member of members) {
+      validateMember(member, roles, teams, publicProjects, publicEvents, departments, appointedRoles, synthetic);
+    }
+    referenceIds(members.flatMap(member => (member.roleIds ?? []).filter(id => appointedRoles.has(id))),
+      () => true, "current appointed positions");
     referenceIds(members.map(member => member.id), () => true, "member ids");
     referenceIds(members.map(member => member.slug), () => true, "member slugs");
     return members;
@@ -161,7 +210,9 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
     return [member.id, { ...member, profile: member.profile ?? false, roleIds: member.roleIds ?? [],
       teamMemberships, projectIds, eventIds }];
   }));
-  return { roles, members, teams: publicTeams, projects: publicProjects, events: publicEvents };
+  const appointments = Object.fromEntries(Object.values(members).flatMap(member =>
+    member.roleIds.filter(id => appointedRoles.has(id)).map(id => [id, member.id])));
+  return { roles, members, departments, appointments, boardRoleIds, teams: publicTeams, projects: publicProjects, events: publicEvents };
 }
 
-module.exports = { loadOrganization, validateTeamDetails };
+module.exports = { loadOrganization, validateTeamDetails, isActiveMember };

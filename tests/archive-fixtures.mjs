@@ -57,7 +57,7 @@ export function writeArchiveFixture(root) {
       format: key === "upcoming" ? "online" : "physical",
       ...(key === "organizer" && { organizer: twin("UHRET", "UHRET"), venue: twin("Örnek atölye", "Sample workshop"),
         startTime: "10:00", endTime: "13:00", timeZone: "Europe/Istanbul", registrationDeadline: "2027-01-10",
-        registrationUrl: "https://example.org/", eligibility: twin("Örnek katılım koşulu.", "Sample eligibility."),
+        registrationUrl: "https://example.org/",
         fees: twin("Ücretsiz", "Free"), program: [twin("Uygulamalı çalışma", "Practical exercise")] })
     });
   }

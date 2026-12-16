@@ -3,7 +3,13 @@ const { join } = require("node:path");
 const { isDate, isHttps, isObject, isText, readRecord, referenceIds, requireField, slugPattern,
   validateIdentity } = require("./content-validation.cjs");
 
-const lifecycle = ["planned", "ongoing", "documented", "postponed", "cancelled"];
+const lifecycle = ["planned", "ongoing", "documented", "completed", "postponed", "cancelled", "scheduled"];
+const temporalStates = ["upcoming", "ongoing", "completed", "postponed", "cancelled"];
+const participationStates = ["under-consideration", "planned", "applied", "confirmed", "participated", "not-participating"];
+const milestoneKinds = ["registration", "submission", "results", "final", "development", "doors", "start", "selection", "finalists"];
+const archiveTimeZone = "Europe/Istanbul";
+const isInstant = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)
+  && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value.replace("Z", ".000Z");
 const bilingual = value => isObject(value) && isText(value.tr) && isText(value.en);
 const isSlug = value => typeof value === "string" && slugPattern.test(value);
 const isTime = value => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
@@ -23,35 +29,102 @@ function timezone(value) {
   }
 }
 
-function validateEvent(event, definitions, synthetic) {
+// Compare the reference instant in the event's own calendar, including across midnight and year boundaries.
+function localClock(instant, zone) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en", {
+    timeZone: zone, calendar: "iso8601", numberingSystem: "latn", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(instant)).map(({ type, value }) => [type, value]));
+  return parts.year + "-" + parts.month + "-" + parts.day + "T" + parts.hour + ":" + parts.minute + ":" + parts.second;
+}
+
+function eventTimeline(event, referenceAt) {
+  if (event.status !== "scheduled") return { planned: "upcoming", documented: "completed" }[event.status] ?? event.status;
+  const now = localClock(referenceAt, event.timeZone ?? archiveTimeZone);
+  const start = event.startOn + "T" + (event.startTime ?? "00:00") + ":00";
+  const end = (event.endOn ?? event.startOn) + "T" + (event.endTime ? event.endTime + ":00" : "23:59:59");
+  return now < start ? "upcoming" : now > end ? "completed" : "ongoing";
+}
+
+function validateParticipation(event, referenceAt) {
+  const state = event.participation;
+  requireField(state === undefined || participationStates.includes(state), "UHRET participation state");
+  requireField(event.status !== "scheduled" && event.status !== "completed" || state !== undefined, "explicit UHRET participation state");
+  requireField(!["anticipated", "scheduleNote", "eligibility"].some(key => Object.hasOwn(event, key)),
+    "internal planning and editorial fields are excluded from public events");
+  if (state === "participated") {
+    requireField(event.verificationSource && isDate(event.statusOn) && event.statusOn <= referenceAt.slice(0, 10)
+      && event.statusOn >= (event.endOn ?? event.startOn), "UHRET participation verification");
+  }
+  if (state && !["confirmed", "participated"].includes(state)) {
+    requireField(!event.registrations?.length && !event.teamIds?.length && event.teamContext === undefined,
+      "prospective event uses aggregate counts only");
+  }
+}
+
+function validateMilestones(event) {
+  if (event.milestones === undefined) return;
+  requireField(Array.isArray(event.milestones) && event.milestones.length, "event milestones");
+  referenceIds(event.milestones.map(item => item?.kind), kind => milestoneKinds.includes(kind), "event milestone kinds");
+  for (const item of event.milestones) {
+    requireField(isObject(item) && Object.keys(item).every(key =>
+      ["kind", "startOn", "endOn", "at", "timeZone", "location", "locationId", "conditional"].includes(key)), "event milestone fields");
+    requireField(item.at === undefined || isInstant(item.at) && timezone(item.timeZone)
+      && item.startOn === undefined && item.endOn === undefined, "event milestone instant and timezone");
+    if (item.at === undefined) {
+      dates(item, "event milestone");
+      requireField(item.timeZone === undefined, "event milestone timezone requires an instant");
+    }
+    requireField((item.conditional === undefined || typeof item.conditional === "boolean")
+      && (item.location === undefined || bilingual(item.location) && item.locationId === undefined), "event milestone location and condition");
+  }
+}
+
+function eventMilestones(event, referenceAt) {
+  const items = [...(event.milestones ?? [])];
+  if (event.registrationDeadline) items.unshift({ kind: "registration", startOn: event.registrationDeadline });
+  return items.map(item => {
+    const display = item.at ? localClock(item.at, archiveTimeZone) : undefined;
+    const past = item.at ? item.at < referenceAt
+      : (item.endOn ?? item.startOn) < localClock(referenceAt, archiveTimeZone).slice(0, 10);
+    const official = item.at ? localClock(item.at, item.timeZone) : undefined;
+    return { ...item, startOn: item.startOn ?? display?.slice(0, 10), time: display?.slice(11, 16),
+      officialDate: official?.slice(0, 10), officialTime: official?.slice(11, 16),
+      displayZone: display ? archiveTimeZone : undefined, closed: item.kind === "registration" && past };
+  });
+}
+
+function validateEvent(event, definitions, synthetic, referenceAt = definitions.referenceAt) {
   if (event.cover !== undefined) validateEventCover(event.cover, event.id, synthetic);
   requireField(isText(event.name) && (event.title === undefined || bilingual(event.title)), "event name and translated title");
   dates(event, "event");
   requireField(lifecycle.includes(event.status)
     && isDate(event.statusOn), "event status and status date");
   if (event.status === "documented") {
-    // Reject future verification without changing the explicit lifecycle used for rendering.
-    const today = new Date().toISOString().slice(0, 10);
+    const today = referenceAt.slice(0, 10);
     requireField((event.endOn ?? event.startOn) <= event.statusOn && event.statusOn <= today,
       "documented event verification date");
   }
+  validateParticipation(event, referenceAt);
+  validateMilestones(event);
   requireField(["approved", "pending"].includes(event.publication), "event publication");
   requireField(bilingual(event.summary), "event bilingual summary");
-  for (const field of ["description", "eligibility", "fees", "results", "organizer", "venue", "city"]) {
+  for (const field of ["description", "fees", "results", "organizer", "venue", "city"]) {
     requireField(event[field] === undefined || bilingual(event[field]), "event bilingual " + field);
   }
   requireField(event.location === undefined || isText(event.location) || bilingual(event.location), "event location");
-  for (const field of ["source", "registrationUrl", "verificationSource"]) {
+  for (const field of ["source", "registrationUrl", "verificationSource", "organizerUrl"]) {
     requireField(event[field] === undefined || isHttps(event[field]), "event " + field);
   }
   requireField(event.status !== "documented" || event.source || event.verificationSource, "documented event verification source");
-  requireField(event.registrationDeadline === undefined || isDate(event.registrationDeadline), "event registration deadline");
+  requireField(event.registrationDeadline === undefined || isDate(event.registrationDeadline)
+    && !event.milestones?.some(item => item.kind === "registration"), "event registration deadline");
   requireField(event.program === undefined || Array.isArray(event.program) && event.program.length > 0
     && event.program.every(bilingual), "event bilingual program");
   requireField(Object.hasOwn(definitions.types, event.kind), "event type");
   requireField(event.format === undefined || Object.hasOwn(definitions.formats, event.format), "event format");
   referenceIds(event.roles, role => Object.hasOwn(definitions.roles, role), "event UHRET roles");
-  requireField(event.roles.length > 0 && !(event.roles.includes("organizer") && event.roles.includes("co-organizer")),
+  requireField((event.roles.length > 0 || event.participation !== undefined) && !(event.roles.includes("organizer") && event.roles.includes("co-organizer")),
     "event UHRET role combination");
   requireField(event.timeZone === undefined || timezone(event.timeZone), "event timezone");
   requireField(event.startTime === undefined || isTime(event.startTime) && event.timeZone, "event start time and timezone");
@@ -63,14 +136,15 @@ function archiveDefinitions(content) {
   // Small isolated legacy catalogue tests can omit the standalone taxonomy.
   const path = join(content, "archive-taxonomy.json");
   const definitions = readRecord(existsSync(path) ? path : join(__dirname, "../content/archive-taxonomy.json"), value => value);
-  for (const field of ["types", "roles", "statuses", "formats"]) {
+  for (const field of ["types", "roles", "statuses", "formats", "participation", "milestones"]) {
     requireField(isObject(definitions[field]) && Object.entries(definitions[field]).every(([id, label]) =>
       isSlug(id) && bilingual(label)), "archive taxonomy " + field);
   }
   const slugs = new Set();
   requireField(isObject(definitions.categories), "gallery categories object");
-  for (const status of lifecycle) {
-    requireField(Object.hasOwn(definitions.statuses, status), "archive lifecycle definition " + status);
+  requireField(isInstant(definitions.referenceAt), "archive reference instant");
+  for (const [field, ids] of [["statuses", temporalStates], ["participation", participationStates], ["milestones", milestoneKinds]]) {
+    for (const id of ids) requireField(Object.hasOwn(definitions[field], id), "archive taxonomy " + field + " " + id);
   }
   for (const [id, category] of Object.entries(definitions.categories)) {
     requireField(isSlug(id) && isObject(category) && isSlug(category.slug) && !slugs.has(category.slug)
@@ -204,4 +278,4 @@ function validateGalleryWebp(file, image, isThumbnail) {
   requireField(dimensions?.[0] === image.width && dimensions[1] === image.height, "gallery WebP dimensions: " + image.src);
 }
 
-module.exports = { archiveDefinitions, archiveFiles, eventCover, loadAlbums, routeSlug, validateEvent, validateGalleryWebp };
+module.exports = { eventTimeline, eventMilestones, isInstant, archiveDefinitions, archiveFiles, eventCover, loadAlbums, routeSlug, validateEvent, validateGalleryWebp };

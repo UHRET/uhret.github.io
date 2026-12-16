@@ -45,9 +45,13 @@ Bilingual event archive, NASA Space Apps Challenge 2026 in Bursa, and gallery in
 
 SEO and institutional digital identity release. Updates metadata to reflect published content and improves verified institutional structured data. [Changelog](CHANGELOG.md)
 
-## v2.2.2 · Planned
+## v2.2.2 · Event calendar and organization
 
-Event and content updates. Add gallery media only when the required permissions are in place.
+Six prospective events, updated governance and roles, permanent operational departments and membership lifecycle support.
+
+## Subsequent content update
+
+Gallery and profile media with verified publication eligibility.
 
 ## v2.3.0 · Planned
 

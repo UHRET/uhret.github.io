@@ -268,7 +268,7 @@ test("community statistics count only eligible records, independently of transla
   const metrics = [
     { source: "manual", value: 7, verifiedOn: "2026-01-01", publication: "pending",
       label: { tr: "Aktif üye", en: "Active members" } },
-    ...structuredClone(require("../content/statistics.json")).filter(metric => metric.source !== "manual")
+    ...structuredClone(require("../content/statistics.json")).filter(metric => !["manual", "activeMembers"].includes(metric.source))
   ];
   const file = path.join(root, "statistics.json");
   const read = options => loadStatistics(file, loadCatalog(root, site.locales, options).counts, options)
@@ -276,8 +276,8 @@ test("community statistics count only eligible records, independently of transla
   fs.writeFileSync(file, JSON.stringify(metrics));
   assert.deepEqual(read(), [2, 2, 3]);
   assert.deepEqual(read({ review: true }), [7, 3, 2, 3]);
-  assert.deepEqual(metrics.map(metric => metric.label.tr), ["Aktif üye", "Proje", "Takım", "Etkinlik"]);
-  assert.deepEqual(metrics.map(metric => metric.label.en), ["Active members", "Projects", "Teams", "Events"]);
+  assert.deepEqual(metrics.map(metric => metric.label.tr), ["Aktif üye", "Proje", "Takım", "Katıldığımız etkinlikler"]);
+  assert.deepEqual(metrics.map(metric => metric.label.en), ["Active members", "Projects", "Teams", "Events attended"]);
   metrics[0].publication = "approved";
   fs.writeFileSync(file, JSON.stringify(metrics));
   assert.deepEqual(read(), [7, 2, 2, 3]);

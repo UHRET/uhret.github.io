@@ -4,12 +4,17 @@
   "roles": ["participant"],
   "format": "physical",
   "summary": {
-    "tr": "UHRET, 14–15 Kasım 2026’da Bursa’da düzenlenen NASA Space Apps Challenge’a beş takım ve 15 katılımcıyla katıldı. Takımlar uzay keşfi, astronot sağlığı, Dünya verileri ve diğer yarışma konuları üzerine beş proje geliştirdi.",
-    "en": "UHRET took part in the NASA Space Apps Challenge in Bursa on November 14–15, 2026, with five teams and 15 participants. The teams developed five projects for challenges on space exploration, astronaut health, Earth data and other research topics."
+    "tr": "UHRET, 14 - 15 Kasım 2026’da Bursa’da düzenlenen NASA Space Apps Challenge’a beş takım ve 15 katılımcıyla katıldı. Takımlar uzay keşfi, astronot sağlığı, Dünya verileri ve diğer yarışma konuları üzerine beş proje geliştirdi.",
+    "en": "UHRET took part in the NASA Space Apps Challenge in Bursa on November 14 - 15, 2026, with five teams and 15 participants. The teams developed five projects for challenges on space exploration, astronaut health, Earth data and other research topics."
   },
   "kind": "hackathon",
   "name": "NASA Space Apps Challenge 2026",
   "locationId": "arena-nilufer",
+  "organizer": {
+    "tr": "GDG on Campus Bursa Teknik Üniversitesi",
+    "en": "GDG on Campus Bursa Technical University"
+  },
+  "organizerUrl": "https://gdg.community.dev/gdg-on-campus-bursa-technical-university-bursa-turkiye/",
   "startOn": "2026-11-14",
   "endOn": "2026-11-15",
   "source": "https://gdg.community.dev/events/details/google-gdg-on-campus-bursa-technical-university-bursa-turkiye-presents-nasa-space-apps-challenge-bursa/",

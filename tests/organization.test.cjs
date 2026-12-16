@@ -31,7 +31,7 @@ function setup(t) {
 
 test("the existing portfolio derives team, project and event relationships without member records", () => {
   const { organization, counts, details } = loadCatalog("content", locales);
-  assert.deepEqual(counts, { projects: 5, teams: 5, events: 1 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 1 });
   assert.equal(details.length, 10);
   assert.deepEqual(Object.keys(organization.teams),
     ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);
@@ -163,4 +163,71 @@ test("the organization projection excludes pending projects, events and the exis
   assert.throws(() => load(review), /member.projectIds reference/);
   write("members.json", [{ ...synthetic, eventIds: [pendingEvent.id] }]);
   assert.throws(() => load(review), /member.eventIds reference/);
+});
+
+test("membership lifecycle preserves stable identities, historical credits and independent visibility", t => {
+  const { write, load } = setup(t);
+  const records = ["active", "current", "inactive", "former", "alumni"].map(status => ({
+    ...synthetic, id: "lifecycle-" + status, slug: "lifecycle-" + status, status,
+    profile: status === "alumni",
+    projectIds: ["earthsona"]
+  }));
+  write("members.json", records);
+  const catalogue = load();
+  const { organizationPages } = require("../scripts/organization-pages.cjs");
+  const copy = require("../src/_data/organizationCopy.json");
+  const view = organizationPages(catalogue, locales, copy).find(([lang]) => lang === "en")[1];
+  assert.equal(catalogue.counts.activeMembers, 2);
+  assert.deepEqual(catalogue.organization.projects.earthsona.memberIds, records.map(person => person.id));
+  assert.equal(view.sections.flatMap(section => section.members).length, 2);
+  assert.deepEqual(view.profiles.map(person => person.id), ["lifecycle-alumni"]);
+
+  const returning = { ...records[3], status: "active", profile: true, roleIds: ["cho"] };
+  records[3] = returning;
+  write("members.json", records);
+  assert.equal(load().organization.appointments.cho, returning.id);
+  assert.equal(load().counts.activeMembers, 3);
+  assert.ok(load().organization.projects.earthsona.memberIds.includes(returning.id));
+
+  for (const status of ["inactive", "former", "alumni"]) {
+    write("members.json", [{ ...returning, status }]);
+    assert.throws(() => load(), /position requires an active member/);
+    write("members.json", [{ ...returning, status, roleIds: [],
+      departmentMemberships: [{ departmentId: "hardware", status: "active" }] }]);
+    assert.throws(() => load(), /department membership status/);
+  }
+  write("members.json", [returning, { ...returning, id: synthetic.id, slug: synthetic.slug }]);
+  assert.throws(() => load(), /duplicate current appointed positions/);
+});
+
+test("approved board and department appointments refer to existing people", () => {
+  const catalogue = loadCatalog("content", locales);
+  const { organization } = catalogue;
+  const { organizationPages } = require("../scripts/organization-pages.cjs");
+  const copy = require("../src/_data/organizationCopy.json");
+  for (const [, view] of organizationPages(catalogue, locales, copy)) {
+    const cards = [...[view.executive, view.mentors, ...view.sections].flatMap(section => section.members),
+      ...view.boardMembers, ...view.departments.flatMap(item => [...item.coordinators.map(entry => entry.person), ...item.members])]
+      .map(person => person.id);
+    assert.deepEqual(cards.sort(), Object.keys(organization.members).sort());
+  }
+  const { members, appointments, departments, boardRoleIds } = organization;
+  assert.deepEqual(boardRoleIds, ["ceo", "evp", "cso", "cho", "cero"]);
+  assert.equal(boardRoleIds.filter(id => appointments[id]).length, 4);
+  assert.equal(appointments.cho, undefined);
+  assert.equal(members[appointments.cso].name, "Mustafa GÖKSAL");
+  assert.equal(members[appointments.cero].name, "Hakan Efe AYDIN");
+  assert.deepEqual(members["sa26-06"].roleIds, ["member"]);
+  assert.equal(members["sa26-06"].status, "current");
+  assert.equal(members[appointments.social].slug, "erenyilmaz");
+  assert.equal(members[appointments.social].name, "Ali Eren YILMAZ");
+  assert.equal(members[appointments["content-coordinator"]].name, "Yusuf Ali DÖNER");
+  assert.deepEqual(departments.map(item => item.headRole), ["cso", "cho", "cero"]);
+  assert.deepEqual(Object.keys(departments[2].coordinators), ["social", "content-coordinator"]);
+  const mentor = members["sa26-13"];
+  assert.ok(mentor.roleIds.includes("senior-mentor"));
+  assert.equal(mentor.slug, "ilyascinarcaliova");
+  assert.deepEqual(organization.roles.organization.find(role => role.id === "senior-mentor").label,
+    { tr: "Mentör", en: "Mentor" });
+  assert.equal(Object.values(members).some(person => person.roleIds.includes("advisor")), false);
 });

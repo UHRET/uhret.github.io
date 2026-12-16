@@ -1,0 +1,50 @@
+[
+  {
+    "id": "software",
+    "label": {
+      "tr": "Hackathon & Yazılım Ekibi",
+      "en": "Hackathon & Software Team"
+    },
+    "headRole": "cso",
+    "responsibilities": {
+      "tr": "Hackathon hazırlığı, yazılım mühendisliği, web ve mobil uygulamalar, açık kaynak projeler, teknik dokümantasyon ve yazılım eğitimi.",
+      "en": "Hackathon preparation, software engineering, web and mobile apps, open-source projects, technical documentation and software education."
+    },
+    "coordinators": {}
+  },
+  {
+    "id": "hardware",
+    "label": {
+      "tr": "Donanım & Atölye Ekibi",
+      "en": "Hardware & Workshop Team"
+    },
+    "headRole": "cho",
+    "responsibilities": {
+      "tr": "Robotik, elektronik, gömülü sistemler, donanım geliştirme, prototipleme, atölye çalışmaları ve donanım eğitimi.",
+      "en": "Robotics, electronics, embedded systems, hardware development, prototyping, workshop activities and hardware education."
+    },
+    "coordinators": {}
+  },
+  {
+    "id": "communications",
+    "label": {
+      "tr": "PR, Medya & Sponsorluk Ekibi",
+      "en": "PR, Media & Sponsorship Team"
+    },
+    "headRole": "cero",
+    "responsibilities": {
+      "tr": "Kurumsal iletişim, sosyal medya, dış ilişkiler, sponsorluk, görsel tasarım, etkinlik tanıtımı, kurumsal iş birlikleri, fotoğraf, video ve içerik üretimi.",
+      "en": "Institutional communications, social media, external relations, sponsorship, visual design, event promotion, institutional partnerships, photography, video and content production."
+    },
+    "coordinators": {
+      "social": {
+        "tr": "Kurumsal sosyal medya hesaplarını yönetir, yayın takvimini düzenler, onaylı içerikleri yayımlar, takipçilerle etkileşimi yönetir ve performansı izler.",
+        "en": "Manages institutional social media accounts, plans the publishing schedule, publishes approved content, manages audience engagement and monitors performance."
+      },
+      "content-coordinator": {
+        "tr": "Etkinlikleri belgeler, fotoğraf ve video hazırlar, görsel ve yazılı içerik, afiş, duyuru ve tanıtım malzemeleri üretir. Onaylı galeri içeriklerini hazırlar ve Sosyal Medya Sorumlusu ile eşgüdüm sağlar.",
+        "en": "Documents events, prepares photos and videos, and produces visual and written content, posters, announcements and promotional materials. Prepares approved gallery content and coordinates with the Social Media Coordinator."
+      }
+    }
+  }
+]

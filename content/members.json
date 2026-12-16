@@ -121,7 +121,7 @@
     "status": "current",
     "profile": true,
     "roleIds": [
-      "ceao"
+      "member"
     ],
     "teamMemberships": [
       {
@@ -142,7 +142,7 @@
     "status": "current",
     "profile": true,
     "roleIds": [
-      "social"
+      "cero"
     ],
     "teamMemberships": [
       {
@@ -166,7 +166,7 @@
     "status": "current",
     "profile": true,
     "roleIds": [
-      "member"
+      "content-coordinator"
     ],
     "teamMemberships": [
       {
@@ -317,12 +317,12 @@
   {
     "id": "sa26-15",
     "slug": "erenyilmaz",
-    "name": "Eren YILMAZ",
+    "name": "Ali Eren YILMAZ",
     "publication": "approved",
     "status": "current",
     "profile": true,
     "roleIds": [
-      "member"
+      "social"
     ],
     "teamMemberships": [
       {

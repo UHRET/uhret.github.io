@@ -1,0 +1,28 @@
+{
+  "id": "gdg-devfest-bursa-2026",
+  "slug": "gdg-devfest-bursa-2026",
+  "name": "GDG DevFest Bursa 2026",
+  "kind": "conference",
+  "format": "physical",
+  "startOn": "2026-12-19",
+  "status": "scheduled",
+  "statusOn": "2026-12-16",
+  "publication": "approved",
+  "participation": "planned",
+  "roles": [],
+  "startTime": "09:00",
+  "endTime": "19:30",
+  "timeZone": "Europe/Istanbul",
+  "organizer": {
+    "tr": "GDG Bursa",
+    "en": "GDG Bursa"
+  },
+  "locationId": "merinos-akkm",
+  "source": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2026/",
+  "summary": {
+    "tr": "Yazılım geliştirme, yapay zekâ, Google Cloud ve girişimcilik üzerine oturumlar ve uygulamalı atölyeler.",
+    "en": "Talks and hands-on workshops on software development, AI, Google Cloud and entrepreneurship."
+  },
+  "registrationUrl": "https://kommunity.com/gdg-bursa/events/devfest-bursa-2026-0acc6b0a",
+  "organizerUrl": "https://gdg.community.dev/gdg-bursa/"
+}

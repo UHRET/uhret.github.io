@@ -1,0 +1,38 @@
+{
+  "id": "cyberpeak-2026",
+  "slug": "cyberpeak-2026",
+  "name": "CYBERPEAK’26",
+  "kind": "conference",
+  "format": "physical",
+  "startOn": "2026-12-22",
+  "status": "scheduled",
+  "statusOn": "2026-12-16",
+  "publication": "approved",
+  "participation": "planned",
+  "roles": [],
+  "title": {
+    "tr": "CYBERPEAK’26 - 1. Siber Güvenlik Zirvesi",
+    "en": "CYBERPEAK’26 - 1st Cybersecurity Summit"
+  },
+  "startTime": "10:30",
+  "endTime": "15:30",
+  "timeZone": "Europe/Istanbul",
+  "organizer": {
+    "tr": "UluSiber - Bursa Uludağ Üniversitesi Siber Güvenlik Topluluğu",
+    "en": "UluSiber - Bursa Uludağ University Cybersecurity Community"
+  },
+  "source": "https://www.ulusiber.org/etkinlikler/zirve",
+  "summary": {
+    "tr": "Bursa Uludağ Üniversitesi’nde düzenlenen siber güvenlik zirvesi. 3 Aralık için duyurulan etkinlik 22 Aralık’a ertelendi.",
+    "en": "A cybersecurity summit at Bursa Uludağ University, rescheduled from December 3 to December 22."
+  },
+  "milestones": [
+    {
+      "kind": "doors",
+      "at": "2026-12-22T07:00:00Z",
+      "timeZone": "Europe/Istanbul"
+    }
+  ],
+  "organizerUrl": "https://www.ulusiber.org/",
+  "locationId": "mete-cengiz"
+}

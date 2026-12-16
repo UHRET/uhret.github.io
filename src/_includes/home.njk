@@ -69,9 +69,25 @@
 {% else %}<div id="{{ 'hakkimizda' if lang == 'tr' else 'about' }}"></div>{% endif %}
 </div>
 
-{% set event = catalog.archivePages[lang].highlight %}
+{% set upcoming = catalog.archivePages[lang].upcoming %}
+{% set calendar = archiveCopy[lang] %}
 {% set eventAnchor = "hedef-takvimi" if lang == "tr" else "space-apps-bursa-2026" %}
-{% if event %}{% include "portfolio-event.njk" %}{% elif lang == "tr" %}<div id="{{ eventAnchor }}"></div>{% endif %}
+{% if upcoming.length %}
+<section class="wrap section home-upcoming" id="{{ eventAnchor }}" aria-labelledby="upcoming-title">
+  <div class="section-heading">
+    <h2 id="upcoming-title">{{ calendar.homeUpcoming }}</h2>
+    <a href="{{ locale.events }}">{{ "Tüm etkinlikler" if lang == "tr" else "All events" }}</a>
+  </div>
+  <ul class="home-upcoming-list" role="list">
+    {% for event in upcoming %}
+    <li>
+      <h3><a href="{{ event.url }}">{{ event.name }}</a></h3>
+      <p>{{ event | eventDates(lang) }}{% if event.participation %} · {{ catalog.archive.definitions.participation[event.participation][lang] }}{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}<div id="{{ eventAnchor }}"></div>{% endif %}
 
 <section class="wrap section" id="{{ 'projeler' if lang == 'tr' else 'projects' }}" aria-labelledby="portfolio-title">
   <div class="section-heading"{% if lang == 'tr' %} id="ekip"{% endif %}>
