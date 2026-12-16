@@ -9,16 +9,21 @@ const isActiveMember = member => ["active", "current"].includes(member.status);
 const boardRoleIds = positions.filter(group => ["executive", "board"].includes(group.id))
   .flatMap(group => group.roles.map(role => role.id));
 
+requireField(boardRoleIds.length <= 5 && new Set(boardRoleIds).size === boardRoleIds.length, "up to five unique board positions");
+
 function loadDepartments(content) {
   const path = join(content, "departments.json");
   if (!existsSync(path)) return [];
   return readRecord(path, departments => {
     requireField(Array.isArray(departments), "department list");
     referenceIds(departments.map(item => item.id), id => slugPattern.test(id), "department ids");
+    const displayOrders = departments.map(item => item.displayOrder);
+    requireField(displayOrders.every(order => Number.isSafeInteger(order) && order > 0), "department display order");
+    requireField(new Set(displayOrders).size === displayOrders.length, "duplicate department display order");
     const mediaRoleIds = positions.find(group => group.id === "media").roles.map(role => role.id);
     const assignments = [];
     for (const department of departments) {
-      checkFields(department, ["id", "label", "headRole", "responsibilities", "coordinators"], "department");
+      checkFields(department, ["id", "label", "headRole", "responsibilities", "coordinators", "displayOrder"], "department");
       requireField(boardRoleIds.includes(department.headRole), "department head role");
       validateBilingual(department.label, "department label");
       validateBilingual(department.responsibilities, "department responsibilities");
@@ -29,7 +34,7 @@ function loadDepartments(content) {
       assignments.push(department.headRole, ...roles);
     }
     referenceIds(assignments, () => true, "department positions");
-    return departments;
+    return departments.sort((a, b) => a.displayOrder - b.displayOrder);
   });
 }
 
@@ -141,6 +146,7 @@ function validateMember(member, roles, teams, projects, events, departments, app
   }
   if (member.roleIds !== undefined) {
     referenceIds(member.roleIds, id => roles.organization.some(role => role.id === id), "member.roleIds");
+    requireField(member.roleIds.filter(id => boardRoleIds.includes(id)).length <= 1, "one board position per member");
   }
   if (member.teamMemberships !== undefined) {
     requireField(Array.isArray(member.teamMemberships), "member.teamMemberships");

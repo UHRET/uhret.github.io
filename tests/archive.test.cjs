@@ -351,3 +351,42 @@ test("archive presentation keeps meaningful roles and localizes the conditional 
   }
   assert.equal(catalogue.counts.events, 1);
 });
+
+test("BTÜ planning and all five event status choices are projected in both languages", () => {
+  const catalogue = loadCatalog("content", locales);
+  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+  const id = "btu-evredot-game-jam-2026";
+  assert.equal(Object.keys(catalogue.events).length, 7);
+  assert.equal(catalogue.counts.events, 1);
+  for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
+    const directory = view.pages.find(page => page.kind === "events");
+    assert.deepEqual(directory.filters.find(filter => filter.key === "status").options.map(([id]) => id),
+      ["upcoming", "ongoing", "completed", "postponed", "cancelled"]);
+    assert.equal(directory.filters.find(filter => filter.key === "status").options.at(-1)[1],
+      lang === "tr" ? "İptal edildi" : "Cancelled");
+    assert.equal(directory.items.some(item => item.status === "cancelled"), false);
+    for (const item of [directory.items.find(event => event.id === id),
+      view.upcoming.find(event => event.id === id), view.pages.find(page => page.id === id)]) {
+      assert.equal(item.participation, "planned");
+      assert.equal(item.temporal, "upcoming");
+    }
+  }
+});
+
+test("an isolated cancellation keeps its archive entry and closes future registration", t => {
+  const { writeEvent, load } = isolated(t);
+  writeEvent({ ...event, status: "cancelled", participation: "planned",
+    registrationDeadline: "2027-02-01", registrationUrl: "https://example.invalid/register" });
+  const catalogue = load();
+  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+  for (const view of Object.values(archivePages(catalogue, locales, archiveCopy, views))) {
+    assert.equal(view.upcoming.some(item => item.id === event.id), false);
+    const detail = view.pages.find(page => page.id === event.id);
+    assert.equal(detail.status, "cancelled");
+    assert.equal(detail.participation, "planned");
+    assert.equal(detail.registrationUrl, undefined);
+    assert.equal(detail.milestones.find(item => item.kind === "registration").closed, true);
+    assert.equal(view.pages.find(page => page.kind === "events").groups.find(group => group.id === "cancelled").items[0].id, event.id);
+  }
+  assert.equal(catalogue.counts.events, 1);
+});

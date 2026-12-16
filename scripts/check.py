@@ -134,7 +134,7 @@ def expected_archive(routes, events, archive_fixture, review):
         if script:
             scripts[tr] = scripts[en] = script
 
-    add("events", lambda lang: "", ARCHIVE_FILTER if len(events) > 1 else None)
+    add("events", lambda lang: "", ARCHIVE_FILTER if events else None)
     add("gallery", lambda lang: "", ARCHIVE_FILTER if len(albums) > 1 else None)
     for event in events:
         add("events", lambda lang: event["slug"] + "/")

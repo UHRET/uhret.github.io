@@ -2,6 +2,13 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.3
+
+- Reordered the Members directory. Each operational department has its own section, with standard member cards and compact links to department presidents.
+- Recorded confirmed software and hardware assignments and added one active member with a minimal bilingual profile.
+- Updated the BTÜ Evredot Game Jam participation plan and exposed Cancelled in the event status filter.
+- Updated the bilingual content, contribution and repository review guidance.
+
 ## 2.2.2
 
 - Updated executive leadership, five board seats, mentors and three operational departments. Approved names and roles use the existing member profile URLs.

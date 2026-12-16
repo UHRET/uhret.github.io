@@ -702,6 +702,9 @@ img { display: block; max-inline-size: 100%; height: auto; }
 .org-section { border-block-start: 1px solid var(--rule); padding-block-start: 16px; min-inline-size: 0; }
 .org-section h2 { font-size: clamp(1.27rem, 2.8vw, 1.85rem); margin-block-end: 12px; }
 .org-page > .org-section + .org-section { margin-block-start: 24px; }
+.org-section-description { max-inline-size: 65ch; color: var(--muted); margin-block-end: 14px; }
+.org-department-head { margin-block-end: 6px; }
+.org-grid + .org-vacancy { margin-block-start: 14px; }
 .org-grid, .org-list { list-style: none; margin: 0; padding: 0; }
 .org-grid, .org-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 22px 44px; }
 .org-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

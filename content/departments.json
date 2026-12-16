@@ -10,7 +10,8 @@
       "tr": "Hackathon hazırlığı, yazılım mühendisliği, web ve mobil uygulamalar, açık kaynak projeler, teknik dokümantasyon ve yazılım eğitimi.",
       "en": "Hackathon preparation, software engineering, web and mobile apps, open-source projects, technical documentation and software education."
     },
-    "coordinators": {}
+    "coordinators": {},
+    "displayOrder": 20
   },
   {
     "id": "hardware",
@@ -23,7 +24,8 @@
       "tr": "Robotik, elektronik, gömülü sistemler, donanım geliştirme, prototipleme, atölye çalışmaları ve donanım eğitimi.",
       "en": "Robotics, electronics, embedded systems, hardware development, prototyping, workshop activities and hardware education."
     },
-    "coordinators": {}
+    "coordinators": {},
+    "displayOrder": 30
   },
   {
     "id": "communications",
@@ -45,6 +47,7 @@
         "tr": "Etkinlikleri belgeler, fotoğraf ve video hazırlar, görsel ve yazılı içerik, afiş, duyuru ve tanıtım malzemeleri üretir. Onaylı galeri içeriklerini hazırlar ve Sosyal Medya Sorumlusu ile eşgüdüm sağlar.",
         "en": "Documents events, prepares photos and videos, and produces visual and written content, posters, announcements and promotional materials. Prepares approved gallery content and coordinates with the Social Media Coordinator."
       }
-    }
+    },
+    "displayOrder": 10
   }
 ]

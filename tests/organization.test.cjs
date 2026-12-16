@@ -31,7 +31,7 @@ function setup(t) {
 
 test("the existing portfolio derives team, project and event relationships without member records", () => {
   const { organization, counts, details } = loadCatalog("content", locales);
-  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 1 });
+  assert.deepEqual(counts, { activeMembers: 16, projects: 5, teams: 5, events: 1 });
   assert.equal(details.length, 10);
   assert.deepEqual(Object.keys(organization.teams),
     ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);
@@ -207,9 +207,18 @@ test("approved board and department appointments refer to existing people", () =
   const copy = require("../src/_data/organizationCopy.json");
   for (const [, view] of organizationPages(catalogue, locales, copy)) {
     const cards = [...[view.executive, view.mentors, ...view.sections].flatMap(section => section.members),
-      ...view.boardMembers, ...view.departments.flatMap(item => [...item.coordinators.map(entry => entry.person), ...item.members])]
+      ...view.boardMembers, ...view.departments.flatMap(item => item.members)]
       .map(person => person.id);
     assert.deepEqual(cards.sort(), Object.keys(organization.members).sort());
+    assert.deepEqual(view.departments.map(item => [item.id, item.head.person?.slug, item.members.map(person => person.slug).sort()]), [
+      ["communications", "hakanefeaydin", ["erenyilmaz", "yusufalidoner"]],
+      ["software", "mustafagoksal", ["efeaydin"]],
+      ["hardware", undefined, ["boraarca", "omerkula"]]
+    ]);
+    assert.deepEqual(view.sections.flatMap(section => section.members.map(person => person.slug)).sort(),
+      ["abdulkadircicek", "burakyilmazturk", "halilibrahimyaman", "osmanabaygenc", "tunabarut", "yasinoguz"]);
+    assert.equal(new Set(view.board.flatMap(seat => seat.person ? [seat.person.id] : [])).size, 4);
+    assert.ok(view.executive.members.every(person => view.board.some(seat => seat.person?.id === person.id)));
   }
   const { members, appointments, departments, boardRoleIds } = organization;
   assert.deepEqual(boardRoleIds, ["ceo", "evp", "cso", "cho", "cero"]);
@@ -222,12 +231,60 @@ test("approved board and department appointments refer to existing people", () =
   assert.equal(members[appointments.social].slug, "erenyilmaz");
   assert.equal(members[appointments.social].name, "Ali Eren YILMAZ");
   assert.equal(members[appointments["content-coordinator"]].name, "Yusuf Ali DÖNER");
-  assert.deepEqual(departments.map(item => item.headRole), ["cso", "cho", "cero"]);
-  assert.deepEqual(Object.keys(departments[2].coordinators), ["social", "content-coordinator"]);
+  assert.deepEqual(departments.map(item => item.headRole), ["cero", "cso", "cho"]);
+  assert.deepEqual(Object.keys(departments[0].coordinators), ["social", "content-coordinator"]);
   const mentor = members["sa26-13"];
   assert.ok(mentor.roleIds.includes("senior-mentor"));
   assert.equal(mentor.slug, "ilyascinarcaliova");
   assert.deepEqual(organization.roles.organization.find(role => role.id === "senior-mentor").label,
     { tr: "Mentör", en: "Mentor" });
   assert.equal(Object.values(members).some(person => person.roleIds.includes("advisor")), false);
+});
+
+test("board seats and department display order require unique assignments", t => {
+  const { write, load } = setup(t);
+  write("members.json", [{ ...synthetic, roleIds: ["ceo", "cso"] }]);
+  assert.throws(() => load(), /one board position per member/);
+  write("members.json", []);
+  const departments = require("../content/departments.json");
+  write("departments.json", departments.map(department => ({ ...department, displayOrder: 1 })));
+  assert.throws(() => load(), /duplicate department display order/);
+  write("departments.json", departments.map(department => ({ ...department, displayOrder: 0 })));
+  assert.throws(() => load(), /department display order/);
+});
+
+test("the first assigned department gets the primary card and the profile keeps both assignments", t => {
+  const { write, load } = setup(t);
+  write("members.json", [{ ...synthetic, profile: true, departmentMemberships: [
+    { departmentId: "hardware", status: "active" }, { departmentId: "software", status: "active" }
+  ] }]);
+  const { organizationPages } = require("../scripts/organization-pages.cjs");
+  const copy = require("../src/_data/organizationCopy.json");
+  for (const [, view] of organizationPages(load(), locales, copy)) {
+    assert.deepEqual(view.departments.filter(department => department.members.length).map(department => department.id), ["software"]);
+    assert.deepEqual(view.profiles[0].departments.map(department => department.id), ["software", "hardware"]);
+    assert.equal(view.sections.length, 0);
+  }
+});
+
+test("the newly approved member has only a general role and two minimal profiles", () => {
+  const { organization } = loadCatalog("content", locales);
+  const { organizationPages } = require("../scripts/organization-pages.cjs");
+  const copy = require("../src/_data/organizationCopy.json");
+  const member = organization.members["member-halilibrahimyaman"];
+  assert.equal(member.name, "Halil İbrahim YAMAN");
+  assert.equal(member.status, "active");
+  assert.deepEqual(member.roleIds, ["member"]);
+  for (const field of ["bio", "links", "portrait", "departmentMemberships", "publishMembershipStatus"]) {
+    assert.equal(member[field], undefined);
+  }
+  for (const [lang, view] of organizationPages(loadCatalog("content", locales), locales, copy)) {
+    const profile = view.profiles.find(person => person.id === member.id);
+    assert.equal(profile.url, locales[lang].members + "halilibrahimyaman/");
+    assert.equal(profile.alternate, locales[lang === "tr" ? "en" : "tr"].members + "halilibrahimyaman/");
+    assert.equal(profile.position, lang === "tr" ? "Üye" : "Member");
+    for (const field of ["projects", "events", "memberships", "credits", "associatedProjects", "departments"]) {
+      assert.deepEqual(profile[field], []);
+    }
+  }
 });

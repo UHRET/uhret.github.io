@@ -71,7 +71,8 @@ function archivePages(catalog, locales, copy, organizationPages) {
           || ["completed", "cancelled", "postponed"].includes(event.temporal) ? undefined : event.registrationUrl,
         milestones: event.milestones.filter(item => item.kind !== "registration" || !item.at || item.closed
           || !event.milestones.some(other => other.kind === "submission" && other.at === item.at)).map(item => ({
-          ...item, venueLink: eventLocation({ location: item.location, publicLocation: catalog.locations[item.locationId] }, lang)
+          ...item, closed: item.closed || (item.kind === "registration" && event.temporal === "cancelled"),
+          venueLink: eventLocation({ location: item.location, publicLocation: catalog.locations[item.locationId] }, lang)
         })),
         title: event.name, kind: "event", type: event.kind, section: "events",
         projectItems: (relation?.projectIds ?? []).filter(id => projectLinks.has(id)).map(id => {
@@ -107,9 +108,8 @@ function archivePages(catalog, locales, copy, organizationPages) {
       pages: [
         { kind: "events", section: "events", title: labels.events, description: labels.eventsDescription,
           url: locale.events, alternate: other.events, groups, filters: filters(events, {
-            kind: translated(definitions.types), participation: translated(definitions.participation), roles: translated(definitions.roles), year: years(events),
-            status: translated(definitions.statuses)
-          }, labels), items: events },
+            kind: translated(definitions.types), participation: translated(definitions.participation), roles: translated(definitions.roles), year: years(events)
+          }, labels).concat({ key: "status", label: labels.status, options: Object.entries(translated(definitions.statuses)) }), items: events },
         { kind: "gallery", section: "gallery", title: labels.gallery, description: albumCards.length ? labels.galleryDescription : labels.emptyGallery,
           url: locale.gallery, alternate: other.gallery, items: albumCards, filters: galleryFilters(albumCards) },
         ...eventDetails,

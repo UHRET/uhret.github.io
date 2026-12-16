@@ -69,6 +69,12 @@ Onaylanan gelecekteki değişiklikte Hakkımızda şablonuna (`src/about.njk`) �
 - `npm ls --all`, `npm audit` ve `npm audit --omit=dev` çalıştır. Etkilenen sürümü ve çağıran bağımlılığı upstream bildirimiyle eşleştir. Node güvenlik yamalarında [resmî duyuruları](https://nodejs.org/en/blog/vulnerability) ve LTS hattını kontrol et. Pin değişirse `.nvmrc`, `package.json` ve `package-lock.json` birlikte güncellenir. Temiz kurulum, iki çıktı ve regresyonları yenile.
 - [Mimari bütçeleri](docs/adr/001-static-site.md#performans-bütçesi) koru. Şablon, CSS, font veya medya değişikliklerinde etkilenen rotanın soğuk Lighthouse ölçümlerini kaydet. Onaylı çıktı ile kaynak ağacını ayrı ayrı kişisel bilgi, sır ve izin açısından denetle.
 
+## Pull request ve inceleme
+
+Üretim değişikliklerinin tamamı `main` dalına pull request ile girer. [Protect main](https://github.com/UHRET/uhret.github.io/rules/28883232) PR’ı, zorunlu `validate` kontrolünü, güncel hedef dalı, çözümlenmiş konuşmaları, silme ve force-push korumasını yetki istisnası olmadan uygular. [Require independent review](https://github.com/UHRET/uhret.github.io/rules/29714891) bağımsız onayı, son incelenebilir push’ın onaylanmasını, eski onayların düşmesini ve atıfsız değişiklikler için ek onayı düzenler. Kurallar CODEOWNERS onayını zorunlu tutmaz.
+
+Bağımsız inceleme varsayılandır. Katkıcıların PR’ları bir bakımcı tarafından incelenir. Yetkili [Website Maintainers](https://github.com/orgs/UHRET/teams/website-maintainers) üyeleri kabul ölçütlerini karşılayan kendi PR’larında yalnızca inceleme istisnasını kullanabilir. GitHub istisnayı işlem yapan hesaba bağlar. Kendi PR’ıyla sınırlı kullanım UHRET politikasıdır. GitHub bu hesaplar için de `REVIEW_REQUIRED` veya `BLOCKED` gösterebilir. İstisna kullanıldığında PR kaydına yazın. PR, CI, dal koruması ve açık birleştirme yetkisi her durumda geçerlidir. Geçerli uygulamayı GitHub’daki etkin kurallar belirler.
+
 ## Yayın, geri alma ve devir
 
 Rutin değişikliklerde kapsamı ve kontrolleri PR’da özetleyin. Hak sahibinin kapsamı açık gayriresmî izni yeterlidir. [Yayın onaylarını](docs/publication.md) yetkiliyle kapat. [Pages kılavuzu](docs/pages-release.md) temiz aday, `npm run check -- --first-release`, dağıtım SHA’sı, canlı doğrulama ve geri alma sırasını belirler. `CHANGELOG.md` ve İngilizce eşinde sürümün kapsamını güncelle. Dağıtım SHA’sını ve denetimleri GitHub sürüm kaydına bağla. Etiket, release ve dağıtım için yayın yetkisini kaydedin.
