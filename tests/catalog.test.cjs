@@ -267,7 +267,7 @@ test("community statistics count only eligible records, independently of transla
 
   const metrics = [
     { source: "manual", value: 7, verifiedOn: "2026-01-01", publication: "pending",
-      label: { tr: "Aktif üye", en: "Active members" } },
+      label: { tr: "Üye", en: "Members" } },
     ...structuredClone(require("../content/statistics.json")).filter(metric => !["manual", "activeMembers"].includes(metric.source))
   ];
   const file = path.join(root, "statistics.json");
@@ -276,8 +276,8 @@ test("community statistics count only eligible records, independently of transla
   fs.writeFileSync(file, JSON.stringify(metrics));
   assert.deepEqual(read(), [2, 2, 3]);
   assert.deepEqual(read({ review: true }), [7, 3, 2, 3]);
-  assert.deepEqual(metrics.map(metric => metric.label.tr), ["Aktif üye", "Proje", "Takım", "Katıldığımız etkinlikler"]);
-  assert.deepEqual(metrics.map(metric => metric.label.en), ["Active members", "Projects", "Teams", "Events attended"]);
+  assert.deepEqual(metrics.map(metric => metric.label.tr), ["Üye", "Proje", "Takım", "Etkinlikler"]);
+  assert.deepEqual(metrics.map(metric => metric.label.en), ["Members", "Projects", "Teams", "Events"]);
   metrics[0].publication = "approved";
   fs.writeFileSync(file, JSON.stringify(metrics));
   assert.deepEqual(read(), [7, 2, 2, 3]);
@@ -485,4 +485,23 @@ test("institutional JSON-LD uses eligible channels and safely round-trips locali
   const serialized = jsonForHtml(graph);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), graph);
+});
+
+test("homepage statistics show localized links and the catalogue's participation count", () => {
+  const { readFileSync } = require("node:fs");
+  const catalogue = loadCatalog("content", site.locales);
+  assert.equal(Object.keys(catalogue.events).length, 7);
+  for (const [language, labels] of [
+    ["tr", ["Üye", "Proje", "Takım", "Etkinlikler"]],
+    ["en", ["Members", "Projects", "Teams", "Events"]]
+  ]) {
+    const home = readFileSync(language === "tr" ? "_site/index.html" : "_site/en/index.html", "utf8");
+    const statistics = home.match(/<section class="statistics"[\s\S]*?<\/section>/)[0];
+    const entries = Array.from(statistics.matchAll(/<dt><a href="([^"]+)">([^<]+)<\/a><\/dt>\s*<dd>(\d+)<\/dd>/g),
+      ([, url, label, value]) => [url, label, Number(value)]);
+    const destinations = ["members", "projects", "teams", "events"];
+    const values = ["activeMembers", "projects", "teams", "events"];
+    assert.deepEqual(entries, labels.map((label, index) =>
+      [site.locales[language][destinations[index]], label, catalogue.counts[values[index]]]));
+  }
 });
