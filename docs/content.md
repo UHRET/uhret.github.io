@@ -52,11 +52,11 @@ Bir üyeyi güncellemek için aynı kaydı düzenle. İzin sürüyorsa eski üye
 
 ### Kurul ve kalıcı çalışma ekipleri
 
-`positions.json` yürütme ve kurul koltuklarını tanımlar. `members.json` içindeki `roleIds` atamaları belirler. Yürütme üyeleri de kuruldadır. Ataması olmayan koltuk boş gösterilir. `departments.json` ekipleri, ekip başkanı ve koordinatör pozisyonlarını, iki dilli görevleri tanımlar. Ek ekip üyeliğini yalnız teyitliyse üyede `departmentMemberships: [{departmentId, status}]` ile kaydet. Buradaki durum `active` veya `former` olabilir. Yarışma takımı geçmişi `teamMemberships` alanında bağımsız kalır. Mentörlük ve okul danışmanlığı ayrı ilişkilerdir. Danışman öğretmen kimliklerini özel tut.
+`positions.json` yürütme ve kurul koltuklarını tanımlar. `members.json` içindeki `roleIds` atamaları belirler. Yürütme üyeleri de kuruldadır. Boş Donanım Başkanı pozisyonu kurul modelinde tutulur ve Donanım & Atölye Ekibi altında gösterilir. `departments.json` ekipleri, ekip başkanı ve koordinatör pozisyonlarını, iki dilli görevleri tanımlar. Ek ekip üyeliğini yalnız teyitliyse üyede `departmentMemberships: [{departmentId, status}]` ile kaydet. Buradaki durum `active` veya `former` olabilir. Yarışma takımı geçmişi `teamMemberships` alanında bağımsız kalır. Mentörlük ve okul danışmanlığı ayrı ilişkilerdir. Danışman öğretmen kimliklerini özel tut.
 
 Yalnız aktif üyelere güncel kurul ve ekip sorumluluğu atanabilir. `publication: "approved"`, `profile` ve `publishMembershipStatus` ayrı kararlardır. Sonuncusu ancak geçmiş üyelik durumunun gösterimi ayrıca onaylandıysa açılır. Mevcut proje ve etkinlik katkıları aynı kimliğe bağlı kalır.
 
-Üye dizini sırasıyla Üst Yönetim, Yönetim Kurulu, Mentörler, PR, Medya & Sponsorluk Ekibi, Hackathon & Yazılım Ekibi, Donanım & Atölye Ekibi ve Üyeler bölümlerini gösterir. Kurulun en çok beş koltuğu vardır ve kişi başına bir koltuk atanabilir. İki üst yönetim üyesi bu koltukların içindedir.
+Üye dizini sırasıyla Üst Yönetim, Yönetim Kurulu, Danışmanlar, Mentörler, PR, Medya & Sponsorluk Ekibi, Hackathon & Yazılım Ekibi, Donanım & Atölye Ekibi ve Üyeler bölümlerini gösterir. Kurulun en çok beş koltuğu vardır ve kişi başına bir koltuk atanabilir. İki üst yönetim üyesi bu koltukların içindedir.
 
 Her operasyonel ekip için `departments.json` içinde benzersiz, pozitif bir tam sayı olan `displayOrder` kullan. Ekip başkanı kısa bir profil bağlantısıyla, boş başkanlık atama etiketiyle gösterilir. Üye kartı önce üst yönetim, kurul veya mentör bölümünde, ardından ilk aktif operasyonel ekipte, kalan üyeler için Üyeler bölümünde görünür. Ekip sırası birden fazla ataması olan üyelerin kart konumunu belirler. Bütün aktif ekip ilişkileri profilde görünür. Yarışma takımı filtresi yarışma geçmişini kullanır.
 
@@ -181,11 +181,11 @@ Edit the same record to update a member. If public permission is still in effect
 
 #### Board and operational departments
 
-`positions.json` defines executive and board seats. Assign seats through `roleIds` in `members.json`. The executive officers also serve on the board. Unassigned seats appear as vacant. `departments.json` defines the permanent departments, head and coordinator positions, and bilingual responsibilities. Record additional confirmed assignments using `departmentMemberships: [{departmentId, status}]` on the member, with `active` or `former` status. Competition history uses the independent `teamMemberships` field. Mentorship is separate from official school advising. Keep advising teacher identities private.
+`positions.json` defines executive and board seats. Assign seats through `roleIds` in `members.json`. The executive officers also serve on the board. The vacant hardware position remains in the board model and appears under Hardware & Workshop. `departments.json` defines the permanent departments, head and coordinator positions, and bilingual responsibilities. Record additional confirmed assignments using `departmentMemberships: [{departmentId, status}]` on the member, with `active` or `former` status. Competition history uses the independent `teamMemberships` field. Mentorship is separate from official school advising. Keep advising teacher identities private.
 
 Only active members can hold current board and department appointments. Decide `publication: "approved"`, `profile` and `publishMembershipStatus` independently. Set the last flag only with specific eligibility to show a person's membership status. Existing project and event credits stay linked to the same identity.
 
-The directory shows Executive Leadership, Board of Directors, Mentors, PR, Media & Sponsorship Team, Hackathon & Software Team, Hardware & Workshop Team, then Members. The board has up to five seats and each person may hold one. Both executive officers occupy seats within that limit.
+The directory shows Executive Leadership, Board of Directors, Advisors, Mentors, PR, Media & Sponsorship Team, Hackathon & Software Team, Hardware & Workshop Team, then Members. The board has up to five seats and each person may hold one. Both executive officers occupy seats within that limit.
 
 Give each operational department a unique positive integer `displayOrder` in `departments.json`. Show a compact profile link for its president or a vacancy label. Use the standard member card once per person, first in executive leadership, the board or mentorship, then in their first active department by display order, then in Members. All active department assignments appear on the profile. The competition team filter uses competition history.
 

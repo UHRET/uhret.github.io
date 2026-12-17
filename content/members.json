@@ -48,27 +48,6 @@
     }
   },
   {
-    "id": "sa26-03",
-    "slug": "tunabarut",
-    "name": "Tuna BARUT",
-    "publication": "approved",
-    "status": "current",
-    "profile": true,
-    "roleIds": [
-      "member"
-    ],
-    "teamMemberships": [
-      {
-        "teamId": "7page",
-        "role": "member",
-        "status": "current"
-      }
-    ],
-    "eventIds": [
-      "space-apps-bursa-2026"
-    ]
-  },
-  {
     "id": "sa26-04",
     "slug": "halilibrahimyuzugulec",
     "name": "Halil İbrahim YÜZÜGÜLEÇ",

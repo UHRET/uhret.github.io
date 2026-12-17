@@ -8,7 +8,7 @@
   "status": "scheduled",
   "statusOn": "2026-12-16",
   "publication": "approved",
-  "participation": "planned",
+  "participation": "applied",
   "roles": [],
   "endOn": "2027-01-29",
   "title": {
@@ -23,6 +23,10 @@
   "summary": {
     "tr": "Lise öğrencilerine yönelik girişimcilik yarışması. Proje geliştirme çevrim içi yürütülüyor. İstanbul’daki final, finale kalan takımlara açık.",
     "en": "An entrepreneurship competition for high school students. Project development is online, with an in-person final in Istanbul for qualifying teams."
+  },
+  "description": {
+    "tr": "Başvurular tamamlandı, ön eleme sonuçları bekleniyor.",
+    "en": "Applications have been submitted and preliminary selection results are pending."
   },
   "milestones": [
     {

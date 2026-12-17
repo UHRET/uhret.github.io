@@ -47,6 +47,20 @@ function validateBilingual(value, field) {
   requireField(isText(value.tr) && isText(value.en), `${field}.tr and ${field}.en`);
 }
 
+function loadAdvisors(content) {
+  const path = join(content, "advisors.json");
+  if (!existsSync(path)) return [];
+  return readRecord(path, advisors => {
+    requireField(Array.isArray(advisors), "faculty advisor list");
+    for (const advisor of advisors) {
+      checkFields(advisor, ["id", "name", "publication"], "faculty advisor");
+      requireField(isText(advisor.name) && advisor.publication === "approved", "approved faculty advisor name");
+    }
+    referenceIds(advisors.map(advisor => advisor.id), id => slugPattern.test(id), "faculty advisor ids");
+    return advisors;
+  });
+}
+
 function validateImage(image, directory, field) {
   checkFields(image, ["src", "width", "height", "alt", "thumbnail"], field);
   requireField(isText(image.src) && image.src.startsWith(`/assets/${directory}/`)
@@ -166,6 +180,7 @@ function validateMember(member, roles, teams, projects, events, departments, app
 function loadOrganization(content, teams, projects, events, fixturePath, privateRoster) {
   const roles = loadRoles(content);
   const departments = loadDepartments(content);
+  const advisors = loadAdvisors(content);
   const appointedRoles = new Set([...boardRoleIds, ...departments.flatMap(item => Object.keys(item.coordinators))]);
   const publicTeams = Object.fromEntries(Object.entries(teams).map(([id, team]) =>
     [id, { ...team, id, memberships: [], projectIds: [], eventIds: [] }]));
@@ -218,7 +233,7 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
   }));
   const appointments = Object.fromEntries(Object.values(members).flatMap(member =>
     member.roleIds.filter(id => appointedRoles.has(id)).map(id => [id, member.id])));
-  return { roles, members, departments, appointments, boardRoleIds, teams: publicTeams, projects: publicProjects, events: publicEvents };
+  return { roles, members, advisors, departments, appointments, boardRoleIds, teams: publicTeams, projects: publicProjects, events: publicEvents };
 }
 
 module.exports = { loadOrganization, validateTeamDetails, isActiveMember };

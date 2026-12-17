@@ -7,6 +7,10 @@
     "tr": "UHRET, 14 - 15 Kasım 2026’da Bursa’da düzenlenen NASA Space Apps Challenge’a beş takım ve 15 katılımcıyla katıldı. Takımlar uzay keşfi, astronot sağlığı, Dünya verileri ve diğer yarışma konuları üzerine beş proje geliştirdi.",
     "en": "UHRET took part in the NASA Space Apps Challenge in Bursa on November 14 - 15, 2026, with five teams and 15 participants. The teams developed five projects for challenges on space exploration, astronaut health, Earth data and other research topics."
   },
+  "description": {
+    "tr": "Yayımlanan takım listeleri tüm katılımcıları içermeyebilir.",
+    "en": "Published team rosters may omit some participants."
+  },
   "kind": "hackathon",
   "name": "NASA Space Apps Challenge 2026",
   "locationId": "arena-nilufer",
@@ -79,15 +83,6 @@
           "branch": "main"
         }
       ],
-      "projectIds": [
-        "ares-mission-planner"
-      ]
-    },
-    {
-      "id": "sa26-03",
-      "memberId": "sa26-03",
-      "teamId": "7page",
-      "publication": "approved",
       "projectIds": [
         "ares-mission-planner"
       ]

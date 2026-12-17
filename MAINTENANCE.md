@@ -2,6 +2,12 @@
 
 [English](docs/en/MAINTENANCE.md)
 
+## Kurumsal kayıtların bakımı
+
+Danışman öğretmenler eğitimsel ve kurumsal rehberlik sağlar. Mentörler deneyimlerine dayalı teknik, akademik veya mesleki destek verir. Yalnız kamusal yayını onaylanan danışmanların kimliğini `content/advisors.json` dosyasına `id`, `name` ve `publication: "approved"` ile ekle. Bu kayıtlar öğrenci üye sayısına, kurula veya profil envanterine girmez.
+
+Kamusal üyelik kaydı geri çekildiğinde ilişkili kişi, profil ve katkı kayıtlarını güncel kaynaktan çıkar. Doğrulanmış tarihsel etkinlik toplamlarını koru. Yayımlanan listeler tarihsel toplamdan daha az kişi içerebilir. Kurumsal iletişim adresi `src/_data/site.json` içindeki `uhret-email` kanalından yönetilir.
+
 ## Başlangıç ve yerel inceleme
 
 [README’deki](README.md#yerel-çalışma) Node.js/npm pinlerini, Python 3’ü ve `npm ci --ignore-scripts` kurulumunu kullan. Bir şey değiştirmeden önce `git status --short --branch` ile çalışma ağacını kontrol et. Aday içerik için aşağıdaki komutları depo kökünde çalıştır.
