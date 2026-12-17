@@ -305,24 +305,27 @@ test("CYBERPEAK distinguishes doors from program and WAY League closes applicati
   const final = way.milestones.find(item => item.kind === "final");
   assert.equal(final.startOn, "2027-01-29");
   assert.equal(final.conditional, true);
-  assert.equal(way.participation, "planned");
+  assert.equal(way.participation, "applied");
   const duringFinals = loadCatalog("content", locales, { referenceAt: "2027-01-20T12:00:00Z" });
   assert.equal(duringFinals.events[way.id].temporal, "ongoing");
-  assert.equal(duringFinals.events[way.id].participation, "planned");
+  assert.equal(duringFinals.events[way.id].participation, "applied");
 });
 
-test("Harvard's intended hub is Koç University and participation remains subject to eligibility", () => {
+test("Harvard’s intended local hub is ITU and participation remains planned", () => {
   const { events } = loadCatalog("content", locales);
   const event = events["harvard-hsil-hackathon-2027"];
   assert.equal(event.participation, "planned");
-  assert.match(event.publicLocation.label.tr, /Koç Üniversitesi/);
+  assert.match(event.publicLocation.label.tr, /İstanbul Teknik Üniversitesi/);
+  assert.match(event.publicLocation.label.en, /Istanbul Technical University/);
+  assert.match(event.publicLocation.mapUrl, /Suleyman\+Demirel/);
+  assert.equal(event.verificationSource, "https://harvardhsil.itu.edu.tr/");
   assert.equal(event.eligibility, undefined);
   assert.equal(event.registrationUrl, undefined);
 });
 
 test("homepage selects up to three approved upcoming events in both languages", () => {
   for (const [referenceAt, expected] of [
-    ["2026-12-16T09:00:00Z", ["btu-evredot-game-jam-2026", "gdg-devfest-bursa-2026", "cosmo-hacks-2026"]],
+    ["2026-12-16T09:00:00Z", ["gdg-devfest-bursa-2026", "cosmo-hacks-2026", "cyberpeak-2026"]],
     ["2027-01-19T09:00:00Z", ["harvard-hsil-hackathon-2027"]],
     ["2027-05-01T09:00:00Z", []]
   ]) {
@@ -352,7 +355,7 @@ test("archive presentation keeps meaningful roles and localizes the conditional 
   assert.equal(catalogue.counts.events, 1);
 });
 
-test("BTÜ planning and all five event status choices are projected in both languages", () => {
+test("BTÜ non-participation and all five event status choices are projected in both languages", () => {
   const catalogue = loadCatalog("content", locales);
   const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
   const id = "btu-evredot-game-jam-2026";
@@ -365,10 +368,12 @@ test("BTÜ planning and all five event status choices are projected in both lang
     assert.equal(directory.filters.find(filter => filter.key === "status").options.at(-1)[1],
       lang === "tr" ? "İptal edildi" : "Cancelled");
     assert.equal(directory.items.some(item => item.status === "cancelled"), false);
-    for (const item of [directory.items.find(event => event.id === id),
-      view.upcoming.find(event => event.id === id), view.pages.find(page => page.id === id)]) {
-      assert.equal(item.participation, "planned");
-      assert.equal(item.temporal, "upcoming");
+    assert.equal(view.upcoming.some(item => item.id === id), false);
+    assert.equal(directory.filters.find(filter => filter.key === "participation").options
+      .find(([state]) => state === "not-participating")[1], lang === "tr" ? "Katılmıyor" : "Not participating");
+    for (const item of [directory.items.find(event => event.id === id), view.pages.find(page => page.id === id)]) {
+      assert.equal(item.participation, "not-participating");
+      assert.equal(item.temporal, "ongoing");
     }
   }
 });

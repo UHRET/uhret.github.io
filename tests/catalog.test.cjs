@@ -450,7 +450,7 @@ test("institutional JSON-LD uses eligible channels and safely round-trips locali
   assert.equal(website["@id"], site.origin + "/#website");
   assert.deepEqual(website.publisher, { "@id": organization["@id"] });
   assert.equal(organization.description, description);
-  assert.equal(organization.email, "oztimurlarmtaluhret@gmail.com");
+  assert.equal(organization.email, "oztimurlaruhret@gmail.com");
   assert.deepEqual(organization.sameAs, [
     "https://github.com/UHRET", "https://www.instagram.com/oztimurlaruhret/", "https://x.com/oztimurlaruhret"
   ]);

@@ -31,13 +31,19 @@ function setup(t) {
 
 test("the existing portfolio derives team, project and event relationships without member records", () => {
   const { organization, counts, details } = loadCatalog("content", locales);
-  assert.deepEqual(counts, { activeMembers: 16, projects: 5, teams: 5, events: 1 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 1 });
   assert.equal(details.length, 10);
   assert.deepEqual(Object.keys(organization.teams),
     ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);
   assert.deepEqual(organization.teams.asteronix.projectIds, ["earthsona"]);
   assert.deepEqual(organization.projects.earthsona.eventIds, [spaceApps.id]);
-  assert.equal(organization.events[spaceApps.id].projectIds.length, 5);
+  const historicEvent = organization.events[spaceApps.id];
+  assert.equal(historicEvent.projectIds.length, 5);
+  assert.equal(historicEvent.teamIds.length, 5);
+  assert.equal(historicEvent.registrations.length, 14);
+  assert.match(historicEvent.summary.tr, /15 katılımcıyla/);
+  assert.match(historicEvent.summary.en, /15 participants/);
+  assert.equal(historicEvent.registrations.filter(person => person.confirmedCaptain).length, 5);
   // The tracked roster may grow, but the isolated test record must never come from it.
   assert.equal(Object.values(organization.members).some(member => member.name === synthetic.name), false);
 });
@@ -206,6 +212,7 @@ test("approved board and department appointments refer to existing people", () =
   const { organizationPages } = require("../scripts/organization-pages.cjs");
   const copy = require("../src/_data/organizationCopy.json");
   for (const [, view] of organizationPages(catalogue, locales, copy)) {
+    assert.equal(view.profiles.length, 15);
     const cards = [...[view.executive, view.mentors, ...view.sections].flatMap(section => section.members),
       ...view.boardMembers, ...view.departments.flatMap(item => item.members)]
       .map(person => person.id);
@@ -216,7 +223,7 @@ test("approved board and department appointments refer to existing people", () =
       ["hardware", undefined, ["boraarca", "omerkula"]]
     ]);
     assert.deepEqual(view.sections.flatMap(section => section.members.map(person => person.slug)).sort(),
-      ["abdulkadircicek", "burakyilmazturk", "halilibrahimyaman", "osmanabaygenc", "tunabarut", "yasinoguz"]);
+      ["abdulkadircicek", "burakyilmazturk", "halilibrahimyaman", "osmanabaygenc", "yasinoguz"]);
     assert.equal(new Set(view.board.flatMap(seat => seat.person ? [seat.person.id] : [])).size, 4);
     assert.ok(view.executive.members.every(person => view.board.some(seat => seat.person?.id === person.id)));
   }
@@ -287,4 +294,27 @@ test("the newly approved member has only a general role and two minimal profiles
       assert.deepEqual(profile[field], []);
     }
   }
+});
+
+test("faculty advisors integrate into the directory without student relationships or profiles", t => {
+  const { write, load } = setup(t);
+  const advisor = { id: "sample-advisor", name: "Sample Faculty Advisor", publication: "approved" };
+  write("advisors.json", [advisor]);
+  const catalogue = load();
+  const { organizationPages } = require("../scripts/organization-pages.cjs");
+  const copy = require("../src/_data/organizationCopy.json");
+  assert.equal(catalogue.counts.activeMembers, 0);
+  assert.deepEqual(Object.keys(catalogue.organization.appointments), []);
+  for (const [lang, view] of organizationPages(catalogue, locales, copy)) {
+    assert.deepEqual(view.advisors.members, [{
+      name: advisor.name, roles: [copy[lang].facultyAdvisor],
+      filterRoleIds: ["faculty-advisor"], memberships: []
+    }]);
+    assert.deepEqual(view.profiles, []);
+    assert.deepEqual(view.filterTeams, []);
+  }
+  write("advisors.json", [{ ...advisor, publication: "pending" }]);
+  assert.throws(() => load(), /approved faculty advisor name/);
+  write("advisors.json", [{ ...advisor, portrait: "/example.webp" }]);
+  assert.throws(() => load(), /faculty advisor fields/);
 });

@@ -2,6 +2,12 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.4
+
+- Updated public membership records and the institutional contact address. Preserved documented attendance totals for past events.
+- Added an Advisors section and updated governance descriptions and the hardware vacancy display.
+- Updated BTÜ Evredot and WAY League participation states and the Harvard HSIL Istanbul hub.
+
 ## 2.2.3
 
 - Reordered the Members directory. Each operational department has its own section, with standard member cards and compact links to department presidents.

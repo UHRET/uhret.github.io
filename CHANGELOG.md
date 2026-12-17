@@ -2,6 +2,12 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.4
+
+- Kamusal üyelik kayıtları ve kurumsal iletişim adresi güncellendi. Geçmiş etkinliklerin belgelenmiş katılım toplamları korundu.
+- Üye dizinine Danışmanlar bölümü eklendi, yönetim görevleri ve boş donanım pozisyonunun gösterimi güncellendi.
+- BTÜ Evredot ve WAY League katılım durumları ile Harvard HSIL İstanbul merkezi güncellendi.
+
 ## 2.2.3
 
 - Üye dizinini kurumsal sıraya göre düzenledik. Üç çalışma ekibi ayrı bölümler halinde, üyeler standart kartlarla ve ekip başkanları kısa profil bağlantılarıyla gösteriliyor.

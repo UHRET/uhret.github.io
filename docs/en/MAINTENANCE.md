@@ -2,6 +2,12 @@
 
 [Türkçe](../../MAINTENANCE.md)
 
+## Maintaining institutional records
+
+Faculty advisors provide educational and institutional guidance. Mentors provide technical, academic or professional support based on experience. Add faculty advisors with explicit public publication approval to `content/advisors.json` using `id`, `name` and `publication: "approved"`. These records are outside the student count, board and profile inventory.
+
+When a public membership record is withdrawn, remove related person, profile and contribution records from the current source. Keep verified historical attendance totals. Public rosters may name fewer people than the documented attendance. Maintain the institutional contact address in the `uhret-email` channel in `src/_data/site.json`.
+
 ## Setup and local review
 
 Use the [README](README.md#local-development) Node.js and npm pins, Python 3 and `npm ci --ignore-scripts`. Run `git status --short --branch` before edits. To review pending content, run these from the repository root.

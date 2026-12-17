@@ -175,14 +175,20 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
     if (historical.some(person => person.teamRole === "captain")
       && !filterRoles.some(role => role.id === "team-captain")) filterRoles.push({ id: "team-captain", label: labels.captain });
     const eventTeams = new Set(historical.map(person => person.teamId));
+    const advisorRole = { id: "faculty-advisor", label: text.facultyAdvisor };
+    const advisorCards = organization.advisors.map(({ name }) => ({
+      name, roles: [advisorRole.label], filterRoleIds: [advisorRole.id], memberships: []
+    })).sort((a, b) => a.name.localeCompare(b.name, lang));
+    if (advisorCards.length) filterRoles.push(advisorRole);
     return [lang, {
       executive: sections.find(section => section.id === "current-executive"),
+      advisors: { id: "faculty-advisors", title: text.facultyAdvisors, members: advisorCards },
       mentors: sections.find(section => section.id === "current-mentors"),
       board, boardMembers, departments,
       sections: sections.filter(section => !["current-executive", "current-mentors"].includes(section.id)),
       eventRosters: privateReview ? eventRosters : [], filterRoles,
       filterTeams: teamList.filter(team => team.memberships.length || eventTeams.has(team.id)),
-      filters: Object.keys(members).length + historical.length >= 4,
+      filters: Object.keys(members).length + historical.length + advisorCards.length >= 4,
       teams: teamList, profiles: [...Object.values(members).filter(member => member.profile), ...historical],
       projects: Object.fromEntries(Object.entries(organization.projects).map(([id, project]) => [id, {
         teams: project.teamIds.map(teamId => teams[teamId]),

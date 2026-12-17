@@ -19,7 +19,7 @@ permalink: "{{ destination.url }}"
 {% endmacro %}
 {% macro memberSection(section, lang, labels, description) %}
   {% if section %}
-  <section class="org-section" aria-labelledby="section-{{ section.id }}" data-member-section>
+  <section class="org-section" aria-labelledby="section-{{ section.id }}"{% if section.members.length %} data-member-section{% endif %}>
     <h2 id="section-{{ section.id }}">{{ section.title }}</h2>
     {% if description %}<p class="org-section-description">{{ description }}</p>{% endif %}
     {{ memberGrid(section.members, lang, labels) }}
@@ -70,15 +70,15 @@ permalink: "{{ destination.url }}"
       <template data-member-empty-text>{{ labels.noResults }}</template>
     </div>
     {% endif %}
-    {{ memberSection(view.executive, destination.lang, labels) }}
+    {{ memberSection(view.executive, destination.lang, labels, labels.executiveDescription) }}
     {% if view.executive or view.boardMembers.length or view.departments.length %}
     <section class="org-section" aria-labelledby="board"{% if view.boardMembers.length %} data-member-section{% endif %}>
       <h2 id="board">{{ labels.board }}</h2>
-      {% if view.executive %}<p class="org-section-description">{{ labels.executiveOnBoard }}</p>{% endif %}
+      <p class="org-section-description">{{ labels.boardDescription }}</p>
       {{ memberGrid(view.boardMembers, destination.lang, labels) }}
-      {% for seat in view.board %}{% if not seat.person %}<p class="org-vacancy">{{ seat.label }} - {{ labels.vacant }}</p>{% endif %}{% endfor %}
     </section>
     {% endif %}
+    {{ memberSection(view.advisors, destination.lang, labels, labels.facultyAdvisorGuidance) }}
     {{ memberSection(view.mentors, destination.lang, labels, labels.mentorGuidance) }}
     {% for department in view.departments %}
     <section class="org-section" aria-labelledby="department-{{ department.id }}"{% if department.members.length %} data-member-section{% endif %}>

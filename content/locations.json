@@ -31,13 +31,13 @@
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mete%20Cengiz%20K%C3%BClt%C3%BCr%20Merkezi%20Bursa%20Uluda%C4%9F%20%C3%9Cniversitesi",
     "source": "https://www.uludag.edu.tr/yapiisleri/mete-cengiz-kultur-merkezi-55886"
   },
-  "koc-university": {
+  "istanbul-technical-university": {
     "label": {
-      "tr": "Koç Üniversitesi, İstanbul",
-      "en": "Koç University, Istanbul"
+      "tr": "İstanbul Teknik Üniversitesi, İstanbul",
+      "en": "Istanbul Technical University, Istanbul, Türkiye"
     },
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko%C3%A7+University%2C+Istanbul",
-    "source": "https://www.ku.edu.tr/"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=ITU+Suleyman+Demirel+Kultur+Merkezi+Maslak+Istanbul",
+    "source": "https://harvardhsil.itu.edu.tr/"
   },
   "point-hotel-barbaros": {
     "label": {
