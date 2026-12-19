@@ -2,6 +2,12 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.5
+
+- GDG DevFest Bursa katılımı, yedi fotoğraflı ilk galeri albümü, Cosmo Hacks katılımı ve üç etkinlik takımı eklendi.
+- CYBERPEAK katılımı kesinleştirildi, BTÜ Evredot kamuya açık takvimden kaldırıldı.
+- Danışman öğretmen, ana sayfa takvimi ve galeri görsel doğrulaması güncellendi.
+
 ## 2.2.4
 
 - Kamusal üyelik kayıtları ve kurumsal iletişim adresi güncellendi. Geçmiş etkinliklerin belgelenmiş katılım toplamları korundu.

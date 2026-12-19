@@ -6,10 +6,12 @@
   "format": "online",
   "startOn": "2026-12-19",
   "status": "scheduled",
-  "statusOn": "2026-12-16",
+  "statusOn": "2026-12-19",
   "publication": "approved",
-  "participation": "planned",
-  "roles": [],
+  "participation": "participating",
+  "roles": [
+    "participant"
+  ],
   "endOn": "2027-01-18",
   "startTime": "10:00",
   "endTime": "16:00",
@@ -20,8 +22,8 @@
   },
   "source": "https://www.cosmohacks.com/",
   "summary": {
-    "tr": "Öğrenci ve topluluk yaşamına yönelik teknoloji çözümleri geliştirmeyi amaçlayan uluslararası çevrim içi öğrenci hackathonu.",
-    "en": "An international online student hackathon about building technology for student or community life."
+    "tr": "UHRET, Cosmo Hacks 2026'ya 10 üyesi ve üç takımıyla katılıyor. Topluluk, etkinliğin açılış konuşmasına katıldı ve yarışma süreci devam ediyor.",
+    "en": "UHRET is participating in Cosmo Hacks 2026 with 10 members organized into three teams. The community attended the opening session, and the competition is ongoing."
   },
   "milestones": [
     {
@@ -49,5 +51,47 @@
   "description": {
     "tr": "Bir ila dört kişilik ekipler, proje kodunu herkese açık bir GitHub deposunda ve iki ila üç dakikalık bir demo videosuyla sunar.",
     "en": "Teams of one to four submit their code in a public GitHub repository and include a two- to three-minute demo video."
-  }
+  },
+  "internalTeams": [
+    {
+      "id": "team-a",
+      "name": {
+        "tr": "A Takımı",
+        "en": "Team A"
+      },
+      "captainId": "sa26-13",
+      "memberIds": [
+        "sa26-13",
+        "sa26-07",
+        "sa26-14"
+      ]
+    },
+    {
+      "id": "team-b",
+      "name": {
+        "tr": "B Takımı",
+        "en": "Team B"
+      },
+      "captainId": "sa26-10",
+      "memberIds": [
+        "sa26-10",
+        "sa26-11",
+        "sa26-08"
+      ]
+    },
+    {
+      "id": "team-c",
+      "name": {
+        "tr": "C Takımı",
+        "en": "Team C"
+      },
+      "captainId": "sa26-04",
+      "memberIds": [
+        "sa26-04",
+        "sa26-06",
+        "sa26-15",
+        "sa26-01"
+      ]
+    }
+  ]
 }

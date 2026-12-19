@@ -2,6 +2,12 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.5
+
+- Recorded GDG DevFest Bursa attendance, the first seven-photo gallery album, Cosmo Hacks participation and three event-scoped rosters.
+- Confirmed CYBERPEAK attendance and removed BTÜ Evredot from the public calendar.
+- Added the faculty advisor and updated homepage event selection and gallery media validation.
+
 ## 2.2.4
 
 - Updated public membership records and the institutional contact address. Preserved documented attendance totals for past events.

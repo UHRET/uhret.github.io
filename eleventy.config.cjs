@@ -102,7 +102,7 @@ function configure(config, options = {}) {
       throw new Error(`Public asset must be an ordinary file: ${input}`);
     }
     if (organizationAssets.has(url)) validateOrganizationImage(source, organizationAssets.get(url));
-    if (media) validateGalleryWebp(source, media.image, media.thumbnail);
+    if (media) validateGalleryWebp(source, media.image, media.thumbnail, Boolean(media.album));
     config.addPassthroughCopy(fixtureImage || fixtureArchive ? { [input]: url.slice(1) } : input);
   }
   if (options.review) {

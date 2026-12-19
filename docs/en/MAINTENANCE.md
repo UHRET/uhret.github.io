@@ -49,13 +49,13 @@ Directory descriptions live in `src/_data/archiveCopy.json` for events and galle
 
 Keep originals and permission evidence outside Git. Confirm website display and public Git redistribution. For identifiable students, confirm the applicable school, guardian and personal-content permissions. Keep a publishable credit and, where available, a public source.
 
-Generate each WebP directly from the original. Use a 320 px and 640 px long edge for thumbnails and up to 1600 px for the large display copy. Keep at least one smaller variant and omit duplicate dimensions. Use ImageMagick to orient before stripping metadata, then record the actual dimensions. [Example commands](../../MAINTENANCE.md#galeri-görselleri)
+Generate each WebP directly from the original. Use a 320 px and 640 px long edge for thumbnails and up to 1920 px for the large display copy. Keep at least one smaller variant and omit duplicate dimensions. Use ImageMagick to orient before stripping metadata, then record the actual dimensions. [Example commands](../../MAINTENANCE.md#galeri-görselleri)
 
-Limit a thumbnail to 64 KiB and a display copy to 320 KiB. Reduce quality or dimensions as needed and review the result. Check the album’s cover crop and the uncropped photo grid. Place approved derivatives in `src/assets/gallery/<album-id>/`. The build accepts still WebP files with a single image chunk and no supplemental metadata. [Album record](../content.md#event-archive-and-gallery)
+Limit a thumbnail to 64 KiB and a display copy to 400 KiB. Retain approved full-size files byte-for-byte when within these limits. Review any new derivative. Check the album’s cover crop and the uncropped photo grid. Place approved derivatives in `src/assets/gallery/<album-id>/`. The build accepts still WebP files with no supplemental metadata except the verified sRGB ICC profile for full-size gallery images. [Album record](../content.md#event-archive-and-gallery)
 
 For a synthetic preview, install ImageMagick and run `npm run build:archive-review -- /absolute/path/to/new-directory`. Check it with `python3 scripts/check.py <new-directory>/site --review --archive-fixture <new-directory>/fixture`. Serve it on loopback only.
 
-Event covers use the same WebP dimension and metadata checks. For transparent logos, keep alpha and use `-define webp:lossless=true` for still lossless WebP. The larger event detail cover counts toward the existing initial transfer budget. Refer to an approved album cover by ID to reuse its files. [Event cover records](../content.md#event-covers-venues-and-challenge-links)
+Standalone event covers retain the 1600 px and 320 KiB limits and the single-image metadata-free rule. For transparent logos, keep alpha and use `-define webp:lossless=true` for still lossless WebP. For an album-linked event detail, the largest thumbnail is the cover and counts toward the existing initial transfer budget. Refer to an approved album cover by ID to reuse its files. [Event cover records](../content.md#event-covers-venues-and-challenge-links)
 
 ### School photograph
 

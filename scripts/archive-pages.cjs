@@ -7,6 +7,13 @@ const chronological = (direction = 1) => (a, b) => direction * isoCompare(a.star
 const eventName = (event, lang) => event.title?.[lang] ?? event.name;
 const eventUrl = (event, locale) => locale.events + event.slug + "/";
 const categoryUrl = (category, locale) => locale.gallery + locale.galleryCategory + "/" + category.slug + "/";
+function eventDisplayDates(event) {
+  return {
+    startOn: event.milestones?.find(item => item.kind === "start" && item.officialDate === event.startOn)?.startOn ?? event.startOn,
+    endOn: event.milestones?.find(item => item.kind === "submission" && item.officialDate === event.endOn
+      && item.officialTime === event.endTime)?.startOn ?? event.endOn
+  };
+}
 
 function filters(items, groups, labels) {
   return Object.entries(groups).flatMap(([key, choices]) => {
@@ -28,8 +35,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
     const archiveEvent = event => ({
       ...event, status: event.temporal,
       displayRoles: event.roles.filter(role => role !== "participant" || event.participation !== "participated"),
-      startOn: event.milestones?.find(item => item.kind === "start" && item.officialDate === event.startOn)?.startOn ?? event.startOn,
-      endOn: event.milestones?.find(item => item.kind === "submission" && item.officialDate === event.endOn && item.officialTime === event.endTime)?.startOn ?? event.endOn, details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
+      ...eventDisplayDates(event), details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
       alternate: eventUrl(event, other), description: event.summary[lang], year: event.startOn.slice(0, 4),
       venueLink: eventLocation(event, lang), media: event.publication === "approved" ? eventCover(event, albums) : undefined
     });
@@ -66,6 +72,15 @@ function archivePages(catalog, locales, copy, organizationPages) {
     const eventDetails = events.map(event => {
       const relation = catalog.organization.events[event.id];
       const registered = new Set(relation?.registrations.map(person => person.memberId));
+      const internalTeams = (relation?.internalTeams ?? []).map(roster => ({
+        name: roster.name[lang], participants: roster.memberIds.flatMap(id => {
+          const member = catalog.organization.members[id];
+          if (!member) return [];
+          registered.add(id);
+          return [{ name: member.name, url: member.profile ? locale.members + member.slug + "/" : undefined,
+            confirmedCaptain: id === roster.captainId }];
+        })
+      })).filter(roster => roster.participants.length);
       return {
         ...event, registrationUrl: event.milestones.some(item => item.closed)
           || ["completed", "cancelled", "postponed"].includes(event.temporal) ? undefined : event.registrationUrl,
@@ -88,6 +103,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
           const entry = team.events.find(item => item.id === event.id);
           return { name: team.name, url: team.url, logo: team.logo, context: entry?.context, participants: entry?.participants ?? [] };
         }),
+        internalTeams,
         otherMembers: (relation?.memberIds ?? []).filter(id => !registered.has(id)).map(id => {
           const member = catalog.organization.members[id];
           return { name: member.name, url: member.profile ? locale.members + member.slug + "/" : undefined };
@@ -96,9 +112,10 @@ function archivePages(catalog, locales, copy, organizationPages) {
       };
     });
     return [lang, {
-      upcoming: events.filter(event => event.status === "upcoming" && event.publication === "approved"
+      upcoming: events.filter(event => (event.status === "upcoming" || event.status === "ongoing" && event.participation === "participating") && event.publication === "approved"
         && !event.synthetic && event.participation !== "not-participating")
-        .sort((a, b) => isoCompare(a.startOn, b.startOn)
+        .sort((a, b) => Number(a.status !== "ongoing") - Number(b.status !== "ongoing")
+          || isoCompare(a.startOn, b.startOn)
           || isoCompare(a.startTime ?? "", b.startTime ?? "")
           || Number(a.participation === "under-consideration") - Number(b.participation === "under-consideration")
           || isoCompare(a.id, b.id)).slice(0, 3),
@@ -122,8 +139,8 @@ function archivePages(catalog, locales, copy, organizationPages) {
         })),
         ...categoryPages
       ].map(page => ({ ...page, lang,
-        ...(page.kind === "event" ? {
-          breadcrumbs: detailBreadcrumbs(locale, labels.events, locale.events, page.title, page.url)
+        ...(["event", "album", "category"].includes(page.kind) ? {
+          breadcrumbs: detailBreadcrumbs(locale, labels[page.section], locale[page.section], page.title, page.url)
         } : {}),
         seoTitle: ["event", "album", "category"].includes(page.kind)
         ? page.title + " · " + labels[page.kind] : page.title }))
@@ -131,4 +148,4 @@ function archivePages(catalog, locales, copy, organizationPages) {
   }));
 }
 
-module.exports = { archivePages, eventUrl, eventName };
+module.exports = { archivePages, eventUrl, eventName, eventDisplayDates };

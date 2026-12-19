@@ -26,7 +26,7 @@
 {% endmacro %}
 
 {% macro memberCard(member, lang, labels) %}
-  <article class="org-card">
+  <article class="org-card{% if "faculty-advisor" in member.filterRoleIds %} org-advisor-card{% endif %}">
     {{ picture(member.portrait, lang, false, false) }}
     <div>
       <h3>{{ personName(member) }}</h3>
@@ -63,7 +63,7 @@
     <h2>{{ heading }}</h2>
     <ul class="org-list" role="list">
       {% for item in items %}
-      <li><a href="{{ item.url }}"{% if item.lang and item.lang != lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{{ item.name }}</a>{% if item.startOn %} <span>{{ item | eventDates(lang) }}</span>{% endif %}{% if item.source and sourceLabel %} · <a href="{{ item.source }}">{{ sourceLabel }}</a>{% endif %}{% if challengeLabels %}{% for context in item.contexts %}{{ challenge(context, challengeLabels) }}{% endfor %}{% endif %}</li>
+      <li><a href="{{ item.url }}"{% if item.lang and item.lang != lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{{ item.name }}</a>{% if item.startOn %} <span>{{ item | eventDates(lang) }}</span>{% endif %}{% if item.participationLabel %} · {{ item.participationLabel }}{% endif %}{% if item.internalTeam %} · {{ item.internalTeam }}{% if item.internalCaptain %} · {{ item.internalCaptain }}{% endif %}{% endif %}{% if item.source and sourceLabel %} · <a href="{{ item.source }}">{{ sourceLabel }}</a>{% endif %}{% if challengeLabels %}{% for context in item.contexts %}{{ challenge(context, challengeLabels) }}{% endfor %}{% endif %}</li>
       {% endfor %}
     </ul>
   </section>

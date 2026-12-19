@@ -1,0 +1,231 @@
+{
+  "id": "gdg-devfest-bursa-2026",
+  "slug": "gdg-devfest-bursa-2026",
+  "title": {
+    "tr": "GDG DevFest Bursa 2026",
+    "en": "GDG DevFest Bursa 2026"
+  },
+  "startOn": "2026-12-19",
+  "categoryIds": [
+    "conferences"
+  ],
+  "eventId": "gdg-devfest-bursa-2026",
+  "publication": "approved",
+  "coverId": "photo-04",
+  "description": {
+    "tr": "UHRET'in 19 Aralık 2026'da GDG DevFest Bursa etkinliğine katılımından fotoğraflar. Konferanslar, teknoloji stantları, görüşmeler ve ekip üyelerimizin etkinlikten anları.",
+    "en": "Photographs from UHRET's attendance at GDG DevFest Bursa on December 19, 2026, featuring conference sessions, technology booths, conversations and moments shared by our members."
+  },
+  "photos": [
+    {
+      "id": "photo-01",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "UHRET üyelerinin etkinlikteki bir girişim standında gerçekleştirdiği görüşme.",
+        "en": "UHRET members in conversation at a startup booth during the event."
+      },
+      "alt": {
+        "tr": "Bir teknoloji standında görevli bir kişiyle konuşan iki UHRET üyesi.",
+        "en": "Two UHRET members speaking with a representative at a technology booth."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/01-devfest-bursa-networking.webp",
+        "width": 1920,
+        "height": 1413
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/01-devfest-bursa-networking-320.webp",
+          "width": 320,
+          "height": 236
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/01-devfest-bursa-networking-480.webp",
+          "width": 480,
+          "height": 353
+        }
+      ]
+    },
+    {
+      "id": "photo-02",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "UHRET üyelerinin DevFest Bursa sırasında çekildiği bir grup fotoğrafı.",
+        "en": "A group photograph of UHRET members during DevFest Bursa."
+      },
+      "alt": {
+        "tr": "Dört öğrenci ve bir öğretmenin açık alanda birlikte poz verdiği grup fotoğrafı.",
+        "en": "Four students and a teacher posing together outdoors."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/02-devfest-bursa-grup.webp",
+        "width": 1600,
+        "height": 900
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/02-devfest-bursa-grup-320.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/02-devfest-bursa-grup-480.webp",
+          "width": 480,
+          "height": 270
+        }
+      ]
+    },
+    {
+      "id": "photo-03",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinliğin fuaye alanında gerçekleştirilen görüşmelerden bir an.",
+        "en": "A moment from the conversations held in the event foyer."
+      },
+      "alt": {
+        "tr": "Etkinliğin fuaye alanında karşılıklı konuşan bir UHRET üyesi ve bir katılımcı.",
+        "en": "A UHRET member speaking with another attendee in the event foyer."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/03-devfest-bursa-gorusme.webp",
+        "width": 1920,
+        "height": 1358
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/03-devfest-bursa-gorusme-320.webp",
+          "width": 320,
+          "height": 226
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/03-devfest-bursa-gorusme-480.webp",
+          "width": 480,
+          "height": 340
+        }
+      ]
+    },
+    {
+      "id": "photo-04",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "DevFest Bursa panel konuşmacıları ve ADAM robotu.",
+        "en": "DevFest Bursa panel speakers and the ADAM robot."
+      },
+      "alt": {
+        "tr": "Sahnedeki panel konuşmacıları ve aralarında duran insansı ADAM robotu.",
+        "en": "Panel speakers seated on stage alongside the humanoid ADAM robot."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/04-devfest-bursa-panel.webp",
+        "width": 1920,
+        "height": 1114
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/04-devfest-bursa-panel-320.webp",
+          "width": 320,
+          "height": 186
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/04-devfest-bursa-panel-480.webp",
+          "width": 480,
+          "height": 279
+        }
+      ]
+    },
+    {
+      "id": "photo-05",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "DevFest Bursa konferans salonundan bir görünüm.",
+        "en": "A view of the DevFest Bursa conference auditorium."
+      },
+      "alt": {
+        "tr": "Konferans salonundaki izleyiciler ve DevFest Bursa ekranının bulunduğu sahne.",
+        "en": "An audience facing a stage displaying the DevFest Bursa event branding."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/05-devfest-bursa-konferans.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/05-devfest-bursa-konferans-320.webp",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/05-devfest-bursa-konferans-480.webp",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "photo-06",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "DevFest’26 Bursa etkinlik ekranı.",
+        "en": "The DevFest ’26 Bursa event presentation screen."
+      },
+      "alt": {
+        "tr": "Renkli tasarım öğeleriyle çevrelenmiş DevFest’26 Bursa yazısının bulunduğu büyük ekran.",
+        "en": "A large screen displaying the DevFest ’26 Bursa title surrounded by colorful graphics."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/06-devfest-bursa-etkinlik.webp",
+        "width": 1920,
+        "height": 1158
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/06-devfest-bursa-etkinlik-320.webp",
+          "width": 320,
+          "height": 193
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/06-devfest-bursa-etkinlik-480.webp",
+          "width": 480,
+          "height": 290
+        }
+      ]
+    },
+    {
+      "id": "photo-07",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "UHRET üyelerinden DevFest Bursa hatırası.",
+        "en": "A DevFest Bursa memory shared by UHRET members."
+      },
+      "alt": {
+        "tr": "DevFest Bursa etkinlik panosunun önünde selfie çeken üç UHRET üyesi.",
+        "en": "Three UHRET members taking a selfie in front of the DevFest Bursa event backdrop."
+      },
+      "display": {
+        "src": "/assets/gallery/gdg-devfest-bursa-2026/07-devfest-bursa-ekip.webp",
+        "width": 1536,
+        "height": 1920
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/07-devfest-bursa-ekip-320.webp",
+          "width": 256,
+          "height": 320
+        },
+        {
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/07-devfest-bursa-ekip-480.webp",
+          "width": 384,
+          "height": 480
+        }
+      ]
+    }
+  ]
+}

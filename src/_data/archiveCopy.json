@@ -60,7 +60,9 @@
     "conditional": "Yalnızca finale kalan takımlar için",
     "publishedSource": "Etkinlik kaynağı",
     "timezone": "Türkiye saati (UTC+3)",
-    "homeUpcoming": "Yaklaşan Etkinlikler"
+    "homeUpcoming": "Devam Eden ve Yaklaşan Etkinlikler",
+    "internalTeams": "UHRET Takımları",
+    "eventPhotos": "Etkinlik fotoğrafları"
   },
   "en": {
     "events": "Events",
@@ -123,6 +125,8 @@
     "conditional": "For qualifying finalists only",
     "publishedSource": "Event source",
     "timezone": "Türkiye time (UTC+3)",
-    "homeUpcoming": "Upcoming Events"
+    "homeUpcoming": "Ongoing and Upcoming Events",
+    "internalTeams": "UHRET Teams",
+    "eventPhotos": "Event photos"
   }
 }

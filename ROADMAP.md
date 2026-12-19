@@ -53,6 +53,10 @@ Altı ileriye dönük etkinlik, güncel yönetim ve görevler, kalıcı çalış
 
 Organizasyon sırası, standart ekip üyesi kartları, doğrulanmış ekip atamaları, bir yeni üye, etkinlik durumu düzeltmeleri ve iki dilli depo bakım rehberi.
 
+## v2.2.5 · Katılım ve galeri
+
+GDG DevFest Bursa katılımı ve ilk galeri albümü, Cosmo Hacks etkinlik takımları, güncel etkinlik takvimi ve danışman öğretmen.
+
 ## Sonraki içerik güncellemesi
 
 Yayın izni doğrulanan fotoğraflar, profil görselleri ve etkinlik albümleri.

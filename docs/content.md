@@ -211,6 +211,20 @@ Collect these fields in a private working note. Transfer approved fields to the 
 | Optional member content | `bio.tr`, `bio.en`, `links.github`, `links.portfolio`, approved portrait and alt text |
 | Optional team content | Team ID, bilingual short description, approved logo, documented status and verified links |
 
+### Doğrudan katılım ve etkinliğe özel takımlar / Direct participation and event-specific teams
+
+Konferans gibi doğrudan katılımda kanonik öğrenci kaydındaki `eventIds` alanına onaylı etkinlik kimliğini ekle. `internalTeams` etkinlik kaydında her takım için benzersiz `id`, iki dilli `name`, kanonik `memberIds` dizisi ve bu dizideki tek `captainId` alanlarını taşır. Etkinlik ilişkisi bu listelerden türetilir; yinelenen öğrenci kimlikleri reddedilir. Bu iç takımlar yarışma takım sayısını veya kurumsal rollerini değiştirmez. Resmî takım kaydı, proje ve katkı ayrı doğrulama gerektirir. İç takımdan resmî takıma geçerken onaylı kanonik kayıt ve doğrudan `eventIds` ilişkisini ekle; taşınan öğrencileri iç listeden çıkar.
+
+`participating` doğrulanan süregelen katılımı ifade eder. Ana sayfa sabit `referenceAt` anına göre önce katılımı süren devam eden etkinlikleri, sonra tarih sırasıyla yaklaşan etkinlikleri seçer. İptaller ve katılınmayacak etkinlikler seçilmez. Yalnız tamamlanan `participated` etkinlikleri sayaçta yer alır.
+
+`content/advisors.json` içinde yetkilendirilmiş danışman için `id`, `name`, `publication: "approved"` kullan. Danışmanlar öğrenci sayısını, takım ilişkilerini ve profil rotalarını değiştirmez.
+
+For direct attendance, add the approved event ID to the canonical member's `eventIds`. Each event-level `internalTeams` roster has a unique `id`, bilingual `name`, canonical `memberIds` and one `captainId` from that list. Member event relationships are derived from the rosters, with duplicate participant IDs rejected. Internal rosters preserve the canonical competition-team count and institutional roles. Official registrations, projects and contributions require separate verification. When promoting an internal roster, add the approved canonical registration and direct `eventIds` relationship, then remove the migrated members from the internal roster.
+
+`participating` records verified ongoing attendance. At the fixed `referenceAt`, the homepage first selects ongoing events with active participation, then upcoming events in chronological order. Cancelled and non-attended events are excluded. Only completed `participated` events contribute to the counter.
+
+Record approved faculty advisors in `content/advisors.json` with `id`, `name` and `publication: "approved"`. They do not affect student counts, team relationships or profile routes.
+
 ### Profil adresi / Profile URL
 
 `id` ilişki anahtarıdır. Benzersiz ASCII `slug` profil adresini, `name` görünen adı belirler.
