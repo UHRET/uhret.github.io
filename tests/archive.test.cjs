@@ -461,6 +461,10 @@ test("event-scoped teams reject duplicate, missing and unauthorized participants
 test("full gallery WebP accepts only the approved ICC profile and scoped dimensions and size", t => {
   const { root } = isolated(t);
   const photos = require("../content/albums/gdg-devfest-bursa-2026.json").photos;
+  // Native lazy loading may fetch all seven most detailed thumbnails near the viewport.
+  const thumbnailBytes = photos.reduce((total, photo) => total + readFileSync("src" + photo.thumbnails.at(-1).src).length, 0);
+  const logoBytes = readFileSync("src/assets/brand/uhret.webp").length;
+  assert(thumbnailBytes + logoBytes <= 120 * 1024);
   for (const photo of photos) {
     assert.doesNotThrow(() => validateGalleryWebp("src" + photo.display.src, photo.display, false, true));
     for (const thumb of photo.thumbnails) {

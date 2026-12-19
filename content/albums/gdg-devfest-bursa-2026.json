@@ -41,9 +41,9 @@
           "height": 236
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/01-devfest-bursa-networking-640.webp",
-          "width": 640,
-          "height": 471
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/01-devfest-bursa-networking-480.webp",
+          "width": 480,
+          "height": 353
         }
       ]
     },
@@ -71,9 +71,9 @@
           "height": 180
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/02-devfest-bursa-grup-640.webp",
-          "width": 640,
-          "height": 360
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/02-devfest-bursa-grup-480.webp",
+          "width": 480,
+          "height": 270
         }
       ]
     },
@@ -101,9 +101,9 @@
           "height": 226
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/03-devfest-bursa-gorusme-640.webp",
-          "width": 640,
-          "height": 453
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/03-devfest-bursa-gorusme-480.webp",
+          "width": 480,
+          "height": 340
         }
       ]
     },
@@ -131,9 +131,9 @@
           "height": 186
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/04-devfest-bursa-panel-640.webp",
-          "width": 640,
-          "height": 371
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/04-devfest-bursa-panel-480.webp",
+          "width": 480,
+          "height": 279
         }
       ]
     },
@@ -161,9 +161,9 @@
           "height": 240
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/05-devfest-bursa-konferans-640.webp",
-          "width": 640,
-          "height": 480
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/05-devfest-bursa-konferans-480.webp",
+          "width": 480,
+          "height": 360
         }
       ]
     },
@@ -191,9 +191,9 @@
           "height": 193
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/06-devfest-bursa-etkinlik-640.webp",
-          "width": 640,
-          "height": 386
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/06-devfest-bursa-etkinlik-480.webp",
+          "width": 480,
+          "height": 290
         }
       ]
     },
@@ -221,9 +221,9 @@
           "height": 320
         },
         {
-          "src": "/assets/gallery/gdg-devfest-bursa-2026/07-devfest-bursa-ekip-640.webp",
-          "width": 512,
-          "height": 640
+          "src": "/assets/gallery/gdg-devfest-bursa-2026/07-devfest-bursa-ekip-480.webp",
+          "width": 384,
+          "height": 480
         }
       ]
     }
