@@ -420,7 +420,8 @@ test("v2.2.5 derives direct and event-scoped participation without adding canoni
   assert.equal(archive.albums.length, 1);
   const [album] = archive.albums;
   assert.equal(album.eventId, dev.id);
-  assert.equal(album.cover.id, "photo-01");
+  assert.equal(album.cover.id, "photo-04");
+  assert.equal(album.photos[0].id, "photo-01");
   assert.deepEqual(album.photos.map(photo => photo.id), Array.from({ length: 7 }, (_, i) => `photo-0${i + 1}`));
   assert(album.photos.every(photo => photo.credit === "UHRET"));
   const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
@@ -428,6 +429,7 @@ test("v2.2.5 derives direct and event-scoped participation without adding canoni
     const devPage = view.pages.find(page => page.kind === "event" && page.id === dev.id);
     const cosmoPage = view.pages.find(page => page.id === cosmo.id);
     assert.equal(devPage.otherMembers.length, 8);
+    assert.equal(devPage.media.display.src, album.photos[3].thumbnails.at(-1).src);
     assert.deepEqual(cosmoPage.internalTeams.map(roster => roster.participants.length), [3, 3, 4]);
     assert(cosmoPage.internalTeams.every(roster => roster.participants.filter(person => person.confirmedCaptain).length === 1));
     assert.equal(cosmoPage.otherMembers.length, 0);
