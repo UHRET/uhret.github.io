@@ -709,6 +709,7 @@ img { display: block; max-inline-size: 100%; height: auto; }
 .org-grid, .org-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 22px 44px; }
 .org-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .org-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 17px; padding-block: 13px; }
+.org-advisor-card .org-picture { border-color: var(--control-rule); }
 .org-card h2, .org-card h3 { font-size: clamp(1.18rem, 2.5vw, 1.64rem); overflow-wrap: anywhere; }
 .org-card p { margin-block-start: 6px; color: var(--muted); max-inline-size: 55ch; }
 .org-team-grid > li { border-block-start: 1px solid var(--rule); }

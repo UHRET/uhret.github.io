@@ -1,5 +1,5 @@
 const { detailBreadcrumbs } = require("./seo.cjs");
-const { eventName, eventUrl } = require("./archive-pages.cjs");
+const { eventName, eventUrl, eventDisplayDates } = require("./archive-pages.cjs");
 const { isActiveMember } = require("./organization.cjs");
 const positions = require("../content/positions.json");
 
@@ -30,7 +30,10 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
       const registeredTeams = memberId ? new Set(event.registrations
         .filter(person => person.memberId === memberId).map(person => person.teamId)) : [];
       return { id, contexts: [...registeredTeams].map(teamId => event.teamContext?.[teamId]).filter(Boolean), name: eventName(event, lang), url: eventUrl(event, locale), source: event.source,
-        startOn: event.startOn, endOn: event.endOn };
+        ...eventDisplayDates(event),
+        participationLabel: memberId && event.participation ? catalog.archive.definitions.participation[event.participation][lang] : undefined,
+        internalTeam: memberId && event.internalTeams?.find(roster => roster.memberIds.includes(memberId))?.name[lang],
+        internalCaptain: memberId && event.internalTeams?.some(roster => roster.captainId === memberId) ? labels.captain : undefined };
     });
     const teams = Object.fromEntries(Object.values(organization.teams).map(team => [team.id, {
       ...team, url: locale.teams + team.id + "/", alternate: other.teams + team.id + "/",

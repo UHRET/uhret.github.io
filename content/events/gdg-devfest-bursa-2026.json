@@ -5,11 +5,13 @@
   "kind": "conference",
   "format": "physical",
   "startOn": "2026-12-19",
-  "status": "scheduled",
-  "statusOn": "2026-12-16",
+  "status": "completed",
+  "statusOn": "2026-12-19",
   "publication": "approved",
-  "participation": "planned",
-  "roles": [],
+  "participation": "participated",
+  "roles": [
+    "participant"
+  ],
   "startTime": "09:00",
   "endTime": "19:30",
   "timeZone": "Europe/Istanbul",
@@ -20,9 +22,13 @@
   "locationId": "merinos-akkm",
   "source": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2026/",
   "summary": {
-    "tr": "Yazılım geliştirme, yapay zekâ, Google Cloud ve girişimcilik üzerine oturumlar ve uygulamalı atölyeler.",
-    "en": "Talks and hands-on workshops on software development, AI, Google Cloud and entrepreneurship."
+    "tr": "UHRET, 19 Aralık 2026'da Bursa'da düzenlenen GDG DevFest Bursa 2026 etkinliğine sekiz üyesiyle katıldı. Topluluk üyeleri teknoloji konferanslarını ve panelleri takip etti, teknoloji stantlarını ziyaret etti ve sektördeki insanlarla görüşmeler gerçekleştirdi.",
+    "en": "UHRET attended GDG DevFest Bursa 2026 in Bursa on December 19, 2026, with eight members. Community members attended technology talks and panel discussions, visited technology booths, and met with people from the industry."
   },
   "registrationUrl": "https://kommunity.com/gdg-bursa/events/devfest-bursa-2026-0acc6b0a",
-  "organizerUrl": "https://gdg.community.dev/gdg-bursa/"
+  "organizerUrl": "https://gdg.community.dev/gdg-bursa/",
+  "verificationSource": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2026/",
+  "cover": {
+    "albumId": "gdg-devfest-bursa-2026"
+  }
 }

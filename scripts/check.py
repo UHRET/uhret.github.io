@@ -150,8 +150,9 @@ def expected_archive(routes, events, archive_fixture, review):
             else:
                 pending.extend(item["src"] for item in derivatives)
         if cover.get("publication") == "approved" and event["publication"] == "approved":
-            url = cover["display"]["src"]
-            display.add(url)
+            url = (cover["thumbnails"][-1] if event.get("cover", {}).get("albumId") else cover["display"])["src"]
+            if not event.get("cover", {}).get("albumId"):
+                display.add(url)
             for locale in LOCALES.values():
                 cover_displays[locale["events"] + event["slug"] + "/"] = url
     for album in albums:
@@ -495,7 +496,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                 expected_og["og:locale:alternate"] = LOCALES[other]["socialLocale"]
             expect(Counter(og) == Counter(expected_og.items()) and cards == ["summary_large_image" if social else "summary"],
                    path, "invalid social metadata")
-            breadcrumb_section = next((section for section in ("projects", "teams", "events")
+            breadcrumb_section = next((section for section in ("projects", "teams", "events", "gallery")
                                        if path.startswith(locale[section]) and path != locale[section]), None)
             if path == "/":
                 org_id = ORIGIN + "/#organization"
@@ -514,7 +515,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                 ]}
             elif breadcrumb_section:
                 labels = {"projects": locale["projectsLabel"], "teams": ORGANIZATION_COPY[lang]["teams"],
-                          "events": ARCHIVE_COPY[lang]["events"]}
+                          "events": ARCHIVE_COPY[lang]["events"], "gallery": ARCHIVE_COPY[lang]["gallery"]}
                 parent = locale[breadcrumb_section]
                 expect(page.breadcrumbs == [(locale["homeLabel"], locale["home"]),
                                             (labels[breadcrumb_section], parent), (heading, None)],

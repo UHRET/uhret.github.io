@@ -1,11 +1,12 @@
 const { existsSync, readdirSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
+const { createHash } = require("node:crypto");
 const { isDate, isHttps, isObject, isText, readRecord, referenceIds, requireField, slugPattern,
   validateIdentity } = require("./content-validation.cjs");
 
 const lifecycle = ["planned", "ongoing", "documented", "completed", "postponed", "cancelled", "scheduled"];
 const temporalStates = ["upcoming", "ongoing", "completed", "postponed", "cancelled"];
-const participationStates = ["under-consideration", "planned", "applied", "confirmed", "participated", "not-participating"];
+const participationStates = ["under-consideration", "planned", "applied", "confirmed", "participating", "participated", "not-participating"];
 const milestoneKinds = ["registration", "submission", "results", "final", "development", "doors", "start", "selection", "finalists"];
 const archiveTimeZone = "Europe/Istanbul";
 const isInstant = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)
@@ -56,8 +57,8 @@ function validateParticipation(event, referenceAt) {
     requireField(event.verificationSource && isDate(event.statusOn) && event.statusOn <= referenceAt.slice(0, 10)
       && event.statusOn >= (event.endOn ?? event.startOn), "UHRET participation verification");
   }
-  if (state && !["confirmed", "participated"].includes(state)) {
-    requireField(!event.registrations?.length && !event.teamIds?.length && event.teamContext === undefined,
+  if (state && !["confirmed", "participating", "participated"].includes(state)) {
+    requireField(!event.registrations?.length && !event.teamIds?.length && event.teamContext === undefined && event.internalTeams === undefined,
       "prospective event uses aggregate counts only");
   }
 }
@@ -106,6 +107,10 @@ function validateEvent(event, definitions, synthetic, referenceAt = definitions.
       "documented event verification date");
   }
   validateParticipation(event, referenceAt);
+  if (event.internalTeams !== undefined) {
+    requireField(event.publication === "approved" && ["participating", "participated"].includes(event.participation),
+      "internal teams require verified participation");
+  }
   validateMilestones(event);
   requireField(["approved", "pending"].includes(event.publication), "event publication");
   requireField(bilingual(event.summary), "event bilingual summary");
@@ -173,7 +178,8 @@ function validateImage(image, folder, id, max) {
 }
 
 function validateDerivatives(media, folder, id) {
-  validateImage(media.display, folder, id, 1600);
+  const gallery = folder === "gallery" || folder === "fixture-gallery";
+  validateImage(media.display, folder, id, gallery ? 1920 : 1600);
   requireField(Array.isArray(media.thumbnails) && media.thumbnails.length > 0, "media thumbnails");
   let lastWidth = 0;
   for (const image of media.thumbnails) {
@@ -205,7 +211,7 @@ function validateEventCover(cover, id, synthetic) {
 function eventCover(event, albums) {
   if (event.cover?.albumId) {
     const album = albums.find(item => item.id === event.cover.albumId);
-    return album && { ...album.cover, type: "photo" };
+    return album && { ...album.cover, display: album.cover.thumbnails.at(-1), type: "photo" };
   }
   if (event.cover?.publication === "approved") return event.cover;
 }
@@ -256,26 +262,53 @@ function loadAlbums(content, fixture, definitions, events, teams, projects) {
   })).filter(album => album.publication === "approved");
 }
 
-// Accept only a single still-image payload with no EXIF, XMP, ICC, animation or trailing data.
-function validateGalleryWebp(file, image, isThumbnail) {
+// The approved sRGB built-in ICC profile is accepted only on full-size gallery photos.
+// Hash the exact profile bytes, rather than trusting a potentially forged profile description.
+const gallerySrgbHash = "9dc1d2f0465f4f430843e22e3c449716260fe9c311be47cb844abfd127379f1c";
+function validateGalleryWebp(file, image, isThumbnail, isGallery = false) {
   const bytes = readFileSync(file);
-  const tag = (offset, length) => bytes.toString("ascii", offset, offset + length);
-  const validHeader = bytes.length >= 26 && tag(0, 4) === "RIFF" && tag(8, 4) === "WEBP"
+  const tag = offset => bytes.toString("ascii", offset, offset + 4);
+  const validHeader = bytes.length >= 26 && tag(0) === "RIFF" && tag(8) === "WEBP"
     && bytes.readUInt32LE(4) + 8 === bytes.length;
   requireField(validHeader, "gallery WebP header: " + image.src);
-  const length = bytes.readUInt32LE(16);
-  requireField(20 + length + length % 2 === bytes.length && bytes.length <= (isThumbnail ? 64 : 320) * 1024,
-    "gallery WebP metadata, chunks or byte budget: " + image.src);
-  let dimensions;
-  if (tag(12, 4) === "VP8 " && length >= 10 && !(bytes[20] & 1)
-      && bytes.subarray(23, 26).toString("hex") === "9d012a") {
-    dimensions = [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  const galleryFull = isGallery && !isThumbnail;
+  const maxBytes = (isThumbnail ? 64 : galleryFull ? 400 : 320) * 1024;
+  const maxDimension = isThumbnail ? 800 : galleryFull ? 1920 : 1600;
+  const chunks = [];
+  let offset = 12;
+  while (offset < bytes.length) {
+    requireField(offset + 8 <= bytes.length, "gallery WebP metadata or chunks: " + image.src);
+    const length = bytes.readUInt32LE(offset + 4);
+    const start = offset + 8;
+    const end = start + length;
+    requireField(end + length % 2 <= bytes.length && (length % 2 === 0 || bytes[end] === 0),
+      "gallery WebP metadata or chunks: " + image.src);
+    chunks.push({ tag: tag(offset), data: bytes.subarray(start, end) });
+    offset = end + length % 2;
   }
-  if (tag(12, 4) === "VP8L" && length >= 5 && bytes[20] === 0x2f) {
-    const bits = bytes.readUInt32LE(21);
+  requireField(bytes.length <= maxBytes, "gallery WebP byte budget: " + image.src);
+  const payload = chunks.at(-1);
+  if (galleryFull && chunks.length === 3 && chunks[0].tag === "VP8X" && chunks[1].tag === "ICCP") {
+    const canvas = chunks[0].data;
+    requireField(canvas.length === 10 && canvas[0] === 0x20 && canvas.subarray(1, 4).every(byte => byte === 0)
+      && canvas.readUIntLE(4, 3) + 1 === image.width && canvas.readUIntLE(7, 3) + 1 === image.height
+      && createHash("sha256").update(chunks[1].data).digest("hex") === gallerySrgbHash,
+      "gallery WebP ICC profile or canvas: " + image.src);
+  } else {
+    requireField(chunks.length === 1, "gallery WebP metadata or chunks: " + image.src);
+  }
+  let dimensions;
+  const data = payload?.data;
+  if (payload?.tag === "VP8 " && data.length >= 10 && !(data[0] & 1)
+      && data.subarray(3, 6).toString("hex") === "9d012a") {
+    dimensions = [data.readUInt16LE(6) & 0x3fff, data.readUInt16LE(8) & 0x3fff];
+  }
+  if (payload?.tag === "VP8L" && data.length >= 5 && data[0] === 0x2f) {
+    const bits = data.readUInt32LE(1);
     dimensions = [1 + (bits & 0x3fff), 1 + ((bits >>> 14) & 0x3fff)];
   }
-  requireField(dimensions?.[0] === image.width && dimensions[1] === image.height, "gallery WebP dimensions: " + image.src);
+  requireField(dimensions?.[0] === image.width && dimensions[1] === image.height
+    && dimensions.every(value => value > 0 && value <= maxDimension), "gallery WebP dimensions: " + image.src);
 }
 
 module.exports = { eventTimeline, eventMilestones, isInstant, archiveDefinitions, archiveFiles, eventCover, loadAlbums, routeSlug, validateEvent, validateGalleryWebp };

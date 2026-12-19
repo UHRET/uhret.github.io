@@ -174,7 +174,7 @@ function validateMember(member, roles, teams, projects, events, departments, app
   }
   if (member.projectIds !== undefined) referenceIds(member.projectIds, id => Object.hasOwn(projects, id), "member.projectIds");
   if (member.eventIds !== undefined) referenceIds(member.eventIds, id => Object.hasOwn(events, id)
-    && [undefined, "confirmed", "participated"].includes(events[id].participation), "member.eventIds");
+    && [undefined, "confirmed", "participating", "participated"].includes(events[id].participation), "member.eventIds");
 }
 
 function loadOrganization(content, teams, projects, events, fixturePath, privateRoster) {
@@ -206,6 +206,18 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
 
   const published = readMembers(join(content, "members.json"), false);
   const records = fixturePath ? readMembers(fixturePath, true) : published;
+  const publishedMembers = new Set(published.map(member => member.id));
+  for (const event of Object.values(publicEvents)) {
+    const rosters = event.internalTeams === undefined ? [] : event.internalTeams;
+    requireField(Array.isArray(rosters) && (event.internalTeams === undefined || rosters.length > 0), "internal event teams list");
+    for (const roster of rosters) {
+      checkFields(roster, ["id", "name", "memberIds", "captainId"], "internal event team");
+      validateBilingual(roster.name, "internal event team name");
+      requireField(Array.isArray(roster.memberIds) && roster.memberIds.includes(roster.captainId), "internal event team captain");
+    }
+    referenceIds(rosters.map(roster => roster.id), id => slugPattern.test(id), "internal event team ids");
+    referenceIds(rosters.flatMap(roster => roster.memberIds), id => publishedMembers.has(id), "internal event participants");
+  }
   for (const project of Object.values(publicProjects)) {
     for (const teamId of project.teamIds) publicTeams[teamId].projectIds.push(project.slug);
     for (const eventId of project.eventIds) {
@@ -221,7 +233,9 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
 
   const members = Object.fromEntries(records.map(member => {
     const projectIds = member.projectIds ?? [];
-    const eventIds = member.eventIds ?? [];
+    const internalEventIds = Object.values(publicEvents).filter(event => event.internalTeams?.some(roster =>
+      roster.memberIds.includes(member.id))).map(event => event.id);
+    const eventIds = [...new Set([...(member.eventIds ?? []), ...internalEventIds])];
     const teamMemberships = member.teamMemberships ?? [];
     for (const { teamId, role, status } of teamMemberships) {
       publicTeams[teamId].memberships.push({ memberId: member.id, role, status });

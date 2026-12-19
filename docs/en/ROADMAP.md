@@ -53,6 +53,10 @@ Six prospective events, updated governance and roles, permanent operational depa
 
 Organizational layout, standard department member cards, confirmed department assignments, one new member, event state corrections and bilingual repository maintenance guidance.
 
+## v2.2.5 · Participation and gallery
+
+GDG DevFest Bursa attendance and the first gallery album, Cosmo Hacks event teams, updated event calendar and faculty advisor.
+
 ## Subsequent content update
 
 Photographs, profile media and event albums with verified publication eligibility.

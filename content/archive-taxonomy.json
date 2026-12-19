@@ -120,9 +120,20 @@
         "tr": "UHRET topluluğunun birlikte geçirdiği zamanlardan albümler.",
         "en": "Photo albums from the UHRET community."
       }
+    },
+    "conferences": {
+      "slug": "conferences",
+      "label": {
+        "tr": "Konferanslar",
+        "en": "Conferences"
+      },
+      "description": {
+        "tr": "UHRET’in katıldığı konferanslardan fotoğraf albümleri.",
+        "en": "Photo albums from conferences attended by UHRET."
+      }
     }
   },
-  "referenceAt": "2026-12-17T21:37:31Z",
+  "referenceAt": "2026-12-19T18:00:00Z",
   "participation": {
     "under-consideration": {
       "tr": "Değerlendiriliyor",
@@ -134,7 +145,7 @@
     },
     "applied": {
       "tr": "Başvuru yapıldı",
-      "en": "Applied"
+      "en": "Application submitted"
     },
     "confirmed": {
       "tr": "Katılım kesinleşti",
@@ -147,6 +158,10 @@
     "not-participating": {
       "tr": "Katılmıyor",
       "en": "Not participating"
+    },
+    "participating": {
+      "tr": "Katılıyor",
+      "en": "Participating"
     }
   },
   "milestones": {

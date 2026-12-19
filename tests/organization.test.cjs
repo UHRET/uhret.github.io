@@ -23,6 +23,10 @@ function setup(t) {
   cpSync("content", root, { recursive: true });
   writeFileSync(join(root, "events", spaceApps.id + ".json"), JSON.stringify(spaceApps));
   writeFileSync(join(root, "members.json"), "[]");
+  // Isolated member fixtures lack the production roster identities.
+  const { internalTeams, ...cosmo } = require("../content/events/cosmo-hacks-2026.json");
+  writeFileSync(join(root, "events", cosmo.id + ".json"), JSON.stringify(cosmo));
+  writeFileSync(join(root, "advisors.json"), "[]");
   return {
     write: (file, value) => writeFileSync(join(root, file), JSON.stringify(value)),
     load: options => loadCatalog(root, locales, options)
@@ -31,7 +35,7 @@ function setup(t) {
 
 test("the existing portfolio derives team, project and event relationships without member records", () => {
   const { organization, counts, details } = loadCatalog("content", locales);
-  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 1 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 2 });
   assert.equal(details.length, 10);
   assert.deepEqual(Object.keys(organization.teams),
     ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);

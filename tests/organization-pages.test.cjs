@@ -38,7 +38,7 @@ test("the isolated review renders bilingual profiles, team pages and contributor
   assert.ifError(report.error);
   assert.equal(report.status, 0, report.stdout + report.stderr);
   const directory = html(output, "/en/team/");
-  assert.equal((directory.match(/data-member-card /g) ?? []).length, synthetic.length);
+  assert.equal((directory.match(/data-member-card /g) ?? []).length, synthetic.length + 1);
   assert.equal((directory.match(/data-name="Deniz Örnek"/g) ?? []).length, 1);
   assert.match(directory, /data-member-filters hidden/);
   assert.match(directory, /data-member-role/);
@@ -79,6 +79,8 @@ test("production renders eligible public routes and rejects invalid image files"
   const member = { id: "isolated-person", slug: "isolated-person", name: "Isolated test record", publication: "approved",
     status: "current", profile: true };
   writeFileSync(join(root, "content/members.json"), JSON.stringify([member]));
+  const { internalTeams, ...cosmo } = require("../content/events/cosmo-hacks-2026.json");
+  writeFileSync(join(root, "content/events", cosmo.id + ".json"), JSON.stringify(cosmo));
   const eventPath = join(root, "content/events/space-apps-bursa-2026.json");
   const event = JSON.parse(readFileSync(eventPath, "utf8"));
   delete event.registrations;
@@ -133,7 +135,7 @@ test("multiple events share a canonical project and registrations name the exact
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const data = loadCatalog(join(root, "content"), locales);
   assert.equal(data.counts.projects, 6);
-  assert.equal(data.counts.events, 2);
+  assert.equal(data.counts.events, 3);
   for (const locale of Object.values(locales)) {
     const route = locale.projects + "earthsona/";
     const catalogue = html(out, locale.projects);

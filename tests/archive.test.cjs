@@ -30,6 +30,8 @@ function isolated(t) {
   const root = mkdtempSync(join(tmpdir(), "uhret-archive-test-"));
   const content = join(root, "content");
   cpSync("content", content, { recursive: true });
+  // Gallery fixtures exercise an independent catalogue with no production albums.
+  rmSync(join(content, "albums", "gdg-devfest-bursa-2026.json"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (file, record) => writeFileSync(join(content, file), JSON.stringify(record));
   const writeEvent = (record, filename = record.id) => write("events/" + filename + ".json", record);
@@ -64,7 +66,7 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
     assert.throws(load, issue);
   }
   writeEvent({ ...event, startTime: "09:00", timeZone: "Europe/Istanbul" });
-  assert.equal(load().counts.events, 1);
+  assert.equal(load().counts.events, 2);
   writeEvent({ ...event, endTime: "18:00", timeZone: "Etc/GMT+3" });
   assert.equal(load().events[event.id].endTime, "18:00");
   assert.deepEqual(load().organization.events[event.id].projectIds, []);
@@ -194,7 +196,7 @@ test("the synthetic completed event is visible in review and excluded from produ
   }));
   const preview = load({ review: true, archiveFixture: fixture });
   const production = load();
-  assert.equal(preview.counts.events, 1);
+  assert.equal(preview.counts.events, 2);
   assert.deepEqual(preview.counts, production.counts);
   assert.deepEqual(preview.organization.events["fixture-completed"].projectIds, ["earthsona"]);
   assert.equal(preview.organization.events["fixture-completed"].registrations.length, 0);
@@ -219,7 +221,7 @@ test("eligible event covers support standalone artwork and reuse the album cover
   assert.equal(eventCover(load().events[event.id], []), undefined);
   writeAlbum(album);
   const { events, archive } = load();
-  assert.deepEqual(eventCover(events[event.id], archive.albums).display, album.photos[0].display);
+  assert.deepEqual(eventCover(events[event.id], archive.albums).display, album.photos[0].thumbnails.at(-1));
 });
 
 test("event venues share a checked location and fall back to unlinked legacy text", t => {
@@ -273,10 +275,10 @@ test("the public calendar keeps temporal state, documented participation and pri
   const current = loadCatalog("content", locales);
   const future = loadCatalog("content", locales, { referenceAt: "2027-05-01T00:00:00Z" });
   const events = Object.values(current.events);
-  assert.equal(events.length, 7);
-  assert.equal(current.counts.events, 1);
-  assert.equal(future.counts.events, 1);
-  assert.equal(Object.values(future.events).filter(item => item.temporal === "completed").length, 7);
+  assert.equal(events.length, 6);
+  assert.equal(current.counts.events, 2);
+  assert.equal(future.counts.events, 2);
+  assert.equal(Object.values(future.events).filter(item => item.temporal === "completed").length, 6);
   for (const event of Object.values(current.organization.events).filter(item => item.temporal === "upcoming")) {
     assert.equal(event.anticipated, undefined);
     assert.deepEqual(event.registrations, []);
@@ -325,7 +327,7 @@ test("Harvard’s intended local hub is ITU and participation remains planned", 
 
 test("homepage selects up to three approved upcoming events in both languages", () => {
   for (const [referenceAt, expected] of [
-    ["2026-12-16T09:00:00Z", ["gdg-devfest-bursa-2026", "cosmo-hacks-2026", "cyberpeak-2026"]],
+    ["2026-12-19T18:00:00Z", ["cosmo-hacks-2026", "cyberpeak-2026", "way-league-2026"]],
     ["2027-01-19T09:00:00Z", ["harvard-hsil-hackathon-2027"]],
     ["2027-05-01T09:00:00Z", []]
   ]) {
@@ -352,29 +354,25 @@ test("archive presentation keeps meaningful roles and localizes the conditional 
     assert.match(final.venueLink.label, lang === "tr" ? /İstanbul/ : /Istanbul/);
     assert.match(final.venueLink.url, /query_place_id=ChIJwaQAAlK2yhQR4LX-cwbd02w/);
   }
-  assert.equal(catalogue.counts.events, 1);
+  assert.equal(catalogue.counts.events, 2);
 });
 
-test("BTÜ non-participation and all five event status choices are projected in both languages", () => {
-  const catalogue = loadCatalog("content", locales);
-  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+test("removed events are absent and non-participation remains a supported state", t => {
+  const { writeEvent, load } = isolated(t);
   const id = "btu-evredot-game-jam-2026";
-  assert.equal(Object.keys(catalogue.events).length, 7);
-  assert.equal(catalogue.counts.events, 1);
+  const original = load();
+  assert.equal(original.events[id], undefined);
+  writeEvent({ ...event, status: "planned", participation: "not-participating" });
+  const catalogue = load();
+  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
   for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
     const directory = view.pages.find(page => page.kind === "events");
-    assert.deepEqual(directory.filters.find(filter => filter.key === "status").options.map(([id]) => id),
-      ["upcoming", "ongoing", "completed", "postponed", "cancelled"]);
-    assert.equal(directory.filters.find(filter => filter.key === "status").options.at(-1)[1],
-      lang === "tr" ? "İptal edildi" : "Cancelled");
-    assert.equal(directory.items.some(item => item.status === "cancelled"), false);
-    assert.equal(view.upcoming.some(item => item.id === id), false);
+    assert.equal(view.pages.some(page => page.id === id), false);
+    assert.equal(view.upcoming.some(item => item.id === event.id), false);
     assert.equal(directory.filters.find(filter => filter.key === "participation").options
       .find(([state]) => state === "not-participating")[1], lang === "tr" ? "Katılmıyor" : "Not participating");
-    for (const item of [directory.items.find(event => event.id === id), view.pages.find(page => page.id === id)]) {
-      assert.equal(item.participation, "not-participating");
-      assert.equal(item.temporal, "ongoing");
-    }
+    assert.deepEqual(directory.filters.find(filter => filter.key === "status").options.map(([id]) => id),
+      ["upcoming", "ongoing", "completed", "postponed", "cancelled"]);
   }
 });
 
@@ -393,5 +391,101 @@ test("an isolated cancellation keeps its archive entry and closes future registr
     assert.equal(detail.milestones.find(item => item.kind === "registration").closed, true);
     assert.equal(view.pages.find(page => page.kind === "events").groups.find(group => group.id === "cancelled").items[0].id, event.id);
   }
-  assert.equal(catalogue.counts.events, 1);
+  assert.equal(catalogue.counts.events, 2);
+});
+
+test("v2.2.5 derives direct and event-scoped participation without adding canonical teams", () => {
+  const catalogue = loadCatalog("content", locales);
+  const { organization, counts, archive } = catalogue;
+  const dev = organization.events["gdg-devfest-bursa-2026"];
+  const cosmo = organization.events["cosmo-hacks-2026"];
+  const devIds = ["sa26-01", "sa26-04", "sa26-05", "sa26-06", "sa26-07", "sa26-08", "sa26-11", "sa26-13"];
+  const cosmoIds = ["sa26-01", "sa26-04", "sa26-06", "sa26-07", "sa26-08", "sa26-10", "sa26-11", "sa26-13", "sa26-14", "sa26-15"];
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 2 });
+  assert.deepEqual([...dev.memberIds].sort(), devIds);
+  assert.deepEqual([...cosmo.memberIds].sort(), cosmoIds);
+  assert.deepEqual(cosmo.internalTeams.map(roster => [roster.memberIds.length, roster.captainId]),
+    [[3, "sa26-13"], [3, "sa26-10"], [4, "sa26-04"]]);
+  for (const event of [dev, cosmo]) {
+    assert.deepEqual(event.teamIds, []);
+    assert.deepEqual(event.projectIds, []);
+    assert.deepEqual(event.registrations, []);
+  }
+  assert.equal(dev.temporal, "completed");
+  assert.equal(cosmo.temporal, "ongoing");
+  assert.equal(cosmo.participation, "participating");
+  assert.equal(organization.events["cyberpeak-2026"].participation, "confirmed");
+  assert.equal(organization.events["cyberpeak-2026"].temporal, "upcoming");
+  assert.equal(organization.advisors.length, 1);
+  assert.equal(archive.albums.length, 1);
+  const [album] = archive.albums;
+  assert.equal(album.eventId, dev.id);
+  assert.equal(album.cover.id, "photo-01");
+  assert.deepEqual(album.photos.map(photo => photo.id), Array.from({ length: 7 }, (_, i) => `photo-0${i + 1}`));
+  assert(album.photos.every(photo => photo.credit === "UHRET"));
+  const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
+  for (const [lang, view] of Object.entries(archivePages(catalogue, locales, archiveCopy, views))) {
+    const devPage = view.pages.find(page => page.kind === "event" && page.id === dev.id);
+    const cosmoPage = view.pages.find(page => page.id === cosmo.id);
+    assert.equal(devPage.otherMembers.length, 8);
+    assert.deepEqual(cosmoPage.internalTeams.map(roster => roster.participants.length), [3, 3, 4]);
+    assert(cosmoPage.internalTeams.every(roster => roster.participants.filter(person => person.confirmedCaptain).length === 1));
+    assert.equal(cosmoPage.otherMembers.length, 0);
+    assert.equal(devPage.relatedAlbums[0].url, locales[lang].gallery + album.slug + "/");
+    assert.equal(views[lang].profiles.length, 15);
+    for (const profile of views[lang].profiles) {
+      assert.equal(profile.events.some(event => event.id === dev.id), devIds.includes(profile.id));
+      assert.equal(profile.events.some(event => event.id === cosmo.id), cosmoIds.includes(profile.id));
+      if (cosmoIds.includes(profile.id)) assert.equal(profile.events.find(event => event.id === cosmo.id).endOn, "2027-01-19");
+    }
+  }
+});
+
+test("event-scoped teams reject duplicate, missing and unauthorized participants", t => {
+  const { writeEvent, load } = isolated(t);
+  const cosmo = require("../content/events/cosmo-hacks-2026.json");
+  for (const mutate of [
+    rosters => rosters[0].memberIds.push(rosters[1].memberIds[0]),
+    rosters => rosters[0].memberIds.push("missing-member"),
+    rosters => rosters[0].captainId = "missing-member"
+  ]) {
+    const record = structuredClone(cosmo);
+    mutate(record.internalTeams);
+    writeEvent(record);
+    assert.throws(load, /internal event/);
+  }
+  writeEvent({ ...cosmo, participation: "planned" });
+  assert.throws(load, /prospective event|internal teams/);
+});
+
+test("full gallery WebP accepts only the approved ICC profile and scoped dimensions and size", t => {
+  const { root } = isolated(t);
+  const photos = require("../content/albums/gdg-devfest-bursa-2026.json").photos;
+  for (const photo of photos) {
+    assert.doesNotThrow(() => validateGalleryWebp("src" + photo.display.src, photo.display, false, true));
+    for (const thumb of photo.thumbnails) {
+      assert.doesNotThrow(() => validateGalleryWebp("src" + thumb.src, thumb, true, true));
+    }
+  }
+  const { display } = photos[0];
+  const original = readFileSync("src" + display.src);
+  const file = join(root, "modified.webp");
+  writeFileSync(file, original);
+  assert.throws(() => validateGalleryWebp(file, display, false), /metadata|ICC/);
+  assert.throws(() => validateGalleryWebp(file, display, true, true), /budget|metadata/);
+  const changed = Buffer.from(original);
+  const icc = changed.indexOf("ICCP") + 8;
+  changed[icc + 100] ^= 1;
+  writeFileSync(file, changed);
+  assert.throws(() => validateGalleryWebp(file, display, false, true), /ICC/);
+  const animated = Buffer.from(original);
+  animated[20] |= 0x02;
+  writeFileSync(file, animated);
+  assert.throws(() => validateGalleryWebp(file, display, false, true), /ICC|canvas/);
+  const metadata = Buffer.concat([original, Buffer.from("584d5020020000000000", "hex")]);
+  metadata.writeUInt32LE(metadata.length - 8, 4);
+  writeFileSync(file, metadata);
+  assert.throws(() => validateGalleryWebp(file, display, false, true), /metadata/);
+  writeFileSync(file, Buffer.from("invalid image"));
+  assert.throws(() => validateGalleryWebp(file, display, false, true), /header/);
 });

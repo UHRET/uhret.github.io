@@ -49,7 +49,7 @@ Dizin açıklamaları etkinlik ve galeri için `src/_data/archiveCopy.json`, üy
 
 Özgün dosyaları ve izin kanıtını depo dışında tut. Fotoğrafın site gösterimi ve kamusal Git dağıtımı kapsamını, tanınabilir öğrenciler için okul, veli ve kişisel içerik izinleriyle birlikte teyit et. Yayımlanabilir kredi ve gerekliyse kamusal kaynak kaydını sakla. Albümdeki her fotoğraf için küçük resimler ve sınırlı büyük WebP türevi üret.
 
-Aşağıdaki örnekte her türevi özgün fotoğraftan üretmek için aynı komutu `320x320>`, `640x640>` ve `1600x1600>` sınırlarıyla ayrı ayrı kullan. Daha küçük kaynaklarda yalnızca gerçek boyutu birbirinden farklı türevleri sakla. Büyük türevin en az bir küçük resmi olmalı.
+Aşağıdaki örnekte her türevi özgün fotoğraftan üretmek için aynı komutu `320x320>`, `640x640>` ve `1920x1920>` sınırlarıyla ayrı ayrı kullan. Daha küçük kaynaklarda yalnızca gerçek boyutu birbirinden farklı türevleri sakla. Büyük türevin en az bir küçük resmi olmalı.
 
 ```sh
 magick '/özel/orijinal.jpg[0]' -auto-orient -colorspace sRGB -alpha off -strip \
@@ -57,11 +57,11 @@ magick '/özel/orijinal.jpg[0]' -auto-orient -colorspace sRGB -alpha off -strip 
 magick identify -format '%w %h\n' '/özel/inceleme/foto-640.webp'
 ```
 
-Küçük resim başına 64 KiB, büyük görsel başına 320 KiB sınırını koru. Gerekirse kaliteyi veya piksel sınırını düşür ve gerçek boyutları kayda geçir. Albüm görünümünde fotoğraf oranı korunur. Kapak kırpması için uygun bir kare seç. Sadece onaylı türevleri `src/assets/gallery/<album-id>/` altına al. Derleme tek kareli, ek metadata bloğu taşımayan WebP’leri kabul eder. Albümü ve çevirileri üretim çıktısında doğrula. [Albüm kaydı](docs/content.md#etkinlik-arşivi-ve-galeri)
+Küçük resim başına 64 KiB, büyük görsel başına 400 KiB sınırını koru. Sınırlar içindeki onaylı tam boy dosyaları bayt düzeyinde koru; yeni türevleri gözden geçir. Albüm görünümünde fotoğraf oranı korunur. Kapak kırpması için uygun bir kare seç. Sadece onaylı türevleri `src/assets/gallery/<album-id>/` altına al. Derleme tek kareli WebP’leri (tam boy galeri görsellerinde yalnız doğrulanmış sRGB ICC profili; EXIF, XMP ve diğer metadata reddedilir) kabul eder. Albümü ve çevirileri üretim çıktısında doğrula. [Albüm kaydı](docs/content.md#etkinlik-arşivi-ve-galeri)
 
 Sentetik inceleme için ImageMagick ile `npm run build:archive-review -- /mutlak/yol/yeni-dizin` çalıştır. `python3 scripts/check.py <yeni-dizin>/site --review --archive-fixture <yeni-dizin>/fixture` ile denetle. Artifaktı yalnızca loopback üzerinden aç.
 
-Etkinlik kapağı için aynı WebP boyut ve metadata denetimleri geçerlidir. Saydam logoyu işlerken `-alpha off` seçeneğini kullanma ve `-define webp:lossless=true` ile tek kareli kayıpsız WebP üret. Etkinlik ayrıntısındaki büyük türev ilk yük bütçesine dahildir. Albüm kapağı yeniden kullanıldığında dosyaları çoğaltma. [Etkinlik kapak kayıtları](docs/content.md#etkinlik-kapağı-konum-ve-yarışma-bağlantıları)
+Bağımsız etkinlik kapaklarında 1600 px, 320 KiB ve profilsiz tek kare sınırı korunur. Saydam logoyu işlerken `-alpha off` seçeneğini kullanma ve `-define webp:lossless=true` ile tek kareli kayıpsız WebP üret. Etkinlik ayrıntısında albüm kapağının en büyük küçük resmi kullanılır; ilk yük bütçesine dahildir. Albüm kapağı yeniden kullanıldığında dosyaları çoğaltma. [Etkinlik kapak kayıtları](docs/content.md#etkinlik-kapağı-konum-ve-yarışma-bağlantıları)
 
 ### Okul fotoğrafı
 

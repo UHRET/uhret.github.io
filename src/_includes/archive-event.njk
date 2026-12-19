@@ -86,6 +86,19 @@
     </ul>
   </section>
   {% endif %}
+  {% if event.internalTeams.length %}
+  <section class="org-section"><h2>{{ labels.internalTeams }}</h2>
+    <ul class="org-grid org-team-grid" role="list">
+      {% for team in event.internalTeams %}
+      <li class="org-event-team"><h3>{{ team.name }}</h3>
+        <ul class="org-list" role="list">
+          {% for person in team.participants %}<li>{{ personName(person) }}{% if person.confirmedCaptain %} <span>{{ org.captain }}</span>{% endif %}</li>{% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
   {% if event.otherMembers.length %}
   <section class="org-section"><h2>{{ org.eventParticipants }}</h2>
     <ul class="org-list" role="list">{% for member in event.otherMembers %}<li>{{ personName(member) }}</li>{% endfor %}</ul>
@@ -109,5 +122,5 @@
     </ul>
   </section>
   {% endif %}
-  {{ related(labels.relatedAlbums, event.relatedAlbums, language) }}
+  {{ related(labels.eventPhotos, event.relatedAlbums, language) }}
 </div>
