@@ -5,11 +5,13 @@
   "kind": "conference",
   "format": "physical",
   "startOn": "2026-12-22",
-  "status": "scheduled",
-  "statusOn": "2026-12-19",
+  "status": "completed",
+  "statusOn": "2026-12-22",
   "publication": "approved",
-  "participation": "confirmed",
-  "roles": [],
+  "participation": "participated",
+  "roles": [
+    "participant"
+  ],
   "title": {
     "tr": "CYBERPEAK’26 - 1. Siber Güvenlik Zirvesi",
     "en": "CYBERPEAK’26 - 1st Cybersecurity Summit"
@@ -23,8 +25,8 @@
   },
   "source": "https://www.ulusiber.org/etkinlikler/zirve",
   "summary": {
-    "tr": "Bursa Uludağ Üniversitesi’nde düzenlenen siber güvenlik zirvesi. 3 Aralık için duyurulan etkinlik 22 Aralık’a ertelendi.",
-    "en": "A cybersecurity summit at Bursa Uludağ University, rescheduled from December 3 to December 22."
+    "tr": "UHRET, 22 Aralık 2026 tarihinde Bursa Uludağ Üniversitesi'nde düzenlenen CYBERPEAK’26 Siber Güvenlik Zirvesi'ne 11 öğrenci üyesiyle katıldı.",
+    "en": "UHRET attended the CYBERPEAK’26 Cybersecurity Summit at Bursa Uludağ University on December 22, 2026, with 11 student members."
   },
   "milestones": [
     {
@@ -34,5 +36,13 @@
     }
   ],
   "organizerUrl": "https://www.ulusiber.org/",
-  "locationId": "mete-cengiz"
+  "locationId": "mete-cengiz",
+  "verificationSource": "https://www.ulusiber.org/etkinlikler/zirve",
+  "cover": {
+    "albumId": "cyberpeak-2026"
+  },
+  "description": {
+    "tr": "Bursa Uludağ Üniversitesi Prof. Dr. Mete Cengiz Kültür Merkezi'nde gerçekleştirilen CYBERPEAK’26 Siber Güvenlik Zirvesi'ne UHRET olarak 11 öğrenci üyemizle katıldık. Etkinlik kapsamında veri güvenliği, yapay zekâ çağında sosyal mühendislik ve insan faktörü, siber güvenlikte kariyer, yapay zekâ destekli saldırılar, kurumlarda yapay zekânın güvenli kullanımı ve modern güvenlik yaklaşımları üzerine düzenlenen konuşmaları takip ettik. Zirve, üyelerimize siber güvenlik alanındaki güncel konuları ve sektördeki farklı bakış açılarını tanıma fırsatı sundu. Etkinlik boyunca çekilen fotoğraflar UHRET'in galeri arşivinde yayımlanmaktadır.",
+    "en": "Eleven UHRET student members attended the CYBERPEAK’26 Cybersecurity Summit, held at the Prof. Dr. Mete Cengiz Cultural Center of Bursa Uludağ University. During the summit, our members attended talks covering data security, social engineering and the human factor in the age of AI, cybersecurity careers, AI-assisted attacks, the secure use of artificial intelligence in organizations, and modern approaches to cybersecurity. The summit provided an opportunity for our members to explore current cybersecurity topics and perspectives from the industry. Photographs documenting the event are available in UHRET's gallery archive."
+  }
 }

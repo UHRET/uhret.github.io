@@ -35,7 +35,7 @@ function setup(t) {
 
 test("the existing portfolio derives team, project and event relationships without member records", () => {
   const { organization, counts, details } = loadCatalog("content", locales);
-  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 2 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 3 });
   assert.equal(details.length, 10);
   assert.deepEqual(Object.keys(organization.teams),
     ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);
@@ -278,7 +278,7 @@ test("the first assigned department gets the primary card and the profile keeps 
   }
 });
 
-test("the newly approved member has only a general role and two minimal profiles", () => {
+test("Halil İbrahim YAMAN has a general role and only the summit in both profiles", () => {
   const { organization } = loadCatalog("content", locales);
   const { organizationPages } = require("../scripts/organization-pages.cjs");
   const copy = require("../src/_data/organizationCopy.json");
@@ -294,7 +294,8 @@ test("the newly approved member has only a general role and two minimal profiles
     assert.equal(profile.url, locales[lang].members + "halilibrahimyaman/");
     assert.equal(profile.alternate, locales[lang === "tr" ? "en" : "tr"].members + "halilibrahimyaman/");
     assert.equal(profile.position, lang === "tr" ? "Üye" : "Member");
-    for (const field of ["projects", "events", "memberships", "credits", "associatedProjects", "departments"]) {
+    assert.deepEqual(profile.events.map(item => item.id), ["cyberpeak-2026"]);
+    for (const field of ["projects", "memberships", "credits", "associatedProjects", "departments"]) {
       assert.deepEqual(profile[field], []);
     }
   }

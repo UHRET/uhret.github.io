@@ -57,7 +57,7 @@ magick '/özel/orijinal.jpg[0]' -auto-orient -colorspace sRGB -alpha off -strip 
 magick identify -format '%w %h\n' '/özel/inceleme/foto-640.webp'
 ```
 
-Küçük resim başına 64 KiB, büyük görsel başına 400 KiB sınırını koru. Sınırlar içindeki onaylı tam boy dosyaları bayt düzeyinde koru; yeni türevleri gözden geçir. Albüm görünümünde fotoğraf oranı korunur. Kapak kırpması için uygun bir kare seç. Sadece onaylı türevleri `src/assets/gallery/<album-id>/` altına al. Derleme tek kareli WebP’leri (tam boy galeri görsellerinde yalnız doğrulanmış sRGB ICC profili; EXIF, XMP ve diğer metadata reddedilir) kabul eder. Albümü ve çevirileri üretim çıktısında doğrula. [Albüm kaydı](docs/content.md#etkinlik-arşivi-ve-galeri)
+Küçük resim başına 64 KiB, büyük görsel başına 400 KiB sınırını koru. Yalnız CYBERPEAK’26 albümündeki 01, 07, 11, 13 ve 14 numaralı tam boy WebP dosyaları için yol ve SHA-256 birlikte eşleştiğinde boyut istisnası uygulanır. Diğer tüm denetimler sürer. Sınırlar içindeki onaylı tam boy dosyaları bayt düzeyinde koru; yeni türevleri gözden geçir. Albüm görünümünde fotoğraf oranı korunur. Kapak kırpması için uygun bir kare seç. Sadece onaylı türevleri `src/assets/gallery/<album-id>/` altına al. Derleme tek kareli WebP’leri (tam boy galeri görsellerinde yalnız doğrulanmış sRGB ICC profili; EXIF, XMP ve diğer metadata reddedilir) kabul eder. Albümü ve çevirileri üretim çıktısında doğrula. [Albüm kaydı](docs/content.md#etkinlik-arşivi-ve-galeri)
 
 Sentetik inceleme için ImageMagick ile `npm run build:archive-review -- /mutlak/yol/yeni-dizin` çalıştır. `python3 scripts/check.py <yeni-dizin>/site --review --archive-fixture <yeni-dizin>/fixture` ile denetle. Artifaktı yalnızca loopback üzerinden aç.
 

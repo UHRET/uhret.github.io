@@ -57,6 +57,10 @@ Organizasyon sırası, standart ekip üyesi kartları, doğrulanmış ekip atama
 
 GDG DevFest Bursa katılımı ve ilk galeri albümü, Cosmo Hacks etkinlik takımları, güncel etkinlik takvimi ve danışman öğretmen.
 
+## v2.2.6 · CYBERPEAK’26
+
+UHRET’in CYBERPEAK’26 katılımı tamamlanan etkinliklere eklendi. Etkinlik sayfası 11 öğrencinin profiline ve 14 fotoğraflı albüme bağlandı. Ana sayfadaki tamamlanan katılım sayısı üçe çıktı.
+
 ## Sonraki içerik güncellemesi
 
 Yayın izni doğrulanan fotoğraflar, profil görselleri ve etkinlik albümleri.
