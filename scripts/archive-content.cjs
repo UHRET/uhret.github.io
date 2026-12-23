@@ -264,7 +264,28 @@ function loadAlbums(content, fixture, definitions, events, teams, projects) {
 
 // The approved sRGB built-in ICC profile is accepted only on full-size gallery photos.
 // Hash the exact profile bytes, rather than trusting a potentially forged profile description.
-const gallerySrgbHash = "9dc1d2f0465f4f430843e22e3c449716260fe9c311be47cb844abfd127379f1c";
+const gallerySrgbHashes = new Set([
+  "9dc1d2f0465f4f430843e22e3c449716260fe9c311be47cb844abfd127379f1c",
+  // The two CYBERPEAK profiles differ only in the ICC creation timestamp.
+  "42e05162b5e048beea3cafbf4d23b8fd7599d954294f4263e1c19afd51d51e1b",
+  "82a1a770a113f4a5aec27debdbfd29ba42ae428d5ca06b9f98e97d43c91ded61"
+]);
+
+// Only these exact, on-demand originals may exceed the 400 KiB display budget.
+const approvedLargePhotos = new Map([
+  ["/assets/gallery/cyberpeak-2026/01-cyberpeak-kampus-grubu.webp",
+    "e5adbacd83b639b4dc62f01d282f585ab84dbec7c21056c35675bba6bcc28eb5"],
+  ["/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi.webp",
+    "4a9d82a815897a38a7ff203945ef337c84c7cd521fda2cf976e9907d56847823"],
+  ["/assets/gallery/cyberpeak-2026/11-cyberpeak-dogrulama.webp",
+    "6c7d827fd95d8e1a2b68abb0c60ebcb0d84d8f7955e5600daff6632418aee696"],
+  ["/assets/gallery/cyberpeak-2026/13-cyberpeak-guneste.webp",
+    "caa6a781b57fae92927908238bf47d556ba8917b1dc5cd8e6da714f0fd443f93"],
+  ["/assets/gallery/cyberpeak-2026/14-cyberpeak-grup-ozcekimi.webp",
+    "846bfa6549a69ebbebfd1cde99f0ed99961c674b32d085ef1c77eb526872f581"]
+]);
+const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+
 function validateGalleryWebp(file, image, isThumbnail, isGallery = false) {
   const bytes = readFileSync(file);
   const tag = offset => bytes.toString("ascii", offset, offset + 4);
@@ -286,13 +307,15 @@ function validateGalleryWebp(file, image, isThumbnail, isGallery = false) {
     chunks.push({ tag: tag(offset), data: bytes.subarray(start, end) });
     offset = end + length % 2;
   }
-  requireField(bytes.length <= maxBytes, "gallery WebP byte budget: " + image.src);
+  requireField(bytes.length <= maxBytes
+    || (galleryFull && approvedLargePhotos.get(image.src) === sha256(bytes)),
+    "gallery WebP byte budget: " + image.src);
   const payload = chunks.at(-1);
   if (galleryFull && chunks.length === 3 && chunks[0].tag === "VP8X" && chunks[1].tag === "ICCP") {
     const canvas = chunks[0].data;
     requireField(canvas.length === 10 && canvas[0] === 0x20 && canvas.subarray(1, 4).every(byte => byte === 0)
       && canvas.readUIntLE(4, 3) + 1 === image.width && canvas.readUIntLE(7, 3) + 1 === image.height
-      && createHash("sha256").update(chunks[1].data).digest("hex") === gallerySrgbHash,
+      && gallerySrgbHashes.has(sha256(chunks[1].data)),
       "gallery WebP ICC profile or canvas: " + image.src);
   } else {
     requireField(chunks.length === 1, "gallery WebP metadata or chunks: " + image.src);

@@ -31,7 +31,8 @@ function isolated(t) {
   const content = join(root, "content");
   cpSync("content", content, { recursive: true });
   // Gallery fixtures exercise an independent catalogue with no production albums.
-  rmSync(join(content, "albums", "gdg-devfest-bursa-2026.json"));
+  rmSync(join(content, "albums"), { recursive: true });
+  mkdirSync(join(content, "albums"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (file, record) => writeFileSync(join(content, file), JSON.stringify(record));
   const writeEvent = (record, filename = record.id) => write("events/" + filename + ".json", record);
@@ -66,7 +67,7 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
     assert.throws(load, issue);
   }
   writeEvent({ ...event, startTime: "09:00", timeZone: "Europe/Istanbul" });
-  assert.equal(load().counts.events, 2);
+  assert.equal(load().counts.events, 3);
   writeEvent({ ...event, endTime: "18:00", timeZone: "Etc/GMT+3" });
   assert.equal(load().events[event.id].endTime, "18:00");
   assert.deepEqual(load().organization.events[event.id].projectIds, []);
@@ -196,7 +197,7 @@ test("the synthetic completed event is visible in review and excluded from produ
   }));
   const preview = load({ review: true, archiveFixture: fixture });
   const production = load();
-  assert.equal(preview.counts.events, 2);
+  assert.equal(preview.counts.events, 3);
   assert.deepEqual(preview.counts, production.counts);
   assert.deepEqual(preview.organization.events["fixture-completed"].projectIds, ["earthsona"]);
   assert.equal(preview.organization.events["fixture-completed"].registrations.length, 0);
@@ -276,8 +277,8 @@ test("the public calendar keeps temporal state, documented participation and pri
   const future = loadCatalog("content", locales, { referenceAt: "2027-05-01T00:00:00Z" });
   const events = Object.values(current.events);
   assert.equal(events.length, 6);
-  assert.equal(current.counts.events, 2);
-  assert.equal(future.counts.events, 2);
+  assert.equal(current.counts.events, 3);
+  assert.equal(future.counts.events, 3);
   assert.equal(Object.values(future.events).filter(item => item.temporal === "completed").length, 6);
   for (const event of Object.values(current.organization.events).filter(item => item.temporal === "upcoming")) {
     assert.equal(event.anticipated, undefined);
@@ -327,7 +328,7 @@ test("Harvard’s intended local hub is ITU and participation remains planned", 
 
 test("homepage selects up to three approved upcoming events in both languages", () => {
   for (const [referenceAt, expected] of [
-    ["2026-12-19T18:00:00Z", ["cosmo-hacks-2026", "cyberpeak-2026", "way-league-2026"]],
+    ["2026-12-22T18:00:00Z", ["cosmo-hacks-2026", "way-league-2026", "harvard-hsil-hackathon-2027"]],
     ["2027-01-19T09:00:00Z", ["harvard-hsil-hackathon-2027"]],
     ["2027-05-01T09:00:00Z", []]
   ]) {
@@ -354,7 +355,7 @@ test("archive presentation keeps meaningful roles and localizes the conditional 
     assert.match(final.venueLink.label, lang === "tr" ? /İstanbul/ : /Istanbul/);
     assert.match(final.venueLink.url, /query_place_id=ChIJwaQAAlK2yhQR4LX-cwbd02w/);
   }
-  assert.equal(catalogue.counts.events, 2);
+  assert.equal(catalogue.counts.events, 3);
 });
 
 test("removed events are absent and non-participation remains a supported state", t => {
@@ -391,7 +392,7 @@ test("an isolated cancellation keeps its archive entry and closes future registr
     assert.equal(detail.milestones.find(item => item.kind === "registration").closed, true);
     assert.equal(view.pages.find(page => page.kind === "events").groups.find(group => group.id === "cancelled").items[0].id, event.id);
   }
-  assert.equal(catalogue.counts.events, 2);
+  assert.equal(catalogue.counts.events, 3);
 });
 
 test("v2.2.5 derives direct and event-scoped participation without adding canonical teams", () => {
@@ -401,7 +402,7 @@ test("v2.2.5 derives direct and event-scoped participation without adding canoni
   const cosmo = organization.events["cosmo-hacks-2026"];
   const devIds = ["sa26-01", "sa26-04", "sa26-05", "sa26-06", "sa26-07", "sa26-08", "sa26-11", "sa26-13"];
   const cosmoIds = ["sa26-01", "sa26-04", "sa26-06", "sa26-07", "sa26-08", "sa26-10", "sa26-11", "sa26-13", "sa26-14", "sa26-15"];
-  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 2 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 3 });
   assert.deepEqual([...dev.memberIds].sort(), devIds);
   assert.deepEqual([...cosmo.memberIds].sort(), cosmoIds);
   assert.deepEqual(cosmo.internalTeams.map(roster => [roster.memberIds.length, roster.captainId]),
@@ -414,11 +415,9 @@ test("v2.2.5 derives direct and event-scoped participation without adding canoni
   assert.equal(dev.temporal, "completed");
   assert.equal(cosmo.temporal, "ongoing");
   assert.equal(cosmo.participation, "participating");
-  assert.equal(organization.events["cyberpeak-2026"].participation, "confirmed");
-  assert.equal(organization.events["cyberpeak-2026"].temporal, "upcoming");
   assert.equal(organization.advisors.length, 1);
-  assert.equal(archive.albums.length, 1);
-  const [album] = archive.albums;
+  assert.equal(archive.albums.length, 2);
+  const album = archive.albums.find(item => item.eventId === dev.id);
   assert.equal(album.eventId, dev.id);
   assert.equal(album.cover.id, "photo-04");
   assert.equal(album.photos[0].id, "photo-01");
@@ -494,4 +493,69 @@ test("full gallery WebP accepts only the approved ICC profile and scoped dimensi
   assert.throws(() => validateGalleryWebp(file, display, false, true), /metadata/);
   writeFileSync(file, Buffer.from("invalid image"));
   assert.throws(() => validateGalleryWebp(file, display, false, true), /header/);
+});
+
+test("CYBERPEAK links exactly eleven students and its album in both languages", () => {
+  const catalog = loadCatalog("content", locales);
+  const id = "cyberpeak-2026";
+  const event = catalog.organization.events[id];
+  const ids = ["member-halilibrahimyaman", "sa26-04", "sa26-05", "sa26-06", "sa26-07", "sa26-08",
+    "sa26-09", "sa26-10", "sa26-11", "sa26-13", "sa26-15"];
+  assert.deepEqual([event.temporal, event.participation, event.roles], ["completed", "participated", ["participant"]]);
+  assert.deepEqual([...event.memberIds].sort(), ids);
+  assert.deepEqual([event.teamIds, event.projectIds, event.registrations, event.internalTeams ?? []], [[], [], [], []]);
+  const views = Object.fromEntries(organizationPages(catalog, locales, organizationCopy));
+  for (const [lang, view] of Object.entries(archivePages(catalog, locales, archiveCopy, views))) {
+    const detail = view.pages.find(page => page.kind === "event" && page.id === id);
+    const album = view.pages.find(page => page.kind === "album" && page.id === id);
+    const groups = view.pages.find(page => page.kind === "events").groups;
+    assert.deepEqual(groups.find(group => group.id === "completed").items.map(item => item.id),
+      [id, "gdg-devfest-bursa-2026", "space-apps-bursa-2026"]);
+    assert(!view.upcoming.some(item => item.id === id));
+    assert.deepEqual(detail.relatedAlbums.map(item => item.url), [album.url]);
+    assert.equal(album.event.url, detail.url);
+    assert.deepEqual(detail.media.display, album.photos[0].thumbnails.at(-1));
+    assert.equal(detail.otherMembers.length, ids.length);
+    for (const profile of views[lang].profiles) {
+      const expected = Number(ids.includes(profile.id));
+      assert.equal(profile.events.filter(item => item.url === detail.url).length, expected);
+      assert.equal(detail.otherMembers.filter(item => item.url === profile.url && item.name === profile.name).length, expected);
+    }
+  }
+});
+
+test("CYBERPEAK keeps ordered, credited photos and bounds even eager preview downloads", () => {
+  const album = require("../content/albums/cyberpeak-2026.json");
+  assert.equal(album.coverId, "photo-01");
+  assert.equal(album.photos.length, 14);
+  let total = readFileSync("src/assets/brand/uhret.webp").length;
+  for (const [index, photo] of album.photos.entries()) {
+    const number = String(index + 1).padStart(2, "0");
+    assert.equal(photo.id, "photo-" + number);
+    assert(photo.display.src.startsWith("/assets/gallery/cyberpeak-2026/" + number + "-cyberpeak-"));
+    assert.equal(photo.credit, "UHRET");
+    for (const lang of ["tr", "en"]) assert(photo.caption[lang] && photo.alt[lang] !== photo.caption[lang]);
+    assert.deepEqual(photo.thumbnails.map(image => Math.max(image.width, image.height)), [320, 480]);
+    total += Math.max(...photo.thumbnails.map(image => readFileSync("src" + image.src).length));
+  }
+  assert(total <= 120 * 1024);
+});
+
+test("large WebP exceptions require both the exact bytes and the approved full-size path", t => {
+  const { root } = isolated(t);
+  const file = join(root, "changed.webp");
+  const { photos } = require("../content/albums/cyberpeak-2026.json");
+  const large = photos.filter(photo => readFileSync("src" + photo.display.src).length > 400 * 1024);
+  assert.deepEqual(large.map(photo => photo.id), ["photo-01", "photo-07", "photo-11", "photo-13", "photo-14"]);
+  for (const { display } of large) {
+    const path = "src" + display.src;
+    validateGalleryWebp(path, display, false, true);
+    assert.throws(() => validateGalleryWebp(path, { ...display, src: "/assets/gallery/other/photo.webp" }, false, true), /budget/);
+    assert.throws(() => validateGalleryWebp(path, display, true, true), /budget/);
+    assert.throws(() => validateGalleryWebp(path, display, false), /budget/);
+    const changed = readFileSync(path);
+    changed[changed.length - 1] ^= 1;
+    writeFileSync(file, changed);
+    assert.throws(() => validateGalleryWebp(file, display, false, true), /budget/);
+  }
 });

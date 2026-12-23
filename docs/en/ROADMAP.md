@@ -57,6 +57,10 @@ Organizational layout, standard department member cards, confirmed department as
 
 GDG DevFest Bursa attendance and the first gallery album, Cosmo Hacks event teams, updated event calendar and faculty advisor.
 
+## v2.2.6 · CYBERPEAK’26
+
+CYBERPEAK’26 joined the completed event archive. The event page links to 11 student profiles and a 14-photo album. The homepage now counts three completed event participations.
+
 ## Subsequent content update
 
 Photographs, profile media and event albums with verified publication eligibility.

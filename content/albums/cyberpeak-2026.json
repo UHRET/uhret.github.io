@@ -1,0 +1,441 @@
+{
+  "id": "cyberpeak-2026",
+  "slug": "cyberpeak-2026",
+  "title": {
+    "tr": "CYBERPEAK’26",
+    "en": "CYBERPEAK’26"
+  },
+  "startOn": "2026-12-22",
+  "categoryIds": [
+    "conferences"
+  ],
+  "eventId": "cyberpeak-2026",
+  "publication": "approved",
+  "coverId": "photo-01",
+  "description": {
+    "tr": "UHRET'in 22 Aralık 2026 tarihinde Bursa Uludağ Üniversitesi'nde düzenlenen CYBERPEAK’26 Siber Güvenlik Zirvesi'ne katılımından fotoğraflar.",
+    "en": "Photographs from UHRET's participation in the CYBERPEAK’26 Cybersecurity Summit at Bursa Uludağ University on December 22, 2026."
+  },
+  "photos": [
+    {
+      "id": "photo-01",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "UHRET üyelerinin Bursa Uludağ Üniversitesi kampüsündeki grup fotoğrafı.",
+        "en": "UHRET members at the Bursa Uludağ University campus."
+      },
+      "alt": {
+        "tr": "Bursa Uludağ Üniversitesi tabelasının önünde birlikte poz veren UHRET üyeleri.",
+        "en": "UHRET members posing together in front of the Bursa Uludağ University sign."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/01-cyberpeak-kampus-grubu.webp",
+        "width": 1920,
+        "height": 1238
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/01-cyberpeak-kampus-grubu-320.webp",
+          "width": 320,
+          "height": 206
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/01-cyberpeak-kampus-grubu-480.webp",
+          "width": 480,
+          "height": 310
+        }
+      ]
+    },
+    {
+      "id": "photo-02",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Zirveye ev sahipliği yapan Prof. Dr. Mete Cengiz Kültür Merkezi.",
+        "en": "The Prof. Dr. Mete Cengiz Cultural Center, which hosted the summit."
+      },
+      "alt": {
+        "tr": "Prof. Dr. Mete Cengiz Kültür Merkezi'nin dış cephesi ve bina tabelası.",
+        "en": "Exterior of the Prof. Dr. Mete Cengiz Cultural Center and its building sign."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/02-cyberpeak-kultur-merkezi.webp",
+        "width": 1140,
+        "height": 694
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/02-cyberpeak-kultur-merkezi-320.webp",
+          "width": 320,
+          "height": 195
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/02-cyberpeak-kultur-merkezi-480.webp",
+          "width": 480,
+          "height": 292
+        }
+      ]
+    },
+    {
+      "id": "photo-03",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "CYBERPEAK’26 açılış konuşması.",
+        "en": "The opening of CYBERPEAK’26."
+      },
+      "alt": {
+        "tr": "CYBERPEAK’26 görselinin yansıtıldığı sahnede açılış konuşması yapan konuşmacı.",
+        "en": "A speaker on stage with the CYBERPEAK’26 event graphic projected behind them."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/03-cyberpeak-acilis.webp",
+        "width": 1920,
+        "height": 1113
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/03-cyberpeak-acilis-320.webp",
+          "width": 320,
+          "height": 186
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/03-cyberpeak-acilis-480.webp",
+          "width": 480,
+          "height": 278
+        }
+      ]
+    },
+    {
+      "id": "photo-04",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "CYBERPEAK’26 konferans salonundan bir görünüm.",
+        "en": "A view of the CYBERPEAK’26 conference hall."
+      },
+      "alt": {
+        "tr": "İzleyici koltukları, konuşmacılar ve sunum ekranıyla konferans salonunun genel görünümü.",
+        "en": "A wide view of the conference hall, including audience seating, speakers and the presentation screen."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/04-cyberpeak-salondan.webp",
+        "width": 1920,
+        "height": 1093
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/04-cyberpeak-salondan-320.webp",
+          "width": 320,
+          "height": 182
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/04-cyberpeak-salondan-480.webp",
+          "width": 480,
+          "height": 273
+        }
+      ]
+    },
+    {
+      "id": "photo-05",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Veri güvenliği ve veri sızıntısı kanalları üzerine teknik sunum.",
+        "en": "A technical presentation on data security and data leakage channels."
+      },
+      "alt": {
+        "tr": "Bilgisayarlardan veri sızabileceği farklı kanalları gösteren bir sunum slaytı ve sahnedeki konuşmacı.",
+        "en": "A speaker presenting a slide illustrating different channels through which data can leave a computer."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/05-cyberpeak-veri-guvenligi.webp",
+        "width": 1920,
+        "height": 1203
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/05-cyberpeak-veri-guvenligi-320.webp",
+          "width": 320,
+          "height": 201
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/05-cyberpeak-veri-guvenligi-480.webp",
+          "width": 480,
+          "height": 301
+        }
+      ]
+    },
+    {
+      "id": "photo-06",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Yapay zekâ çağında sosyal mühendislik ve insan faktörü üzerine sunum.",
+        "en": "A presentation on social engineering and the human factor in the age of AI."
+      },
+      "alt": {
+        "tr": "Sosyal mühendislik ve insan faktörü başlıklı sunum ekranının yanında konuşan bir sunumcu.",
+        "en": "A presenter speaking beside a slide about social engineering and the human factor."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/06-cyberpeak-sosyal-muhendislik.webp",
+        "width": 1920,
+        "height": 1230
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/06-cyberpeak-sosyal-muhendislik-320.webp",
+          "width": 320,
+          "height": 205
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/06-cyberpeak-sosyal-muhendislik-480.webp",
+          "width": 480,
+          "height": 308
+        }
+      ]
+    },
+    {
+      "id": "photo-07",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinlik arasındaki kampüs molasından bir kare.",
+        "en": "A moment from a break on campus during the event."
+      },
+      "alt": {
+        "tr": "Üniversite kampüsünde birlikte özçekim yapan öğrenciler.",
+        "en": "Students taking a selfie together on the university campus."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi.webp",
+        "width": 1536,
+        "height": 1920
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi-320.webp",
+          "width": 256,
+          "height": 320
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi-480.webp",
+          "width": 384,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-08",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "UHRET üyelerinin etkinlik sırasındaki öğle molası.",
+        "en": "UHRET members during the summit's lunch break."
+      },
+      "alt": {
+        "tr": "Açık havadaki bir masada öğle yemeği yiyen ve özçekim yapan öğrenciler.",
+        "en": "Students having lunch and taking a selfie at an outdoor table."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/08-cyberpeak-ogle-molasi.webp",
+        "width": 1920,
+        "height": 1070
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/08-cyberpeak-ogle-molasi-320.webp",
+          "width": 320,
+          "height": 178
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/08-cyberpeak-ogle-molasi-480.webp",
+          "width": 480,
+          "height": 268
+        }
+      ]
+    },
+    {
+      "id": "photo-09",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Zirve sırasında konferans salonunda çekilen bir hatıra fotoğrafı.",
+        "en": "A photograph taken in the conference hall during the summit."
+      },
+      "alt": {
+        "tr": "Konferans salonunda yan yana poz veren bir öğrenci ve bir etkinlik katılımcısı.",
+        "en": "A student and an event attendee posing together inside the conference hall."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/09-cyberpeak-salonda-bulusma.webp",
+        "width": 1920,
+        "height": 1588
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/09-cyberpeak-salonda-bulusma-320.webp",
+          "width": 320,
+          "height": 265
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/09-cyberpeak-salonda-bulusma-480.webp",
+          "width": 480,
+          "height": 397
+        }
+      ]
+    },
+    {
+      "id": "photo-10",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Kurumlarda yapay zekânın güvenli kullanımı üzerine sunum.",
+        "en": "A presentation on the secure use of artificial intelligence in organizations."
+      },
+      "alt": {
+        "tr": "Kurumların yapay zekâyı nasıl güvenli kullanabileceğini ele alan bir sunumun sahne görüntüsü.",
+        "en": "A speaker on stage presenting how organizations can use artificial intelligence securely."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/10-cyberpeak-guvenli-yapay-zeka.webp",
+        "width": 1920,
+        "height": 1260
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/10-cyberpeak-guvenli-yapay-zeka-320.webp",
+          "width": 320,
+          "height": 210
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/10-cyberpeak-guvenli-yapay-zeka-480.webp",
+          "width": 480,
+          "height": 315
+        }
+      ]
+    },
+    {
+      "id": "photo-11",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Siber güvenlikte güven ve doğrulama yaklaşımları üzerine teknik sunum.",
+        "en": "A technical presentation on trust and verification in cybersecurity."
+      },
+      "alt": {
+        "tr": "Tasarım gereği doğrulama ve sıfır güven yaklaşımını açıklayan bir slaytın önündeki konuşmacı.",
+        "en": "A speaker presenting a slide about verification by design and zero-trust approaches."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/11-cyberpeak-dogrulama.webp",
+        "width": 1920,
+        "height": 1186
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/11-cyberpeak-dogrulama-320.webp",
+          "width": 320,
+          "height": 198
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/11-cyberpeak-dogrulama-480.webp",
+          "width": 480,
+          "height": 297
+        }
+      ]
+    },
+    {
+      "id": "photo-12",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "CYBERPEAK’26 programı kapsamındaki plaket takdiminden bir kare.",
+        "en": "A plaque presentation during the CYBERPEAK’26 program."
+      },
+      "alt": {
+        "tr": "CYBERPEAK sahnesinde gerçekleştirilen plaket takdimi.",
+        "en": "A commemorative plaque being presented on the CYBERPEAK stage."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/12-cyberpeak-plaket.webp",
+        "width": 1920,
+        "height": 1347
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/12-cyberpeak-plaket-320.webp",
+          "width": 320,
+          "height": 225
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/12-cyberpeak-plaket-480.webp",
+          "width": 480,
+          "height": 337
+        }
+      ]
+    },
+    {
+      "id": "photo-13",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinlik arasında kampüste çekilen bir özçekim.",
+        "en": "A campus selfie taken during a break in the event."
+      },
+      "alt": {
+        "tr": "Güneşli bir açık hava alanında birlikte özçekim yapan iki öğrenci.",
+        "en": "Two students taking a selfie together outdoors in the sunlight."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/13-cyberpeak-guneste.webp",
+        "width": 1920,
+        "height": 1183
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/13-cyberpeak-guneste-320.webp",
+          "width": 320,
+          "height": 197
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/13-cyberpeak-guneste-480.webp",
+          "width": 480,
+          "height": 296
+        }
+      ]
+    },
+    {
+      "id": "photo-14",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "CYBERPEAK’26 etkinliğinden bir UHRET grup özçekimi.",
+        "en": "A UHRET group selfie from CYBERPEAK’26."
+      },
+      "alt": {
+        "tr": "Kampüsteki açık hava alanında birlikte özçekim yapan UHRET üyeleri.",
+        "en": "UHRET members taking a group selfie in an outdoor campus area."
+      },
+      "display": {
+        "src": "/assets/gallery/cyberpeak-2026/14-cyberpeak-grup-ozcekimi.webp",
+        "width": 1920,
+        "height": 1322
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/cyberpeak-2026/14-cyberpeak-grup-ozcekimi-320.webp",
+          "width": 320,
+          "height": 220
+        },
+        {
+          "src": "/assets/gallery/cyberpeak-2026/14-cyberpeak-grup-ozcekimi-480.webp",
+          "width": 480,
+          "height": 331
+        }
+      ]
+    }
+  ]
+}

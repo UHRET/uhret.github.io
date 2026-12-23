@@ -2,7 +2,7 @@
 
 [English](#english)
 
-Aşağıdaki site haritası v2.2.5 kapsamını gösterir. İçerik ve medya için [yayın koşulları](docs/publication.md) geçerlidir.
+Aşağıdaki site haritası v2.2.6 kapsamını gösterir. İçerik ve medya için [yayın koşulları](docs/publication.md) geçerlidir.
 
 ## Platform
 
@@ -29,7 +29,7 @@ Site, az kaynak tüketimiyle zengin işlevler sunar. Bakım ve yeni bölüm ekle
 | `/ekip/` · `/ekip/<slug>/` | Üye dizini ve yayıma uygun kamusal profiller. |
 | `/takimlar/` · `/takimlar/<id>/` | Takım dizini ve ayrıntı sayfaları. |
 | `/etkinlikler/` · `/etkinlikler/space-apps-bursa-2026/` | Etkinlik arşivi ve Bursa NASA Space Apps Challenge 2026 kaydı ve diğer etkinliklerin ayrıntıları. |
-| `/galeri/` · `/galeri/gdg-devfest-bursa-2026/` | Galeri dizini ve GDG DevFest Bursa 2026 albümü. |
+| `/galeri/` · `/galeri/<id>/` | Galeri dizini, CYBERPEAK’26 ve GDG DevFest Bursa 2026 albümleri. |
 | `/en/` · `/en/about/` · `/en/contact/` | İngilizce ana sayfa, kurum ve temas sayfaları. |
 | `/en/projects/` · `/en/projects/<slug>/` | İngilizce proje dizini ve ayrıntıları. |
 | `/en/team/` · `/en/team/<slug>/` · `/en/teams/` · `/en/teams/<id>/` | İngilizce üye ve takım dizinleri ile ayrıntıları. |
@@ -52,6 +52,6 @@ UHRET amblemi, Fenix ve lacivert, krem, turuncu renk ailesi temel görsel kaynak
 
 ## English
 
-The Turkish homepage is `/`. The English site is under `/en/`. Its primary navigation is **About / Members / Teams / Projects / Events / Gallery / Contact**. The event archive has a detail page for NASA Space Apps Challenge 2026 in Bursa. The gallery includes the seven-photo GDG DevFest Bursa 2026 album. The event archive also includes confirmed DevFest and ongoing Cosmo Hacks participation, with event-scoped internal UHRET teams. The catalog lets students, teachers and visitors find a project, team, source or demo. Each detail page identifies the project scope, the team and the sources. About and Contact share membership information. The 404 page offers recovery links and optional Fenix Snake.
+The Turkish homepage is `/`. The English site is under `/en/`. Its primary navigation is **About / Members / Teams / Projects / Events / Gallery / Contact**. The event archive has a detail page for NASA Space Apps Challenge 2026 in Bursa. The gallery includes 14 photos from CYBERPEAK’26 and seven from GDG DevFest Bursa 2026. The event archive also includes confirmed DevFest and ongoing Cosmo Hacks participation, with event-scoped internal UHRET teams. The catalog lets students, teachers and visitors find a project, team, source or demo. Each detail page identifies the project scope, the team and the sources. About and Contact share membership information. The 404 page offers recovery links and optional Fenix Snake.
 
 Project slugs are shared between languages and stay stable when content changes. Use the route table above and preserve [legacy links](docs/legacy-migration.md#english). Keep static content and navigation available without JavaScript. The accessibility target is WCAG 2.2 AA, including reflow at 320 px, visible focus, accessible link names and page language metadata.

@@ -2,6 +2,10 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.2.6
+
+- CYBERPEAK’26 joined the completed event archive. The event page links to 11 student profiles and a 14-photo album. The homepage now counts three completed event participations.
+
 ## 2.2.5
 
 - Recorded GDG DevFest Bursa attendance, the first seven-photo gallery album, Cosmo Hacks participation and three event-scoped rosters.

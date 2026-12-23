@@ -135,7 +135,7 @@ test("multiple events share a canonical project and registrations name the exact
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const data = loadCatalog(join(root, "content"), locales);
   assert.equal(data.counts.projects, 6);
-  assert.equal(data.counts.events, 3);
+  assert.equal(data.counts.events, 4);
   for (const locale of Object.values(locales)) {
     const route = locale.projects + "earthsona/";
     const catalogue = html(out, locale.projects);

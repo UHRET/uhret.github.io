@@ -2,6 +2,10 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.2.6
+
+- UHRET’in CYBERPEAK’26 katılımı tamamlanan etkinliklere eklendi. Etkinlik sayfası 11 öğrencinin profiline ve 14 fotoğraflı albüme bağlandı. Ana sayfadaki tamamlanan katılım sayısı üçe çıktı.
+
 ## 2.2.5
 
 - GDG DevFest Bursa katılımı, yedi fotoğraflı ilk galeri albümü, Cosmo Hacks katılımı ve üç etkinlik takımı eklendi.
