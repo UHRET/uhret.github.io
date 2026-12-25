@@ -527,10 +527,10 @@ test("CYBERPEAK links exactly eleven students and its album in both languages", 
 test("CYBERPEAK keeps ordered, credited photos and bounds even eager preview downloads", () => {
   const album = require("../content/albums/cyberpeak-2026.json");
   assert.equal(album.coverId, "photo-01");
-  assert.equal(album.photos.length, 14);
+  assert.equal(album.photos.length, 12);
   let total = readFileSync("src/assets/brand/uhret.webp").length;
   for (const [index, photo] of album.photos.entries()) {
-    const number = String(index + 1).padStart(2, "0");
+    const number = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14"][index];
     assert.equal(photo.id, "photo-" + number);
     assert(photo.display.src.startsWith("/assets/gallery/cyberpeak-2026/" + number + "-cyberpeak-"));
     assert.equal(photo.credit, "UHRET");
@@ -546,7 +546,7 @@ test("large WebP exceptions require both the exact bytes and the approved full-s
   const file = join(root, "changed.webp");
   const { photos } = require("../content/albums/cyberpeak-2026.json");
   const large = photos.filter(photo => readFileSync("src" + photo.display.src).length > 400 * 1024);
-  assert.deepEqual(large.map(photo => photo.id), ["photo-01", "photo-07", "photo-11", "photo-13", "photo-14"]);
+  assert.deepEqual(large.map(photo => photo.id), ["photo-01", "photo-11", "photo-13", "photo-14"]);
   for (const { display } of large) {
     const path = "src" + display.src;
     validateGalleryWebp(path, display, false, true);

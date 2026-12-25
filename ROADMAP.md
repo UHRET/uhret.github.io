@@ -59,7 +59,7 @@ GDG DevFest Bursa katılımı ve ilk galeri albümü, Cosmo Hacks etkinlik takı
 
 ## v2.2.6 · CYBERPEAK’26
 
-UHRET’in CYBERPEAK’26 katılımı tamamlanan etkinliklere eklendi. Etkinlik sayfası 11 öğrencinin profiline ve 14 fotoğraflı albüme bağlandı. Ana sayfadaki tamamlanan katılım sayısı üçe çıktı.
+UHRET’in CYBERPEAK’26 katılımı tamamlanan etkinliklere eklendi. Etkinlik sayfası 11 öğrencinin profiline ve 12 fotoğraflı albüme bağlandı. Ana sayfadaki tamamlanan katılım sayısı üçe çıktı.
 
 ## Sonraki içerik güncellemesi
 

@@ -198,66 +198,6 @@
       ]
     },
     {
-      "id": "photo-07",
-      "publication": "approved",
-      "credit": "UHRET",
-      "caption": {
-        "tr": "Etkinlik arasındaki kampüs molasından bir kare.",
-        "en": "A moment from a break on campus during the event."
-      },
-      "alt": {
-        "tr": "Üniversite kampüsünde birlikte özçekim yapan öğrenciler.",
-        "en": "Students taking a selfie together on the university campus."
-      },
-      "display": {
-        "src": "/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi.webp",
-        "width": 1536,
-        "height": 1920
-      },
-      "thumbnails": [
-        {
-          "src": "/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi-320.webp",
-          "width": 256,
-          "height": 320
-        },
-        {
-          "src": "/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi-480.webp",
-          "width": 384,
-          "height": 480
-        }
-      ]
-    },
-    {
-      "id": "photo-08",
-      "publication": "approved",
-      "credit": "UHRET",
-      "caption": {
-        "tr": "UHRET üyelerinin etkinlik sırasındaki öğle molası.",
-        "en": "UHRET members during the summit's lunch break."
-      },
-      "alt": {
-        "tr": "Açık havadaki bir masada öğle yemeği yiyen ve özçekim yapan öğrenciler.",
-        "en": "Students having lunch and taking a selfie at an outdoor table."
-      },
-      "display": {
-        "src": "/assets/gallery/cyberpeak-2026/08-cyberpeak-ogle-molasi.webp",
-        "width": 1920,
-        "height": 1070
-      },
-      "thumbnails": [
-        {
-          "src": "/assets/gallery/cyberpeak-2026/08-cyberpeak-ogle-molasi-320.webp",
-          "width": 320,
-          "height": 178
-        },
-        {
-          "src": "/assets/gallery/cyberpeak-2026/08-cyberpeak-ogle-molasi-480.webp",
-          "width": 480,
-          "height": 268
-        }
-      ]
-    },
-    {
       "id": "photo-09",
       "publication": "approved",
       "credit": "UHRET",

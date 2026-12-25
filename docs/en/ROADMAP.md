@@ -59,7 +59,7 @@ GDG DevFest Bursa attendance and the first gallery album, Cosmo Hacks event team
 
 ## v2.2.6 · CYBERPEAK’26
 
-CYBERPEAK’26 joined the completed event archive. The event page links to 11 student profiles and a 14-photo album. The homepage now counts three completed event participations.
+CYBERPEAK’26 joined the completed event archive. The event page links to 11 student profiles and a 12-photo album. The homepage now counts three completed event participations.
 
 ## Subsequent content update
 

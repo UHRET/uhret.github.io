@@ -275,8 +275,6 @@ const gallerySrgbHashes = new Set([
 const approvedLargePhotos = new Map([
   ["/assets/gallery/cyberpeak-2026/01-cyberpeak-kampus-grubu.webp",
     "e5adbacd83b639b4dc62f01d282f585ab84dbec7c21056c35675bba6bcc28eb5"],
-  ["/assets/gallery/cyberpeak-2026/07-cyberpeak-kampus-molasi.webp",
-    "4a9d82a815897a38a7ff203945ef337c84c7cd521fda2cf976e9907d56847823"],
   ["/assets/gallery/cyberpeak-2026/11-cyberpeak-dogrulama.webp",
     "6c7d827fd95d8e1a2b68abb0c60ebcb0d84d8f7955e5600daff6632418aee696"],
   ["/assets/gallery/cyberpeak-2026/13-cyberpeak-guneste.webp",
