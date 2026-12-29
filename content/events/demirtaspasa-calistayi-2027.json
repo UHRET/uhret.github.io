@@ -1,0 +1,36 @@
+{
+  "id": "demirtaspasa-calistayi-2027",
+  "slug": "demirtaspasa-calistayi-2027",
+  "name": "Demirtaşpaşa Çalıştayı 2027",
+  "title": {
+    "tr": "Demirtaşpaşa Çalıştayı 2027",
+    "en": "Demirtaşpaşa Workshop 2027"
+  },
+  "kind": "workshop",
+  "status": "scheduled",
+  "statusOn": "2026-12-30",
+  "publication": "approved",
+  "participation": "planned",
+  "roles": [],
+  "startOn": "2027-01-16",
+  "endOn": "2027-01-17",
+  "registrationDeadline": "2027-01-05",
+  "format": "physical",
+  "location": {
+    "tr": "Demirtaşpaşa Mesleki ve Teknik Anadolu Lisesi, Bursa, Türkiye",
+    "en": "Demirtaşpaşa Vocational and Technical Anatolian High School, Bursa, Türkiye"
+  },
+  "fees": {
+    "tr": "Ücretsiz",
+    "en": "Free"
+  },
+  "source": "https://www.instagram.com/dmtalcalistayi/",
+  "summary": {
+    "tr": "UHRET, davet edildiği Demirtaşpaşa Çalıştayı 2027'nin Eğitimde Yapay Zeka Komitesi'ne katılmayı planlıyor.",
+    "en": "UHRET has been invited to Demirtaşpaşa Workshop 2027 and plans to join the Artificial Intelligence in Education Committee."
+  },
+  "description": {
+    "tr": "Komitede katılımcılar eğitimde yapay zekâ kullanımını ve siber güvenliği tartışarak birlikte çözümler geliştirecek. UluSiber’in kısa bir siber güvenlik eğitimi ve soru-cevap oturumu düzenlemesi planlanıyor.",
+    "en": "Committee members will discuss AI in education and cybersecurity and work together on solutions. UluSiber plans to offer a short cybersecurity training session followed by a Q&A."
+  }
+}

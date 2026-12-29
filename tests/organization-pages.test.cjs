@@ -42,7 +42,7 @@ test("the isolated review renders bilingual profiles, team pages and contributor
   assert.equal((directory.match(/data-name="Deniz Örnek"/g) ?? []).length, 1);
   assert.match(directory, /data-member-filters hidden/);
   assert.match(directory, /data-member-role/);
-  assert.match(directory, /data-member-team/);
+  assert.doesNotMatch(directory, /data-member-team|data-teams=|team-captain/);
   assert.match(directory, /portrait-small\.png/);
   assert.doesNotMatch(directory, /portrait-full\.png|href="[^"]*fixture-umut/);
 

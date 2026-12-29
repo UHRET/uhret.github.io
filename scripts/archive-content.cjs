@@ -98,7 +98,13 @@ function eventMilestones(event, referenceAt) {
 function validateEvent(event, definitions, synthetic, referenceAt = definitions.referenceAt) {
   if (event.cover !== undefined) validateEventCover(event.cover, event.id, synthetic);
   requireField(isText(event.name) && (event.title === undefined || bilingual(event.title)), "event name and translated title");
-  dates(event, "event");
+  if (event.period !== undefined) {
+    requireField(bilingual(event.period) && Number.isInteger(event.period.year)
+      && event.period.year >= 1000 && event.period.year <= 9999 && event.status === "planned"
+      && ["under-consideration", "planned", "applied", "confirmed"].includes(event.participation)
+      && ["startOn", "endOn", "startTime", "endTime"].every(key => event[key] === undefined),
+      "announced period without exact dates");
+  } else dates(event, "event");
   requireField(lifecycle.includes(event.status)
     && isDate(event.statusOn), "event status and status date");
   if (event.status === "documented") {

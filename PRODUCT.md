@@ -2,7 +2,7 @@
 
 [English](#english)
 
-Aşağıdaki site haritası v2.2.6 kapsamını gösterir. İçerik ve medya için [yayın koşulları](docs/publication.md) geçerlidir.
+Aşağıdaki site haritası v2.3.0 kapsamını gösterir. İçerik ve medya için [yayın koşulları](docs/publication.md) geçerlidir.
 
 ## Platform
 

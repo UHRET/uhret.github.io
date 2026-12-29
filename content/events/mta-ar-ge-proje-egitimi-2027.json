@@ -1,0 +1,41 @@
+{
+  "id": "mta-ar-ge-proje-egitimi-2027",
+  "slug": "mta-ar-ge-proje-egitimi-2027",
+  "name": "Milli Teknoloji Atölyeleri - Yarıyıl Tatili Ar-Ge Proje Eğitimi",
+  "title": {
+    "tr": "Milli Teknoloji Atölyeleri - Yarıyıl Tatili Ar-Ge Proje Eğitimi",
+    "en": "National Technology Workshops - Semester Break R&D Project Training"
+  },
+  "kind": "training",
+  "status": "planned",
+  "statusOn": "2026-12-30",
+  "publication": "approved",
+  "participation": "under-consideration",
+  "roles": [],
+  "period": {
+    "year": 2027,
+    "tr": "2027 yarıyıl tatili",
+    "en": "2027 semester break"
+  },
+  "milestones": [
+    {
+      "kind": "registration",
+      "at": "2027-01-15T20:59:00Z",
+      "timeZone": "Europe/Istanbul"
+    }
+  ],
+  "location": {
+    "tr": "Bursa Uludağ Üniversitesi Milli Teknoloji Atölyesi",
+    "en": "Bursa Uludağ University National Technology Workshop"
+  },
+  "organizer": {
+    "tr": "TÜBİTAK - Milli Teknoloji Atölyeleri",
+    "en": "TÜBİTAK - National Technology Workshops"
+  },
+  "source": "https://milliteknolojiatolyeleri.gov.tr/",
+  "registrationUrl": "https://milliteknolojiatolyeleri.gov.tr/tr/anket/lise-kampi-2027",
+  "summary": {
+    "tr": "UHRET, lise öğrencilerine yönelik Ar-Ge proje eğitimine katılmayı değerlendiriyor. Eğitimde öğrencilerin takım olarak proje tasarlayıp prototip geliştirmeleri ve TEKNOFEST ile TÜBİTAK yarışmalarına hazırlanmaları bekleniyor.",
+    "en": "UHRET is considering this R&D training for high school students. Students are expected to work in teams to design projects, build prototypes and prepare for TEKNOFEST and TÜBİTAK competitions."
+  }
+}

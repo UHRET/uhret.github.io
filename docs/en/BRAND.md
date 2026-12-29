@@ -41,3 +41,7 @@ The 320, 640 and 1024 pixel WebP variants are in `src/assets/projects/`. The sit
 ## Team logos
 
 The original files are `7Page-UHRET.png`, `Asteronix-UHRET.png`, `CCEC-UHRET.png`, `Qknorm-UHRET.png` and `Solar Pulse-UHRET.png` in UHRET’s local `Marka/Logo/` folder. For the v2.1.0 candidate, the site owner confirmed permission from the relevant team captains for use of the original logos on the site and in the public source tree. The 144 and 336 px WebP copies under `src/assets/teams/` preserve colors, proportions and transparency. Team marks remain subject to their respective rights.
+
+## Fenix orbit
+
+[Six monochrome SVG paths](../../src/_includes/hero-orbits.njk) come from Simple Icons 16.42.0. See [sources and licenses](../../src/assets/brand/LICENSE-Orbit.txt). ARES uses HTML5, CSS and JavaScript. EarthSona builds with TypeScript and Vite. BlindSpot Explorer models use Python. These marks identify technologies used in projects and imply no endorsement or sponsorship.

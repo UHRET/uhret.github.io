@@ -6,7 +6,7 @@ Görsel Kimlik 2.1. Tasarımın lacivert, krem ve turuncu renk ailesi, özgün U
 
 ## Ana sayfa ve temsil
 
-İlk ekranda topluluk adı, okul bağı, Projeler ve Hakkımızda bağlantıları bulunur. Fenix ve yörüngeler ortak bir merkezde durur. Hassas işaretçinin merkeze göre açısı yalnızca simetrik yörünge işaretlerini tam tur döndürür. Maskotun silueti ve eşmerkezli halkalar sabit kalır. Dokunma, azaltılmış hareket ve JavaScript’siz kullanım çizimi sabit gösterir. Maskot görselinin anlamlı alt metni vardır. Fenix etiketi işaretçi, klavye veya dokunmayla açılabilir.
+İlk ekranda topluluk adı, okul bağı, Projeler ve Hakkımızda bağlantıları bulunur. Fenix ve yörüngeler ortak bir merkezde durur. Hassas işaretçinin merkeze göre açısı yalnızca altı teknoloji simgesinin konumunu değiştirir. Simgeler dik kalır. Maskotun silueti ve eşmerkezli halkalar sabit kalır. Dokunma, azaltılmış hareket ve JavaScript’siz kullanım çizimi sabit gösterir. Maskot görselinin anlamlı alt metni vardır. Fenix etiketi işaretçi, klavye veya dokunmayla açılabilir.
 
 İki dil aynı bölüm yapısını kullanır. Ölçülü sayı bandını çalışma alanları, belgelenmiş Bursa etkinliği ve portföy izler. Çalışma alanları editoryal satırlarda faaliyet durumunu açıkça belirtir. Ana sayfa ve proje dizini aynı yerelleştirilmiş kataloğu, aynı satır bileşenini ve artan ASCII slug sırasını kullanır. Dizin satırında varsa izinli küçük görsel yer alır. Ayrıntı sayfasında özet, takım, dönem ve doğrulanmış durum bilgisi başlıca bağlantıyla birlikte anlatının önünde durur. Yazı sütunu kısa tutulur ve teknik bilgileri, ikincil bağlantıları bir kenar bölümü toplar. İngilizce özette çevirisi bulunmayan ayrıntı Türkçe olarak etiketlenir. Belirli bir proje açılış kompozisyonunda ayrıcalık kazanmaz.
 

@@ -6,6 +6,8 @@
 
 Eleventy, JSON kayıtlarını Nunjucks şablonlarıyla birleştirip statik HTML üretir. Örneğin bir proje kaydından iki katalog satırı ve iki ayrıntı sayfası oluşur. Ortak düzenler başlıkları, dil bağlantılarını ve arama motorlarına sunulan sayfa verilerini üretir. Tarayıcı, HTML ve yerel varlıkları doğrudan GitHub Pages’ten alır. Tema betiği tüm rotalarda, işaretçi tepkisi ana sayfalarda, filtreler katalogda ve oyun yükleyicisi 404 sayfasında çalışır.
 
+Kar efekti için yalnız ziyaretçinin açık seçimi `uhret-snow` anahtarına `on` veya `off` olarak yazılır. Tercih tarayıcıda kalır. Dönem dışında efekt çalışmaz. Azaltılmış hareket açıkken animasyon ancak o sayfada elle başlatılır.
+
 Tema tercihi tarayıcının `localStorage` alanında `uhret-theme` anahtarıyla saklanır. Değer `light` veya `dark` olur. Sistem seçimi anahtarı siler. Değer aynı origin içinde kalır, otomatik son kullanma süresi yoktur ve sunucuya gönderilmez. Depolama engelliyse açık sayfada seçim kullanılabilir.
 
 | Yol | Sorumluluk |
@@ -50,7 +52,7 @@ The build exposes approved organization records and their derived relationships 
 
 Archive pages use the same static catalog projection and shared localized layout. Populated categories have their own pages. The first album thumbnail and first gallery-directory cover are prioritized within the existing initial-load budget. Later thumbnails and covers are lazy loaded. Display derivatives load when explicitly opened. [Archive content contract](../content.md#event-archive-and-gallery)
 
-The generated pages work with JavaScript disabled. Theme, homepage orbit, catalog filters and Snake load at their respective entry points. Light and dark choices are stored under `uhret-theme` in the browser. System mode clears the preference.
+The generated pages work with JavaScript disabled. Theme, homepage orbit, catalog filters and Snake load at their respective entry points. Light and dark choices are stored under `uhret-theme` in the browser. System mode clears the preference. Explicit snow choices persist locally under `uhret-snow` as `on` or `off`. Animation stops outside the season. Reduced motion requires opting in on the current page.
 
 GitHub Actions validates branch and PR changes. A maintainer dispatches the Pages workflow for a verified `main` commit. Only `_site/` is deployed. See [the Pages guide](../pages-release.md#english).
 

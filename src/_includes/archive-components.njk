@@ -29,7 +29,7 @@
 {% endmacro %}
 
 {% macro dates(record, lang) %}
-<time datetime="{{ record.startOn }}">{{ record | eventDates(lang) }}</time>
+{% if record.period %}{{ record.period[lang] }}{% else %}<time datetime="{{ record.startOn }}">{{ record | eventDates(lang) }}</time>{% endif %}
 {% endmacro %}
 
 {% macro count(size, copy) %}

@@ -63,3 +63,7 @@ HASHES
 ## Takım logoları
 
 Özgün kaynaklar UHRET yerel marka klasörünün `Marka/Logo/` bölümünde bulunan `7Page-UHRET.png`, `Asteronix-UHRET.png`, `CCEC-UHRET.png`, `Qknorm-UHRET.png` ve `Solar Pulse-UHRET.png` dosyalarıdır. Site sahibi v2.1.0 adayı için ilgili takım kaptanlarının özgün logoların site ve kamusal kaynak ağacında kullanımına izin verdiğini teyit etti. `src/assets/teams/` altındaki 144 ve 336 px WebP kopyalar renk, en-boy oranı ve saydamlığı korur. Marka hakları ilgili takımlara aittir.
+
+## Fenix yörüngesi
+
+[Altı tek renkli SVG](src/_includes/hero-orbits.njk) Simple Icons 16.42.0 kaynağından alınmıştır. [Kaynaklar ve lisanslar](src/assets/brand/LICENSE-Orbit.txt). ARES, HTML5, CSS ve JavaScript kullanır. EarthSona, TypeScript ve Vite ile derlenir. BlindSpot Explorer modelleri Python kullanır. Simgeler proje teknolojilerini gösterir. Marka sahipleriyle ortaklık veya sponsorluk anlamı taşımaz.

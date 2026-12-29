@@ -13,6 +13,8 @@
   },
   "locales": {
     "tr": {
+      "snowOn": "Kar efektini aç",
+      "snowOff": "Kar efektini kapat",
       "themeLabel": "Tema",
       "themeSystem": "Sistem",
       "themeLight": "Açık",
@@ -91,6 +93,8 @@
       "teams": "/takimlar/"
     },
     "en": {
+      "snowOn": "Enable snow effect",
+      "snowOff": "Disable snow effect",
       "themeLabel": "Theme",
       "themeSystem": "System",
       "themeLight": "Light",

@@ -10,17 +10,25 @@ function projectBreadcrumbs(locale, title, url) {
   return detailBreadcrumbs(locale, locale.projectsLabel, locale.projects, title, url);
 }
 
-function structuredData(site, url, crumbs, description) {
+function structuredData(site, url, crumbs, description, page) {
   const context = { "@context": "https://schema.org" };
   const canonical = site.origin + url;
   if (crumbs) {
-    return {
-      ...context,
+    const trail = {
       "@type": "BreadcrumbList",
       itemListElement: crumbs.map((crumb, index) => ({
         "@type": "ListItem", position: index + 1, name: crumb.name, item: site.origin + crumb.url
       }))
     };
+    if (page?.kind !== "event" || !page.startOn || ["cancelled", "postponed"].includes(page.status)) {
+      return { ...context, ...trail };
+    }
+    const event = {
+      "@type": "Event", name: page.name, description, url: canonical,
+      startDate: page.startOn, endDate: page.endOn ?? page.startOn
+    };
+    if (page.venueLink.label) event.location = { "@type": "Place", name: page.venueLink.label };
+    return { ...context, "@graph": [trail, event] };
   }
   if (url !== site.locales.tr.home) return null;
 

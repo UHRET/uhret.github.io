@@ -490,7 +490,7 @@ test("institutional JSON-LD uses eligible channels and safely round-trips locali
 test("homepage statistics show localized links and the catalogue's participation count", () => {
   const { readFileSync } = require("node:fs");
   const catalogue = loadCatalog("content", site.locales);
-  assert.equal(Object.keys(catalogue.events).length, 6);
+  assert.equal(Object.keys(catalogue.events).length, 8);
   for (const [language, labels] of [
     ["tr", ["Üye", "Proje", "Takım", "Etkinlikler"]],
     ["en", ["Members", "Projects", "Teams", "Events"]]

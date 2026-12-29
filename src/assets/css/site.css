@@ -243,7 +243,8 @@ img { display: block; max-inline-size: 100%; height: auto; }
   opacity: .69;
 }
 /* The SVG view box and its rotating marks share the mascot's center. */
-.orbit-markers { transform-origin: center; transform-box: view-box; }
+.orbit-markers { transform-origin: center; transform-box: view-box; transform: rotate(var(--angle, 0rad)); }
+.orbit-icon { transform: rotate(calc(-1 * var(--angle, 0rad))); }
 .fenix { position: relative; inline-size: 46%; }
 .fenix summary {
   cursor: pointer;
@@ -442,7 +443,7 @@ img { display: block; max-inline-size: 100%; height: auto; }
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .foot-inner { grid-template-columns: 1fr; }
 }
-@media (max-width: 990px) {
+@media (max-width: 1160px) {
   .mast-inner { --gutter: 16px; display: flex; flex-wrap: wrap; gap: 0 6px; min-block-size: 65px; }
   .brand { gap: 6px; min-block-size: 65px; font-size: 1.22rem; }
   .brand img { inline-size: 34px; block-size: 34px; }
@@ -514,7 +515,7 @@ img { display: block; max-inline-size: 100%; height: auto; }
 
 /* The native disclosure shares the header grid while its panel occupies a full row. */
 @supports selector(details::details-content) {
-  @media (max-width: 990px) {
+  @media (max-width: 1160px) {
     .mast-inner {
       display: grid;
       grid-template-columns: minmax(min-content, 1fr) max-content max-content;
@@ -710,6 +711,7 @@ img { display: block; max-inline-size: 100%; height: auto; }
 .org-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .org-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 17px; padding-block: 13px; }
 .org-advisor-card .org-picture { border-color: var(--control-rule); }
+[data-member-card] .org-card { align-items: center; padding-block: 9px; }
 .org-card h2, .org-card h3 { font-size: clamp(1.18rem, 2.5vw, 1.64rem); overflow-wrap: anywhere; }
 .org-card p { margin-block-start: 6px; color: var(--muted); max-inline-size: 55ch; }
 .org-team-grid > li { border-block-start: 1px solid var(--rule); }
@@ -726,15 +728,20 @@ img { display: block; max-inline-size: 100%; height: auto; }
 .org-list li span { color: var(--muted); font-size: .88rem; margin-inline-start: .3em; }
 .org-role { font-weight: 650; }
 .org-empty { border-block-start: 1px solid var(--rule); padding-block-start: 16px; }
-.org-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-block-end: 22px; }
+.org-filters:not([hidden]) { display: flex; }
+/* Reserve filter space while the deferred scripts initialize. */
+@media (scripting: enabled) {
+  .org-page .org-filters[hidden] { display: flex; visibility: hidden; }
+  @media (min-width: 901px) {
+    .archive-filters[hidden] details::details-content { content-visibility: visible; }
+  }
+}
+.org-filters { flex-wrap: wrap; gap: 10px 20px; margin-block-end: 22px; }
 .org-filters label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-inline-size: 0; max-inline-size: 100%; font-weight: 650; }
 .org-filters input, .org-filters select { min-block-size: 44px; max-inline-size: 100%; color: var(--ink); background: var(--raised); border: 1px solid var(--control-rule); border-radius: 3px; padding-inline: 9px; font: inherit; }
 .org-filters p { flex-basis: 100%; }
 .org-filters p:empty { margin: 0; }
 .project-contributors { margin-block-end: var(--section); }
-@media (max-width: 880px) {
-  .mast .desktop-nav ul { gap: 0 13px; }
-}
 @media (max-width: 620px) {
   .org-team-grid { grid-template-columns: 1fr; gap: 10px; }
 }
@@ -779,6 +786,13 @@ body > main { flex: 1; }
   list-style: none;
   padding: 0;
 }
+.active-events > li {
+  background: var(--raised);
+  border-inline-start: 4px solid var(--brand-rule);
+  padding: 4px clamp(16px, 3vw, 34px);
+}
+.active-events article > div { max-inline-size: 74ch; }
+.active-events .archive-meta { color: var(--link); font-weight: 650; }
 .archive-events > li + li { border-block-start: 1px solid var(--rule); }
 .archive-events article {
   padding-block: 16px;
@@ -933,3 +947,46 @@ body > main { flex: 1; }
   .archive-filters > label { flex: 0 0 100%; }
   .archive-facts > div { flex-basis: 40%; min-inline-size: min(100%, 8.125rem); }
 }
+
+/* Seasonal controls and decoration. The early theme script sets data-winter. */
+.snow-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--control-rule);
+  border-radius: 50%;
+  cursor: pointer;
+}
+[data-winter] .snow-toggle { display: grid; }
+.snow-toggle[aria-pressed="true"] { color: var(--link); background: var(--raised); }
+.snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.snow i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: light-dark(#45668b, #fff9e9);
+  border-radius: 50%;
+  opacity: .32;
+  animation: snowfall linear infinite;
+}
+.snow i:nth-child(3n) { width: 3px; height: 3px; opacity: .23; }
+.snow i:nth-child(even) { --drift: -28px; }
+.snow.paused i { animation-play-state: paused; }
+@keyframes snowfall {
+  from { transform: translate(0, -8px); }
+  to { transform: translate(var(--drift, 32px), 100vh); }
+}
+@media (max-width: 740px) {
+  .snow i:nth-child(n+9) { display: none; }
+}
+@media (max-width: 480px) {
+  [data-winter] .brand span { position: absolute; clip-path: inset(50%); }
+}
+@media (max-width: 355px) {
+  [data-winter] .mast-inner { --gutter: 6px; gap: 0 2px; }
+  [data-winter] .mast-tools { gap: 2px; }
+}
+@media print { .snow, [data-winter] .snow-toggle { display: none; } }

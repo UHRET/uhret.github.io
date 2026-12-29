@@ -69,6 +69,12 @@ In a future approved change, add a conditional image to the About template (`src
 - Run `npm ls --all`, `npm audit` and `npm audit --omit=dev`. Match affected versions and consuming packages to upstream advisories. Check [official announcements](https://nodejs.org/en/blog/vulnerability) and the LTS line for Node security updates. Update `.nvmrc`, `package.json` and `package-lock.json` together when changing the pins. Repeat clean installation, both builds and regressions.
 - Meet the [architecture budgets](../adr/001-static-site.md#performans-bütçesi). For changes to templates, CSS, fonts or media, record cold Lighthouse results for affected routes. Review output and shareable source independently for personal information, secrets and permissions.
 
+## Orbit and seasonal settings
+
+Use SVG paths in `src/_includes/hero-orbits.njk` for technologies verified in published projects. Update sources and licensing in `BRAND.md` and `src/assets/brand/LICENSE-Orbit.txt`. Keep assets local.
+
+In `src/assets/js/theme.js`, set `start` and exclusive `end` to Istanbul midnight. Keep the end in the past to disable snow. Test both boundaries, keyboard control, reduced motion, 320 px and blocked storage. Snow updates on open pages. The event calendar requires a rebuild.
+
 ## Pull requests and review
 
 All production changes enter `main` through pull requests. [Protect main](https://github.com/UHRET/uhret.github.io/rules/28883232) enforces pull requests, the required `validate` check, an up-to-date branch, resolved conversations, deletion protection and force-push protection with no bypass actors. [Require independent review](https://github.com/UHRET/uhret.github.io/rules/29714891) governs independent approval, approval of the latest reviewable push, dismissal of stale approvals and extra approval for unattributed changes. Neither ruleset requires CODEOWNERS approval.

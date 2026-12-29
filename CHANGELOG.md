@@ -2,6 +2,13 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.3.0
+
+- Etkinlik dizini devam eden UHRET çalışmalarını öne çıkarıyor. MTKB Bursa, Demirtaşpaşa Çalıştayı ve yarıyıl Ar-Ge eğitimi eklendi. Cosmo Hacks ve Harvard HSIL bilgileri güncellendi.
+- Üye dizini kurumsal görevlere odaklanıyor. Yarışma geçmişi profillerde korunuyor.
+- Fenix’in yörüngesine altı teknoloji simgesi ve siteye 30 Aralık 2026 - 7 Ocak 2027 arasında kapatılabilen kar efekti eklendi.
+- Eleventy 3.2.0 sürümüne güncellendi ve kilit dosyasındaki sürüm bilgileri düzeltildi.
+
 ## 2.2.6
 
 - UHRET’in CYBERPEAK’26 katılımı tamamlanan etkinliklere eklendi. Etkinlik sayfası 11 öğrencinin profiline ve 14 fotoğraflı albüme bağlandı. Ana sayfadaki tamamlanan katılım sayısı üçe çıktı.

@@ -6,7 +6,7 @@
   "format": "physical",
   "startOn": "2027-04-16",
   "status": "scheduled",
-  "statusOn": "2026-12-16",
+  "statusOn": "2026-12-30",
   "publication": "approved",
   "participation": "planned",
   "roles": [],
@@ -17,10 +17,15 @@
   },
   "source": "https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/",
   "summary": {
-    "tr": "Yapay zekâyla daha yüksek değer üreten sağlık sistemleri geliştirmeye odaklanan uluslararası hackathonun sekizinci edisyonu.",
-    "en": "The eighth edition of the international hackathon focuses on building high-value health systems with AI."
+    "tr": "UHRET, Harvard HSIL Hackathon 2027'ye katılmayı planlıyor ve İstanbul Teknik Üniversitesi merkezini öncelikli olarak değerlendiriyor.",
+    "en": "UHRET intends to participate in the Harvard HSIL Hackathon 2027, with Istanbul Technical University as its preferred local hub."
   },
   "organizerUrl": "https://hsph.harvard.edu/research/health-systems-innovation-lab/",
   "verificationSource": "https://harvardhsil.itu.edu.tr/",
-  "locationId": "istanbul-technical-university"
+  "description": {
+    "tr": "Hackathon, yapay zekâ ile sağlık sistemlerini iyileştirmeye odaklanıyor. Merkez seçimimiz henüz kesinleşmedi.",
+    "en": "The hackathon focuses on improving health systems with AI. We have yet to select our local hub."
+  },
+  "registrationDeadline": "2027-01-30",
+  "registrationUrl": "https://airtable.com/appNA0PjzuuL7gcjs/pagyDjANA7F1fJYcV/form"
 }
