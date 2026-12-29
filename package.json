@@ -1,6 +1,6 @@
 {
   "name": "uhret-website",
-  "version": "2.2.6",
+  "version": "2.3.0",
   "private": true,
   "license": "GPL-3.0-only",
   "engines": { "node": "24.24.0", "npm": "11.21.3" },
@@ -13,5 +13,5 @@
     "build:archive-review": "node tests/build-archive-review.mjs",
     "check": "node --test tests/*.test.cjs && python3 scripts/check.py"
   },
-  "devDependencies": { "@11ty/eleventy": "3.1.8" }
+  "devDependencies": { "@11ty/eleventy": "3.2.0" }
 }
