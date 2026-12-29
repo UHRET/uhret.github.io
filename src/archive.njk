@@ -27,7 +27,7 @@ permalink: "{{ archivePage.url }}"
     {% for group in archivePage.groups %}
     <section class="org-section" data-archive-group aria-labelledby="archive-{{ group.id }}">
       <h2 id="archive-{{ group.id }}">{{ group.title }}</h2>
-      <ul class="archive-events" role="list">
+      <ul class="archive-events{% if group.id == 'active' %} active-events{% endif %}" role="list">
       {% for event in group.items %}
         <li data-archive-item data-name="{{ event.name }}" data-kind="{{ event.kind }}" data-roles="{{ event.roles | join(' ') }}" data-year="{{ event.year }}" data-status="{{ event.status }}" data-participation="{{ event.participation }}">
           <article{% if event.media %} class="archive-event-covered"{% endif %}>

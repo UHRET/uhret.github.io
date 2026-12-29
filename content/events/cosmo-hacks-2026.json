@@ -6,7 +6,7 @@
   "format": "online",
   "startOn": "2026-12-19",
   "status": "scheduled",
-  "statusOn": "2026-12-19",
+  "statusOn": "2026-12-30",
   "publication": "approved",
   "participation": "participating",
   "roles": [
@@ -22,8 +22,8 @@
   },
   "source": "https://www.cosmohacks.com/",
   "summary": {
-    "tr": "UHRET, Cosmo Hacks 2026'ya 10 üyesi ve üç takımıyla katılıyor. Topluluk, etkinliğin açılış konuşmasına katıldı ve yarışma süreci devam ediyor.",
-    "en": "UHRET is participating in Cosmo Hacks 2026 with 10 members organized into three teams. The community attended the opening session, and the competition is ongoing."
+    "tr": "UHRET, Cosmo Hacks 2026'ya üç takımla katılıyor. Takımlarımız hackathon kapsamında projelerini geliştirmeye devam ediyor.",
+    "en": "UHRET is participating in Cosmo Hacks 2026 with three teams. Our teams are developing their projects during the hackathon."
   },
   "milestones": [
     {

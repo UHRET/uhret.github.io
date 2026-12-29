@@ -2,7 +2,8 @@ const { detailBreadcrumbs } = require("./seo.cjs");
 const { eventCover } = require("./archive-content.cjs");
 const { eventLocation } = require("./locations.cjs");
 const isoCompare = (a, b) => a < b ? -1 : Number(a > b);
-const chronological = (direction = 1) => (a, b) => direction * isoCompare(a.startOn, b.startOn)
+const chronological = (direction = 1) => (a, b) => Number(!a.startOn) - Number(!b.startOn)
+  || direction * isoCompare(a.startOn, b.startOn)
   || isoCompare(a.id, b.id);
 const eventName = (event, lang) => event.title?.[lang] ?? event.name;
 const eventUrl = (event, locale) => locale.events + event.slug + "/";
@@ -34,15 +35,19 @@ function archivePages(catalog, locales, copy, organizationPages) {
     const projectLinks = new Map(catalog.lists.tr.concat(catalog.lists[lang]).map(entry => [entry.slug, entry]));
     const archiveEvent = event => ({
       ...event, status: event.temporal,
-      displayRoles: event.roles.filter(role => role !== "participant" || event.participation !== "participated"),
+      displayRoles: event.roles.filter(role => role !== "participant" || !["participating", "participated"].includes(event.participation)),
       ...eventDisplayDates(event), details: event.description?.[lang], name: eventName(event, lang), url: eventUrl(event, locale),
-      alternate: eventUrl(event, other), description: event.summary[lang], year: event.startOn.slice(0, 4),
+      alternate: eventUrl(event, other), description: event.summary[lang], year: event.startOn?.slice(0, 4) ?? String(event.period.year),
       venueLink: eventLocation(event, lang), media: event.publication === "approved" ? eventCover(event, albums) : undefined
     });
     const events = Object.values(eventById).map(archiveEvent);
-    const groups = Object.keys(definitions.statuses).map(id => ({
-      id, title: labels[id], items: events.filter(event => event.temporal === id).sort(chronological(id === "upcoming" ? 1 : -1))
-    })).filter(group => group.items.length);
+    const active = event => event.status === "ongoing" && event.participation === "participating"
+      && event.publication === "approved" && !event.synthetic;
+    const groups = [{ id: "active", title: labels.active, items: events.filter(active).sort(chronological()) },
+      ...Object.keys(definitions.statuses).map(id => ({
+        id, title: labels[id],
+        items: events.filter(event => event.temporal === id && !active(event)).sort(chronological(id === "upcoming" ? 1 : -1))
+      }))].filter(group => group.items.length);
     const albumCards = albums.map(album => ({
       ...album, albumDescription: album.description?.[lang], name: album.title[lang], url: locale.gallery + album.slug + "/",
       alternate: other.gallery + album.slug + "/", year: album.startOn.slice(0, 4),
@@ -112,12 +117,14 @@ function archivePages(catalog, locales, copy, organizationPages) {
       };
     });
     return [lang, {
-      upcoming: events.filter(event => (event.status === "upcoming" || event.status === "ongoing" && event.participation === "participating") && event.publication === "approved"
-        && !event.synthetic && event.participation !== "not-participating")
-        .sort((a, b) => Number(a.status !== "ongoing") - Number(b.status !== "ongoing")
+      upcoming: events.filter(event => active(event) || (event.status === "upcoming"
+        && event.publication === "approved" && !event.synthetic && event.participation !== "not-participating"
+        && !(event.period && event.milestones.some(item => item.closed))))
+        .sort((a, b) => Number(active(b)) - Number(active(a))
+          || Number(a.participation === "under-consideration") - Number(b.participation === "under-consideration")
+          || Number(!a.startOn) - Number(!b.startOn)
           || isoCompare(a.startOn, b.startOn)
           || isoCompare(a.startTime ?? "", b.startTime ?? "")
-          || Number(a.participation === "under-consideration") - Number(b.participation === "under-consideration")
           || isoCompare(a.id, b.id)).slice(0, 3),
       highlight: groups.find(group => group.id === "upcoming")?.items[0]
         ?? groups.find(group => group.id === "completed")?.items[0],

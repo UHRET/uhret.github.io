@@ -23,6 +23,7 @@
     {% if event.displayRoles.length %}<div><dt>{{ labels.roles }}</dt><dd>{% for role in event.displayRoles %}{{ taxonomy.roles[role][language] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
     {% if event.venueLink.label %}<div><dt>{{ labels.location }}</dt><dd>{{ place(event.venueLink) }}</dd></div>{% endif %}
     {% if event.format %}<div><dt>{{ labels.format }}</dt><dd>{{ taxonomy.formats[event.format][language] }}</dd></div>{% endif %}
+    {% if event.fees %}<div><dt>{{ labels.fees }}</dt><dd>{{ event.fees[language] }}</dd></div>{% endif %}
     {% if event.organizer %}
     <div><dt>{{ labels.organizer }}</dt><dd>{% if event.organizerUrl and event.organizerUrl != event.source %}<a href="{{ event.organizerUrl }}">{{ event.organizer[language] }}</a>{% else %}{{ event.organizer[language] }}{% endif %}</dd></div>
     {% endif %}

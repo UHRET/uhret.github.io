@@ -1,0 +1,64 @@
+{
+  "id": "mtkb-bursa-2026",
+  "slug": "mtkb-bursa-2026",
+  "name": "Millî Teknoloji Kulüpler Birliği (MTKB) - Bursa Bölge Buluşması",
+  "title": {
+    "tr": "Millî Teknoloji Kulüpler Birliği (MTKB) - Bursa Bölge Buluşması",
+    "en": "National Technology Clubs Union (MTKB) - Bursa Regional Meeting"
+  },
+  "kind": "meeting",
+  "status": "scheduled",
+  "statusOn": "2026-12-30",
+  "publication": "approved",
+  "participation": "confirmed",
+  "roles": [],
+  "startOn": "2026-12-30",
+  "startTime": "09:30",
+  "endTime": "17:30",
+  "timeZone": "Europe/Istanbul",
+  "format": "physical",
+  "locationId": "mete-cengiz",
+  "organizer": {
+    "tr": "TÜBİTAK - Millî Teknoloji Kulüpler Birliği",
+    "en": "TÜBİTAK - National Technology Clubs Union"
+  },
+  "source": "https://milliteknolojiatolyeleri.gov.tr/tr/mtkb",
+  "organizerUrl": "https://milliteknolojiatolyeleri.gov.tr/",
+  "milestones": [
+    {
+      "kind": "registration",
+      "at": "2026-12-25T14:00:00Z",
+      "timeZone": "Europe/Istanbul"
+    }
+  ],
+  "summary": {
+    "tr": "UHRET’in Bursa Uludağ Üniversitesinde düzenlenecek ilk MTKB bölge buluşmasına katılımı kesinleşti. Programda mühendislik, TÜBİTAK destekleri ve teknoloji girişimciliği ele alınacak.",
+    "en": "UHRET has confirmed its participation in the first MTKB regional meeting at Bursa Uludağ University. Sessions will cover engineering, TÜBİTAK funding and technology entrepreneurship."
+  },
+  "program": [
+    {
+      "tr": "09.30 - 10.30 Kayıt, karşılama ve açılış",
+      "en": "09:30 - 10:30 Check-in, welcome and opening remarks"
+    },
+    {
+      "tr": "10.30 - 11.45 Gençlerin teknoloji hamlesindeki rolü, mühendislik ve yatırım",
+      "en": "10:30 - 11:45 Young people in technology, engineering and investment"
+    },
+    {
+      "tr": "12.00 - 12.45 Teknoloji ekosisteminde bilim ve toplum",
+      "en": "12:00 - 12:45 Science and society in the technology ecosystem"
+    },
+    {
+      "tr": "13.45 - 14.45 TÜBİTAK proje başvuruları ve araştırma destekleri",
+      "en": "13:45 - 14:45 TÜBİTAK project applications and research funding"
+    },
+    {
+      "tr": "15.00 - 16.15 Fikirden girişime, ürün geliştirme ve ticarileşme",
+      "en": "15:00 - 16:15 From idea to venture, product development and commercialization"
+    },
+    {
+      "tr": "16.30 - 17.30 Bilgi yarışması ve kapanış",
+      "en": "16:30 - 17:30 Quiz and closing session"
+    }
+  ]
+}

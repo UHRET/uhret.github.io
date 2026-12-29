@@ -1,6 +1,8 @@
 """Check generated HTML, local references and cold-transfer budgets."""
 import argparse
 from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import gzip
 from html.parser import HTMLParser
 import json
@@ -300,6 +302,8 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
     routes, listings, project_assets, group_keys, organization_assets, member_filters, gallery = expected_content(
         include_fixture, review, synthetic, private_roster, archive_fixture)
     gallery_assets, display_images, archive_scripts, gallery_pending, cover_displays = gallery
+    public_events = {item["slug"]: item for item in archive_records("events", archive_fixture)}
+    locations = json.loads(Path("content/locations.json").read_text())
     def route(file):
         return "/" + file.relative_to(root).as_posix().removesuffix("index.html")
     pages = {route(file): Page(file) for file in html}
@@ -526,6 +530,31 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                                    "itemListElement": [{"@type": "ListItem", "position": index, "name": name,
                                                         "item": ORIGIN + url}
                                                        for index, (name, url) in enumerate(crumbs, 1)]}
+                if breadcrumb_section == "events":
+                    record = public_events[path.rstrip("/").split("/")[-1]]
+                    if record.get("startOn") and record["status"] not in ("cancelled", "postponed"):
+                        # The archive displays milestones in Istanbul, including next-day deadlines.
+                        start = record["startOn"]
+                        end = record.get("endOn", start)
+                        for milestone in record.get("milestones", []):
+                            if "at" not in milestone:
+                                continue
+                            instant = datetime.fromisoformat(milestone["at"].replace("Z", "+00:00"))
+                            local = instant.astimezone(ZoneInfo(milestone["timeZone"]))
+                            shown = instant.astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat()
+                            if milestone["kind"] == "start" and str(local.date()) == start:
+                                start = shown
+                            if (milestone["kind"] == "submission" and str(local.date()) == end
+                                    and local.strftime("%H:%M") == record.get("endTime")):
+                                end = shown
+                        entry = {"@type": "Event", "name": heading, "url": ORIGIN + path,
+                                 "description": record["summary"][lang], "startDate": start, "endDate": end}
+                        venue = locations.get(record.get("locationId"), {}).get("label", record.get("location"))
+                        if isinstance(venue, dict):
+                            venue = venue[lang]
+                        if venue:
+                            entry["location"] = {"@type": "Place", "name": venue}
+                        expected_schema = {"@context": expected_schema.pop("@context"), "@graph": [expected_schema, entry]}
         else:
             expect(not og and not cards, path, "non-indexable page has discoverability metadata")
         schemas = [text for attrs, text in zip(scripts, page.script_text) if attrs == STRUCTURED_DATA]

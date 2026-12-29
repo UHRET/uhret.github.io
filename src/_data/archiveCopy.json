@@ -10,7 +10,7 @@
     "galleryDescription": "UHRET’in fotoğraf albümlerini etkinliğe ve konuya göre keşfedin.",
     "emptyEvents": "Arşivde henüz yayımlanmış etkinlik yok.",
     "emptyGallery": "Henüz yayımlanmış fotoğraf albümü yok.",
-    "ongoing": "Devam eden etkinlikler",
+    "ongoing": "Devam eden diğer etkinlikler",
     "postponed": "Ertelenen etkinlikler",
     "cancelled": "İptal edilen etkinlikler",
     "kind": "Etkinlik türü",
@@ -62,7 +62,8 @@
     "timezone": "Türkiye saati (UTC+3)",
     "homeUpcoming": "Devam Eden ve Yaklaşan Etkinlikler",
     "internalTeams": "UHRET Takımları",
-    "eventPhotos": "Etkinlik fotoğrafları"
+    "eventPhotos": "Etkinlik fotoğrafları",
+    "active": "Devam Eden Etkinlikler"
   },
   "en": {
     "events": "Events",
@@ -75,7 +76,7 @@
     "galleryDescription": "Explore UHRET photo albums by event and topic.",
     "emptyEvents": "There are no published events in the archive yet.",
     "emptyGallery": "There are no published photo albums yet.",
-    "ongoing": "Ongoing events",
+    "ongoing": "Other ongoing events",
     "postponed": "Postponed events",
     "cancelled": "Cancelled events",
     "kind": "Event type",
@@ -127,6 +128,7 @@
     "timezone": "Türkiye time (UTC+3)",
     "homeUpcoming": "Ongoing and Upcoming Events",
     "internalTeams": "UHRET Teams",
-    "eventPhotos": "Event photos"
+    "eventPhotos": "Event photos",
+    "active": "Ongoing Events"
   }
 }
