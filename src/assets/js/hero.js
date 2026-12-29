@@ -9,7 +9,7 @@
   function reset() {
     cancelAnimationFrame(pending);
     pending = 0;
-    markers.style.removeProperty("transform");
+    markers.style.removeProperty("--angle");
   }
 
   frame.addEventListener("pointermove", event => {
@@ -24,7 +24,7 @@
       const dy = y - (top + height / 2);
       if (Math.hypot(dx, dy) < 12) return;
       // A direct transform turns equivalent angles into the same visual position at ±π.
-      markers.style.transform = `rotate(${Math.atan2(dx, -dy)}rad)`;
+      markers.style.setProperty("--angle", Math.atan2(dx, -dy) + "rad");
     });
   }, { passive: true });
   motion.addEventListener("change", reset);

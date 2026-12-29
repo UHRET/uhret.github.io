@@ -7,6 +7,11 @@
     <div class="desktop-nav">{% include "navigation.njk" %}</div>
     <div class="mast-tools">
       <a class="language" href="{{ alternate or otherLocale.home }}" lang="{{ otherLang }}" hreflang="{{ otherLang }}" aria-label="{{ otherLang | upper }} · {{ otherLocale.name }}{% if not alternate %} · {{ otherLocale.homeLabel }}{% endif %}"{% if alternate %} rel="alternate"{% endif %}>{{ otherLang | upper }}</a>
+      <button type="button" class="snow-toggle" aria-pressed="false" aria-label="{{ locale.snowOn }}" data-on="{{ locale.snowOn }}" data-off="{{ locale.snowOff }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          {% for angle in [0, 60, 120] %}<path transform="rotate({{ angle }} 12 12)" d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3"/>{% endfor %}
+        </svg>
+      </button>
       {% include "theme-picker.njk" %}
     </div>
     <details class="mobile-nav">

@@ -40,3 +40,64 @@
     picker.removeAttribute("inert");
   }, { once: true });
 })();
+
+// Istanbul midnight boundaries, inclusive start and exclusive end.
+(() => {
+  const start = Date.parse("2026-12-30T00:00:00+03:00");
+  const end = Date.parse("2027-01-08T00:00:00+03:00");
+  if (Date.now() >= end) return;
+  const key = "uhret-snow";
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let timer, button, layer, choice, manual;
+  try { choice = localStorage.getItem(key); } catch {}
+
+  function update() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const season = now >= start && now < end;
+    root.toggleAttribute("data-winter", season);
+    if (now < end) timer = setTimeout(update, Math.min((season ? end : start) - now, 2147483647));
+    if (!button) return;
+    const on = season && (manual ?? (!reduced.matches && choice !== "off"));
+    button.setAttribute("aria-pressed", on);
+    button.title = on ? button.dataset.off : button.dataset.on;
+    button.setAttribute("aria-label", button.title);
+    if (on && !layer) {
+      layer = document.createElement("div");
+      layer.className = "snow";
+      layer.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 18; i++) {
+        const flake = document.createElement("i");
+        flake.style.cssText = `left:${(i * 37 + 3) % 100}%;animation-duration:${12 + i % 7}s;animation-delay:-${i * 3.7}s`;
+        layer.append(flake);
+      }
+      document.body.append(layer);
+    }
+    if (layer) {
+      layer.hidden = !on;
+      layer.classList.toggle("paused", document.hidden);
+    }
+  }
+  update();
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector(".snow-toggle");
+    button.onclick = () => {
+      manual = button.getAttribute("aria-pressed") !== "true";
+      choice = manual ? "on" : "off";
+      try { localStorage.setItem(key, choice); } catch {}
+      update();
+    };
+    reduced.onchange = () => { manual = undefined; update(); };
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("pageshow", update);
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) {
+        choice = event.newValue;
+        manual = undefined;
+        update();
+      }
+    });
+    update();
+  }, { once: true });
+})();
