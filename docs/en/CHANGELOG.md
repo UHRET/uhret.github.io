@@ -2,6 +2,13 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.3.0
+
+- The calendar highlights ongoing UHRET work. Added MTKB Bursa, Demirtaşpaşa Workshop and semester break R&D training. Updated Cosmo Hacks and Harvard HSIL.
+- Member cards focus on institutional roles. Profiles retain competition history.
+- Six technology icons now orbit Fenix. Visitors can toggle snow from December 30, 2026 through January 7, 2027.
+- Updated Eleventy to 3.2.0 and corrected lockfile version metadata.
+
 ## 2.2.6
 
 - CYBERPEAK’26 joined the completed event archive. The event page links to 11 student profiles and a 14-photo album. The homepage now counts three completed event participations.

@@ -45,6 +45,12 @@ Projeler için [mevcut medya şemasını](docs/content.md#bir-proje-ekle) kullan
 
 Dizin açıklamaları etkinlik ve galeri için `src/_data/archiveCopy.json`, üyeler için `src/_data/organizationCopy.json` içindedir. Galeri açıklamasını yayıma uygun albüm listesi belirler. Yayımlanmış albüm yoksa her iki dilde boş durum metni kullanılır. Kuruluşun `sameAs` alanına yalnız kimliği doğrulanmış, yayımlanabilir ve `sameAs: true` seçilmiş kurumsal kanallar girer. Normal iletişim bağlantılarında ayrı yayın koşulu geçerlidir. Takım ve etkinlik detaylarında görünür sayfa yolu ve JSON-LD ortak sayfa kayıtlarını kullanır. Üretim ve inceleme derlemelerinde `npm run check` ve `python3 scripts/check.py _review --review` ile doğrula.
 
+### Yörünge ve mevsim ayarları
+
+`src/_includes/hero-orbits.njk` içinde yalnız yayımlanmış projelerde doğrulanan teknolojilerin SVG yollarını kullan. Kaynak ve lisansları `BRAND.md` ve `src/assets/brand/LICENSE-Orbit.txt` içinde güncelle. Harici betik yükleme.
+
+`src/assets/js/theme.js` içindeki `start` ve `end` İstanbul gece yarısını gösterir. Bitiş anı aralığa dahil değildir. Kapatmak için bitişi geçmişte tut. Tarihleri değiştirirsen iki sınırı, klavyeyi, azaltılmış hareketi, 320 pikseli ve depolama engelini sına. Bu ayar açık sayfada kendiliğinden yenilenir. Etkinlik takvimi ise yeni derleme gerektirir.
+
 ### Galeri görselleri
 
 Özgün dosyaları ve izin kanıtını depo dışında tut. Fotoğrafın site gösterimi ve kamusal Git dağıtımı kapsamını, tanınabilir öğrenciler için okul, veli ve kişisel içerik izinleriyle birlikte teyit et. Yayımlanabilir kredi ve gerekliyse kamusal kaynak kaydını sakla. Albümdeki her fotoğraf için küçük resimler ve sınırlı büyük WebP türevi üret.
