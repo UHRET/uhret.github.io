@@ -316,7 +316,7 @@ test("faculty advisors integrate into the directory without student relationship
       filterRoleIds: ["faculty-advisor"], memberships: []
     }]);
     assert.deepEqual(view.profiles, []);
-    assert.deepEqual(view.filterTeams, []);
+    assert.equal(view.filterTeams, undefined);
   }
   write("advisors.json", [{ ...advisor, publication: "pending" }]);
   assert.throws(() => load(), /approved faculty advisor name/);

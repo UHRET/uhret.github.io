@@ -25,14 +25,13 @@
   {% endif %}
 {% endmacro %}
 
-{% macro memberCard(member, lang, labels) %}
+{% macro memberCard(member, lang) %}
   <article class="org-card{% if "faculty-advisor" in member.filterRoleIds %} org-advisor-card{% endif %}">
     {{ picture(member.portrait, lang, false, false) }}
     <div>
       <h3>{{ personName(member) }}</h3>
       {% if member.roles.length %}<p class="org-role">{{ member.roles | join(" · ") }}</p>{% endif %}
       {% if member.summary %}<p>{{ member.summary }}</p>{% endif %}
-      {{ memberships(member.memberships, labels) }}
     </div>
   </article>
 {% endmacro %}

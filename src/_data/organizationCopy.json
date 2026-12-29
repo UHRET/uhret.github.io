@@ -26,7 +26,6 @@
     "search": "Ada göre ara",
     "role": "Görev",
     "allRoles": "Tüm görevler",
-    "allTeams": "Tüm yarışma takımları",
     "noResults": "Aramanıza uygun üye bulunamadı.",
     "syntheticNotice": "Sentetik önizleme. Üye adları, portreler ve görevler test verisidir.",
     "eventParticipants": "Katılımcılar",
@@ -56,7 +55,6 @@
     "facultyAdvisors": "Danışmanlar",
     "facultyAdvisor": "Danışman Öğretmen",
     "facultyAdvisorGuidance": "Topluluğun faaliyetlerine eğitimsel ve kurumsal rehberlik sağlar, okul ile topluluk arasındaki koordinasyonu destekler.",
-    "competitionTeam": "Yarışma takımı",
     "mentorGuidance": "Mentörler deneyimlerini paylaşır ve teknik, akademik veya mesleki konularda rehberlik eder."
   },
   "en": {
@@ -86,7 +84,6 @@
     "search": "Search by name",
     "role": "Role",
     "allRoles": "All roles",
-    "allTeams": "All competition teams",
     "noResults": "No members match your search.",
     "syntheticNotice": "Synthetic preview. Member names, portraits and roles are test data.",
     "eventParticipants": "Participants",
@@ -116,7 +113,6 @@
     "facultyAdvisors": "Faculty Advisors",
     "facultyAdvisor": "Faculty Advisor",
     "facultyAdvisorGuidance": "Provides educational and institutional guidance and supports coordination between the school and the community.",
-    "competitionTeam": "Competition team",
     "mentorGuidance": "Mentors share their experience and provide technical, academic or professional guidance."
   }
 }
