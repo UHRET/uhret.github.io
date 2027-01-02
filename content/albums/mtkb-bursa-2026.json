@@ -1,0 +1,651 @@
+{
+  "id": "mtkb-bursa-2026",
+  "slug": "mtkb-bursa-2026",
+  "title": {
+    "tr": "MTKB Bursa Bölge Buluşması",
+    "en": "MTKB Bursa Regional Meeting"
+  },
+  "startOn": "2026-12-30",
+  "categoryIds": [
+    "meetings"
+  ],
+  "eventId": "mtkb-bursa-2026",
+  "publication": "approved",
+  "coverId": "photo-01",
+  "description": {
+    "tr": "UHRET, Bursa Uludağ Üniversitesindeki ilk MTKB bölge buluşmasına konuk olarak katıldı. Sekiz üyemize iki misafir öğrenci ve danışman öğretmenimiz Nesibe ÇAY eşlik etti.",
+    "en": "UHRET attended the first MTKB regional meeting at Bursa Uludağ University as a guest community. Two guest students and our faculty advisor Nesibe ÇAY joined eight UHRET members."
+  },
+  "photos": [
+    {
+      "id": "photo-01",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "MTKB Bursa Bölge Buluşması’nda UHRET katılımcı grubu.",
+        "en": "UHRET’s delegation at the MTKB Bursa Regional Meeting."
+      },
+      "alt": {
+        "tr": "UHRET öğrencileri Bursa buluşmasının mavi panosu önünde kollarını kavuşturmuş.",
+        "en": "UHRET students stand with arms folded in front of the blue Bursa meeting backdrop."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/01-uhret-grubu.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/01-uhret-grubu-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/01-uhret-grubu-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-02",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Buluşmanın düzenlendiği Prof. Dr. M. Mete Cengiz Kültür Merkezi.",
+        "en": "Prof. Dr. M. Mete Cengiz Cultural Center, the meeting venue."
+      },
+      "alt": {
+        "tr": "Sabah ışığında kültür merkezinin tuğla cephesi ve giriş yolu.",
+        "en": "The cultural centre’s brick facade and entrance path in morning light."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/02-kultur-merkezi.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/02-kultur-merkezi-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/02-kultur-merkezi-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-03",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinlik girişinden bir kare.",
+        "en": "A scene from the event entrance."
+      },
+      "alt": {
+        "tr": "Katılımcılar fuayede mavi ışıklı geçidin önünde sırada.",
+        "en": "Participants queue at a blue-lit entrance in the foyer."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/03-giris.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/03-giris-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/03-giris-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-04",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "MTKB Bursa Bölge Buluşması’nda kürsü konuşması.",
+        "en": "A podium address at the MTKB Bursa Regional Meeting."
+      },
+      "alt": {
+        "tr": "Konuşmacının arkasındaki ekranda buluşmanın adı ve 30 Aralık 2026 tarihi görülüyor.",
+        "en": "The screen behind the speaker shows the event name and the date, 30 December 2026."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/04-kursu.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/04-kursu-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/04-kursu-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-05",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinlik kapsamında plaket takdimi.",
+        "en": "A plaque presentation during the event."
+      },
+      "alt": {
+        "tr": "İki kişi sahnede bir plaketi birlikte tutarken ön sıradan fotoğrafları çekiliyor.",
+        "en": "Two people hold a plaque together as photographers take pictures from the front row."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/05-plaket.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/05-plaket-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/05-plaket-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-06",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Buluşmanın konferans salonu.",
+        "en": "The meeting auditorium."
+      },
+      "alt": {
+        "tr": "Arka sıralardan bakıldığında dinleyiciler, iki yandaki bayraklar ve sahnedeki dört kişi görülüyor.",
+        "en": "A view from the back shows the audience, flags along both walls and four people on stage."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/06-salon.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/06-salon-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/06-salon-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-07",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Millî Teknoloji Hamlesi’nin Geleceği: Gençler paneli.",
+        "en": "The Future of the National Technology Initiative: Youth panel."
+      },
+      "alt": {
+        "tr": "Birinci panelde dört konuşmacı, panel başlığının altında beyaz koltuklarda oturuyor.",
+        "en": "Four speakers sit in white chairs below the title of the first panel."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/07-birinci-panel.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/07-birinci-panel-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/07-birinci-panel-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-08",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Konferans salonunda katılımcılarla çekilen grup özçekimi.",
+        "en": "A group selfie with other participants in the auditorium."
+      },
+      "alt": {
+        "tr": "Konferans salonunda öğrenciler ve diğer katılımcılarla çekilmiş özçekim; arkada koltuklar görülüyor.",
+        "en": "A selfie with students and other attendees in the auditorium, with rows of seats behind them."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/18-salon-ozcekimi.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/18-salon-ozcekimi-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/18-salon-ozcekimi-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-09",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Prof. Dr. Ahmet ATAÇ ve Prof. Dr. Faruk SOYDUGAN ile sahnede grup fotoğrafı.",
+        "en": "A group photo on stage with Prof. Dr. Ahmet ATAÇ and Prof. Dr. Faruk SOYDUGAN."
+      },
+      "alt": {
+        "tr": "Prof. Dr. Ahmet ATAÇ, Prof. Dr. Faruk SOYDUGAN ve diğer katılımcılar birinci panelin ekranı önünde yan yana poz veriyor.",
+        "en": "Prof. Dr. Ahmet ATAÇ, Prof. Dr. Faruk SOYDUGAN and other attendees pose in a row in front of the first panel’s screen."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/08-sahne-grubu.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/08-sahne-grubu-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/08-sahne-grubu-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-10",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "TÜBİTAK Başkanı Prof. Dr. Orhan AYDIN ile grup fotoğrafı.",
+        "en": "A group photo with TÜBİTAK President Prof. Dr. Orhan AYDIN."
+      },
+      "alt": {
+        "tr": "TÜBİTAK Başkanı Prof. Dr. Orhan AYDIN ve diğer katılımcılar sahne kenarında, salon koltuklarının önünde poz veriyor.",
+        "en": "TÜBİTAK President Prof. Dr. Orhan AYDIN and other attendees pose at the edge of the stage with the auditorium seats behind them."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/09-salonda-grup.webp",
+        "width": 1920,
+        "height": 1280
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/09-salonda-grup-240.webp",
+          "width": 240,
+          "height": 160
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/09-salonda-grup-640.webp",
+          "width": 640,
+          "height": 427
+        }
+      ]
+    },
+    {
+      "id": "photo-11",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "UHRET ve Bilecik Şeyh Edebali Üniversitesi Endüstri 4.0 ve Siber Güvenlik Kulübü üyeleri MTKB Bursa Bölge Buluşması’nda bir araya geldi.",
+        "en": "UHRET and members of Bilecik Şeyh Edebali University’s Industry 4.0 and Cybersecurity Club at the MTKB Bursa Regional Meeting."
+      },
+      "alt": {
+        "tr": "UHRET ve BŞEÜ Endüstri 4.0 ve Siber Güvenlik Kulübü üyeleri mavi MTKB panosu önünde yan yana poz veriyor.",
+        "en": "UHRET and BŞEÜ Industry 4.0 and Cybersecurity Club members pose together in front of the blue MTKB backdrop."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/19-bseu-ortak-grup.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/19-bseu-ortak-grup-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/19-bseu-ortak-grup-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-12",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "MTKB etkinlik panosu önünde çekilen grup özçekimi.",
+        "en": "A group selfie in front of the MTKB event backdrop."
+      },
+      "alt": {
+        "tr": "Ön planda özçekim yapan bir katılımcı, arka planda mavi MTKB panosu önünde poz veren öğrenciler.",
+        "en": "An attendee takes a selfie in the foreground while students pose in front of the blue MTKB backdrop."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/20-etkinlik-panosu-ozcekimi.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/20-etkinlik-panosu-ozcekimi-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/20-etkinlik-panosu-ozcekimi-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-13",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Buluşmanın fuaye alanı.",
+        "en": "The meeting foyer."
+      },
+      "alt": {
+        "tr": "Fuayede katılımcılar ikram masasının yanında tabaklarıyla yürüyor.",
+        "en": "Participants carry plates past a refreshment table in the foyer."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/10-fuaye.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/10-fuaye-240.webp",
+          "width": 240,
+          "height": 427
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/10-fuaye-360.webp",
+          "width": 360,
+          "height": 640
+        }
+      ]
+    },
+    {
+      "id": "photo-14",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinlik girişindeki Togg sergisi.",
+        "en": "The Togg display at the event entrance."
+      },
+      "alt": {
+        "tr": "Öğrenciler etkinlik girişinde mavi Togg’un iki yanında poz veriyor.",
+        "en": "Students pose on either side of a blue Togg at the event entrance."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/11-togg-grubu.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/11-togg-grubu-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/11-togg-grubu-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-15",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Etkinlik girişinde sergilenen Togg T10F ile grup fotoğrafı.",
+        "en": "A group photo with the Togg T10F displayed at the event entrance."
+      },
+      "alt": {
+        "tr": "Katılımcılar mavi Togg T10F aracının iki yanında, kültür merkezi girişinin önünde poz veriyor.",
+        "en": "Attendees pose on either side of a blue Togg T10F outside the cultural centre entrance."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/21-togg-grup-alternatif.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/21-togg-grup-alternatif-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/21-togg-grup-alternatif-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-16",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Togg’un araç içi teknolojilerinin incelenmesi.",
+        "en": "Exploring the Togg’s interior technology."
+      },
+      "alt": {
+        "tr": "Togg’un arka koltuğundan iki katılımcı, cam tavan ve direksiyon görülüyor.",
+        "en": "A back-seat view shows two participants, the glass roof and the steering wheel of the Togg."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/12-togg-deneyimi.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/12-togg-deneyimi-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/12-togg-deneyimi-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-17",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Togg’un kaput altındaki bileşenleri.",
+        "en": "Components under the Togg’s bonnet."
+      },
+      "alt": {
+        "tr": "Mavi Togg’un açık kaputunun altındaki parçalar ve öndeki amblem.",
+        "en": "Components under the open bonnet of the blue Togg, with the emblem in front."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/13-kaput-alti.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/13-kaput-alti-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/13-kaput-alti-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-18",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Togg’un dijital gösterge ve bilgi-eğlence ekranları.",
+        "en": "The Togg’s digital instrument and infotainment displays."
+      },
+      "alt": {
+        "tr": "Direksiyonun ardından Togg’un geniş dijital gösterge ve uygulama ekranları görülüyor.",
+        "en": "The Togg’s wide instrument and app displays as seen from behind the wheel."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/14-dijital-ekranlar.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/14-dijital-ekranlar-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/14-dijital-ekranlar-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-19",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "TÜBİTAK oturumundan bir kare.",
+        "en": "A scene from the TÜBİTAK session."
+      },
+      "alt": {
+        "tr": "İkinci panelin TÜBİTAK Oturumu başlığı altında katılımcılar koltukların önünde ayakta.",
+        "en": "Participants stand in front of the chairs under the TÜBİTAK session title for the second panel."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/15-ikinci-panel.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/15-ikinci-panel-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/15-ikinci-panel-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-20",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "Fikirden Girişime paneli.",
+        "en": "The From Idea to Venture panel."
+      },
+      "alt": {
+        "tr": "Dört kişi, üçüncü panelin “Fikirden Girişime” yazılı ekranı önünde oturuyor.",
+        "en": "Four people sit beneath the third panel’s title, “From Idea to Venture”."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/16-ucuncu-panel.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/16-ucuncu-panel-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/16-ucuncu-panel-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "photo-21",
+      "publication": "approved",
+      "credit": "UHRET",
+      "caption": {
+        "tr": "MTKB Bursa Bölge Buluşması kapanışındaki toplu fotoğraf.",
+        "en": "The group photo at the close of the MTKB Bursa Regional Meeting."
+      },
+      "alt": {
+        "tr": "Katılımcılar mavi etkinlik ekranının önünde birkaç sıra hâlinde toplu fotoğraf için poz veriyor.",
+        "en": "Participants pose in several rows for a group photo in front of the blue event screen."
+      },
+      "display": {
+        "src": "/assets/gallery/mtkb-bursa-2026/17-toplu-kapanis.webp",
+        "width": 1920,
+        "height": 1440
+      },
+      "thumbnails": [
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/17-toplu-kapanis-240.webp",
+          "width": 240,
+          "height": 180
+        },
+        {
+          "src": "/assets/gallery/mtkb-bursa-2026/17-toplu-kapanis-640.webp",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    }
+  ]
+}

@@ -181,6 +181,12 @@ function loadOrganization(content, teams, projects, events, fixturePath, private
   const roles = loadRoles(content);
   const departments = loadDepartments(content);
   const advisors = loadAdvisors(content);
+  for (const event of events.values()) {
+    referenceIds(event.advisorIds ?? [], id => advisors.some(person => person.id === id), "event advisors");
+    referenceIds(event.guests ?? [], isText, "event guests");
+    requireField(!(event.guests?.length || event.advisorIds?.length) ||
+      (event.publication === "approved" && event.participation === "participated"), "verified guest and advisor attendance");
+  }
   const appointedRoles = new Set([...boardRoleIds, ...departments.flatMap(item => Object.keys(item.coordinators))]);
   const publicTeams = Object.fromEntries(Object.entries(teams).map(([id, team]) =>
     [id, { ...team, id, memberships: [], projectIds: [], eventIds: [] }]));

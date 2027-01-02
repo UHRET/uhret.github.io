@@ -7,11 +7,13 @@
     "en": "National Technology Clubs Union (MTKB) - Bursa Regional Meeting"
   },
   "kind": "meeting",
-  "status": "scheduled",
+  "status": "completed",
   "statusOn": "2026-12-30",
   "publication": "approved",
-  "participation": "confirmed",
-  "roles": [],
+  "participation": "participated",
+  "roles": [
+    "participant"
+  ],
   "startOn": "2026-12-30",
   "startTime": "09:30",
   "endTime": "17:30",
@@ -32,8 +34,8 @@
     }
   ],
   "summary": {
-    "tr": "UHRET’in Bursa Uludağ Üniversitesinde düzenlenecek ilk MTKB bölge buluşmasına katılımı kesinleşti. Programda mühendislik, TÜBİTAK destekleri ve teknoloji girişimciliği ele alınacak.",
-    "en": "UHRET has confirmed its participation in the first MTKB regional meeting at Bursa Uludağ University. Sessions will cover engineering, TÜBİTAK funding and technology entrepreneurship."
+    "tr": "UHRET, Bursa Uludağ Üniversitesindeki ilk MTKB bölge buluşmasına konuk olarak katıldı. Sekiz üyemize iki misafir öğrenci ve danışman öğretmenimiz Nesibe ÇAY eşlik etti.",
+    "en": "UHRET attended the first MTKB regional meeting at Bursa Uludağ University as a guest community. Two guest students and our faculty advisor Nesibe ÇAY joined eight UHRET members."
   },
   "program": [
     {
@@ -60,5 +62,21 @@
       "tr": "16.30 - 17.30 Bilgi yarışması ve kapanış",
       "en": "16:30 - 17:30 Quiz and closing session"
     }
-  ]
+  ],
+  "advisorIds": [
+    "nesibe-cay"
+  ],
+  "guests": [
+    "Berat AKIN",
+    "Melih ÇELİM"
+  ],
+  "verificationSource": "https://tubitak.gov.tr/tr/haber/milli-teknoloji-kulupler-birliginin-ilk-bolgesel-bulusmasi-bursada-yapildi",
+  "hostReport": "https://www.uludag.edu.tr/mill-teknoloji-kulupler-birligi-buu-de-bulustu-101972",
+  "cover": {
+    "albumId": "mtkb-bursa-2026"
+  },
+  "description": {
+    "tr": "BUÜ Rektörü Prof. Dr. Ferudun Yılmaz ve TÜBİTAK Başkanı Prof. Dr. Orhan Aydın açılışta konuştu. TÜBİTAK Bilim ve Toplum Başkanı Ömer Kökçam, teknoloji ekosisteminde bilim ve toplumun yerini anlattı. Gençlerin teknoloji geliştirmedeki rolünü ve bir fikrin girişime dönüşmesini konu alan panelleri, TÜBİTAK oturumunda ise proje başvuruları ve araştırma desteklerini takip ettik. Kültür merkezinin önünde bir Togg aracının dijital ekranlarını ve kaput altındaki bileşenlerini inceledik.",
+    "en": "Bursa Uludağ University Rector Prof. Dr. Ferudun Yılmaz and TÜBİTAK President Prof. Dr. Orhan Aydın spoke at the opening. Ömer Kökçam, head of Science and Society at TÜBİTAK, discussed the role of science and society in the technology ecosystem. We followed panels on young people’s role in developing technology and turning an idea into a business. The TÜBİTAK session covered project applications and research funding. Outside the cultural centre, we explored the digital displays and under-bonnet components of a Togg vehicle."
+  }
 }

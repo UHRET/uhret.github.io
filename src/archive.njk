@@ -61,7 +61,7 @@ permalink: "{{ archivePage.url }}"
           <h2><a href="{{ album.url }}"><span class="archive-cover">{{ thumbnail(album.cover, archivePage.lang, true, loop.first and archivePage.kind == "gallery") }}</span>{{ album.name }}</a></h2>
           <p>{{ dates(album, archivePage.lang) }} · {{ count(album.photos.length, labels) }}</p>
           <p class="archive-related">
-            {% for category in album.categories %}<a href="{{ category.url }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+            {% for category in album.categories %}<a class="category-tag" href="{{ category.url }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
           </p>
           {% if album.event %}<p><a href="{{ album.event.url }}">{{ album.event.name }}</a></p>{% endif %}
         </article>

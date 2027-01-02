@@ -1,6 +1,8 @@
 name: Publish approved website
 
 on:
+  schedule:
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       release_sha:
@@ -15,8 +17,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  refresh:
+    if: github.event_name == 'schedule' && github.repository == 'UHRET/uhret.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.calendar.outputs.changed }}
+      reference: ${{ steps.calendar.outputs.reference }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - id: calendar
+        name: Refresh only the current stable release when calendar state changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          stable=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+          if [ "$stable" != "$GITHUB_SHA" ]; then exit 0; fi
+          export UHRET_REFERENCE_AT=$(date -u +%FT%TZ)
+          echo "reference=$UHRET_REFERENCE_AT" >> "$GITHUB_OUTPUT"
+          current=$(curl --fail --silent --show-error --max-time 30 https://oztimurlarmtaluhret.tech/calendar.sha256)
+          [[ "$current" =~ ^[0-9a-f]{64}$ ]]
+          next=$(node scripts/calendar.cjs)
+          if [ "$current" != "$next" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
   build:
-    if: github.repository == 'UHRET/uhret.github.io' && github.ref == 'refs/heads/main'
+    needs: refresh
+    if: always() && !cancelled() && (github.event_name == 'workflow_dispatch' || needs.refresh.outputs.changed == 'true') && github.repository == 'UHRET/uhret.github.io' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -29,8 +64,10 @@ jobs:
           persist-credentials: false
       - name: Verify approved commit
         env:
-          RELEASE_SHA: ${{ inputs.release_sha }}
+          RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
+          REFERENCE: ${{ needs.refresh.outputs.reference }}
         run: |
+          echo "UHRET_REFERENCE_AT=${REFERENCE:-$(date -u +%FT%TZ)}" >> "$GITHUB_ENV"
           test "$RELEASE_SHA" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -58,6 +95,7 @@ jobs:
 
   deploy:
     needs: build
+    if: always() && !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

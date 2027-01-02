@@ -30,7 +30,25 @@ function validateOrganizationImage(file, image) {
 }
 
 function configure(config, options = {}) {
-  const catalog = () => loadCatalog("content", readSite().locales, options);
+  const referenceAt = process.env.UHRET_REFERENCE_AT ?? new Date().toISOString().slice(0, 19) + "Z";
+  const catalog = () => loadCatalog("content", readSite().locales, { ...options, referenceAt });
+  config.on("eleventy.after", ({ results }) => {
+    const home = results.find(page => page.url === "/");
+    if (!home?.outputPath) return;
+    const output = require("node:path").dirname(home.outputPath);
+    const { writeFileSync } = require("node:fs");
+    const { calendar, lifecycle } = require("./scripts/calendar.cjs");
+    const { calendarPath } = require("./scripts/archive-pages.cjs");
+    const site = readSite();
+    const { events } = catalog();
+    writeFileSync(resolve(output, "calendar.sha256"), lifecycle(events) + "\n");
+    for (const event of Object.values(events)) {
+      for (const [lang, locale] of Object.entries(site.locales)) {
+        const path = calendarPath(event, locale);
+        if (path) writeFileSync(resolve(output, path.slice(1)), calendar(event, site, lang));
+      }
+    }
+  });
   config.setNunjucksEnvironmentOptions({ autoescape: true });
   config.addGlobalData("catalog", () => {
     const data = catalog();

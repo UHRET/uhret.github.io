@@ -2,6 +2,10 @@
 
 [Türkçe](../../CHANGELOG.md)
 
+## 2.4.0
+
+- Added the MTKB Bursa meeting, 21 photographs and a faculty advisor profile. Event dates update independently of attendance confirmation. Calendar downloads, gallery categories and latest album highlights are available in both languages.
+
 ## 2.3.0
 
 - The calendar highlights ongoing UHRET work. Added MTKB Bursa, Demirtaşpaşa Workshop and semester break R&D training. Updated Cosmo Hacks and Harvard HSIL.

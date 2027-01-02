@@ -126,6 +126,7 @@ def expected_archive(routes, events, archive_fixture, review):
     display = set()
     scripts = {}
     cover_displays = {}
+    social_photos = {}
     pending = []
 
     def add(section, suffix, script=None):
@@ -156,7 +157,10 @@ def expected_archive(routes, events, archive_fixture, review):
             if not event.get("cover", {}).get("albumId"):
                 display.add(url)
             for locale in LOCALES.values():
-                cover_displays[locale["events"] + event["slug"] + "/"] = url
+                route = locale["events"] + event["slug"] + "/"
+                cover_displays[route] = url
+                if event["cover"].get("albumId"):
+                    social_photos[route] = cover
     for album in albums:
         add("gallery", lambda lang: album["slug"] + "/", PHOTO_VIEWER)
         for photo in album["photos"]:
@@ -174,7 +178,7 @@ def expected_archive(routes, events, archive_fixture, review):
                    if album["publication"] != "approved" for locale in LOCALES.values())
     if not archive_fixture:
         pending.extend(("/assets/fixture-gallery/", "/assets/fixture-events/"))
-    return assets, display, scripts, pending, cover_displays
+    return assets, display, scripts, pending, cover_displays, social_photos
 
 
 def expected_content(include_fixture, review, synthetic, private_roster, archive_fixture=None):
@@ -223,6 +227,7 @@ def expected_content(include_fixture, review, synthetic, private_roster, archive
         roster = json.loads(private_roster.read_text(encoding="utf-8"))
         members += [dict(slug=f"{event}-{item['id']}", profile=True)
                     for event, items in roster.items() for item in items]
+    members += [dict(slug=item["id"], profile=True) for item in json.loads(Path("content/advisors.json").read_text())]
     organization_assets = set()
     for section, items, image_key in (
         ("teams", [(key, value, True) for key, value in teams.items()], "logo"),
@@ -301,7 +306,7 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
     html = [file for file in files if file.suffix == ".html"]
     routes, listings, project_assets, group_keys, organization_assets, member_filters, gallery = expected_content(
         include_fixture, review, synthetic, private_roster, archive_fixture)
-    gallery_assets, display_images, archive_scripts, gallery_pending, cover_displays = gallery
+    gallery_assets, display_images, archive_scripts, gallery_pending, cover_displays, social_photos = gallery
     public_events = {item["slug"]: item for item in archive_records("events", archive_fixture)}
     locations = json.loads(Path("content/locations.json").read_text())
     def route(file):
@@ -401,6 +406,13 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
         pending_markers.extend(f"{locale['events']}{event['slug']}/" for event in archive_records("events", archive_fixture)
                                if event["publication"] != "approved" for locale in LOCALES.values())
     approved_assets = project_assets | organization_assets | gallery_assets | PUBLIC_ASSETS
+    approved_assets.add("calendar.sha256")
+    for route in routes:
+        if any(route.startswith(loc["events"]) and route != loc["events"] for loc in LOCALES.values()):
+            calendar = route.lstrip("/") + "event.ics"
+            if (root / calendar).is_file():
+                expect((root / calendar).read_bytes().startswith(b"BEGIN:VCALENDAR\r\n"), route, "invalid calendar")
+                approved_assets.add(calendar)
     expect(all((root / asset).is_file() for asset in approved_assets), root, "missing public asset")
     for file in files:
         relative = file.relative_to(root).as_posix()
@@ -496,6 +508,11 @@ def check_site(root, include_fixture, review, synthetic=False, private_roster=No
                     "og:image:width": str(social["width"]), "og:image:height": str(social["height"]),
                     "og:image:alt": LOCALES[lang]["sharingImageAlt"],
                 })
+            if photo := social_photos.get(path):
+                image = photo["display"]
+                expected_og.update({"og:image": ORIGIN + image["src"], "og:image:type": "image/webp",
+                                    "og:image:width": str(image["width"]), "og:image:height": str(image["height"]),
+                                    "og:image:alt": photo["alt"][lang]})
             if alternate:
                 expected_og["og:locale:alternate"] = LOCALES[other]["socialLocale"]
             expect(Counter(og) == Counter(expected_og.items()) and cards == ["summary_large_image" if social else "summary"],

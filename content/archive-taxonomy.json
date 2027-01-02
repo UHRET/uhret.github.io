@@ -124,16 +124,38 @@
     "conferences": {
       "slug": "conferences",
       "label": {
-        "tr": "Konferanslar",
-        "en": "Conferences"
+        "tr": "Konferans",
+        "en": "Conference"
       },
       "description": {
-        "tr": "UHRET’in katıldığı konferanslardan fotoğraf albümleri.",
-        "en": "Photo albums from conferences attended by UHRET."
+        "tr": "UHRET etkinlik arşivi · Konferans albümleri",
+        "en": "Conference albums from the UHRET event archive"
+      }
+    },
+    "festivals": {
+      "slug": "festivals",
+      "label": {
+        "tr": "Festival",
+        "en": "Festival"
+      },
+      "description": {
+        "tr": "UHRET etkinlik arşivi · Festival albümleri",
+        "en": "Festival albums from the UHRET event archive"
+      }
+    },
+    "meetings": {
+      "slug": "meetings",
+      "label": {
+        "tr": "Buluşma",
+        "en": "Meeting"
+      },
+      "description": {
+        "tr": "UHRET etkinlik arşivi · Buluşma albümleri",
+        "en": "Meeting albums from the UHRET event archive"
       }
     }
   },
-  "referenceAt": "2026-12-29T22:13:50Z",
+  "referenceAt": "2027-01-02T01:45:20Z",
   "participation": {
     "under-consideration": {
       "tr": "Değerlendiriliyor",

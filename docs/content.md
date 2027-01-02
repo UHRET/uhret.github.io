@@ -104,7 +104,7 @@ Dizinde yalnız `ongoing` ve `participating` birlikteyse kayıt üst bölümde b
 
 Etkinlik durumu filtresi, sonuç bulunmasa bile merkezi taksonomideki beş seçeneği sunar. İptal edilen etkinlik arşivde kalır, yaklaşan etkinlik tanıtımından çıkar ve kayıt bağlantısı kapanır. UHRET katılım durumu ayrı tutulur. İptal kaydı tek başına katılımı veya katılmama kararını doğrulamaz ve daha önce belgelenen ilişkileri silmez.
 
-Arşiv gruplarını yenilemek için `content/archive-taxonomy.json` içindeki UTC `referenceAt` değerini onaylanan yeni derleme tarihine ilerlet, değişikliği incelet ve korumalı yayın akışını kullan. `npm run build`, `npm run check`, `npm run build:review` ve `python3 scripts/check.py _review --review` ile doğrula.
+Derleme güncel saati kullanır. Yeniden üretmek için `UHRET_REFERENCE_AT=2027-01-02T01:45:20Z npm run build` çalıştır. Taksonomideki sabit an katalog testleri içindir. Pages her saat yalnız son kararlı sürüm main ile aynıysa takvim özetini karşılaştırır. Değişiklik varsa aynı SHA yeniden yayımlanır. Süresi dolan katılım uyarılarını doğrula. Günleri belirsiz etkinlikler için takvim dosyası üretilmez.
 
 Bir albüm için `content/albums/<id>.json` oluştur. Örneğin `atolye-2027.json` içinde `id: "atolye-2027"`, sayfa için `slug: "elektronik-atolyesi"`, `title: {tr, en}`, `startOn`, `categoryIds: ["workshops", "community"]`, `photos`, `coverId` ve `publication` kullan. İsteğe bağlı `endOn`, `summary` ve `description` ekleyebilirsin. Bağımsız albümde `eventId` yoktur. Bir etkinliğe birden çok albüm bağlamak için her albüme aynı `eventId` yaz. Yalnız belgeli bağı olan takımları `teamIds`, projeleri `projectIds` ile ekle. Ters bağlantıları site üretir.
 
@@ -219,13 +219,13 @@ Konferans gibi doğrudan katılımda kanonik öğrenci kaydındaki `eventIds` al
 
 `participating` doğrulanan süregelen katılımı ifade eder. Ana sayfa sabit `referenceAt` anına göre önce katılımı süren devam eden etkinlikleri, sonra tarih sırasıyla yaklaşan etkinlikleri seçer. İptaller ve katılınmayacak etkinlikler seçilmez. Yalnız tamamlanan `participated` etkinlikleri sayaçta yer alır.
 
-`content/advisors.json` içinde yetkilendirilmiş danışman için `id`, `name`, `publication: "approved"` kullan. Danışmanlar öğrenci sayısını, takım ilişkilerini ve profil rotalarını değiştirmez.
+`content/advisors.json` içinde yetkilendirilmiş danışman için `id`, `name`, `publication: "approved"` kullan. Danışman profili ekip dizininde kendi kimliğini kullanır. Doğrulanmış katılım için etkinliğe `advisorIds` ve misafir öğrenci adları için `guests` ekle. İkisi de öğrenci sayısı ve takım ilişkilerinin dışında kalır.
 
 For direct attendance, add the approved event ID to the canonical member's `eventIds`. Each event-level `internalTeams` roster has a unique `id`, bilingual `name`, canonical `memberIds` and one `captainId` from that list. Member event relationships are derived from the rosters, with duplicate participant IDs rejected. Internal rosters preserve the canonical competition-team count and institutional roles. Official registrations, projects and contributions require separate verification. When promoting an internal roster, add the approved canonical registration and direct `eventIds` relationship, then remove the migrated members from the internal roster.
 
 `participating` records verified ongoing attendance. At the fixed `referenceAt`, the homepage first selects ongoing events with active participation, then upcoming events in chronological order. Cancelled and non-attended events are excluded. Only completed `participated` events contribute to the counter.
 
-Record approved faculty advisors in `content/advisors.json` with `id`, `name` and `publication: "approved"`. They do not affect student counts, team relationships or profile routes.
+Record approved faculty advisors in `content/advisors.json` with `id`, `name` and `publication: "approved"`. Advisor profiles use their IDs in the directory. Record verified attendance with event `advisorIds` and guest student names in `guests`. Neither contributes to student counts or teams.
 
 ### Profil adresi / Profile URL
 
@@ -261,7 +261,7 @@ The directory features each approved `ongoing` event with `participating` status
 
 The event status filter offers all five centralized taxonomy options even when there are no matches. A cancelled event stays in the archive, leaves upcoming promotion and loses its active registration link. UHRET participation is tracked independently. A cancellation alone establishes neither attendance nor a decision to skip the event, and documented relationships remain intact.
 
-To refresh the archive groups, advance the UTC `referenceAt` in `content/archive-taxonomy.json`, have the change reviewed and follow the protected publication workflow. Verify with `npm run build`, `npm run check`, `npm run build:review` and `python3 scripts/check.py _review --review`.
+Builds use the current time. Reproduce with `UHRET_REFERENCE_AT=2027-01-02T01:45:20Z npm run build`. The taxonomy instant anchors catalog tests. Pages compares calendar state hourly only when main matches the latest stable release and redeploys that SHA on change. Verify expired attendance warnings manually. Events without firm dates have no calendar file.
 
 Create an album at `content/albums/<id>.json`. For example use `id: "atolye-2027"`, `slug: "elektronik-atolyesi"`, `title: {tr, en}`, `startOn`, `categoryIds: ["workshops", "community"]`, `photos`, `coverId` and `publication`. You can add `endOn`, `summary` or `description`. Omit `eventId` for an independent album. To link several albums to one event, give each album the same `eventId`. Use `teamIds` and `projectIds` for documented associations. The build derives the reverse links.
 

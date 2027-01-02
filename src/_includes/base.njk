@@ -2,7 +2,7 @@
 {% set locale = site.locales[lang] %}
 {% set otherLang = "en" if lang == "tr" else "tr" %}
 {% set otherLocale = site.locales[otherLang] %}
-{% set pageTitle = (archivePage.seoTitle or title) + " | " + site.name + (" · " + locale.projectsLabel if entry else (" · " + organizationCopy[lang][directorySection] if destination.kind == "profile" or destination.kind == "team" else "")) %}
+{% set pageTitle = (archivePage.seoTitle or title) + " | " + site.name + (" · " + locale.projectsLabel if entry else (" · " + (organizationCopy[lang].facultyAdvisor if destination.advisor else organizationCopy[lang][directorySection]) if destination.kind == "profile" or destination.kind == "team" else "")) %}
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">

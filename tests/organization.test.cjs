@@ -27,6 +27,8 @@ function setup(t) {
   const { internalTeams, ...cosmo } = require("../content/events/cosmo-hacks-2026.json");
   writeFileSync(join(root, "events", cosmo.id + ".json"), JSON.stringify(cosmo));
   writeFileSync(join(root, "advisors.json"), "[]");
+  const { advisorIds, ...meeting } = require("../content/events/mtkb-bursa-2026.json");
+  writeFileSync(join(root, "events", meeting.id + ".json"), JSON.stringify(meeting));
   return {
     write: (file, value) => writeFileSync(join(root, file), JSON.stringify(value)),
     load: options => loadCatalog(root, locales, options)
@@ -35,7 +37,7 @@ function setup(t) {
 
 test("the existing portfolio derives team, project and event relationships without member records", () => {
   const { organization, counts, details } = loadCatalog("content", locales);
-  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 3 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 4 });
   assert.equal(details.length, 10);
   assert.deepEqual(Object.keys(organization.teams),
     ["7page", "asteronix", "calys-check-engine-club", "qk-norm", "solar-pulse"]);
@@ -311,10 +313,13 @@ test("faculty advisors integrate into the directory without student relationship
   assert.equal(catalogue.counts.activeMembers, 0);
   assert.deepEqual(Object.keys(catalogue.organization.appointments), []);
   for (const [lang, view] of organizationPages(catalogue, locales, copy)) {
-    assert.deepEqual(view.advisors.members, [{
-      name: advisor.name, roles: [copy[lang].facultyAdvisor],
-      filterRoleIds: ["faculty-advisor"], memberships: []
-    }]);
+    const [card] = view.advisors.members;
+    assert.equal(card.name, advisor.name);
+    assert.equal(card.url, locales[lang].members + advisor.id + "/");
+    assert.deepEqual(card.events, []);
+    assert.deepEqual(card.roles, [copy[lang].facultyAdvisor]);
+    assert.deepEqual(card.filterRoleIds, ["faculty-advisor"]);
+    assert.deepEqual(card.memberships, []);
     assert.deepEqual(view.profiles, []);
     assert.equal(view.filterTeams, undefined);
   }

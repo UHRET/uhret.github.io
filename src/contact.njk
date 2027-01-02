@@ -23,11 +23,11 @@ eleventyComputed:
 <div class="wrap simple">
   <div class="page-intro">
     <h1>{{ title }}</h1>
-    {% if site.school %}<p lang="tr">{{ site.school }}</p>{% endif %}
+    {% if communityChannels.length %}<a class="primary" href="{{ communityChannels[0].url }}">{{ "E-posta gönder" if language == "tr" else "Send an email" }}</a>{% endif %}
     <p>{{ copy.summary }}</p>
   </div>
   <div class="editorial-grid">
-    <div class="editorial-sections">
+    <div class="editorial-sections contact-methods">
       {% if communityChannels.length %}
       <section class="prose" aria-labelledby="community-contact-title">
         <h2 id="community-contact-title">{{ communityChannels[0].label[language] }}</h2>

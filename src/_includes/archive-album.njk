@@ -21,9 +21,14 @@
   <ul class="archive-photos" role="list">
   {% for photo in album.photos %}
     <li>
+      {% set compact = album.photos.length > 12 %}
+      {% set preview = photo.thumbnails | last %}
       <figure>
-        <a id="photo-{{ photo.id }}" href="{{ photo.display.src }}" data-archive-photo data-width="{{ photo.display.width }}" data-height="{{ photo.display.height }}">
-          {{ thumbnail(photo, language, false, loop.first) }}
+        <a id="photo-{{ photo.id }}" href="{{ photo.display.src }}" data-archive-photo{% if compact %} data-preview="{{ preview.src }}" data-preview-width="{{ preview.width }}"{% endif %} data-width="{{ photo.display.width }}" data-height="{{ photo.display.height }}">
+          {% if compact %}
+          {% set image = photo.thumbnails[0] %}
+          <img src="{{ image.src }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ photo.alt[language] }}" decoding="async" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          {% else %}{{ thumbnail(photo, language, false, loop.first) }}{% endif %}
         </a>
         <figcaption>{% if photo.caption %}<span>{{ photo.caption[language] }}</span>{% endif %}<small>{{ photo.credit }}</small></figcaption>
       </figure>

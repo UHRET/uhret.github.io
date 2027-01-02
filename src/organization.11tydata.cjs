@@ -24,7 +24,7 @@ module.exports = {
           title: copy[lang][kind], description: copy[lang][kind + "Description"], lang
         }));
         return [...directories,
-          ...view.profiles.map(person => ({ ...person, lang, kind: "profile", section: "members" })),
+          ...[...view.profiles, ...view.advisors.members].map(person => ({ ...person, lang, kind: "profile", section: "members" })),
           ...view.teams.map(team => ({ ...team, lang, kind: "team", section: "teams" }))];
       });
     }

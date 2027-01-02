@@ -20,8 +20,15 @@ eleventyComputed:
 {% set draft = institutionDraft[language] %}
 {% set showDraft = draft and (contentReview or institutionDraft.publication == "approved") %}
 <div class="wrap simple">
-  <div class="page-intro">
-    <img class="about-mark" src="{{ site.logo }}" width="112" height="112" alt="UHRET">
+  <div class="page-intro about-lead">
+    {% set album = catalog.archivePages[language].latest %}
+    {% if album %}
+    <figure class="about-photo">
+      {% set image = album.cover.thumbnails | last %}
+      <img src="{{ image.src }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ album.cover.alt[language] }}">
+      <figcaption><a href="{{ album.url }}">{{ album.name }}</a> · {{ album.cover.credit }}</figcaption>
+    </figure>
+    {% endif %}
     <h1>{{ title }}</h1>
     <p><strong>{{ locale.description }}</strong><br>{% include "identity.njk" %}</p>
     {% if showDraft %}<p>{{ draft.aboutIntro }}</p>{% endif %}
@@ -56,6 +63,7 @@ eleventyComputed:
         <p class="parent-club" lang="tr">{{ site.parentClub.name }}</p>
         {% endif %}
         <p>{{ draft.organization.detail }}</p>
+        <p><a href="{{ locale.members }}">{{ organizationCopy[language].members }}</a> · <a href="{{ locale.teams }}">{{ organizationCopy[language].teams }}</a></p>
       </section>
       {% include "membership.njk" %}
     </aside>
