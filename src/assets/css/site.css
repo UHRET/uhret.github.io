@@ -244,7 +244,7 @@ img { display: block; max-inline-size: 100%; height: auto; }
 }
 /* The SVG view box and its rotating marks share the mascot's center. */
 .orbit-markers { transform-origin: center; transform-box: view-box; transform: rotate(var(--angle, 0rad)); }
-.orbit-icon { transform: rotate(calc(-1 * var(--angle, 0rad))); }
+.orbit-icon { transform: rotate(calc(-1 * var(--angle, 0rad))) scale(.78); }
 .fenix { position: relative; inline-size: 46%; }
 .fenix summary {
   cursor: pointer;
