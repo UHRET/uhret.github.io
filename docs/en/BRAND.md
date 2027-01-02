@@ -16,6 +16,7 @@
 | GitHub mark | The Octicons `mark-github-16` path in `src/_includes/social-icon.njk`, linking to GitHub in the footer. | The icon code ships with its MIT notice. GitHub brand terms also apply. [Octicons](https://github.com/primer/octicons/blob/ea8e6bb79894cc7e85564ee9b53d86b418738d04/icons/mark-github-16.svg) · [MIT](../../src/assets/brand/LICENSE-Octicons.txt) · [GitHub logo](https://github.com/logos) |
 | Social icons | The shared footer embeds the `instagram`, `linkedin`, `tiktok` and `twitter-x` SVG paths from Bootstrap Icons 1.13.1. | The MIT notice covers the icon artwork. Trademark rights apply separately. The five footer marks identify the corresponding accounts without implying platform endorsement. [Source](https://github.com/twbs/icons/tree/v1.13.1/icons) · [MIT](../../src/assets/brand/LICENSE-Bootstrap-Icons.txt) |
 | Project images | Thumbnails and detail images for five projects. | See the [sources and terms below](#project-images). |
+| MTKB Bursa | 21 photographs and previews in `src/assets/gallery/mtkb-bursa-2026/`. | Photo credit UHRET. Approved for this website and public repository. Excluded from the software license. |
 | CYBERPEAK’26 | 12 photographs and previews in `src/assets/gallery/cyberpeak-2026/`. | Photo credit UHRET. Approved for the website and public Git repository. Excluded from the software license. |
 | School photograph | Future About page image. | Document permission from the photographer and school and any other applicable consent. The photo falls outside the software license. [Photo workflow](MAINTENANCE.md#school-photograph) |
 | Other materials | Editorial copy, external datasets, assets from external repositories and other third-party materials. | Each remains subject to its own permissions and license. Editorial content has no general reuse grant. |
@@ -44,4 +45,4 @@ The original files are `7Page-UHRET.png`, `Asteronix-UHRET.png`, `CCEC-UHRET.png
 
 ## Fenix orbit
 
-[Six monochrome SVG paths](../../src/_includes/hero-orbits.njk) come from Simple Icons 16.42.0. See [sources and licenses](../../src/assets/brand/LICENSE-Orbit.txt). ARES uses HTML5, CSS and JavaScript. EarthSona builds with TypeScript and Vite. BlindSpot Explorer models use Python. These marks identify technologies used in projects and imply no endorsement or sponsorship.
+[Six monochrome SVG paths](../../src/_includes/hero-orbits.njk) use Simple Icons 16.42.0 and locally drawn TS, JS and CSS letterforms. See [sources and licenses](../../src/assets/brand/LICENSE-Orbit.txt). ARES uses HTML5, CSS and JavaScript. EarthSona builds with TypeScript and Vite. BlindSpot Explorer models use Python. These marks identify technologies used in projects and imply no endorsement or sponsorship.

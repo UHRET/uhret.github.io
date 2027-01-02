@@ -99,6 +99,21 @@
   {% include "project-list.njk" %}
 </section>
 
+{% set latest = catalog.archivePages[lang].latest %}
+{% if latest %}
+<section class="wrap section" aria-labelledby="latest-title">
+  <div class="section-heading">
+    <h2 id="latest-title">{{ latest.name }}</h2>
+    <a href="{{ latest.url }}">{{ "Albümü gör" if lang == "tr" else "View album" }}</a>
+  </div>
+  <div class="photo-strip">
+    {% for photo in latest.photos %}{% if loop.index0 in [0, 1, 6] %}
+    {% set image = photo.thumbnails[0] %}
+    <a href="{{ latest.url }}#photo-{{ photo.id }}"><img src="{{ image.src }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ photo.alt[lang] }}" loading="lazy" decoding="async"></a>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}
 <section class="contact-panel" id="{{ 'iletisim' if lang == 'tr' else 'contact' }}" aria-labelledby="contact-title">
   <div class="wrap contact-band">
     <div>

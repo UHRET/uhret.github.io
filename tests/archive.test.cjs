@@ -67,7 +67,7 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
     assert.throws(load, issue);
   }
   writeEvent({ ...event, startTime: "09:00", timeZone: "Europe/Istanbul" });
-  assert.equal(load().counts.events, 3);
+  assert.equal(load().counts.events, 4);
   writeEvent({ ...event, endTime: "18:00", timeZone: "Etc/GMT+3" });
   assert.equal(load().events[event.id].endTime, "18:00");
   assert.deepEqual(load().organization.events[event.id].projectIds, []);
@@ -77,7 +77,7 @@ test("event archives validate translations, IDs, slugs, roles, dates and optiona
 
 test("albums share canonical paths across categories and build explicit reverse relationships", t => {
   const { writeEvent, writeAlbum, load } = isolated(t);
-  writeEvent({ ...event, startOn: "2026-12-17" });
+  writeEvent({ ...event, startOn: "2027-01-10" });
   writeAlbum(album);
   const second = structuredClone(album);
   second.id = "second-album";
@@ -197,7 +197,7 @@ test("the synthetic completed event is visible in review and excluded from produ
   }));
   const preview = load({ review: true, archiveFixture: fixture });
   const production = load();
-  assert.equal(preview.counts.events, 3);
+  assert.equal(preview.counts.events, 4);
   assert.deepEqual(preview.counts, production.counts);
   assert.deepEqual(preview.organization.events["fixture-completed"].projectIds, ["earthsona"]);
   assert.equal(preview.organization.events["fixture-completed"].registrations.length, 0);
@@ -277,8 +277,8 @@ test("the public calendar keeps temporal state, documented participation and pri
   const future = loadCatalog("content", locales, { referenceAt: "2027-05-01T00:00:00Z" });
   const events = Object.values(current.events);
   assert.equal(events.length, 8);
-  assert.equal(current.counts.events, 3);
-  assert.equal(future.counts.events, 3);
+  assert.equal(current.counts.events, 4);
+  assert.equal(future.counts.events, 4);
   assert.equal(Object.values(future.events).filter(item => item.temporal === "completed").length, 7);
   for (const event of Object.values(current.organization.events).filter(item => item.temporal === "upcoming")) {
     assert.equal(event.anticipated, undefined);
@@ -319,7 +319,7 @@ test("Harvard’s intended local hub is ITU and participation remains planned", 
 
 test("homepage selects up to three approved upcoming events in both languages", () => {
   for (const [referenceAt, expected] of [
-    ["2026-12-29T22:13:50Z", ["cosmo-hacks-2026", "mtkb-bursa-2026", "demirtaspasa-calistayi-2027"]],
+    ["2027-01-02T01:45:20Z", ["cosmo-hacks-2026", "demirtaspasa-calistayi-2027", "harvard-hsil-hackathon-2027"]],
     ["2027-01-19T09:00:00Z", ["harvard-hsil-hackathon-2027"]],
     ["2027-05-01T09:00:00Z", []]
   ]) {
@@ -344,7 +344,7 @@ test("archive presentation keeps meaningful roles and localizes the MTKB map", (
     assert.match(mtkb.venueLink.url, /Mete%20Cengiz/);
     assert.equal(mtkb.milestones[0].closed, true);
   }
-  assert.equal(catalogue.counts.events, 3);
+  assert.equal(catalogue.counts.events, 4);
 });
 
 test("removed events are absent and non-participation remains a supported state", t => {
@@ -381,7 +381,7 @@ test("an isolated cancellation keeps its archive entry and closes future registr
     assert.equal(detail.milestones.find(item => item.kind === "registration").closed, true);
     assert.equal(view.pages.find(page => page.kind === "events").groups.find(group => group.id === "cancelled").items[0].id, event.id);
   }
-  assert.equal(catalogue.counts.events, 3);
+  assert.equal(catalogue.counts.events, 4);
 });
 
 test("v2.2.5 derives direct and event-scoped participation without adding canonical teams", () => {
@@ -391,7 +391,7 @@ test("v2.2.5 derives direct and event-scoped participation without adding canoni
   const cosmo = organization.events["cosmo-hacks-2026"];
   const devIds = ["sa26-01", "sa26-04", "sa26-05", "sa26-06", "sa26-07", "sa26-08", "sa26-11", "sa26-13"];
   const cosmoIds = ["sa26-01", "sa26-04", "sa26-06", "sa26-07", "sa26-08", "sa26-10", "sa26-11", "sa26-13", "sa26-14", "sa26-15"];
-  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 3 });
+  assert.deepEqual(counts, { activeMembers: 15, projects: 5, teams: 5, events: 4 });
   assert.deepEqual([...dev.memberIds].sort(), devIds);
   assert.deepEqual([...cosmo.memberIds].sort(), cosmoIds);
   assert.deepEqual(cosmo.internalTeams.map(roster => [roster.memberIds.length, roster.captainId]),
@@ -405,7 +405,7 @@ test("v2.2.5 derives direct and event-scoped participation without adding canoni
   assert.equal(cosmo.temporal, "ongoing");
   assert.equal(cosmo.participation, "participating");
   assert.equal(organization.advisors.length, 1);
-  assert.equal(archive.albums.length, 2);
+  assert.equal(archive.albums.length, 3);
   const album = archive.albums.find(item => item.eventId === dev.id);
   assert.equal(album.eventId, dev.id);
   assert.equal(album.cover.id, "photo-04");
@@ -499,7 +499,7 @@ test("CYBERPEAK links exactly eleven students and its album in both languages", 
     const album = view.pages.find(page => page.kind === "album" && page.id === id);
     const groups = view.pages.find(page => page.kind === "events").groups;
     assert.deepEqual(groups.find(group => group.id === "completed").items.map(item => item.id),
-      [id, "gdg-devfest-bursa-2026", "space-apps-bursa-2026"]);
+      ["mtkb-bursa-2026", id, "gdg-devfest-bursa-2026", "space-apps-bursa-2026"]);
     assert(!view.upcoming.some(item => item.id === id));
     assert.deepEqual(detail.relatedAlbums.map(item => item.url), [album.url]);
     assert.equal(album.event.url, detail.url);
@@ -550,10 +550,10 @@ test("large WebP exceptions require both the exact bytes and the approved full-s
 });
 
 test("only verified active events lead both lists, once per locale", () => {
-  const catalogue = loadCatalog("content", locales, { referenceAt: "2026-12-30T07:00:00Z" });
-  const meeting = catalogue.events["mtkb-bursa-2026"];
+  const catalogue = loadCatalog("content", locales, { referenceAt: "2027-01-16T07:00:00Z" });
+  const meeting = catalogue.events["demirtaspasa-calistayi-2027"];
   assert.equal(meeting.temporal, "ongoing");
-  assert.equal(meeting.participation, "confirmed");
+  assert.equal(meeting.participation, "planned");
   for (const participating of [false, true]) {
     if (participating) meeting.participation = "participating";
     const views = Object.fromEntries(organizationPages(catalogue, locales, organizationCopy));
@@ -567,10 +567,10 @@ test("only verified active events lead both lists, once per locale", () => {
       assert.equal(view.upcoming.some(item => item.period), false);
     }
   }
-  const later = loadCatalog("content", locales, { referenceAt: "2026-12-30T15:00:00Z" });
+  const later = loadCatalog("content", locales, { referenceAt: "2027-01-18T15:00:00Z" });
   assert.equal(later.events[meeting.id].temporal, "completed");
-  assert.equal(later.events[meeting.id].participation, "confirmed");
-  assert.equal(later.counts.events, 3);
+  assert.equal(later.events[meeting.id].participation, "planned");
+  assert.equal(later.counts.events, 4);
 });
 
 test("announced periods have a filter year but no synthetic date or inferred attendance", t => {

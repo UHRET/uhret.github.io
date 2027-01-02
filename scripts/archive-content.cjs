@@ -40,11 +40,11 @@ function localClock(instant, zone) {
 }
 
 function eventTimeline(event, referenceAt) {
-  if (event.status !== "scheduled") return { planned: "upcoming", documented: "completed" }[event.status] ?? event.status;
+  if (event.status !== "scheduled" && !(event.status === "planned" && event.startOn)) return { planned: "upcoming", documented: "completed" }[event.status] ?? event.status;
   const now = localClock(referenceAt, event.timeZone ?? archiveTimeZone);
   const start = event.startOn + "T" + (event.startTime ?? "00:00") + ":00";
   const end = (event.endOn ?? event.startOn) + "T" + (event.endTime ? event.endTime + ":00" : "23:59:59");
-  return now < start ? "upcoming" : now > end ? "completed" : "ongoing";
+  return now < start ? "upcoming" : (event.endTime ? now >= end : now > end) ? "completed" : "ongoing";
 }
 
 function validateParticipation(event, referenceAt) {
@@ -54,7 +54,7 @@ function validateParticipation(event, referenceAt) {
   requireField(!["anticipated", "scheduleNote", "eligibility"].some(key => Object.hasOwn(event, key)),
     "internal planning and editorial fields are excluded from public events");
   if (state === "participated") {
-    requireField(event.verificationSource && isDate(event.statusOn) && event.statusOn <= referenceAt.slice(0, 10)
+    requireField(event.verificationSource && isDate(event.statusOn) && event.statusOn <= localClock(referenceAt, archiveTimeZone).slice(0, 10)
       && event.statusOn >= (event.endOn ?? event.startOn), "UHRET participation verification");
   }
   if (state && !["confirmed", "participating", "participated"].includes(state)) {
@@ -86,7 +86,7 @@ function eventMilestones(event, referenceAt) {
   if (event.registrationDeadline) items.unshift({ kind: "registration", startOn: event.registrationDeadline });
   return items.map(item => {
     const display = item.at ? localClock(item.at, archiveTimeZone) : undefined;
-    const past = item.at ? item.at < referenceAt
+    const past = item.at ? item.at <= referenceAt
       : (item.endOn ?? item.startOn) < localClock(referenceAt, archiveTimeZone).slice(0, 10);
     const official = item.at ? localClock(item.at, item.timeZone) : undefined;
     return { ...item, startOn: item.startOn ?? display?.slice(0, 10), time: display?.slice(11, 16),
@@ -108,7 +108,7 @@ function validateEvent(event, definitions, synthetic, referenceAt = definitions.
   requireField(lifecycle.includes(event.status)
     && isDate(event.statusOn), "event status and status date");
   if (event.status === "documented") {
-    const today = referenceAt.slice(0, 10);
+    const today = localClock(referenceAt, archiveTimeZone).slice(0, 10);
     requireField((event.endOn ?? event.startOn) <= event.statusOn && event.statusOn <= today,
       "documented event verification date");
   }
@@ -124,7 +124,7 @@ function validateEvent(event, definitions, synthetic, referenceAt = definitions.
     requireField(event[field] === undefined || bilingual(event[field]), "event bilingual " + field);
   }
   requireField(event.location === undefined || isText(event.location) || bilingual(event.location), "event location");
-  for (const field of ["source", "registrationUrl", "verificationSource", "organizerUrl"]) {
+  for (const field of ["source", "registrationUrl", "verificationSource", "organizerUrl", "hostReport"]) {
     requireField(event[field] === undefined || isHttps(event[field]), "event " + field);
   }
   requireField(event.status !== "documented" || event.source || event.verificationSource, "documented event verification source");
@@ -279,6 +279,12 @@ const gallerySrgbHashes = new Set([
 
 // Only these exact, on-demand originals may exceed the 400 KiB display budget.
 const approvedLargePhotos = new Map([
+  ["/assets/gallery/mtkb-bursa-2026/02-kultur-merkezi.webp",
+    "12800dddab474a366b4f9c5f25a4a4e8d1bad6b111d8bc735679c171527b0c39"],
+  ["/assets/gallery/mtkb-bursa-2026/11-togg-grubu.webp",
+    "814f4b81689939f4c2c83ff07015e1287a478baf76ec3afaefd058770563bb26"],
+  ["/assets/gallery/mtkb-bursa-2026/13-kaput-alti.webp",
+    "9c21187b7e4ecfa18c99ceb09139edb1696b5823e8502579c49775f7c7131808"],
   ["/assets/gallery/cyberpeak-2026/01-cyberpeak-kampus-grubu.webp",
     "e5adbacd83b639b4dc62f01d282f585ab84dbec7c21056c35675bba6bcc28eb5"],
   ["/assets/gallery/cyberpeak-2026/11-cyberpeak-dogrulama.webp",
@@ -315,11 +321,13 @@ function validateGalleryWebp(file, image, isThumbnail, isGallery = false) {
     || (galleryFull && approvedLargePhotos.get(image.src) === sha256(bytes)),
     "gallery WebP byte budget: " + image.src);
   const payload = chunks.at(-1);
-  if (galleryFull && chunks.length === 3 && chunks[0].tag === "VP8X" && chunks[1].tag === "ICCP") {
+  const mtkbProfile = isGallery && image.src.startsWith("/assets/gallery/mtkb-bursa-2026/") &&
+    chunks[1]?.tag === "ICCP" && sha256(chunks[1].data) === "6ba74c90eff56eaad1156614d36520a78786ba5da4fb21ea0723bf0023c787a0";
+  if ((galleryFull || mtkbProfile) && chunks.length === 3 && chunks[0].tag === "VP8X" && chunks[1].tag === "ICCP") {
     const canvas = chunks[0].data;
     requireField(canvas.length === 10 && canvas[0] === 0x20 && canvas.subarray(1, 4).every(byte => byte === 0)
       && canvas.readUIntLE(4, 3) + 1 === image.width && canvas.readUIntLE(7, 3) + 1 === image.height
-      && gallerySrgbHashes.has(sha256(chunks[1].data)),
+      && (mtkbProfile || gallerySrgbHashes.has(sha256(chunks[1].data))),
       "gallery WebP ICC profile or canvas: " + image.src);
   } else {
     requireField(chunks.length === 1, "gallery WebP metadata or chunks: " + image.src);

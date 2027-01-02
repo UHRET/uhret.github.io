@@ -169,7 +169,10 @@ function organizationPages(catalog, locales, copy, privateReview = false) {
     const eventOnly = historical.filter(person => !person.position);
     if (eventOnly.length) sections.push({ id: "historical", title: text.historical, members: eventOnly });
     const advisorRole = { id: "faculty-advisor", label: text.facultyAdvisor };
-    const advisorCards = organization.advisors.map(({ name }) => ({
+    const advisorCards = organization.advisors.map(({ id, name }) => ({
+      id, advisor: true, title: name, position: advisorRole.label, description: name + " · UHRET · " + advisorRole.label,
+      url: locale.members + id + "/", alternate: other.members + id + "/",
+      events: eventItems(Object.values(organization.events).filter(event => event.advisorIds?.includes(id)).map(event => event.id)),
       name, roles: [advisorRole.label], filterRoleIds: [advisorRole.id], memberships: []
     })).sort((a, b) => a.name.localeCompare(b.name, lang));
     if (advisorCards.length) filterRoles.push(advisorRole);

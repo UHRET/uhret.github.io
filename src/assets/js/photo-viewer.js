@@ -18,6 +18,9 @@ if (typeof dialog.showModal === "function") {
     image.width = Number(link.dataset.width);
     image.height = Number(link.dataset.height);
     image.alt = link.querySelector("img").alt;
+    if (link.dataset.preview) {
+      image.srcset = link.dataset.preview + " " + link.dataset.previewWidth + "w, " + link.href + " " + link.dataset.width + "w";
+    }
     image.src = link.href;
     file.href = link.href;
     const description = link.nextElementSibling;
@@ -52,6 +55,7 @@ if (typeof dialog.showModal === "function") {
   });
   dialog.addEventListener("close", () => {
     image.removeAttribute("src");
+    image.removeAttribute("srcset");
     opener?.focus();
   });
   const linkedPhoto = links.findIndex(link => "#" + link.id === location.hash);

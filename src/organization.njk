@@ -36,7 +36,7 @@ permalink: "{{ destination.url }}"
       </ol>
     </nav>
   {% endif %}
-  <div class="org-intro{% if destination.kind == 'profile' or destination.kind == 'team' %} org-intro-detail{% endif %}">
+  <div class="org-intro{% if destination.advisor %} advisor-profile{% endif %}{% if destination.kind == 'profile' or destination.kind == 'team' %} org-intro-detail{% endif %}">
     {% if destination.kind == "profile" %}{{ picture(destination.portrait, destination.lang, false, true) }}{% endif %}
     {% if destination.kind == "team" %}{{ picture(destination.logo, destination.lang, true, true) }}{% endif %}
     <div>

@@ -28,7 +28,12 @@
     <div><dt>{{ labels.organizer }}</dt><dd>{% if event.organizerUrl and event.organizerUrl != event.source %}<a href="{{ event.organizerUrl }}">{{ event.organizer[language] }}</a>{% else %}{{ event.organizer[language] }}{% endif %}</dd></div>
     {% endif %}
   </dl>
-  {% if event.source or event.registrationUrl or event.verificationSource %}
+  {% if event.calendar %}<p><a class="text-action" href="{{ event.calendar }}" download>{{ "Takvime ekle" if language == "tr" else "Add to calendar" }} (.ics)</a></p>{% endif %}
+  {% if event.hostReport %}
+  <h2>{{ "Kaynaklar" if language == "tr" else "Sources" }}</h2>
+  <p><a href="{{ event.source }}">{{ "Resmî duyuru ve program" if language == "tr" else "Official announcement and programme" }}</a></p>
+  <p>{{ "Etkinlik haberleri" if language == "tr" else "Post-event coverage" }} · <a href="{{ event.verificationSource }}">TÜBİTAK</a> · <a href="{{ event.hostReport }}">{{ "Bursa Uludağ Üniversitesi" if language == "tr" else "Bursa Uludağ University" }}</a></p>
+  {% elif event.source or event.registrationUrl or event.verificationSource %}
   <ul class="archive-links" role="list">
     {% if event.source %}<li><a href="{{ event.source }}">{{ labels.official }}</a></li>{% endif %}
     {% if event.registrationUrl %}<li><a href="{{ event.registrationUrl }}">{{ labels.registration }}</a></li>{% endif %}
@@ -103,6 +108,16 @@
   {% if event.otherMembers.length %}
   <section class="org-section"><h2>{{ org.eventParticipants }}</h2>
     <ul class="org-list" role="list">{% for member in event.otherMembers %}<li>{{ personName(member) }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if event.guests.length %}
+  <section class="org-section"><h2>{{ "Misafir öğrenciler" if language == "tr" else "Guest students" }}</h2>
+    <ul class="org-list" role="list">{% for guest in event.guests %}<li>{{ guest }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if event.advisors.length %}
+  <section class="org-section"><h2>{{ org.facultyAdvisors }}</h2>
+    <ul class="org-list" role="list">{% for person in event.advisors %}<li>{{ personName(person) }}</li>{% endfor %}</ul>
   </section>
   {% endif %}
   {% if event.projectItems.length %}

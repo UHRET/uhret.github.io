@@ -43,10 +43,12 @@
 
 // Istanbul midnight boundaries, inclusive start and exclusive end.
 (() => {
-  const start = Date.parse("2026-12-30T00:00:00+03:00");
-  const end = Date.parse("2027-01-08T00:00:00+03:00");
+  const snow = { from: "2026-12-30", until: "2027-01-08", preference: "uhret-snow", enabled: true };
+  const midnight = day => Date.parse(day + "T00:00:00+03:00");
+  const start = midnight(snow.from);
+  const end = midnight(snow.until);
   if (Date.now() >= end) return;
-  const key = "uhret-snow";
+  const key = snow.preference;
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let timer, button, layer, choice, manual;
@@ -59,7 +61,7 @@
     root.toggleAttribute("data-winter", season);
     if (now < end) timer = setTimeout(update, Math.min((season ? end : start) - now, 2147483647));
     if (!button) return;
-    const on = season && (manual ?? (!reduced.matches && choice !== "off"));
+    const on = season && (manual ?? (!reduced.matches && (choice ? choice === "on" : snow.enabled)));
     button.setAttribute("aria-pressed", on);
     button.title = on ? button.dataset.off : button.dataset.on;
     button.setAttribute("aria-label", button.title);

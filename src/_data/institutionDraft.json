@@ -42,7 +42,7 @@
     },
     "organization": {
       "title": "Öğrenci topluluğu",
-      "detail": "UHRET’i öğrenciler yürütür. Okul izni veya resmî yazışma gerektiren konularda okulun resmî iletişim kanalını kullanın."
+      "detail": "UHRET, okul kulübüne bağlı bir teknoloji topluluğudur. Çalışmaları öğrenciler yürütür. Okul izni veya resmî yazışma gerektiren konularda okulun resmî iletişim kanalını kullanın."
     },
     "collaborationTitle": "Mentorlar, organizatörler ve iş birliği",
     "collaboration": "Önerinizin konusunu ve nasıl birlikte çalışabileceğimizi kısaca yazın. Bir etkinlik davetinde tarih, yer ve öğrencilerden beklenen katkıyı belirtmeniz değerlendirmeye yardımcı olur. İlk mesajda öğrencilere ait kişisel belgeleri göndermeyin.",
@@ -90,7 +90,7 @@
     },
     "organization": {
       "title": "Student-led community",
-      "detail": "Students run UHRET. Use the school’s official contact page for matters that require school permission or official correspondence."
+      "detail": "UHRET is a student-led technology community affiliated with a school club. Use the school’s official contact page for matters that require school permission or official correspondence."
     },
     "collaborationTitle": "Mentoring, events and collaboration",
     "collaboration": "Tell us briefly what you have in mind and where we could work together. For event invitations, include the date, location and what students would be expected to do. Please keep personal student documents out of your first message.",

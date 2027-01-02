@@ -24,6 +24,12 @@ function filters(items, groups, labels) {
   });
 }
 
+function calendarPath(event, locale) {
+  if (event.publication !== "approved" || event.synthetic || !event.startOn ||
+      !["upcoming", "ongoing"].includes(event.temporal) || event.participation === "not-participating") return;
+  return eventUrl(event, locale) + "event.ics";
+}
+
 function archivePages(catalog, locales, copy, organizationPages) {
   const { definitions, albums } = catalog.archive;
   return Object.fromEntries(Object.entries(locales).map(([lang, locale]) => {
@@ -87,7 +93,10 @@ function archivePages(catalog, locales, copy, organizationPages) {
         })
       })).filter(roster => roster.participants.length);
       return {
-        ...event, registrationUrl: event.milestones.some(item => item.closed)
+        ...event, calendar: calendarPath(event, locale),
+        socialCover: albumByEvent[event.id]?.find(album => album.id === event.cover?.albumId)?.cover,
+        advisors: organization.advisors.members.filter(person => event.advisorIds?.includes(person.id)),
+        registrationUrl: event.milestones.some(item => item.closed)
           || ["completed", "cancelled", "postponed"].includes(event.temporal) ? undefined : event.registrationUrl,
         milestones: event.milestones.filter(item => item.kind !== "registration" || !item.at || item.closed
           || !event.milestones.some(other => other.kind === "submission" && other.at === item.at)).map(item => ({
@@ -117,6 +126,7 @@ function archivePages(catalog, locales, copy, organizationPages) {
       };
     });
     return [lang, {
+      latest: albumCards.find(album => album.event?.temporal === "completed" && album.event.participation === "participated" && !album.synthetic),
       upcoming: events.filter(event => active(event) || (event.status === "upcoming"
         && event.publication === "approved" && !event.synthetic && event.participation !== "not-participating"
         && !(event.period && event.milestones.some(item => item.closed))))
@@ -155,4 +165,4 @@ function archivePages(catalog, locales, copy, organizationPages) {
   }));
 }
 
-module.exports = { archivePages, eventUrl, eventName, eventDisplayDates };
+module.exports = { calendarPath, archivePages, eventUrl, eventName, eventDisplayDates };

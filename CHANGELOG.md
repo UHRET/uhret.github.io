@@ -2,6 +2,10 @@
 
 [English](docs/en/CHANGELOG.md)
 
+## 2.4.0
+
+- MTKB Bursa buluşması, 21 fotoğraf ve danışman profili eklendi. Etkinlik tarihleri, katılım teyidinden ayrı güncelleniyor. Takvim indirme, galeri kategorileri ve son albüm seçkisi iki dilde kullanılabilir.
+
 ## 2.3.0
 
 - Etkinlik dizini devam eden UHRET çalışmalarını öne çıkarıyor. MTKB Bursa, Demirtaşpaşa Çalıştayı ve yarıyıl Ar-Ge eğitimi eklendi. Cosmo Hacks ve Harvard HSIL bilgileri güncellendi.
